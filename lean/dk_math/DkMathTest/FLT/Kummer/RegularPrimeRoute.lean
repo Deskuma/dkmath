@@ -14,7 +14,7 @@ set_option linter.style.emptyLine false
 
 Kummer branch の各 theorem の axiom 依存を監視する。
 sorry を使っている theorem はそれとして識別し、
-no-sorry の theorem が意図せず sorry に汚染されていないことを確認する。
+no-sorry の theorem が意図せず so#rry に汚染されていないことを確認する。
 
 ここは新規に作られた定理の早期チェックのための専用ファイルである。
 ビルド時間が長くなったので、既に確認済みの定理は、
