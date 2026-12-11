@@ -1,0 +1,54 @@
+NOTE-001/002 validation; cwd lean/dk_math
+
+lake build DkMath.ABC.ABCMainTheorem: PASS (3095 jobs)
+lake build DkMathTest.ABC.ConjectureAudit: PASS (9039 jobs)
+lake build DkMath.ABC: PASS (9161 jobs)
+
+Focused audit output:
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_triple: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_natural: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_natural_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.c_mul_rad_ab_eq_sqTail_mul_rad_abc: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.abcGap_eq_valuationExcess_sub_log_rad_ab: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.quality_eq_one_add_abcEpsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.GNValuationExcess_gt_of_quality_gt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: Legacy density theorem axioms: [propext, Classical.choice, Quot.sound, DkMath.ABC.MiddleBand_exception_bound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+
+Legacy audit source (lake env lean, imports DkMath.ABC, DkMath.ABC.AdjKBadDensity, DkMath.ABC.ChernoffSinglePrime):
+#print axioms DkMath.ABC.Keystone_density_zero_fraction
+#print axioms DkMath.ABC.tendsto_adjK_bad_fraction_zero
+#print axioms DkMath.ABC.Keystone_bridge_quality_adjacent_imp
+#print axioms DkMath.ABC.Keystone_bridge_quality_adjacent_imp_k
+#print axioms DkMath.ABC.Chernoff.chernoff_single_prime_uniform
+
+Legacy audit output:
+'DkMath.ABC.Keystone_density_zero_fraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DkMath.ABC.MiddleBand_exception_bound]
+'DkMath.ABC.tendsto_adjK_bad_fraction_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DkMath.ABC.Bad_diff_uniform,
+ DkMath.ABC.MiddleBand_exception_bound]
+'DkMath.ABC.Keystone_bridge_quality_adjacent_imp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DkMath.ABC.Bad_diagonal_sublinear,
+ DkMath.ABC.adjacent_quality_le_ae]
+'DkMath.ABC.Keystone_bridge_quality_adjacent_imp_k' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DkMath.ABC.Bad_diagonal_sublinear_k,
+ DkMath.ABC.adjacent_quality_le_ae_k]
+'DkMath.ABC.Chernoff.chernoff_single_prime_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ DkMath.ABC.Chernoff.mgf_padic_excess_bound_uniform]
+
+lake build DkMath DkMath.FLT DkMath.Lib DkMathTest: PASS
+Build completed successfully (12518 jobs).
+The first root build after adding the audit failed because its import was below commands; moved the import to the import section and reran successfully.
+git diff --check: PASS
