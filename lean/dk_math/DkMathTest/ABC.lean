@@ -5,6 +5,7 @@ import DkMathTest.ABC.GNCubicAstra
 import DkMathTest.ABC.ConjectureAudit
 import DkMathTest.ABC.UniformEquivalenceAudit
 import DkMathTest.ABC.MasonStothersBridgeAudit
+import DkMathTest.ABC.PolynomialGNAudit
 
 #print "file: DkMathTest.ABC"
 
