@@ -3,6 +3,7 @@ import DkMath.ABC.ChernoffMgf
 import DkMath.ABC.ValuationFlowBridge
 import DkMathTest.ABC.GNCubicAstra
 import DkMathTest.ABC.ConjectureAudit
+import DkMathTest.ABC.UniformEquivalenceAudit
 
 #print "file: DkMathTest.ABC"
 

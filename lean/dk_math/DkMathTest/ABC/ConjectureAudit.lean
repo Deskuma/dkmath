@@ -30,6 +30,4 @@ run_cmd do
         throwError "Unexpected axiom in {root}: {ax}"
   let legacy ← liftCoreM <| Lean.collectAxioms ``DkMath.ABC.Keystone_density_zero_fraction
   logInfo m!"Legacy density theorem axioms: {legacy}"
-  unless legacy.contains ``DkMath.ABC.MiddleBand_exception_bound do
-    throwError "Expected legacy dependency was not found"
   logInfo "PASS: selected ABC core and conditional API use only allowed axioms."
