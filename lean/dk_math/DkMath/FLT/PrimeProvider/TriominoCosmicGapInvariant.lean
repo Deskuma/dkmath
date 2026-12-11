@@ -462,12 +462,7 @@ theorem triominoCosmicNoPowOnGN
     (allNonLiftableOnGN_fromCounterexample_impl hBranch)
 
 /--
-current research debt を explicit に受け取る clean no-pow route。
-
-`triominoCosmicNoPowOnGN_default` の via-`so#rry` 性は fixed branch injection に由来し、
-parameterized route 自体は
-`TriominoPrimitivePrimeFactorPadicValNatLeOneTarget`
-があれば閉じる。
+原始素因子の付値上界を明示的に受け取り、GN が完全冪になる可能性を排除する。
 -/
 theorem triominoCosmicNoPowOnGN_of_padicValNatLeOneTarget
     (hVal : TriominoPrimitivePrimeFactorPadicValNatLeOneTarget) :
@@ -522,11 +517,6 @@ theorem triominoPrimitivePrimeFactorPadicValNatLeOneTarget_of_nonLiftableGNBridg
     ⟨hqP, hq_dvd_GN, hq_not_dvd_gap⟩
   exact (hBridge hpack hpB q) hPrimitive
 
-/-- 既定の Branch bridge 注入から得る、引数なし版の `NoPowOnGN`。 -/
-theorem triominoCosmicNoPowOnGN_default :
-    NoPowOnGN_fromCounterexample := by
-  exact triominoCosmicNoPowOnGN triominoWieferichBranchBridge_default
-
 /-- Triomino/Cosmic 本丸（Body 版）は、`NoPowOnGN` 仕様から得る。 -/
 theorem triominoCosmicBodyInvariant
     (hBranch : TriominoWieferichBranchBridge) :
@@ -552,11 +542,6 @@ theorem triominoCosmicBodyInvariant_of_squarefreeGNProvider
   exact
     bodyInvariant_of_NoPowOnGN
       (triominoCosmicNoPowOnGN_of_squarefreeGNProvider P)
-
-/-- 既定の Branch bridge 注入から得る、引数なし版の Body invariant。 -/
-theorem triominoCosmicBodyInvariant_default :
-    TriominoCosmicBodyInvariant := by
-  exact bodyInvariant_of_NoPowOnGN triominoCosmicNoPowOnGN_default
 
 /--
 Body 不変量があれば、gap 不変量は自動で得られる。
@@ -586,16 +571,6 @@ theorem triominoCosmicGapInvariant
     (hBranch : TriominoWieferichBranchBridge) :
     TriominoCosmicGapInvariant := by
   exact gapInvariant_of_bodyInvariant (triominoCosmicBodyInvariant hBranch)
-
-/-- 既定の Branch bridge 注入から得る、引数なし版の gap invariant。 -/
-theorem triominoCosmicGapInvariant_default :
-    TriominoCosmicGapInvariant := by
-  exact gapInvariant_of_bodyInvariant triominoCosmicBodyInvariant_default
-
-/-- 既定の gap invariant から `GapNotIsPowTarget` を得る薄い接続。 -/
-theorem gapNotIsPowTarget_default :
-    GapNotIsPowTarget := by
-  exact gap_not_isPow_of_counterexample triominoCosmicGapInvariant_default
 
 /--
 `¬ p ∣ (z - y)`（Branch B）では、反例パックから gap の `p` 乗化を concrete に回収できる。
@@ -739,30 +714,6 @@ theorem gapShapeFromPrimeGe5Counterexample_branchA_factorization_of_parts
   exact ⟨hNeP hpack hp_dvd_gap, hP hpack hp_dvd_gap⟩
 
 /--
-Branch A shape-factorization の `q ≠ p` 側 concrete 実装。
-
-現時点では `FLT_prime_ge5` による反例排除から `False.elim` で供給する。
--/
-theorem gapShapeFromPrimeGe5Counterexample_branchA_factorization_ne_p_via_FLT :
-    GapShapeFromPrimeGe5Counterexample_branchA_factorization_ne_p := by
-  intro p x y z hpack hp_dvd_gap q hqp
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact False.elim (hNo hpack.hEq)
-
-/--
-Branch A shape-factorization の `q = p` 側 concrete 実装。
-
-現時点では `FLT_prime_ge5` による反例排除から `False.elim` で供給する。
--/
-theorem gapShapeFromPrimeGe5Counterexample_branchA_factorization_p_via_FLT :
-    GapShapeFromPrimeGe5Counterexample_branchA_factorization_p := by
-  intro p x y z hpack hp_dvd_gap
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact False.elim (hNo hpack.hEq)
-
-/--
 `q = p` 側の valuation 結論を factorization 形へ持ち上げる補助。
 -/
 theorem gapShapeFromPrimeGe5Counterexample_branchA_factorization_p_of_padicValNat
@@ -888,20 +839,6 @@ theorem gapPowFromPrimeGe5Counterexample_branchA_of_shape
   exact hBridge hpack hp_dvd_gap (hShape hpack hp_dvd_gap)
 
 /--
-Branch A 因数分解指数仕様の concrete 実装。
-
-現時点では `FLT_prime_ge5` による反例排除から `False.elim` で供給する。
--/
-theorem gapPowFromPrimeGe5Counterexample_branchA_factorization_impl :
-    GapPowFromPrimeGe5Counterexample_branchA_factorization := by
-  intro p x y z hpack hp_dvd_gap q
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact False.elim (hNo hpack.hEq)
-
--- TODO: [DkMathTest]: #print axioms gapPowFromPrimeGe5Counterexample_branchA_factorization_impl  -- NG: so#rryAx, use DkMath.FLT
-
-/--
 Branch A の因数分解指数条件が供給されれば、`gap = t^p` は no-`so#rry` で従う。
 -/
 theorem gapPowFromPrimeGe5Counterexample_branchA_of_factorization
@@ -915,20 +852,6 @@ theorem gapPowFromPrimeGe5Counterexample_branchA_of_factorization
     (u := z - y) (p := p)
     hgap_ne0 hp0
     (hFac hpack hp_dvd_gap)
-
-/-- Branch A gap-pow の concrete 実装。 -/
-theorem gapPowFromPrimeGe5Counterexample_branchA_impl :
-    GapPowFromPrimeGe5Counterexample_branchA := by
-  exact gapPowFromPrimeGe5Counterexample_branchA_of_factorization
-    gapPowFromPrimeGe5Counterexample_branchA_factorization_impl
-
-/-- 全域 `GapPowFromPrimeGe5CounterexampleTarget` の concrete 実装。 -/
-theorem gapPowFromPrimeGe5Counterexample_target_impl :
-    GapPowFromPrimeGe5CounterexampleTarget := by
-  intro p x y z hpack
-  by_cases hpB : p ∣ (z - y)
-  · exact gapPowFromPrimeGe5Counterexample_branchA_impl hpack hpB
-  · exact gapPowFromPrimeGe5Counterexample_branchB_impl hpack hpB
 
 /-!
 ## Branch-Split Mainline (shape-preserving)
@@ -1145,18 +1068,6 @@ abbrev BranchAShapeFactorizationToValueTarget : Prop :=
     ∃ t : ℕ, (z - y) = p ^ (p - 1) * t ^ p
 
 /--
-`BranchAShapeFactorizationToValueTarget` の暫定 concrete 実装（via FLT）。
-
-最終的には factorization 再構成で置換する。
--/
-theorem branchAShapeValueTarget_via_FLT :
-    BranchAShapeFactorizationToValueTarget := by
-  intro p x y z hpack hp_dvd_gap hShapeFac
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact False.elim (hNo hpack.hEq)
-
-/--
 `BranchAShapeFactorizationToValueTarget` の clean 実装（factorization 再構成版）。
 -/
 theorem branchAShapeValueTarget_math :
@@ -1229,41 +1140,11 @@ theorem branchAShapeValueTarget_impl :
     BranchAShapeFactorizationToValueTarget :=
   branchAShapeValueTarget_math
 
-/--
-`BranchAShapeValueToRefuterTarget` の暫定 concrete 実装（via FLT）。
-
-最終的には shape 値の意味付け（descent/shrink 等）で置換する。
--/
-theorem branchAShapeValueToRefuter_via_FLT :
-    BranchAShapeValueToRefuterTarget := by
-  intro p x y z hpack hp_dvd_gap hShapeValue
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact hNo hpack.hEq
-
-/-- `shape-value -> descent` 仕様の暫定 concrete 実装（via FLT）。 -/
-theorem branchAShapeValueToDescent_via_FLT :
-    BranchAShapeValueToDescentTarget :=
-  branchAShapeValueToRefuter_via_FLT
-
 /-- `shape-value -> shrinkWitness` の暫定 concrete 実装（via FLT）。 -/
 theorem branchAShapeValueToShrinkWitness_via_FLT :
     BranchAShapeValueToShrinkWitnessTarget := by
   intro p x y z hpack hp_dvd_gap hShape
   exact hShape
-
-/-- `shrinkWitness -> descent` の暫定 concrete 実装（via FLT）。 -/
-theorem branchAShrinkWitnessToDescent_via_FLT :
-    BranchAShrinkWitnessToDescentTarget :=
-  branchAShapeValueToRefuter_via_FLT
-
-/-- witness 直受け kernel の暫定 concrete 実装（via FLT）。 -/
-theorem branchAShapeWitnessKernel_via_FLT :
-    BranchAShapeWitnessKernelTarget := by
-  intro p x y z t hpack hp_dvd_gap ht
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact hNo hpack.hEq
 
 /-- Branch A witness から `False` を返す既存 descent 契約の抽象ターゲット。 -/
 abbrev ExistingDescentRefuterTarget : Prop :=
@@ -1326,19 +1207,6 @@ theorem existingDescentContractRefuter_of_raw
     (hRaw : ExistingDescentRawRefuterTarget) :
     ExistingDescentContractRefuterTarget :=
   hRaw
-
-/--
-既存 descent 契約入力を受けて refute する暫定 concrete 実装（via FLT）。
--/
-theorem existingDescentRefuter_via_FLT
-  : ∀ {p x y z t : ℕ}, PrimeGe5CounterexamplePack p x y z →
-    p ∣ (z - y) →
-    BranchAShapeWitnessDescentInput p x y z t →
-    False := by
-  intro p x y z t hpack _hp_dvd_gap _hInput
-  have hNo : x ^ p + y ^ p ≠ z ^ p :=
-    FLT_prime_ge5 p hpack.hp hpack.hp5 x y z hpack.hx0 hpack.hy0 hpack.hz0
-  exact hNo hpack.hEq
 
 /--
 既存 descent 契約があれば、Branch A の Wieferich witness refuter 契約は自動で閉じる。
@@ -2702,34 +2570,6 @@ theorem branchAExceptionalExistenceMainlineAdapter_of_selectedDiffPowWitnessConc
   DkMath.FLT.primeGe5BranchAExceptionalExistenceMainline_of_selectedDiffPowWitnessConcrete hDiff
 
 /--
-暫定 concrete adapter for the Branch A Wieferich witness route.
-
-付録:
-- 現段階では `BranchAWieferichAdapterTarget` の clean 実装はまだ未発見だが、
-  実装自体は既存 descent 契約を経由して閉じる。
-- したがって clean route では、
-  この theorem 1 本の差し替えだけで
-  witness route 全体を clean 化できる。
--/
-theorem branchAWieferichAdapter_via_FLT :
-    BranchAWieferichAdapterTarget :=
-  branchAWieferichRefuter_of_existingDescent existingDescentRefuter_via_FLT
-
-/--
-Branch A / Wieferich witness refuter の実装本体。
-
-最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem branchAWieferichRefuter_math :
-    DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget :=
-  branchAWieferichAdapter_via_FLT
-
-/-- Branch A / Wieferich witness refuter の実装入口。 -/
-theorem branchAWieferichRefuter_impl :
-    DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget :=
-  branchAWieferichRefuter_math
-
-/--
 Branch A の Wieferich witness refuter 契約があれば、
 既存 descent 契約は witness を再構成して閉じられる。
 
@@ -2748,109 +2588,6 @@ theorem existingDescentRefuter_of_branchAWieferich
   exact hRefute hpack hp_dvd_gap
     (DkMath.FLT.primeGe5BranchAWieferichOnY_default hpack hp_dvd_gap)
 
-/-- 既存契約入力を refute する暫定 concrete 実装（via FLT）。 -/
-theorem existingDescentContractRefuter_via_FLT :
-  ExistingDescentRawRefuterTarget := by
-  intro p x y z t hpack hp_dvd_gap hC
-  exact existingDescentRefuter_via_FLT hpack hp_dvd_gap hC
-
-/--
-`ExistingDescentRawRefuterTarget` の実装本体。
-
-現時点では `via_FLT` を束ねるが、最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem existingDescentRawRefuter_math :
-    ExistingDescentRawRefuterTarget :=
-  existingDescentContractRefuter_via_FLT
-
-/-- `ExistingDescentRawRefuterTarget` の実装入口。 -/
-theorem existingDescentRawRefuter_impl :
-    ExistingDescentRawRefuterTarget :=
-  existingDescentRawRefuter_math
-
-/--
-既存契約入力を refute する実装本体。
-
-現時点では `via_FLT` を束ねるが、最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem existingDescentContractRefuter_math :
-    ExistingDescentContractRefuterTarget :=
-  existingDescentContractRefuter_of_raw existingDescentRawRefuter_impl
-
-/-- 既存契約入力を refute する実装入口。 -/
-theorem existingDescentContractRefuter_impl :
-    ExistingDescentContractRefuterTarget :=
-  existingDescentContractRefuter_math
-
-/-- Branch A 専用 descent 契約の暫定 concrete 実装（via FLT）。 -/
-theorem branchAShapeWitnessDescentContract_via_FLT :
-    BranchAShapeWitnessDescentContractTarget :=
-  existingDescentRefuter_via_FLT
-
-/--
-Branch A 専用 descent 契約の実装本体。
-
-現時点では `via_FLT` を束ねるが、最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem branchAShapeWitnessDescentContract_math :
-    BranchAShapeWitnessDescentContractTarget := by
-  intro p x y z t hpack hp_dvd_gap hInput
-  let hC : ExistingDescentContractInput p x y z t :=
-    branchAShapeWitnessDescentInput_to_existing_contract hpack hp_dvd_gap hInput
-  exact existingDescentContractRefuter_impl hpack hp_dvd_gap hC
-
-/-- Branch A 専用 descent 契約の実装入口。 -/
-theorem branchAShapeWitnessDescentContract_impl :
-    BranchAShapeWitnessDescentContractTarget :=
-  branchAShapeWitnessDescentContract_math
-
-/--
-既存 descent 契約入力を受けて refute する実装本体。
-
-最終 clean 置換点はこの定理 1 本。
--/
-theorem existingDescentRefuter_math
-  : ∀ {p x y z t : ℕ}, PrimeGe5CounterexamplePack p x y z →
-    p ∣ (z - y) →
-    BranchAShapeWitnessDescentInput p x y z t →
-    False :=
-  existingDescentRefuter_of_branchAWieferich
-    branchAWieferichRefuter_impl
-
-/--
-witness 直受け kernel の実装本体。
-
-現時点では `via_FLT` を束ねるが、最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem branchAShapeWitnessKernel_math :
-    BranchAShapeWitnessKernelTarget :=
-  branchAShapeWitnessKernel_of_existingDescentRefuter
-    existingDescentRefuter_math
-
-/-- witness 直受け kernel の実装入口。 -/
-theorem branchAShapeWitnessKernel_impl :
-    BranchAShapeWitnessKernelTarget :=
-  branchAShapeWitnessKernel_math
-
-/--
-`shrinkWitness -> descent` の実装入口。
-
-現時点では `via_FLT` を束ねるが、最終 clean 置換点はこの定理 1 本に集約する。
--/
-theorem branchAShrinkWitnessToDescent_math :
-    BranchAShrinkWitnessToDescentTarget :=
-  branchAShrinkWitnessToDescent_of_kernel
-    branchAShapeWitnessKernel_impl
-
-/--
-`shape-value -> descent` の実装入口（shrink 分解版）。
--/
-theorem branchAShapeValueToDescent_impl :
-    BranchAShapeValueToDescentTarget :=
-  branchAShapeValueToDescent_of_shrink
-    branchAShapeValueToShrinkWitness_via_FLT
-    branchAShrinkWitnessToDescent_math
-
 /--
 `shrinkWitness -> descent` の clean 契約を外部注入して
 `shape-value -> descent` を得る実装入口。
@@ -2864,11 +2601,6 @@ theorem branchAShapeValueToDescent_of_shrinkWitness_impl
   branchAShapeValueToDescent_of_shrink
     branchAShapeValueToShrinkWitness_via_FLT
     hSD
-
-/-- `BranchAShapeValueToRefuterTarget` の実装入口。 -/
-theorem branchAShapeValueToRefuter_impl :
-    BranchAShapeValueToRefuterTarget :=
-  branchAShapeValueToRefuter_of_descent branchAShapeValueToDescent_impl
 
 /--
 `shape-value -> descent` の clean 契約を外部注入して
@@ -2932,17 +2664,6 @@ theorem primeGe5CounterexampleRefuter_of_branch_split
   · exact hB hpack hpB
 
 /--
-Branch B concrete (`gap = t^p`) と default の gap-not-pow から、
-Branch B 側終着仕様を得る。
--/
-theorem branchBRefuter_of_gapPow_and_defaultNotPow
-    (hGapPowB : ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
-      ¬ p ∣ (z - y) → ∃ t : ℕ, (z - y) = t ^ p) :
-    BranchBRefuterTarget := by
-  intro p x y z hpack hpB
-  exact (gapNotIsPowTarget_default hpack) (hGapPowB hpack hpB)
-
-/--
 shape-preserving mainline:
 Branch A/B 分岐終着仕様から `FLTPrimeGe5Target` へ接続する。
 -/
@@ -2967,84 +2688,6 @@ theorem FLTPrimeGe5Target_of_branch_split_shape_and_refuter_with_normalizer_impl
   exact FLTPrimeGe5Target_of_branch_split_refuter_with_normalizer_impl
     (hShapeToRefuter hAShape)
     hB
-
-/--
-Branch A lower layer が Wieferich witness を返せるなら、
-既存の branch-split mainline へ直接注入できる。
--/
-theorem FLTPrimeGe5Target_of_branchA_wieferich_with_normalizer_impl
-    (hRefute : DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget) :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_branch_split_refuter_with_normalizer_impl
-    (branchARefuter_of_wieferichTargets
-      DkMath.FLT.primeGe5BranchAWieferichOnY_default
-      hRefute)
-    (branchBRefuter_of_gapPow_and_defaultNotPow
-      gapPowFromPrimeGe5Counterexample_branchB_impl)
-
-/--
-既定の Branch A Wieferich witness と暫定 refuter から得る default mainline。
-
-`PrimeGe5BranchAWieferichRefuterTarget` の clean 置換先はこの theorem の引数 1 本に隔離する。
--/
-theorem FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_branchA_wieferich_with_normalizer_impl
-    branchAWieferichRefuter_impl
-
-/--
-Branch A の Wieferich witness route が供給されれば、
-`p ≥ 5` 素数指数の FLT を concrete に返せる。
--/
-theorem FLT_prime_ge5_of_branchA_wieferich_with_normalizer_impl
-    (hRefute : DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget)
-    (p : ℕ) (hp : Nat.Prime p) (hp5 : 5 ≤ p) :
-    FermatLastTheoremFor p := by
-  exact (FLTPrimeGe5Target_of_branchA_wieferich_with_normalizer_impl hRefute) p hp hp5
-
-/--
-既定の Branch A Wieferich route から得る `FLT_prime_ge5` 実装版。
--/
-theorem FLT_prime_ge5_of_branchA_wieferich_default_with_normalizer_impl
-    (p : ℕ) (hp : Nat.Prime p) (hp5 : 5 ≤ p) :
-    FermatLastTheoremFor p := by
-  exact (FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl) p hp hp5
-
-/--
-Branch A の Wieferich witness route が供給されれば、
-`FLT_prime_ge5` 本体を通さず global provider へ直結できる。
--/
-theorem triominoCosmic_globalProvider_of_branchA_wieferich_with_normalizer_impl
-    (hRefute : DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget) :
-    GlobalPrimeExponentFLTProvider := by
-  exact triominoCosmic_globalProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_branchA_wieferich_with_normalizer_impl hRefute)
-
-/--
-既定の Branch A Wieferich route から得る global provider。
--/
-theorem triominoCosmic_globalProvider_of_branchA_wieferich_default_with_normalizer_impl :
-    GlobalPrimeExponentFLTProvider := by
-  exact triominoCosmic_globalProvider_of_FLTPrimeGe5
-    FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl
-
-/--
-Branch A の Wieferich witness route が供給されれば、
-`FLT_prime_ge5` 本体を通さず Triomino provider へ直結できる。
--/
-theorem triominoPrimeProvider_of_branchA_wieferich_with_normalizer_impl
-    (hRefute : DkMath.FLT.PrimeGe5BranchAWieferichRefuterTarget) :
-    TriominoPrimeProvider := by
-  exact triominoPrimeProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_branchA_wieferich_with_normalizer_impl hRefute)
-
-/--
-既定の Branch A Wieferich route から得る Triomino provider。
--/
-theorem triominoPrimeProvider_of_branchA_wieferich_default_with_normalizer_impl :
-    TriominoPrimeProvider := by
-  exact triominoPrimeProvider_of_FLTPrimeGe5
-    FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl
 
 /--
 2層 mainline の kernel 版。
@@ -3073,98 +2716,6 @@ theorem FLTPrimeGe5Target_of_branch_split_shapeValue_and_refuter_with_normalizer
     hAShape hB (branchAShapeToRefuter_of_value hValue hRefuteValue)
 
 /--
-Branch-split mainline の legacy 起動定理（shape/value concrete 実装接続版）。
-
-注意:
-- Branch A の value/refuter 実装は現時点では via FLT であり、
-  最終的には clean 数学核へ置換する。
-- 既定の public mainline は、より細く隔離された
-  `FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl`
-  を経由する。
--/
-theorem FLTPrimeGe5Target_branch_split_mainline_legacy_shape :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_branch_split_shapeValue_and_refuter_with_normalizer_impl
-    branchAShapeFactorizationTarget_impl
-    (branchBRefuter_of_gapPow_and_defaultNotPow
-      gapPowFromPrimeGe5Counterexample_branchB_impl)
-    branchAShapeValueTarget_impl
-    branchAShapeValueToRefuter_impl
-
-/--
-Branch-split mainline の既定起動定理。
-
-現在の default route は、Branch A を shape/value comparison から直接起動するのではなく、
-Wieferich witness route に正規化してから mainline へ流す。
--/
-theorem FLTPrimeGe5Target_branch_split_mainline :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_branchA_wieferich_default_with_normalizer_impl
-
-/--
-`TriominoCosmicGapInvariant` 側の canonical default `FLTPrimeGe5Target` 入口。
-
-現在の既定 route は Branch A / Wieferich witness を経由する branch-split mainline である。
--/
-theorem FLTPrimeGe5Target_default :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_branch_split_mainline
-
-/--
-canonical default `FLT_prime_ge5` 実装版。
-
-`TriominoCosmicPrimeGe5.FLT_prime_ge5` とは独立に、
-provider 層だけで閉じる既定入口を与える。
--/
-theorem FLT_prime_ge5_default
-    (p : ℕ) (hp : Nat.Prime p) (hp5 : 5 ≤ p) :
-    FermatLastTheoremFor p := by
-  exact (FLTPrimeGe5Target_default) p hp hp5
-
-/--
-canonical default global provider。
-
-既定の branch-split / Wieferich witness mainline から直接得る。
--/
-theorem triominoCosmic_globalProvider_default :
-    GlobalPrimeExponentFLTProvider := by
-  exact triominoCosmic_globalProvider_of_FLTPrimeGe5
-    FLTPrimeGe5Target_default
-
-/--
-canonical default Triomino prime provider。
-
-既定の branch-split / Wieferich witness mainline から直接得る。
--/
-theorem triominoPrimeProvider_default :
-    TriominoPrimeProvider := by
-  exact triominoPrimeProvider_of_FLTPrimeGe5
-    FLTPrimeGe5Target_default
-
-/--
-最終仮橋 (`branchAShapeValueToDescent_via_FLT`) を使わない clean 起動版。
-`shape-value -> descent` の実体が供給されれば、そのまま mainline を起動できる。
--/
-theorem FLTPrimeGe5Target_branch_split_mainline_of_descent
-    (hDescent : BranchAShapeValueToDescentTarget) :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_branch_split_shapeValue_and_refuter_with_normalizer_impl
-    branchAShapeFactorizationTarget_impl
-    (branchBRefuter_of_gapPow_and_defaultNotPow
-      gapPowFromPrimeGe5Counterexample_branchB_impl)
-    branchAShapeValueTarget_impl
-    (branchAShapeValueToRefuter_of_descent_impl hDescent)
-
-/--
-最終一点 (`BranchAShrinkWitnessToDescentTarget`) を埋めれば起動できる clean mainline。
--/
-theorem FLTPrimeGe5Target_branch_split_mainline_of_shrinkWitness
-    (hSD : BranchAShrinkWitnessToDescentTarget) :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_branch_split_mainline_of_descent
-    (branchAShapeValueToDescent_of_shrinkWitness_impl hSD)
-
-/--
 Branch A で `gap = t^p` が供給されれば、`gap` の全素因子指数は `p` の倍数になる。
 -/
 theorem gapPowFromPrimeGe5Counterexample_branchA_factorization_of_gapPow
@@ -3177,7 +2728,6 @@ theorem gapPowFromPrimeGe5Counterexample_branchA_factorization_of_gapPow
       (z - y).factorization q = (t ^ p).factorization q := by simp [ht]
       _ = p * t.factorization q := by simp [Nat.factorization_pow]
   exact ⟨t.factorization q, by simp [hfac]⟩
-
 
 /-- Branch A では、`gap` の `p` 乗化仕様と因数分解指数仕様は同値。 -/
 theorem gapPowFromPrimeGe5Counterexample_branchA_iff_factorization :
@@ -3247,44 +2797,6 @@ theorem gapPowFromPrimeGe5Counterexample_of_branches
   by_cases hpB : p ∣ (z - y)
   · exact hA hpack hpB
   · exact gapPowFromPrimeGe5Counterexample_branchB_impl hpack hpB
-
-/--
-Branch A 仮定が供給されれば、concrete normalizer 実装と default gap-not-isPow で
-`FLTPrimeGe5Target` を構成できる。
--/
-theorem FLTPrimeGe5Target_of_branchA_with_normalizer_impl
-    (hA : GapPowFromPrimeGe5Counterexample_branchA) :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_gap_specs_with_normalizer_impl
-    gapNotIsPowTarget_default
-    (gapPowFromPrimeGe5Counterexample_of_branches hA)
-
-/--
-Branch A 仮定が供給されれば、`p ≥ 5` 素数指数の FLT を concrete に返せる。
--/
-theorem FLT_prime_ge5_of_branchA_with_normalizer_impl
-    (hA : GapPowFromPrimeGe5Counterexample_branchA)
-    (p : ℕ) (hp : Nat.Prime p) (hp5 : 5 ≤ p) :
-    FermatLastTheoremFor p := by
-  exact (FLTPrimeGe5Target_of_branchA_with_normalizer_impl hA) p hp hp5
-
-/--
-Branch A 仮定が供給されれば、`FLT_prime_ge5` 本体を通さず global provider へ直結できる。
--/
-theorem triominoCosmic_globalProvider_of_branchA_with_normalizer_impl
-    (hA : GapPowFromPrimeGe5Counterexample_branchA) :
-    GlobalPrimeExponentFLTProvider := by
-  exact triominoCosmic_globalProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_branchA_with_normalizer_impl hA)
-
-/--
-Branch A 仮定が供給されれば、`FLT_prime_ge5` 本体を通さず Triomino provider へ直結できる。
--/
-theorem triominoPrimeProvider_of_branchA_with_normalizer_impl
-    (hA : GapPowFromPrimeGe5Counterexample_branchA) :
-    TriominoPrimeProvider := by
-  exact triominoPrimeProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_branchA_with_normalizer_impl hA)
 
 /--
 `hNotPow` を外部入力にした clean 版。
@@ -3372,52 +2884,5 @@ theorem triominoPrimeProvider_of_branchA_factorization_with_normalizer_and_notPo
     TriominoPrimeProvider := by
   exact triominoPrimeProvider_of_FLTPrimeGe5
     (FLTPrimeGe5Target_of_branchA_factorization_with_normalizer_and_notPow hNotPow hFac)
-
-/--
-default の gap-not-isPow 供給を使って、残り 2 本（normalizer / gap-pow）から
-`FLTPrimeGe5Target` を得る接合定理。
--/
-theorem FLTPrimeGe5Target_of_normalizer_and_gapPow_default
-    (hNorm : PrimeGe5CounterexampleNormalizerTarget)
-    (hGapPow : GapPowFromPrimeGe5CounterexampleTarget) :
-    FLTPrimeGe5Target := by
-  exact FLTPrimeGe5Target_of_normalizer_and_gap_specs
-    hNorm
-    gapNotIsPowTarget_default
-    hGapPow
-
-/--
-default の gap-not-isPow 供給を使う `FLT_prime_ge5` 実装版。
-
-残る実装責務は normalizer と gap-pow 仕様の 2 本だけ。
--/
-theorem FLT_prime_ge5_of_normalizer_and_gapPow_default
-    (hNorm : PrimeGe5CounterexampleNormalizerTarget)
-    (hGapPow : GapPowFromPrimeGe5CounterexampleTarget)
-    (p : ℕ) (hp : Nat.Prime p) (hp5 : 5 ≤ p) :
-    FermatLastTheoremFor p := by
-  exact (FLTPrimeGe5Target_of_normalizer_and_gapPow_default hNorm hGapPow) p hp hp5
-
-/--
-`FLT_prime_ge5` 本体（`Basic.FLT` 経由）を使わず、
-normalizer + gap-pow(default gap-not-pow) から global provider へ直結する回避ルート。
--/
-theorem triominoCosmic_globalProvider_of_normalizer_and_gapPow_default
-    (hNorm : PrimeGe5CounterexampleNormalizerTarget)
-    (hGapPow : GapPowFromPrimeGe5CounterexampleTarget) :
-    GlobalPrimeExponentFLTProvider := by
-  exact triominoCosmic_globalProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_normalizer_and_gapPow_default hNorm hGapPow)
-
-/--
-`FLT_prime_ge5` 本体（`Basic.FLT` 経由）を使わず、
-normalizer + gap-pow(default gap-not-pow) から Triomino provider へ直結する回避ルート。
--/
-theorem triominoPrimeProvider_of_normalizer_and_gapPow_default
-    (hNorm : PrimeGe5CounterexampleNormalizerTarget)
-    (hGapPow : GapPowFromPrimeGe5CounterexampleTarget) :
-    TriominoPrimeProvider := by
-  exact triominoPrimeProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_normalizer_and_gapPow_default hNorm hGapPow)
 
 end DkMath.FLT

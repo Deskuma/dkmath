@@ -69,19 +69,6 @@ namespace DkMath.FLT
 - `branchBRefuter_of_gapPow_and_defaultNotPow`
 -/
 
-/--
-BranchB Refuter の concrete 実装を 1 行で export。
-
-Branch B (`¬ p ∣ (z-y)`) では:
-- `gapNotIsPow_default`: gap ≠ p乗（全域）
-- `gapPowBranchB`: gap = p乗（Branch B concrete）
-→ 矛盾。
--/
-theorem branchBRefuter_concrete :
-    BranchBRefuterTarget :=
-  branchBRefuter_of_gapPow_and_defaultNotPow
-    (fun hpack hpB => gapPowFromPrimeGe5Counterexample_branchB_impl hpack hpB)
-
 /-!
 ## §3. BranchA Refuter — conditional on 3 kernels
 
@@ -125,30 +112,6 @@ BranchA (3 kernel) + BranchB (concrete) → FLTPrimeGe5Target
 -/
 
 /--
-3 つの open kernel から `FLTPrimeGe5Target` を確定する conditional chain。
-
-これにより、FLT p ≥ 5 の完全証明に必要な残り作業が以下の 3 定理であることが
-Lean 上で formal に保証される:
-
-1. `GNReducedGapTarget`:
-   ∃ g', g' * GN p g' y = p^p * (t*s')^p
-
-2. `CyclotomicExistenceTarget`:
-   ∀ Pack, p ∣ (z-y) → ∃ q, Prime q ∧ q ∣ (z^p-y^p) ∧ ¬ q ∣ (z-y)
-
-3. `ValuationPeelPacketTarget`:
-   Pack + p ∣ t → ∃ pkt', pkt'.z < z
--/
-theorem FLTPrimeGe5Target_of_3kernels
-    (hGNGap : PrimeGe5BranchAPrimitiveRestoreGNReducedGapTarget)
-    (hEx : PrimeGe5BranchACyclotomicExistenceTarget)
-    (hPeel : PrimeGe5BranchAValuationPeelPacketTarget) :
-    FLTPrimeGe5Target :=
-  FLTPrimeGe5Target_of_branch_split_refuter_with_normalizer_impl
-    (branchARefuter_of_3kernels hGNGap hEx hPeel)
-    branchBRefuter_concrete
-
-/--
 4 つの open kernel から `FLTPrimeGe5Target` を確定する **完全 no-so#rryAx** chain。
 
 3-kernel 版 (`FLTPrimeGe5Target_of_3kernels`) は BranchB 側の
@@ -174,20 +137,6 @@ theorem FLTPrimeGe5Target_of_4kernels
       (gapPowFromPrimeGe5Counterexample_branchB_impl hpack hpB))
 
 /--
-3 つの open kernel から `GlobalPrimeExponentFLTProvider` を確定する conditional chain。
-
-`FLTPrimeGe5Target` → `GlobalPrimeExponentFLTProvider` の接続は
-`TriominoCosmicPrimeGe5Core.lean` で確立済み。
--/
-theorem globalProvider_of_3kernels
-    (hGNGap : PrimeGe5BranchAPrimitiveRestoreGNReducedGapTarget)
-    (hEx : PrimeGe5BranchACyclotomicExistenceTarget)
-    (hPeel : PrimeGe5BranchAValuationPeelPacketTarget) :
-    GlobalPrimeExponentFLTProvider :=
-  triominoCosmic_globalProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_3kernels hGNGap hEx hPeel)
-
-/--
 4-kernel 版 `GlobalPrimeExponentFLTProvider` (完全 no-so#rryAx)。
 -/
 theorem globalProvider_of_4kernels
@@ -198,17 +147,6 @@ theorem globalProvider_of_4kernels
     GlobalPrimeExponentFLTProvider :=
   triominoCosmic_globalProvider_of_FLTPrimeGe5
     (FLTPrimeGe5Target_of_4kernels hGNGap hEx hPeel hGapNotIsPow)
-
-/--
-3 つの open kernel から `TriominoPrimeProvider` を確定する conditional chain。
--/
-theorem triominoPrimeProvider_of_3kernels
-    (hGNGap : PrimeGe5BranchAPrimitiveRestoreGNReducedGapTarget)
-    (hEx : PrimeGe5BranchACyclotomicExistenceTarget)
-    (hPeel : PrimeGe5BranchAValuationPeelPacketTarget) :
-    TriominoPrimeProvider :=
-  triominoPrimeProvider_of_FLTPrimeGe5
-    (FLTPrimeGe5Target_of_3kernels hGNGap hEx hPeel)
 
 /--
 4-kernel 版 `TriominoPrimeProvider` (完全 no-so#rryAx)。

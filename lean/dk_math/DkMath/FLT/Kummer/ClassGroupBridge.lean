@@ -19,10 +19,7 @@ set_option linter.style.emptyLine false
 `CyclotomicClassGroupPTorsionFreeTarget` から
 `CyclotomicIdealPthPowerTarget` への橋を明示的に固定する。
 
-現時点では `cyclotomicPrincipalization_of_classGroupPTorsionFree` が
-CyclotomicPrincipalization.lean に直接置かれている（so#rry）。
-ただし意味論的には、class group が supply する本丸は
-full principalization 全体ではなく **ideal の p 乗性** であり,
+類群条件を用いる段階では、イデアルの `p` 乗に関する情報を扱う。
 review-009 時点ではその上流はさらに
 `generic algebraic factorization identity → equation-only factorization identity → prime specialization → abstract factorization identity → counterexample specialization → pure factorization identity → gap-divisible specialization → ideal equation packaging → ideal product p-th power → class p-torsion witness`
 へ分解されている。
@@ -157,16 +154,5 @@ theorem qAdicGapReductionGapDivisible_of_refinedRegularPrimeRoute_and_squarefree
 direct `so#rry` が残る理由は、one-shot theorem が Stage 2 / Stage 3 まで
 暗に抱え込んでいるためである。
 -/
-
-/--
-Legacy one-shot wrapper。
--/
-theorem qAdicGapReductionGapDivisible_of_regularPrime
-  (hReg : ∀ {p : ℕ}, Nat.Prime p → 5 ≤ p → IsRegularPrimeReceiver.{0} p)
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    PrimeGe5BranchAPrimitiveQAdicGapReductionGapDivisibleBranchTarget :=
-  qAdicGapReductionGapDivisible_of_cyclotomicPrincipalization
-    (cyclotomicPrincipalization_of_classGroupPTorsionFree
-      (classGroupPTorsionFree_of_regularPrime.{0} hReg hCl))
 
 end DkMath.FLT

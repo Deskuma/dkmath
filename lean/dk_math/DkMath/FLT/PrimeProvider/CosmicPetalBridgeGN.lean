@@ -59,25 +59,12 @@ theorem triominoNoWieferichBridge_impl
   exact triominoNoWieferichBridge_of_wieferichLiftExclusion
     (triominoWieferichLiftExclusion_impl hBranch)
 
-/-- 既定の Branch bridge。`DescentB` の公開 wrapper を最小契約へ注入する。 -/
-theorem triominoWieferichBranchBridge_default :
-    TriominoWieferichBranchBridge := by
-  exact ⟨triominoWieferichDescent_impl⟩
-
 /--
-research-side primitive-prime valuation target から作る clean branch bridge。
-
-`default` 版の `so#rryAx` 汚染は固定注入に由来し、
-branch contract 自体はこの target があれば clean に充足できる。
+原始素因子の付値上界から Branch B の降下を供給する。
 -/
 theorem triominoWieferichBranchBridge_of_padicValNatLeOneTarget
     (hVal : TriominoPrimitivePrimeFactorPadicValNatLeOneTarget) :
     TriominoWieferichBranchBridge := by
   exact ⟨triominoWieferichDescent_impl_of_padicValNatLeOneTarget hVal⟩
-
-/-- 既定の Branch bridge から得る、引数なし版の NoWieferich bridge。 -/
-theorem triominoNoWieferichBridge_default :
-    TriominoNoWieferichBridge := by
-  exact triominoNoWieferichBridge_impl triominoWieferichBranchBridge_default
 
 end DkMath.FLT
