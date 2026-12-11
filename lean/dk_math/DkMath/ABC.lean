@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.ABC.Main
+import DkMath.ABC.MasonStothersBridge
 import DkMath.ABC.ABCFiniteException
 import DkMath.ABC.GNExceptionalExcessOddPrime
 import DkMath.ABC.GNDepthPressure
