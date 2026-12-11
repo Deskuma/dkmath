@@ -5183,40 +5183,6 @@ theorem qAdicGapReductionGapDivisible_of_firstCase_of_classGroupPTorsionFree_and
     hq hqx hqne hqgap hζ hpack hgap_eq hFirstCase
 
 /--
-`CyclotomicField p ℚ` を canonical choice に取り、
-first-case stable bridge を nat-level principalization target の first branch へ落とす。
-
-これにより、`cyclotomicPrincipalization_of_classGroupPTorsionFree` を切り裂く際の
-first-case 側は no-so#rry で concrete に供給できる。
--/
-theorem cyclotomicPrincipalizationFirstCase_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationFirstCaseTarget := by
-  let hNoPow :
-      ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
-        ¬ ∃ s : ℕ, GN p (z - y) y = s ^ p :=
-    bodyInvariant_of_NoPowOnGN triominoCosmicNoPowOnGN_default
-  intro p x y z hpack q hq hqx hqne hqgap hFirstCase
-  have : Fact p.Prime := ⟨hpack.hp⟩
-  have : NeZero p := ⟨hpack.hp.ne_zero⟩
-  have : IsCyclotomicExtension {p} ℚ (CyclotomicField p ℚ) :=
-    CyclotomicField.isCyclotomicExtension (n := p) (K := ℚ)
-  let ζ : CyclotomicField p ℚ :=
-    IsCyclotomicExtension.zeta p ℚ (CyclotomicField p ℚ)
-  let hζ : IsPrimitiveRoot ζ p := by
-    simp [ζ]
-  have hgap_eq :
-      (z : 𝓞 (CyclotomicField p ℚ)) - (y : 𝓞 (CyclotomicField p ℚ)) =
-        ((z - y : ℕ) : 𝓞 (CyclotomicField p ℚ)) := by
-    simp [Nat.cast_sub hpack.hyz]
-  exact qAdicGapReductionGapDivisible_of_firstCase_of_classGroupPTorsionFree
-    (hCl := hCl)
-    (hNoPow := hNoPow)
-    (K := CyclotomicField p ℚ) (p := p) (x := x) (y := y) (z := z) (q := q)
-    (ζ := ζ) (gap := z - y)
-    hq hqx hqne hqgap hζ hpack hgap_eq hFirstCase
-
-/--
 non-first-case (`p ∣ z - y`) 入力を datum へ詰める canonical prepare definition。
 
 この段は theorem-level packaging に徹し、未解決責務を descent 側へ押し下げる。
@@ -5381,155 +5347,6 @@ theorem cyclotomicPrincipalizationNonFirstCasePacketFromError_of_peelExactErrorD
         hNeP data hgap hsGN hcop_ts hp_dvd_t
 
 /--
-class-group 入力から、Kummer peel normal-form descent existence を返す core kernel。
-
-named smaller counterexample への包装は既に純算術で閉じたので、
-current direct `so#rry` は `∃ z', z'^p = (x / q)^p + y^p` を返す一点に局所化する。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelNormalFormDescentTarget := by
-  clear hCl
-  intro p x y z q t s hpack hq hqx hqne hqgap hpgap hgap hsGN hsx hcop_ts hcop_ty hcop_sy
-    hp_not_dvd_s hp_dvd_t
-  let _ := hpack
-  let _ := hq
-  let _ := hqx
-  let _ := hqne
-  let _ := hqgap
-  let _ := hpgap
-  let _ := hgap
-  let _ := hsGN
-  let _ := hsx
-  let _ := hcop_ts
-  let _ := hcop_ty
-  let _ := hcop_sy
-  let _ := hp_not_dvd_s
-  let _ := hp_dvd_t
-  sorry
-
-/--
-class-group 入力から、Kummer peel named smaller counterexample を返す wrapper。
-
-named smaller counterexample の算術検証は no-so#rry で閉じたので、
-この theorem の `so#rry` 依存は normal-form descent existence core を経由するだけである。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelNamedSmallerCounterexample_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelNamedSmallerCounterexampleTarget :=
-  cyclotomicPrincipalizationNonFirstCasePeelNamedSmallerCounterexample_of_normalFormDescent
-    (cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree hCl)
-
-/--
-class-group 入力から、Kummer peel packet に quotient provenance を付ける kernel。
-
-current state では direct `so#rry` をこの theorem に置かず、
-named smaller counterexample kernel からの thin wrapper として扱う。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelPacketQuotientLift_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelPacketQuotientLiftTarget :=
-  cyclotomicPrincipalizationNonFirstCasePeelPacketQuotientLift_of_namedSmallerCounterexampleTarget
-    (cyclotomicPrincipalizationNonFirstCasePeelNamedSmallerCounterexample_of_classGroupPTorsionFree hCl)
-
-/--
-class-group 入力から、Kummer non-first-case の `p ∣ t` peel 側 normal-form descent を返す kernel。
-
-current state では direct `so#rry` をこの theorem に置かず、
-packet + quotient provenance kernel からの thin wrapper として扱う。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelNormalFormDescent_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelNormalFormDescentTarget :=
-  cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree hCl
-
-/--
-class-group 入力から、Kummer non-first-case の `p ∣ t` peel 側 exact-error descent を返す kernel。
-
-exact-error tuple 自体は adapter で bookkeeping に押し戻し、
-現在の genuinely open な数学内容は named smaller counterexample kernel へ局所化する。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelExactErrorDescent_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelExactErrorDescentTarget :=
-  cyclotomicPrincipalizationNonFirstCasePeelExactErrorDescent_of_normalFormDescent
-    (cyclotomicPrincipalizationNonFirstCasePeelNormalFormDescent_of_classGroupPTorsionFree hCl)
-
-/--
-non-first-case (`p ∣ z - y`) 側だけを隔離した PacketFromError kernel。
-
-`PacketFromError` 全体の責務は、
-`p ∣ t` peel exact-error descent と `¬ p ∣ t` branch の既存 kernel へ分離される。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePacketFromError_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePacketFromErrorTarget :=
-  cyclotomicPrincipalizationNonFirstCasePacketFromError_of_peelExactErrorDescent_and_nePCoprimeKernel
-    (cyclotomicPrincipalizationNonFirstCasePeelExactErrorDescent_of_classGroupPTorsionFree hCl)
-    primeGe5BranchANormalFormNePCoprimeKernel_default
-
-/--
-non-first-case (`p ∣ z - y`) 側だけを隔離した packet kernel。
-
-TailError packaging 自体は canonical で閉じるため、direct `so#rry` は
-PacketFromError kernel を通して間接的にだけ現れる。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePacket_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePacketTarget :=
-  cyclotomicPrincipalizationNonFirstCasePacket_of_tailErrorPacketFromErrorSplit
-    cyclotomicPrincipalizationNonFirstCaseTailError
-    (cyclotomicPrincipalizationNonFirstCasePacketFromError_of_classGroupPTorsionFree hCl)
-
-/--
-non-first-case (`p ∣ z - y`) 側だけを隔離した reduction kernel。
-
-error packaging 自体は canonical で閉じるため、direct `so#rry` は
-packet kernel を通して間接的にだけ現れる。
--/
-theorem cyclotomicPrincipalizationNonFirstCaseReduction_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseReductionTarget :=
-  cyclotomicPrincipalizationNonFirstCaseReduction_of_errorPacketSplit
-    cyclotomicPrincipalizationNonFirstCaseError
-    (cyclotomicPrincipalizationNonFirstCasePacket_of_classGroupPTorsionFree hCl)
-
-/--
-non-first-case (`p ∣ z - y`) 側だけを隔離した existence kernel。
-
-valuation 自体は canonical packaging で閉じるため、direct `so#rry` は
-reduction kernel を通して間接的にだけ現れる。
--/
-theorem cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseDescentExistenceTarget :=
-  cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_valuationReductionSplit
-    cyclotomicPrincipalizationNonFirstCaseValuation
-    (cyclotomicPrincipalizationNonFirstCaseReduction_of_classGroupPTorsionFree hCl)
-
-/--
-non-first-case (`p ∣ z - y`) 側だけを隔離した descent kernel。
-
-`g' * GN = (x/q)^p` への最終変換自体は generic theorem で閉じるので、
-direct `so#rry` はさらに下流の existence kernel へ押し下げる。
--/
-theorem cyclotomicPrincipalizationNonFirstCaseDescent_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseDescentTarget :=
-  cyclotomicPrincipalizationNonFirstCaseDescent_of_existence
-    (cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_classGroupPTorsionFree hCl)
-
-/--
-prepare + descent split を通して non-first-case target を再構成する wrapper。
--/
-theorem cyclotomicPrincipalizationNonFirstCase_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseTarget :=
-  cyclotomicPrincipalizationNonFirstCase_of_kernelSplit
-    cyclotomicPrincipalizationNonFirstCasePrepare
-    (cyclotomicPrincipalizationNonFirstCaseDescent_of_classGroupPTorsionFree hCl)
-
-/--
 `hNoLift` を使う first-case canonical bridge の wrapper。
 
 review-055 に従い、
@@ -5600,96 +5417,6 @@ theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_caseSplit
   cyclotomicPrincipalization_of_caseSplit
     (cyclotomicPrincipalizationFirstCase_of_classGroupPTorsionFree_and_nonLiftable hCl hNoLift)
     hNonFirst
-
-/--
-class-group principalization を non-first-case kernel split で再構成する thin theorem。
-
-first-case は canonical bridge で concrete に埋まっているので、
-non-first-case の open は prepare / descent の 2 段へ分解して監査できる。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_kernelSplit
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hPrep : CyclotomicPrincipalizationNonFirstCasePrepareTarget)
-    (hDesc : CyclotomicPrincipalizationNonFirstCaseDescentTarget) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_caseSplit
-    (cyclotomicPrincipalizationFirstCase_of_classGroupPTorsionFree hCl)
-    (cyclotomicPrincipalizationNonFirstCase_of_kernelSplit hPrep hDesc)
-
-/--
-class-group principalization を non-first-case prepare / existence split で再構成する thin theorem。
-
-non-first-case の genuinely open 責務を existence 語彙へ一段押し下げた版。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_existenceKernelSplit
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hPrep : CyclotomicPrincipalizationNonFirstCasePrepareTarget)
-    (hExist : CyclotomicPrincipalizationNonFirstCaseDescentExistenceTarget) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_classGroupPTorsionFree_of_kernelSplit
-    hCl hPrep (cyclotomicPrincipalizationNonFirstCaseDescent_of_existence hExist)
-
-/--
-class-group principalization を non-first-case prepare / valuation / reduction split で再構成する thin theorem。
-
-non-first-case の open を valuation packaging と reduction kernel へさらに刻んだ版。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_valuationReductionKernelSplit
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hPrep : CyclotomicPrincipalizationNonFirstCasePrepareTarget)
-    (hVal : CyclotomicPrincipalizationNonFirstCaseValuationTarget)
-    (hRed : CyclotomicPrincipalizationNonFirstCaseReductionTarget) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_classGroupPTorsionFree_of_existenceKernelSplit
-    hCl hPrep
-    (cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_valuationReductionSplit
-      hVal hRed)
-
-/--
-class-group principalization を non-first-case prepare / valuation / error / packet split で再構成する thin theorem。
-
-non-first-case reduction の open を packet kernel へさらに押し下げた版。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_errorPacketKernelSplit
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hPrep : CyclotomicPrincipalizationNonFirstCasePrepareTarget)
-    (hVal : CyclotomicPrincipalizationNonFirstCaseValuationTarget)
-    (hErr : CyclotomicPrincipalizationNonFirstCaseErrorTarget)
-    (hPkt : CyclotomicPrincipalizationNonFirstCasePacketTarget) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_classGroupPTorsionFree_of_valuationReductionKernelSplit
-    hCl hPrep hVal
-    (cyclotomicPrincipalizationNonFirstCaseReduction_of_errorPacketSplit hErr hPkt)
-
-/--
-class-group principalization を non-first-case prepare / valuation / error / tailError / packetFromError split で再構成する thin theorem。
-
-peel 側と同じ vocabulary で non-first-case packet open を監査する最細版。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_of_tailErrorPacketFromErrorKernelSplit
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hPrep : CyclotomicPrincipalizationNonFirstCasePrepareTarget)
-    (hVal : CyclotomicPrincipalizationNonFirstCaseValuationTarget)
-    (hErr : CyclotomicPrincipalizationNonFirstCaseErrorTarget)
-    (hTail : CyclotomicPrincipalizationNonFirstCaseTailErrorTarget)
-    (hPFE : CyclotomicPrincipalizationNonFirstCasePacketFromErrorTarget) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_classGroupPTorsionFree_of_errorPacketKernelSplit
-    hCl hPrep hVal hErr
-    (cyclotomicPrincipalizationNonFirstCasePacket_of_tailErrorPacketFromErrorSplit hTail hPFE)
-
-/--
-Class group p-torsion free → Principalization（abstract bridge）。
-
-legacy one-shot wrapper。current state では first-case が split theorem で concrete に戻り、
-残る direct open は non-first-case kernel へ局所化されている。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree
-  (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_caseSplit
-    (cyclotomicPrincipalizationFirstCase_of_classGroupPTorsionFree hCl)
-    (cyclotomicPrincipalizationNonFirstCase_of_classGroupPTorsionFree hCl)
 
 /--
 Stage 1c: trivial class → principal ideal extraction。
@@ -5783,18 +5510,6 @@ theorem cyclotomicNormDescent_of_caseSplit
   by_cases hpgap : p ∣ (z - y)
   · exact hNonFirst hpack hq hqx hqne hqgap hpgap
   · exact hFirst hpack hq hqx hqne hqgap hpgap
-
-/--
-class-group 仮定だけで first-case branch は既に concrete に閉じているので、
-global Stage 3 に残る honest open は non-first-case branch だけである。
--/
-theorem cyclotomicNormDescent_of_classGroupPTorsionFree_and_nonFirstCase
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hNonFirst : CyclotomicPrincipalizationNonFirstCaseTarget) :
-    CyclotomicNormDescentTarget :=
-  cyclotomicNormDescent_of_caseSplit
-    (cyclotomicPrincipalizationFirstCase_of_classGroupPTorsionFree hCl)
-    hNonFirst
 
 /--
 class-group 仮定・squarefree-GN provider・non-first-case target から、
@@ -6011,25 +5726,6 @@ theorem cyclotomicNormDescentNonFirstCase_of_unitNormalizationAndReceiver
     (by simpa [ctx, chosenCyclotomicLinearFactorInRingOfIntegers] using hEq)
 
 /--
-class-group 仮定と Stage 2 unit normalization のもとで、
-non-first-case branch の Stage 3 receiver を供給する最薄 theorem。
-
-review-051 の棚卸しに従い、
-`hCl + hUnit ⟹ hNorm`
-を直接証明するのではなく、
-まず branch-specific な honest open をここへ局所化する。
--/
-theorem cyclotomicNormDescentNonFirstCaseGNPowerReceiver_of_classGroupPTorsionFree
-    (_hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicNormDescentNonFirstCaseGNPowerReceiverTarget := by
-  let hNoPow :
-      ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
-        ¬ ∃ s : ℕ, GN p (z - y) y = s ^ p :=
-    bodyInvariant_of_NoPowOnGN triominoCosmicNoPowOnGN_default
-  intro p x y z hpack q hq hqx hqne hqgap hpgap s hs
-  exact False.elim <| hNoPow hpack ⟨s, hs⟩
-
-/--
 class-group 仮定に加えて squarefree-GN provider が与えられれば、
 non-first-case branch の Stage 3 receiver は default / target 注入を経ずに閉じる。
 -/
@@ -6045,21 +5741,6 @@ theorem cyclotomicNormDescentNonFirstCaseGNPowerReceiver_of_classGroupPTorsionFr
   exact False.elim <| hNoPow hpack ⟨s, hs⟩
 
 /--
-class-group 仮定と Stage 2 unit normalization のもとで、
-non-first-case branch の Stage 3 receiver を供給する最薄 theorem。
-
-review-051 の棚卸しに従い、
-`hCl + hUnit ⟹ hNorm`
-を直接証明するのではなく、
-まず branch-specific な honest open をここへ局所化する。
--/
-theorem cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_classGroupPTorsionFree
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicNormDescentNonFirstCaseUnitNormalizedReceiverTarget :=
-  cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_gnPowerReceiver
-    (cyclotomicNormDescentNonFirstCaseGNPowerReceiver_of_classGroupPTorsionFree hCl)
-
-/--
 squarefree-GN provider を持つ branch 向けの non-first-case unit-normalized receiver。
 -/
 theorem cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_classGroupPTorsionFree_and_squarefreeGNProvider
@@ -6069,22 +5750,6 @@ theorem cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_classGroupPTo
   cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_gnPowerReceiver
     (cyclotomicNormDescentNonFirstCaseGNPowerReceiver_of_classGroupPTorsionFree_and_squarefreeGNProvider
       hCl hSqProv)
-
-/--
-class-group 仮定と Stage 2 unit normalization のもとで、
-non-first-case branch の Stage 3 receiver を供給する最薄 theorem。
-
-review-051 の棚卸しに従い、
-`hCl + hUnit ⟹ hNorm`
-を直接証明するのではなく、
-まず branch-specific な honest open をここへ局所化する。
--/
-theorem cyclotomicNormDescentNonFirstCase_of_classGroupPTorsionFree_and_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hUnit : CyclotomicUnitNormalizationTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseTarget :=
-  cyclotomicNormDescentNonFirstCase_of_unitNormalizationAndReceiver hUnit
-    (cyclotomicNormDescentNonFirstCaseUnitNormalizedReceiver_of_classGroupPTorsionFree hCl)
 
 /--
 class-group 仮定・Stage 2 unit normalization・squarefree-GN provider から、
@@ -6100,22 +5765,6 @@ theorem cyclotomicNormDescentNonFirstCase_of_classGroupPTorsionFree_and_unitNorm
       hCl hSqProv)
 
 /--
-class-group 仮定と Stage 2 unit normalization から、
-global Stage 3 `NormDescent` を供給する最薄 receiver theorem。
-
-review-051 に従い、current honest open を
-「peel 固有 kernel」ではなく
-`hCl + hUnit ⟹ hNorm`
-という receiver 問題として固定するための target である。
--/
-theorem cyclotomicNormDescent_of_classGroupPTorsionFree_and_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hUnit : CyclotomicUnitNormalizationTarget.{0}) :
-    CyclotomicNormDescentTarget :=
-  cyclotomicNormDescent_of_classGroupPTorsionFree_and_nonFirstCase hCl
-    (cyclotomicNormDescentNonFirstCase_of_classGroupPTorsionFree_and_unitNormalization hCl hUnit)
-
-/--
 class-group 仮定・Stage 2 unit normalization・squarefree-GN provider から、
 global Stage 3 `NormDescent` を clean route で供給する。
 -/
@@ -6127,16 +5776,6 @@ theorem cyclotomicNormDescent_of_classGroupPTorsionFree_and_unitNormalization_an
   cyclotomicNormDescent_of_classGroupPTorsionFree_and_nonFirstCase_and_squarefreeGNProvider hCl hSqProv
     (cyclotomicNormDescentNonFirstCase_of_classGroupPTorsionFree_and_unitNormalization_and_squarefreeGNProvider
       hCl hUnit hSqProv)
-
-/--
-`hCl + hUnit` が与えられれば、refined class-group route の Stage 3 は receiver theorem 1 本に局所化される。
--/
-theorem cyclotomicPrincipalization_of_classGroupPTorsionFree_and_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hUnit : CyclotomicUnitNormalizationTarget.{0}) :
-    CyclotomicPrincipalizationTarget :=
-  cyclotomicPrincipalization_of_refinedClassGroupRoute hCl hUnit
-    (cyclotomicNormDescent_of_classGroupPTorsionFree_and_unitNormalization hCl hUnit)
 
 /--
 class-group 仮定・Stage 2 unit normalization・squarefree-GN provider から、
@@ -6175,44 +5814,6 @@ theorem cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_refine
     CyclotomicPrincipalizationNonFirstCasePeelNormalFormDescentTarget :=
   cyclotomicPrincipalizationNonFirstCasePeelNormalFormDescent_of_normDescent
     (cyclotomicNormDescent_of_refinedClassGroupRoute hCl hUnit hNorm)
-
-/--
-`hCl + hUnit` から refined non-first-case existence kernel を返す thin wrapper。
--/
-theorem cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_classGroupPTorsionFree_and_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hUnit : CyclotomicUnitNormalizationTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCaseDescentExistenceTarget :=
-  cyclotomicPrincipalizationNonFirstCaseDescentExistence_of_normDescent
-    (cyclotomicNormDescent_of_classGroupPTorsionFree_and_unitNormalization hCl hUnit)
-
-/--
-`hCl + hUnit` から Kummer peel normal-form descent core を返す thin wrapper。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree_and_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0})
-    (hUnit : CyclotomicUnitNormalizationTarget.{0}) :
-    CyclotomicPrincipalizationNonFirstCasePeelNormalFormDescentTarget :=
-  cyclotomicPrincipalizationNonFirstCasePeelNormalFormDescent_of_normDescent
-    (cyclotomicNormDescent_of_classGroupPTorsionFree_and_unitNormalization hCl hUnit)
-
-/--
-old peel core theorem が新しい no-so#rry norm route へ寄るとき、
-`hCl` 側で本当に不足している追加入力は `hUnit` だけである。
-
-inspection 用の theorem-level summary として、
-`hCl` から peel core を返す legacy theorem は
-`CyclotomicUnitNormalizationTarget` を 1 本足せば
-既存 no-so#rry chain の thin wrapper に置き換わることを固定する。
--/
-theorem cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree_reducesTo_unitNormalization
-    (hCl : CyclotomicClassGroupPTorsionFreeTarget.{0}) :
-    CyclotomicUnitNormalizationTarget.{0} →
-      CyclotomicPrincipalizationNonFirstCasePeelNormalFormDescentTarget := by
-  intro hUnit
-  exact
-    cyclotomicPrincipalizationNonFirstCasePeelDescentExistenceCore_of_classGroupPTorsionFree_and_unitNormalization
-      hCl hUnit
 
 /-!
 ## §3. ClassGroupBridge と RegularPrime route

@@ -5,9 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.FLT.FreyHnoSmallGoodPrime
-import DkMath.FLT.Five.Main
-import DkMath.FLT.Kummer.SevenGNDescent
-import DkMath.FLT.Kummer.ElevenThirteenFLT
+import DkMath.FLT.SmallExponents
 
 #print "file: DkMath.FLT.FreyHnoSmallIndex"
 
@@ -18,21 +16,9 @@ import DkMath.FLT.Kummer.ElevenThirteenFLT
 残余表現の既約性からこれらの FLT を証明する経路へ、この章を戻してはならない。
 低層の Frey・Kummer・FLT5 の証明は本章を import しない。
 
-まず、正の自然数について完成済みの FLT5 を標準 `FermatLastTheoremFor 5`
-へ接続する。Mathlib の整数版同値は符号を処理するため、`Source` の座標を
-正と仮定したり、`natAbs` を方程式へ無条件に適用したりする必要はない。
-次に FLT7/11/13 の既存終点と合流し、小指数の Source 自体を排除する。
+`SmallExponents` の標準 FLT 述語を整数版へ移し、小指数の Source を排除する。
+整数版同値が符号を処理するので、Source の座標に正値条件を加える必要はない。
 -/
-
-namespace DkMath.FLT.Five
-
-/-- 正の自然数での完成済み FLT5 を Mathlib の標準述語へ接続する。 -/
-theorem fermatLastTheoremFor_five : FermatLastTheoremFor 5 := by
-  intro a b c ha hb hc he
-  exact fermatFive_no_positive_solution a b c
-    (Nat.pos_of_ne_zero ha) (Nat.pos_of_ne_zero hb) (Nat.pos_of_ne_zero hc) he
-
-end DkMath.FLT.Five
 
 namespace DkMath.FLT.Frey.Source
 
@@ -47,11 +33,9 @@ theorem false_of_fermatLastTheoremFor {p : ℕ} (S : Source p)
 /-- 完成済み FLT5/7/11/13 による小指数 Source の排除。 -/
 theorem false_of_small_prime_index {p : ℕ} (S : Source p)
     (hp : p = 5 ∨ p = 7 ∨ p = 11 ∨ p = 13) : False := by
-  rcases hp with rfl | rfl | rfl | rfl
-  · exact S.false_of_fermatLastTheoremFor Five.fermatLastTheoremFor_five
-  · exact S.false_of_fermatLastTheoremFor Kummer.SevenDescent.fermatLastTheoremFor_seven
-  · exact S.false_of_fermatLastTheoremFor Kummer.fermatLastTheoremFor_eleven
-  · exact S.false_of_fermatLastTheoremFor Kummer.fermatLastTheoremFor_thirteen
+  apply S.false_of_fermatLastTheoremFor
+  apply fermatLastTheoremFor_of_small_exponent_dvd
+  rcases hp with rfl | rfl | rfl | rfl <;> decide
 
 /-- 素数指数が5以上なら、小指数の既存 FLT により残る Source は17以上。
 これは Source が与えられた場合の必要条件であり、Source の存在を主張しない。 -/

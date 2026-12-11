@@ -353,25 +353,5 @@ no-sorry の theorem が意図せず sorry に汚染されていないことを�
 #print axioms DkMath.FLT.cyclotomicPrincipalizationNonFirstCase_of_kernelSplit -- OK: no sorry if kernels are clean
 -- no-sorry if the non-first-case input is clean (class-group one-shot redesigned via split)
 #print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_caseSplit -- OK: no sorry if non-first-case target is clean
--- no-sorry if the non-first-case prepare/descent kernels are clean
-#print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_kernelSplit -- OK: no sorry if non-first-case kernels are clean
--- no-sorry if the non-first-case prepare/existence kernels are clean
-#print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_existenceKernelSplit -- OK: no sorry if non-first-case refined kernels are clean
--- no-sorry if the non-first-case prepare/valuation/reduction kernels are clean
-#print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_valuationReductionKernelSplit -- OK: no sorry if non-first-case valuation/reduction kernels are clean
--- no-sorry if the non-first-case prepare/valuation/error/packet kernels are clean
-#print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_errorPacketKernelSplit -- OK: no sorry if non-first-case error/packet kernels are clean
--- no-sorry if the non-first-case prepare/valuation/error/tailError/packetFromError kernels are clean
-#print axioms DkMath.FLT.cyclotomicPrincipalization_of_classGroupPTorsionFree_of_tailErrorPacketFromErrorKernelSplit -- OK: no sorry if non-first-case tailError/packetFromError kernels are clean
 -- no-sorry if the non-first-case input is clean (public route through the split theorem)
 #print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_caseSplit -- OK: no sorry if non-first-case target is clean
--- no-sorry if the non-first-case prepare/descent kernels are clean (public route through the finer split theorem)
-#print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_kernelSplit -- OK: no sorry if non-first-case kernels are clean
--- no-sorry if the non-first-case prepare/existence kernels are clean (public route through the refined split theorem)
-#print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_existenceKernelSplit -- OK: no sorry if non-first-case refined kernels are clean
--- no-sorry if the non-first-case prepare/valuation/reduction kernels are clean (public route through the most refined split theorem)
-#print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_valuationReductionKernelSplit -- OK: no sorry if non-first-case valuation/reduction kernels are clean
--- no-sorry if the non-first-case prepare/valuation/error/packet kernels are clean (public route through the packet/error split theorem)
-#print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_errorPacketKernelSplit -- OK: no sorry if non-first-case error/packet kernels are clean
--- no-sorry if the non-first-case prepare/valuation/error/tailError/packetFromError kernels are clean (public route through the peel-like split theorem)
-#print axioms DkMath.FLT.FLTPrimeGe5Target_of_kummerRoute_of_tailErrorPacketFromErrorKernelSplit -- OK: no sorry if non-first-case tailError/packetFromError kernels are clean
