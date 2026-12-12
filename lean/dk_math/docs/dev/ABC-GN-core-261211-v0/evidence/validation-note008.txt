@@ -28,3 +28,23 @@ Lean.collectAxioms checked all 18 public NOTE-008 declarations; only propext, Cl
 The audit includes the cubic q=7 unique-lift regression via both the general and existing cubic theorem, the digit 4 and GN 3 29 1 = 931, the valuations v_3(21) = v_7(21) = 1, and the existing arbitrary-depth quadratic family.
 git diff --check and git diff --cached --check: PASS.
 No sorry/admit/axiom declarations in the three NOTE-008 Lean files (the audit error message contains the word axiom).
+
+Instructions-007 continuation, cwd lean/dk_math, starting HEAD e1c8e802e
+./lean-build.sh --agent DkMath.ABC.GNKummerChannels
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=17.22s ERRORS=0 WARNINGS=0
+./lean-build.sh --agent DkMathTest.ABC.GNKummerChannelsAudit DkMath.ABC
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=267.55s ERRORS=0 WARNINGS=1
+The intermediate unused simp argument was removed before the final run.
+
+./lean-build.sh --agent --check DkMathTest.ABC.GNKummerChannelsAudit DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=26.79s ERRORS=0 WARNINGS=0
+Build completed successfully (12537 jobs).
+37 NOTE-008 roots passed Lean.collectAxioms with the existing allowlist.
+The 8 + 27 + 25 + 38 + 25 + 30 prior audit roots remain in DkMathTest.ABC.
+The integrated run includes all 190 audit entries and the NOTE-008 regression examples.
+
+Agent validation: failure summary, bounded --errors retrieval, BUSY during
+an active build, and successful --check with full log verified in real runs.
+python3 scripts/test-lean-build-agent.py: 9 tests passed.
+bash -n lean-build.sh: PASS.
+git diff --check: PASS.

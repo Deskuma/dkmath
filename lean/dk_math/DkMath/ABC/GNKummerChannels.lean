@@ -144,4 +144,100 @@ theorem Triple.prime_fresh_of_dvd_GN_pos (T : Triple) {d q : ℕ}
     exact (hq.ne_one hq1).elim
   · exact T.prime_fresh_of_dvd_GN (by omega) ha hb hq hqexp hqGN
 
+/-- A lower bound on each valuation gives an exact normalized residual. -/
+theorem padic_sum_eq_of_lower_bound {ι : Type*} (s : Finset ι) (f : ι → ℕ)
+    {q m : ℕ} (hq : q.Prime) (hs : s.Nonempty)
+    (hn : ∀ i ∈ s, f i ≠ 0) (hm : ∀ i ∈ s, m ≤ padicValNat q (f i)) :
+    padicValNat q (∑ i ∈ s, f i) =
+      m + padicValNat q (∑ i ∈ s, f i / q ^ m) := by
+  obtain ⟨i, hi⟩ := hs
+  exact padic_sum_eq_common_add_quotients s f hq
+    (fun j hj => (padicValNat_le_iff_dvd hq (hn j hj) m).mp (hm j hj))
+    (Nat.ne_of_gt (lt_of_lt_of_le (Nat.pos_of_ne_zero (hn i hi))
+      (Finset.single_le_sum (fun j _ => Nat.zero_le (f j)) hi)))
+
+/-- A nonempty finite family attains its minimum valuation. -/
+theorem exists_min_padic_term {ι : Type*} (s : Finset ι) (f : ι → ℕ)
+    (q : ℕ) (hs : s.Nonempty) :
+    ∃ i ∈ s, ∀ j ∈ s, padicValNat q (f i) ≤ padicValNat q (f j) :=
+  Finset.exists_min_image s (fun i => padicValNat q (f i)) hs
+
+/-- When exactly one term attains the minimum, the normalized sum is nonzero modulo q. -/
+theorem padic_sum_eq_of_unique_min {ι : Type*} (s : Finset ι) (f : ι → ℕ)
+    {q : ℕ} {i : ι} (hq : q.Prime) (hi : i ∈ s)
+    (hn : ∀ j ∈ s, f j ≠ 0)
+    (hlt : ∀ j ∈ s, j ≠ i → padicValNat q (f i) < padicValNat q (f j)) :
+    padicValNat q (∑ j ∈ s, f j) = padicValNat q (f i) := by
+  classical
+  let m := padicValNat q (f i)
+  let u := fun j => f j / q ^ m
+  have hm : ∀ j ∈ s, m ≤ padicValNat q (f j) := by
+    intro j hj
+    by_cases h : j = i
+    · subst j
+      exact le_rfl
+    · exact (hlt j hj h).le
+  have hu : ∀ j ∈ s, q ∣ u j ↔ m + 1 ≤ padicValNat q (f j) := by
+    intro j hj
+    have he : q ^ m * u j = f j :=
+      Nat.mul_div_cancel' ((padicValNat_le_iff_dvd hq (hn j hj) m).mp (hm j hj))
+    rw [(padicValNat_le_iff_dvd hq (hn j hj) (m + 1)), ← he, pow_succ,
+      mul_dvd_mul_iff_left (pow_ne_zero _ hq.ne_zero)]
+  have hs : q ∣ ∑ j ∈ s.erase i, u j :=
+    Finset.dvd_sum fun j hj =>
+      (hu j (Finset.mem_of_mem_erase hj)).mpr
+        (hlt j (Finset.mem_of_mem_erase hj) (Finset.ne_of_mem_erase hj))
+  have hnot : ¬ q ∣ ∑ j ∈ s, u j := by
+    intro h
+    rw [← Finset.sum_erase_add s u hi] at h
+    have hh := Nat.dvd_sub h hs
+    exact Nat.not_succ_le_self m ((hu i hi).mp (by simpa only [Nat.add_sub_cancel_left] using hh))
+  change padicValNat q (∑ j ∈ s, f j) = m
+  rw [padic_sum_eq_of_lower_bound s f hq ⟨i, hi⟩ hn hm]
+  exact Nat.add_eq_left.mpr (padicValNat.eq_zero_of_not_dvd hnot)
+
+/-- The k-th term of the existing range-indexed GN expansion. -/
+def gnBinomialTerm (d a b k : ℕ) : ℕ :=
+  d.choose (k + 1) * a ^ k * b ^ (d - 1 - k)
+
+private theorem gnBinomialTerm_ne_zero {d a b k : ℕ} (hk : k < d)
+    (ha : 0 < a) (hb : 0 < b) : gnBinomialTerm d a b k ≠ 0 :=
+  mul_ne_zero (mul_ne_zero (Nat.choose_pos (by omega)).ne' (pow_ne_zero _ ha.ne'))
+    (pow_ne_zero _ hb.ne')
+
+/-- Kummer carries and boundary valuations for an actual GN summand. -/
+theorem padic_gnBinomialTerm_carries {q d a b k bound : ℕ} (hq : q.Prime)
+    (hk : k < d) (hbound : Nat.log q d < bound) (ha : 0 < a) (hb : 0 < b) :
+    padicValNat q (gnBinomialTerm d a b k) =
+      ((Finset.Ico 1 bound).filter
+        (fun j => q ^ j ≤ (k + 1) % q ^ j + (d - (k + 1)) % q ^ j)).card +
+      k * padicValNat q a + (d - 1 - k) * padicValNat q b := by
+  have he : d - (k + 1) = d - 1 - k := by omega
+  simpa only [gnBinomialTerm, Nat.add_sub_cancel, he] using
+    padic_binomial_GN_term_carries (i := k + 1) hq (by omega) hbound ha hb
+
+/-- Factor a common valuation lower bound out of the GN expansion. -/
+theorem padic_GN_eq_of_term_lower_bound {q d a b m : ℕ} (hq : q.Prime)
+    (hd : 0 < d) (ha : 0 < a) (hb : 0 < b)
+    (hm : ∀ k < d, m ≤ padicValNat q (gnBinomialTerm d a b k)) :
+    padicValNat q (GN d a b) =
+      m + padicValNat q (∑ k ∈ Finset.range d, gnBinomialTerm d a b k / q ^ m) := by
+  rw [GN_eq_sum]
+  exact padic_sum_eq_of_lower_bound (Finset.range d) (gnBinomialTerm d a b) hq
+    ⟨0, Finset.mem_range.mpr hd⟩
+    (fun _ hk => gnBinomialTerm_ne_zero (Finset.mem_range.mp hk) ha hb)
+    (fun k hk => hm k (Finset.mem_range.mp hk))
+
+/-- A unique lowest valuation term determines the valuation of GN. -/
+theorem padic_GN_eq_of_unique_min_term {q d a b i : ℕ} (hq : q.Prime)
+    (hi : i < d) (ha : 0 < a) (hb : 0 < b)
+    (hlt : ∀ k < d, k ≠ i →
+      padicValNat q (gnBinomialTerm d a b i) < padicValNat q (gnBinomialTerm d a b k)) :
+    padicValNat q (GN d a b) = padicValNat q (gnBinomialTerm d a b i) := by
+  rw [GN_eq_sum]
+  exact padic_sum_eq_of_unique_min (Finset.range d) (gnBinomialTerm d a b) hq
+    (Finset.mem_range.mpr hi)
+    (fun _ hk => gnBinomialTerm_ne_zero (Finset.mem_range.mp hk) ha hb)
+    (fun k hk => hlt k (Finset.mem_range.mp hk))
+
 end DkMath.ABC
