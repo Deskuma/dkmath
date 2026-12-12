@@ -8,6 +8,7 @@ import DkMathTest.ABC.MasonStothersBridgeAudit
 import DkMathTest.ABC.PolynomialGNAudit
 import DkMathTest.ABC.PolynomialMultiplicityDerivativeAudit
 import DkMathTest.ABC.IntegerPolynomialTransportAudit
+import DkMathTest.ABC.GNKummerChannelsAudit
 
 #print "file: DkMathTest.ABC"
 

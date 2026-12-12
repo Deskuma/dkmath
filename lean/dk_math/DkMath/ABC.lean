@@ -5,6 +5,8 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.ABC.Main
+import DkMath.ABC.GNKummerChannels
+import DkMath.ABC.GNGeneralHenselLift
 import DkMath.ABC.MasonStothersBridge
 import DkMath.ABC.PolynomialGN
 import DkMath.ABC.PolynomialMultiplicityDerivative

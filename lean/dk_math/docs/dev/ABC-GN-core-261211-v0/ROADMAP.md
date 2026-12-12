@@ -11,6 +11,6 @@ branch: `dev/ABC-GN-core-261211-v0`
 | 005  | Polynomial GN                | 完了（Frobenius・Wronskian、整数への輸送は未証明）          |
 | 006  | Multiplicity Derivative      | 完了（局所則・reduced budget・標数0 gcd bridge）            |
 | 007  | Integer–Polynomial Transport | 完了（評価 defect・一意 lift・多項式 reduced divisibility） |
-| 008  | GN–Kummer–ABC                | 計画                                                        |
+| 008  | GN–Kummer–ABC                | 実装途中（境界 LTE・carry・一般単純根 lift）                |
 | 009  | Balance Calibration          | 計画                                                        |
 | 010  | Research Frontier            | 計画                                                        |

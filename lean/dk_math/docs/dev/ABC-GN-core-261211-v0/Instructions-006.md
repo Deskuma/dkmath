@@ -163,7 +163,7 @@ NOTE-009 への出口として、例えば固定奇素数指数 p で
 
 $$
 \forall T>0,\quad
-GNChannelMass(T,p)\le(p-1)(1+\varepsilon)T.radLog+C_\varepsilon
+\text{GNChannelMass}(T,p)\le(p-1)(1+\varepsilon)T.radLog+C_\varepsilon
 $$
 
 という一様仮定があれば既存 slope bridge と NOTE-003 から ABCBoundAt ε へ接続できることを、既存 abc_positive_of_GNOddPrimeJointContract / abc_of_GNOddPrimeJointContract を確認して薄く再利用するか、報告で正確な型を示す。定数 C_ε は T の量化より外側。非負化が必要なら max C 0 を利用する。

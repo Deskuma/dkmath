@@ -1,0 +1,30 @@
+NOTE-008 partial validation; cwd lean/dk_math
+lake build DkMathTest.ABC.GNKummerChannelsAudit
+Build completed successfully (9040 jobs).
+lake build DkMath.ABC
+Build completed successfully (9177 jobs).
+lake build DkMath DkMath.FLT DkMath.Lib DkMathTest
+Build completed successfully (12536 jobs).
+
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.Triple.padic_GN_eq_exponent_of_odd_boundary: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.sum_eq_primePower_mul_quotients: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.padic_sum_eq_common_add_quotients: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.padic_binomial_GN_term: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.GN_choose_padic_carry_count: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.padic_binomial_GN_term_carries: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.Triple.prime_fresh_of_dvd_GN: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.GN_choose_carry_count: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: DkMath.ABC.cubic_sum_cancellation_seven: [propext]
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:10:0: PASS: NOTE-008 partial API uses only allowed axioms.
+git diff --check: PASS
+
+Continuation validation (latest source), cwd lean/dk_math
+lake build DkMathTest.ABC.GNKummerChannelsAudit DkMath.ABC
+Build completed successfully (9179 jobs).
+lake build DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+Build completed successfully (12537 jobs).
+The final integrated build recompiled the changed NOTE-008 audit and the ABC facade.
+Lean.collectAxioms checked all 18 public NOTE-008 declarations; only propext, Classical.choice, Quot.sound were reported.
+The audit includes the cubic q=7 unique-lift regression via both the general and existing cubic theorem, the digit 4 and GN 3 29 1 = 931, the valuations v_3(21) = v_7(21) = 1, and the existing arbitrary-depth quadratic family.
+git diff --check and git diff --cached --check: PASS.
+No sorry/admit/axiom declarations in the three NOTE-008 Lean files (the audit error message contains the word axiom).
