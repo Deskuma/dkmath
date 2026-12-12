@@ -76,6 +76,8 @@ import DkMath.ABC.ArithmeticSlope
 import DkMath.ABC.ArithmeticLocal
 import DkMath.ABC.ArithmeticSeparation
 import DkMath.ABC.ArithmeticLog
+import DkMath.ABC.ArithmeticRadicalHeight
+import DkMath.ABC.ArithmeticCubicCost
 
 #print "file: DkMath.ABC"
 

@@ -40,6 +40,30 @@ theorem extra_prime (hp : p ∈ n.primeFactors) : p ∣ extra n ↔ p ∣ n.fact
     · subst q; exact dvd_mul_of_dvd_right hd _
     exact dvd_mul_of_dvd_left (other hp (Finset.mem_erase.mpr ⟨he,hq⟩)) _
 
+def reduced (ξ : ℕ → ℤ) (n : ℕ) : ℤ :=
+  ∑ q ∈ n.primeFactors, ((rad n / q * n.factorization q : ℕ) : ℤ) * ξ q
+
+theorem deriv_reduced (ξ : ℕ → ℤ) (n : ℕ) :
+    deriv ξ n = sqTail n * reduced ξ n := by
+  rw [reduced,Finset.mul_sum]
+  exact Finset.sum_congr rfl fun q hq => by rw [coeff_factor hq,Nat.cast_mul,mul_assoc]
+
+theorem reduced_address (hp : p ∈ n.primeFactors) (ξ : ℕ → ℤ) :
+    (p : ℤ) ∣ reduced ξ n - ((rad n / p * n.factorization p : ℕ) : ℤ) * ξ p := by
+  unfold reduced
+  rw [← Finset.add_sum_erase _ _ hp,add_sub_cancel_left]
+  exact Finset.dvd_sum fun q hq => dvd_mul_of_dvd_left
+    (Int.natCast_dvd_natCast.mpr (dvd_mul_of_dvd_left (other hp hq) _)) _
+
+theorem reduced_dvd (hp : p ∈ n.primeFactors) (ξ : ℕ → ℤ) :
+    (p : ℤ) ∣ reduced ξ n ↔ p ∣ n.factorization p * (ξ p).natAbs := by
+  have he := reduced_address hp ξ
+  rw [show (p : ℤ) ∣ reduced ξ n ↔ (p : ℤ) ∣
+      ((rad n / p * n.factorization p : ℕ) : ℤ) * ξ p from
+    ⟨fun h => (dvd_sub_right h).mp he,fun h => (dvd_sub_left h).mp he⟩,
+    Int.natCast_dvd,Int.natAbs_mul,Int.natAbs_natCast,mul_assoc]
+  exact ⟨(cancel_rad hp).dvd_of_dvd_mul_left, fun h => dvd_mul_of_dvd_right h _⟩
+
 /-- Local obstruction on the degenerate subspace (Pasten §4.2,
 https://arxiv.org/pdf/2106.16165). This also applies to the zero evaluation kernel. -/
 theorem local_slope {t : ℤ} (hp : p ∈ n.primeFactors) (he : deriv ξ n = t * n) :
@@ -48,24 +72,12 @@ theorem local_slope {t : ℤ} (hp : p ∈ n.primeFactors) (he : deriv ξ n = t *
   have hs : (sqTail n : ℤ) ≠ 0 := by
     have heq := nat_eq_sqTail_mul_rad n hn
     exact_mod_cast left_ne_zero_of_mul (heq ▸ hn : sqTail n * rad n ≠ 0)
-  let f := fun q => ((rad n / q * n.factorization q : ℕ) : ℤ) * ξ q
-  have hh : ∑ q ∈ n.primeFactors, f q = t * rad n := by
+  rw [← reduced_dvd hp ξ]
+  have hh : reduced ξ n = t * rad n := by
     apply mul_left_cancel₀ hs
-    rw [Finset.mul_sum, mul_left_comm, ← Nat.cast_mul, ← nat_eq_sqTail_mul_rad n hn, ← he]
-    exact Finset.sum_congr rfl fun q hq => by
-      rw [coeff_factor hq,Nat.cast_mul,mul_assoc]
+    rw [← deriv_reduced, mul_left_comm, ← Nat.cast_mul, ← nat_eq_sqTail_mul_rad n hn, he]
   have hr : p ∣ rad n := by rw [rad,Nat.support_factorization]; exact Finset.dvd_prod_of_mem id hp
-  have hd : (p : ℤ) ∣ ∑ q ∈ n.primeFactors.erase p, f q :=
-    Finset.dvd_sum fun q hq => dvd_mul_of_dvd_left
-      (Int.natCast_dvd_natCast.mpr (dvd_mul_of_dvd_left (other hp hq) _)) _
-  have hp' : (p : ℤ) ∣ f p := by
-    rw [← Finset.add_sum_erase _ f hp] at hh
-    exact (dvd_add_left hd).mp (by
-      rw [hh]
-      exact dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hr) _)
-  rw [Int.natCast_dvd] at hp'
-  unfold f at hp'
-  rw [Int.natAbs_mul,Int.natAbs_natCast,mul_assoc] at hp'
-  exact (cancel_rad hp).dvd_of_dvd_mul_left hp'
+  rw [hh]
+  exact dvd_mul_of_dvd_right (Int.natCast_dvd_natCast.mpr hr) _
 
 end DkMath.ABC.Arithmetic

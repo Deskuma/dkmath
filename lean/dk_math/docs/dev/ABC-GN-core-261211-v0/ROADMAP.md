@@ -2,19 +2,28 @@
 
 branch: `dev/ABC-GN-core-261211-v0`
 
-| NOTE | 研究テーマ                   | 状態                                                                |
-| ---- | ---------------------------- | ------------------------------------------------------------------- |
-| 001  | ABC 公理・依存監査           | 完了（旧研究の独自公理は残存）                                      |
-| 002  | ABCConjecture 正規化         | 完了                                                                |
-| 003  | SquareTail・Quality・Epsilon | 完了（同値と有限例外、ABC 自体は未証明）                            |
-| 004  | Mason–Stothers Bridge        | 完了（多項式の次数分解・評価、整数への輸送は未証明）                |
-| 005  | Polynomial GN                | 完了（Frobenius・Wronskian、整数への輸送は未証明）                  |
-| 006  | Multiplicity Derivative      | 完了（局所則・reduced budget・標数0 gcd bridge）                    |
-| 007  | Integer–Polynomial Transport | 完了（評価 defect・一意 lift・多項式 reduced divisibility）         |
-| 008  | GN–Kummer–ABC                | 完了（境界 LTE・carry・最小付値・一般 lift・条件付き ABC 橋）       |
-| 009  | Balance Calibration          | 完了（一様同値・限定族・固定 depth cap の反例・条件付き尾部評価）   |
-| 010  | Research Frontier            | 完了（正確な切断・高さ例外・三次殻・整数行列式、整数 ABC は未解決） |
-| 011  | Arithmetic Wronskian         | A–D の核と独立の分離定理を証明。非退化高さの大域評価は未解決        |
+| NOTE | 研究テーマ                   | 状態                                                                        |
+| ---- | ---------------------------- | --------------------------------------------------------------------------- |
+| 001  | ABC 公理・依存監査           | 完了（旧研究の独自公理は残存）                                              |
+| 002  | ABCConjecture 正規化         | 完了                                                                        |
+| 003  | SquareTail・Quality・Epsilon | 完了（同値と有限例外、ABC 自体は未証明）                                    |
+| 004  | Mason–Stothers Bridge        | 完了（多項式の次数分解・評価、整数への輸送は未証明）                        |
+| 005  | Polynomial GN                | 完了（Frobenius・Wronskian、整数への輸送は未証明）                          |
+| 006  | Multiplicity Derivative      | 完了（局所則・reduced budget・標数0 gcd bridge）                            |
+| 007  | Integer–Polynomial Transport | 完了（評価 defect・一意 lift・多項式 reduced divisibility）                 |
+| 008  | GN–Kummer–ABC                | 完了（境界 LTE・carry・最小付値・一般 lift・条件付き ABC 橋）               |
+| 009  | Balance Calibration          | 完了（一様同値・限定族・固定 depth cap の反例・条件付き尾部評価）           |
+| 010  | Research Frontier            | 完了（正確な切断・高さ例外・三次殻・整数行列式、整数 ABC は未解決）         |
+| 011  | Arithmetic Wronskian         | A–D の核と独立の分離定理を証明。非退化高さの大域評価は未解決                |
+| 012  | 素数住所と非退化高さ         | 長方形の鳩ノ巣原理、R<c の有限高さ評価、共通シフトの穴、GN 拡張コストを証明 |
+
+## NOTE-012 到達点
+
+- 素数住所の合同から同じ欠損・同じ W の収容量を 1 に抑える長方形を設計した。二つの自由座標と R による十分条件を Lean で検証した。
+- 紙上の系は a,b>1 かつ R<c で H₀≪ε c^(1+ε)/√R。R≥c^δ を課せば固定指数の節約が得られる。小さい R を含む全域の一様節約と整数 ABC は未解決。
+- 共通シフトの穴、指数だけでは検出できない 2 の強制、GN 拡張の最小倍率と高さ障害を記録した。既存 457 件と追加 57 件の監査、回帰、統合ビルドが完了。
+
+[研究ノート](ASTRA-RESEARCH-NOTE012.md) ・ [実装報告](IMPLEMENTATION-NOTE012-261213.md) ・ [検証記録](evidence/validation-note012.txt)
 
 ## NOTE-011 到達点
 

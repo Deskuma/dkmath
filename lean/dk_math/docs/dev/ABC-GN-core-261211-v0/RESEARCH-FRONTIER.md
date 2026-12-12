@@ -1,6 +1,6 @@
 # ABC × GN の証明境界
 
-2026-12-13　NOTE-001〜011　`dev/ABC-GN-core-261211-v0`
+2026-12-13　NOTE-001〜012　`dev/ABC-GN-core-261211-v0`
 
 整数 `ABCConjecture` は **OPEN**。NOTE-010 の出力計数では、出力ごとに全ての原始分解を調べたとき、例外出力の個数が \(2X^{1-\eta/2}\) 以下になると証明した。ABC と同値な目標は、各 \(\eta\) でこの個数が **X に依存せず有界** となること。三次殻には別の部分結果があり、\(b=1\) の全入力で指数 \(1/6\) の線形モーメントを得た。
 
@@ -150,6 +150,15 @@
 
 [研究ノート](ASTRA-RESEARCH-NOTE011.md) に構成、鋭い算例、出典と独立に導いた部分を記した。
 
+### 7. NOTE-012 素数住所、退化方向の収容量と高さ
+
+この節で R=rad(abc)、H は重みの高さ、eₚ=vₚ(abc)、E=Σeₚ、B=∏_{p∣eₚ} p とする。宣言は `DkMath.ABC.Arithmetic` 内。
+
+- **Lean**　`prime_address` と `address_diff` は j=W/L の剰余を素数ごとの重みの制約に変換する。`fibre_iff` は ν∣j のとき任意の持ち上げを基準に、高さ制約を整数和と共通シフトで記述する。5+27=32 で j=9 は高さ 8 で不可能、9 で可能。
+- **Lean**　`rectangle` は退化方向だけでは収容できない直方体から W≠0 の解を抽出する。`radical_height` は異なる二成分の素数 i,j について min(i,j) が全体の最小、max(i,j)²≤R、R<c、(c(1+E)B)²≤H²R の下で高さ H 以下の平衡非退化重みを与える。
+- **紙上の系**　a,b>1, R<c で H₀≪ε c^(1+ε)/√R。三ブロックの最小素数を並べ最初の二つを選ぶ。p∣eₚ の大素数部分は任意の固定乗が abc を割るように切断できる。[導出と適用範囲](ASTRA-RESEARCH-NOTE012.md) を参照。
+- **Lean**　`extension_iff` と `extension_scale` は元の座標を保持する三次 GN 拡張の障害と最小倍率を決める。1+80=81 は倍率 1 で拡張できるが、元が非退化なら持ち上げ先の高さは 208656 以上となる。
+
 ## CONDITIONAL
 
 次の各含意は Lean で証明済み。前提を全範囲で供給する仕事が残る。
@@ -182,6 +191,8 @@ NOTE-011 で同じ重みが元の三つ組と GN 持ち上げで平衡、かつ�
 
 ## OPEN
 
+- **非退化高さ**　NOTE-012 の R≥c^δ での節約から、その下限自体は導けない。小さい R、単位成分、反復 GN 拡張での一様制御が残る。
+
 - **算術微分**　rad(abc)<c の族で k を自由に動かして非退化高さを制御すること。最適な一様係数の達成や像の生成元の存在だけではこの評価を与えない。
 
 - **整数 ABC**　\(\forall\varepsilon>0,\exists K\ge1,\forall T>0,\ c\le K\operatorname{rad}(abc)^{1+\varepsilon}\)。同値な未解決の型は `∀ ε : ℝ, 0 < ε → GNCalibrationBoundAt 3 ε`、`ABCHeightFrontier`、上記の出力数の一様有界性。任意に固定した \(K_0\ge1\) で \(A_{K_0}+T_{K_0}\le2(1+\varepsilon)R+C_\varepsilon\) を全正 Triple に同時に示してもよい。
@@ -190,6 +201,8 @@ NOTE-011 で同じ重みが元の三つ組と GN 持ち上げで平衡、かつ�
 - **補助研究**　NOTE-007 の整数係数 factorization certificate の分離、平方自由な有理多項式から bad-prime の有限証明書を自動生成する接続。NOTE-008 の 2 進境界の別 LTE、一般 lift の反復と原始性の維持、非選択桁の正確な停止深さ。NOTE-009 の指数間比較と交換による slack の改善。
 
 ## 監査の範囲
+
+[NOTE-012 の監査](../../../DkMathTest/ABC/ArithmeticAddressAudit.lean) は 57 件。既存 457 件と合わせた [検証記録](evidence/validation-note012.txt) に統合ビルドと独立整数検算を収録した。
 
 [NOTE-011 の監査](../../../DkMathTest/ABC/ArithmeticWronskianAudit.lean) は 86 件。NOTE-010 までの 325 件と GAP-001 の 46 件を含め、457 項目の検査結果を [検証記録](evidence/validation-note011.txt) にまとめた。
 

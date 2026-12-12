@@ -1,5 +1,27 @@
 # ABC × GN Core 引き継ぎ
 
+2026-12-13　NOTE-012 開始時 HEAD `225f88c4f8e4cbe5e007fa5a5683ab82baff779f`
+
+[研究ノート](ASTRA-RESEARCH-NOTE012.md) ・ [実装報告](IMPLEMENTATION-NOTE012-261213.md) ・ [検証記録](evidence/validation-note012.txt)
+
+## NOTE-012 の入口
+
+1. [ArithmeticRadicalHeight.lean](../../../DkMath/ABC/ArithmeticRadicalHeight.lean) の `radical_height` が整数版の主結果。証明は `two_pivot_height` → `rectangle` → `separated_zero` と遡れる。x が最小素数のとき係数に現れる 1/x が自由座標の損失を一つ消す。
+2. [ArithmeticFibre.lean](../../../DkMath/ABC/ArithmeticFibre.lean) の `fibre_iff` と [回帰](../../../DkMathTest/ABC/ArithmeticAddressAudit.lean) の t32 を併読する。高さから得る三つの区間だけでは整数解を保証できない。
+3. [ArithmeticCubicCost.lean](../../../DkMath/ABC/ArithmeticCubicCost.lean) では 3 の固定寄与を先に差し引く。拡張倍率と新しい座標の大きさを別々に追う。
+
+次の研究候補は、小さな R で区間評価が過大になる欠損集合を、法ごとの到達可能値で数え直すこと。特に a=1 では二つの評価集合の非零の共通元を直接探せる。a,b>1 の紙上の漸近評価については、最小素数の選択と ε の定数の Lean 化が残る。
+
+```bash
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticAddressAudit
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+python3 docs/dev/ABC-GN-core-261211-v0/evidence/check-note012.py
+```
+
+統合 12,571 ジョブ、エラー・警告ともに零。監査は 457+57 件。整数 ABC は未解決。
+
+## NOTE-011 の記録
+
 2026-12-13　NOTE-011 開始時 HEAD `250505ad0a7d5374f581738f1a579b3a905c1b45`
 
 [研究ノート](ASTRA-RESEARCH-NOTE011.md) ・ [実装報告](IMPLEMENTATION-NOTE011-261213.md) ・ [検証記録](evidence/validation-note011.txt)

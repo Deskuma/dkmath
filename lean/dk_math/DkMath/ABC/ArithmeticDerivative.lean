@@ -133,7 +133,7 @@ theorem block_pos (hn : 1 < n) : 0 < block n := by
   rw [hz, zero_mul] at h
   exact mul_ne_zero (by omega) hf h.symm
 
-private theorem bezout (s : Finset ℕ) (f : ℕ → ℕ) :
+theorem coefficient_bezout (s : Finset ℕ) (f : ℕ → ℕ) :
     ∃ ξ : ℕ → ℤ, ↑(s.gcd f : ℕ) = ∑ p ∈ s, (f p : ℤ) * ξ p := by
   induction s using Finset.induction_on with
   | empty => exact ⟨fun _ => 0, by simp⟩
@@ -153,7 +153,7 @@ private theorem bezout (s : Finset ℕ) (f : ℕ → ℕ) :
 theorem block_image {u : ℤ} : (block n : ℤ) ∣ u ↔ ∃ ξ, deriv ξ n = u := by
   constructor
   · rintro ⟨k, rfl⟩
-    obtain ⟨ξ, hξ⟩ := bezout n.primeFactors (coeff n)
+    obtain ⟨ξ, hξ⟩ := coefficient_bezout n.primeFactors (coeff n)
     refine ⟨fun p => ξ p * k, ?_⟩
     rw [block, hξ, Finset.sum_mul, deriv]
     simp only [mul_assoc]

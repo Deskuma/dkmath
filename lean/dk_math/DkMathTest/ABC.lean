@@ -13,6 +13,7 @@ import DkMathTest.ABC.GNUniformCalibrationAudit
 import DkMathTest.ABC.ABCResearchFrontierAudit
 import DkMathTest.ABC.GapAudit
 import DkMathTest.ABC.ArithmeticWronskianAudit
+import DkMathTest.ABC.ArithmeticAddressAudit
 
 #print "file: DkMathTest.ABC"
 
