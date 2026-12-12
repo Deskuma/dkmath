@@ -14,6 +14,7 @@ import DkMathTest.ABC.ABCResearchFrontierAudit
 import DkMathTest.ABC.GapAudit
 import DkMathTest.ABC.ArithmeticWronskianAudit
 import DkMathTest.ABC.ArithmeticAddressAudit
+import DkMathTest.ABC.ArithmeticHolesAudit
 
 #print "file: DkMathTest.ABC"
 

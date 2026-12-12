@@ -1,5 +1,25 @@
 # ABC × GN Core 引き継ぎ
 
+2026-12-13　NOTE-013 開始時 HEAD `09cde0f1da09da3f6de3cae64990baeb41d5cb13`
+
+[研究ノート](ASTRA-RESEARCH-NOTE013.md) ・ [実装報告](IMPLEMENTATION-NOTE013-261213.md) ・ [検証記録](evidence/validation-note013.txt)
+
+## NOTE-013 の入口
+
+1. [ArithmeticDefectHoles](../../../DkMath/ABC/ArithmeticDefectHoles.lean) の `defect_image` で符号を反射し、`holeGap` と `short_of_sums` により個数を高さに戻す。旧 `rectangle` は同じ `rectangle_cover` を使う。
+2. [ArithmeticModularHoles](../../../DkMath/ABC/ArithmeticModularHoles.lean) の `pivot_short` が安価な判定。上界が体積を下回らなければ `exact_pivot` で内部の穴を除ける。[回帰](../../../DkMathTest/ABC/ArithmeticHolesAudit.lean) の t64 がその例。
+3. 紙上の無限族は使用二座標の共通因子と全体の gcd の差を利用する。全座標の最適化を含む比較、固定冪の一様節約、整数 ABC は未解決。
+
+```bash
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticHolesAudit
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+python3 docs/dev/ABC-GN-core-261211-v0/evidence/check-note013.py
+```
+
+統合 12,574 ジョブ、エラー・警告ともに零。監査は 514+20 件。
+
+## NOTE-012 の記録
+
 2026-12-13　NOTE-012 開始時 HEAD `225f88c4f8e4cbe5e007fa5a5683ab82baff779f`
 
 [研究ノート](ASTRA-RESEARCH-NOTE012.md) ・ [実装報告](IMPLEMENTATION-NOTE012-261213.md) ・ [検証記録](evidence/validation-note012.txt)

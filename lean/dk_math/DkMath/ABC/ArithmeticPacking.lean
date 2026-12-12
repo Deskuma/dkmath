@@ -112,7 +112,7 @@ theorem separated_zero (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
     · exact pivot_zero sc ec hz pc p hp
   exact hx p hp
 
-private theorem defect_slots (ha : 0 < T.a) (hb : 0 < T.b)
+theorem defect_slots (ha : 0 < T.a) (hb : 0 < T.b)
     (hw : ∀ p, 0 ≤ ξ p ∧ ξ p ≤ w p) :
     defect T ξ ∈ (Finset.range (spanCost T w / stride T + 1)).image
       (fun i : ℕ => (stride T : ℤ) * i - cost w T.c) := by
@@ -152,14 +152,12 @@ private theorem defect_slots (ha : 0 < T.a) (hb : 0 < T.b)
   · rw [Int.toNat_of_nonneg hk0,← hk,add_sub_cancel_right]
     rfl
 
-/-- A clipped box beats the exact interval count for the defect. Its
-differences avoid the kernel by construction, so the collision has W ≠ 0. -/
-theorem rectangle (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
+/-- Any certified finite cover of the defect image suffices for the collision. -/
+theorem rectangle_cover (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
     {H : ℕ} (hH : ∀ p ∈ channels T, w p ≤ H)
-    (hsize : spanCost T w / stride T + 1 < ∏ p ∈ channels T, (w p + 1)) : Short T H := by
+    {Y : Finset ℤ} (cover : ∀ η : ℕ → ℤ, (∀ p, 0 ≤ η p ∧ η p ≤ w p) → defect T η ∈ Y)
+    (hsize : Y.card < ∏ p ∈ channels T, (w p + 1)) : Short T H := by
   let X := (channels T).pi (fun p => Finset.range (w p + 1))
-  let Y := (Finset.range (spanCost T w / stride T + 1)).image
-    (fun i : ℕ => (stride T : ℤ) * i - cost w T.c)
   let v := fun (x : ∀ p ∈ channels T, ℕ) (p : ℕ) =>
     if hp : p ∈ channels T then (x p hp : ℤ) else 0
   have hv : ∀ x ∈ X, ∀ p, 0 ≤ v x p ∧ v x p ≤ w p := by
@@ -169,10 +167,9 @@ theorem rectangle (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
       simp [v,hp,show x p hp ≤ w p by omega]
     simp [v,hp]
   have hc : Y.card < X.card := by
-    apply lt_of_le_of_lt Finset.card_image_le
     simpa [X,Finset.card_pi] using hsize
   obtain ⟨x,hx,y,hy,hne,he⟩ := Finset.exists_ne_map_eq_of_card_lt_of_maps_to hc
-    (f := fun x => defect T (v x)) (fun x hx => defect_slots ha hb (hv x hx))
+    (f := fun x => defect T (v x)) (fun x hx => cover _ (hv x hx))
   have hw : ∀ p ∈ channels T, ((v x - v y) p).natAbs ≤ w p := by
     intro p _
     rw [Pi.sub_apply]
@@ -187,5 +184,13 @@ theorem rectangle (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
   apply hne
   funext p hp
   simpa [v,hp] using congrFun hv' p
+
+/-- A clipped box beats the exact interval count for the defect. Its
+differences avoid the kernel by construction, so the collision has W ≠ 0. -/
+theorem rectangle (ha : 0 < T.a) (hb : 0 < T.b) (hs : separated T w)
+    {H : ℕ} (hH : ∀ p ∈ channels T, w p ≤ H)
+    (hsize : spanCost T w / stride T + 1 < ∏ p ∈ channels T, (w p + 1)) : Short T H := by
+  exact rectangle_cover ha hb hs hH (fun _ => defect_slots ha hb)
+    (lt_of_le_of_lt Finset.card_image_le (by simpa using hsize))
 
 end DkMath.ABC.Arithmetic
