@@ -1,0 +1,81 @@
+NOTE-004 validation; cwd lean/dk_math
+Start HEAD cf22d2b02d709f814001caddcd20920b0bcf3cab; clean worktree
+Mathlib manifest and checkout d13f23b723b8a846827a245b89c10fc7d3f11612
+
+lake build DkMath.ABC.MasonStothersBridge DkMathTest.ABC.MasonStothersBridgeAudit DkMathTest.ABC.UniformEquivalenceAudit DkMathTest.ABC.ConjectureAudit
+Build completed successfully (9044 jobs).
+
+lake build DkMath.ABC
+Build completed successfully (9164 jobs).
+
+lake build DkMath DkMath.FLT DkMath.Lib DkMathTest
+Build completed successfully (12523 jobs).
+
+Lean.collectAxioms output; each listed public declaration checked against allowlist:
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.coprime_sum_left: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.coprime_sum_right: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.mason_add: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.mason_add_max_of_derivative: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.mason_add_max_of_nonconstant: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.supportDegree: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.depthDegree: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.degreeGap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.maxDegreeGap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.natDegree_eq_support_add_depth: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.supportDegree_mul: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.depthDegree_mul: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.supportDegree_triple: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.degreeGap_output: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.maxDegreeGap_le_neg_one: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.degreeGap_le_neg_one: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.output_depth_budget: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.first_depth_budget: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.second_depth_budget: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.wronskian_sum_right: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.wronskian_sum_left: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.divRadical_triple_dvd_wronskian: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.depth_sum_le_wronskian: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.wronskian_degree_lt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: DkMath.ABC.PolynomialBridge.output_depth_budget_of_wronskian: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: PASS: 25 polynomial declarations use only allowed axioms.
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_abcGap_le_affine: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_squareTail_bound: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abcGap_le_affine_iff_abcEpsilon_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_valuationExcess_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_abcEpsilon_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_quality_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCSquareTailBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCGapBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCEpsilonBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCQualityBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_squareTail: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_gap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcGapBoundAt_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcEpsilonBoundAt_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_squareTail: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_gap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcEpsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_of_finite_epsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.radLog_lt_of_exception_of_abcBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.exists_c_bound_of_abcBoundAt_of_lt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.finite_triples_of_c_bound: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.finite_epsilonExceptions_of_abcBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_finite_epsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: PASS: 27 NOTE-003 declarations use only allowed axioms.
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_triple: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_natural: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_natural_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.c_mul_rad_ab_eq_sqTail_mul_rad_abc: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.abcGap_eq_valuationExcess_sub_log_rad_ab: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.quality_eq_one_add_abcEpsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.GNValuationExcess_gt_of_quality_gt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: Legacy density theorem axioms: [propext, Classical.choice, Quot.sound, DkMath.ABC.MiddleBand_exception_bound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+
+Regression examples compiled as part of DkMathTest.ABC.MasonStothersBridgeAudit.
+git diff --check: PASS

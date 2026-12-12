@@ -1,0 +1,55 @@
+NOTE-003 validation; working directory lean/dk_math
+HEAD at start: 9e3757ae0134917d631d6aef9e3014598ecd2a74; clean worktree
+
+lake build DkMathTest.ABC.UniformEquivalenceAudit DkMathTest.ABC.ConjectureAudit
+Build completed successfully (9042 jobs).
+
+lake build DkMath.ABC
+Build completed successfully (9163 jobs).
+
+lake build DkMath DkMath.FLT DkMath.Lib DkMathTest
+Build completed successfully (12521 jobs).
+
+Lean.collectAxioms: new declarations and retained 8 core declarations
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_triple: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abcBoundAt_iff_natural: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.abc_main_natural_of_conjecture: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.c_mul_rad_ab_eq_sqTail_mul_rad_abc: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.abcGap_eq_valuationExcess_sub_log_rad_ab: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.quality_eq_one_add_abcEpsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: DkMath.ABC.Triple.GNValuationExcess_gt_of_quality_gt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: Legacy density theorem axioms: [propext, Classical.choice, Quot.sound, DkMath.ABC.MiddleBand_exception_bound]
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_abcGap_le_affine: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_squareTail_bound: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abcGap_le_affine_iff_abcEpsilon_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_valuationExcess_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_abcEpsilon_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.Triple.abc_bound_iff_quality_le: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCSquareTailBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCGapBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCEpsilonBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.ABCQualityBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_squareTail: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_gap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcGapBoundAt_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcEpsilonBoundAt_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_squareTail: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_gap: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_epsilon: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_quality: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcEpsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcBoundAt_of_finite_epsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.radLog_lt_of_exception_of_abcBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.exists_c_bound_of_abcBoundAt_of_lt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.finite_triples_of_c_bound: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.finite_epsilonExceptions_of_abcBoundAt: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: DkMath.ABC.abcConjecture_iff_finite_epsilonExceptions: [propext, Classical.choice, Quot.sound]
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:74:0: PASS: 27 NOTE-003 declarations use only allowed axioms.
+
+Regression examples are kernel-checked in DkMathTest.ABC.UniformEquivalenceAudit.
+The legacy density axiom list is informational and is not used by NOTE-003 proofs.
+git diff --check: PASS

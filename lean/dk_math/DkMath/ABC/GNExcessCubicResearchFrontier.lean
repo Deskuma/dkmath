@@ -19,12 +19,13 @@ substantial arithmetic proof.
 PRODUCTION-PROVED:
   deterministic reduction through realized dyadic shell counts.
 
-OPEN:
-  a nontrivial upper bound for
-  `GNExcessCubicRealizedLargeModulusShellCount X D`.
+FOLLOW-UP (NOTE-010):
+  GNCubicShellCount proves a uniform 14*(X+1)^(2/3) shell count.
+  GNCubicShellMoment gives a linear exponential moment at 1/6.
+  A linear 3/8 moment remains open.
 
 NOT CLAIMED:
-  ABC, density, relative-height exclusion, or shell sparsity.
+  ABC or relative-height exclusion.
 
 The existing endpoint theorem says that every represented dyadic index `k`
 satisfies `X + 1 < 2^(k+1)` and `2^k ≤ 3*(X+1)^2`.  The finite incidence

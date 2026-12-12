@@ -1,4 +1,12 @@
 #!/bin/bash
+
+# Agent モードは既存のログ世代管理より前に分岐する。
+# --agent を指定しない場合は従来の処理をそのまま実行する。
+if [[ "$1" == "--agent" ]]; then
+    shift
+    exec python3 "$(dirname -- "${BASH_SOURCE[0]}")/scripts/lean-build-agent.py" "$@"
+fi
+
 # `sed 's/^trace: .> LEAN_PATH=.*$/trace: .> LEAN_PATH=.../'` は、
 # ビルドログの中で `LEAN_PATH` を含む行を見つけて、その部分を `LEAN_PATH=...` に置き換えます。
 # これにより、ビルドログが読みやすくなります。

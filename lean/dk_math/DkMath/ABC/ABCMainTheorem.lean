@@ -4,83 +4,70 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 
-import DkMath.ABC.Rad
+import DkMath.ABC.Triple
 
 #print "file: DkMath.ABC.ABCMainTheorem"
 
-set_option linter.style.longLine false
-set_option linter.style.emptyLine false
-
-/- Note:
-※細分化前にエラー／警告を出さない補題・定理ファイル。
-  ABC.lean で定義されるべき定理のうち、ABC.lean 内で定義されていた定理をここに移動している。
--/
-
 namespace DkMath.ABC
 
-open scoped BigOperators
+/-- 固定した指数における、正整数の ABC 一様上界。 -/
+def ABCBoundAt (ε : ℝ) : Prop :=
+  ∃ K : ℝ, 1 ≤ K ∧ ∀ a b c : ℕ, 0 < a → 0 < b →
+    a + b = c → Nat.Coprime a b →
+    (c : ℝ) ≤ K * (rad (a * b * c) : ℝ) ^ (1 + ε)
 
-open Real Rat Filter
-open _root_.Nat _root_.Finset
+/-- ABC 予想。これは証明や公理ではなく、研究対象の命題である。 -/
+def ABCConjecture : Prop := ∀ ε : ℝ, 0 < ε → ABCBoundAt ε
 
--- ------------------------------------------------------------------------------------------------------------------------------------
+/-- 同じ上界を既存の三つ組に対して述べる。正値性は別途要求する。 -/
+def ABCTripleBoundAt (ε : ℝ) : Prop :=
+  ∃ K : ℝ, 1 ≤ K ∧ ∀ T : Triple, 0 < T.a → 0 < T.b →
+    (T.c : ℝ) ≤ K * (rad (T.a * T.b * T.c) : ℝ) ^ (1 + ε)
 
-/- 有限例外を吸収して K_ε を構成し abc_main を示す（スケッチ） -/
-/--
-ε > 0 に対して与えられる実数の定数 K_ε を返す非計算的定義。
-本定義は補助的な上界や定数として後続の議論で用いることを想定しており、
-ε に依存する正の定数を一つ固定するための場所取り (placeholder) である。
+/-- 正整数版と既存 `Triple` 版は、同じ定数を用いて同値。 -/
+theorem abcBoundAt_iff_triple (ε : ℝ) : ABCBoundAt ε ↔ ABCTripleBoundAt ε := by
+  constructor
+  · rintro ⟨K, hK, h⟩
+    exact ⟨K, hK, fun T ha hb => h T.a T.b T.c ha hb T.hsum T.hcop⟩
+  · rintro ⟨K, hK, h⟩
+    exact ⟨K, hK, fun a b c ha hb hs hc => h ⟨a, b, c, hs, hc⟩ ha hb⟩
 
-実装上は `X0 = 1` のような仮の値を用い、最終的な議論では「密度 1 の集合から非構成的に取り出した点 X0」
-などを用いることを想定している（そのため `noncomputable` としている）。
-現在は具体値 2 を返すが、これはあくまで占有的な定数であり、証明の都合に応じて変更され得ることを明記する。
+/-- 旧命題の自然数版。ゼロ座標も許す。 -/
+def ABCNaturalBoundAt (ε : ℝ) : Prop :=
+  ∃ K : ℝ, 1 ≤ K ∧ ∀ a b c : ℕ,
+    a + b = c → Nat.Coprime a b →
+    (c : ℝ) ≤ K * (rad (a * b * c) : ℝ) ^ (1 + ε)
 
-引数 hε は ε > 0 を記述するために受け取る仮引数であり、定義自体の正当性（正の ε を想定していること）を
-明示するために用いる。
--/
-noncomputable def K_eps (ε : ℝ) (hε : 0 < ε) : ℝ :=
-  let X0 := 1 -- placeholder: 実際は密度1 から取り出す非構成的な X0
-  let _ := X0
-  let _ := hε
-  2
+/-- `rad 0 = 1` と互いに素の条件により、ゼロ座標の例は自明。 -/
+theorem abcBoundAt_iff_natural (ε : ℝ) : ABCBoundAt ε ↔ ABCNaturalBoundAt ε := by
+  constructor
+  · rintro ⟨K, hK, h⟩
+    refine ⟨K, hK, ?_⟩
+    intro a b c hs hc
+    by_cases ha : a = 0
+    · subst a
+      have hb : b = 1 := by simpa using hc
+      subst b
+      simp only [zero_add] at hs
+      subst c
+      simpa using hK
+    · by_cases hb : b = 0
+      · subst b
+        have ha1 : a = 1 := by simpa using hc
+        subst a
+        simp only [add_zero] at hs
+        subst c
+        simpa using hK
+      · exact h a b c (Nat.pos_of_ne_zero ha) (Nat.pos_of_ne_zero hb) hs hc
+  · rintro ⟨K, hK, h⟩
+    exact ⟨K, hK, fun a b c _ _ hs hc => h a b c hs hc⟩
 
-/- ABC予想: K_ε の性質 -/
+/-- ABC 予想を仮定した場合の固定指数での上界。 -/
+theorem abc_main_of_conjecture (hABC : ABCConjecture) (ε : ℝ) (hε : 0 < ε) :
+    ABCBoundAt ε := hABC ε hε
 
-/- Project-scoped axiom: placeholder for the final abc_main theorem. -/
-/--
-ε > 0 に対してある定数 K ≥ 1 が存在し、任意の自然数 a, b, c に対して
-a + b = c かつ Nat.Coprime a b（a と b が互いに素）であれば
-(c : ℝ) ≤ K * (rad (a * b * c) : ℝ) ^ (1 + ε) が成り立つ、という公理的主張。
-
-ここで rad(n) は n の素因数の積（「radical」）を表し、Nat.Coprime は最大公約数が 1 であることを示す。
-K は ε にのみ依存し、a,b,c によらず同じ値を使える点に注意する。
-実際の不等式は実数への自然数のキャストを用いて書かれている。
-
-この仮定は ABC 予想に対応する形式的な主張であり、証明ではなく公理として採用されている。
-もし成り立てば、多くのディオファントス方程式や累乗に関する有限性の結論など、
-ABC 予想がもたらす標準的な帰結を導くことができる。
--/
-axiom abc_main_axiom :
-  ∀ (ε : ℝ), 0 < ε →
-    ∃ K : ℝ, (1 : ℝ) ≤ K ∧ ∀ (a b c : ℕ), a + b = c → Nat.Coprime a b →
-      (c : ℝ) ≤ K * (rad (a * b * c) : ℝ) ^ (1 + ε)
-
-/--
-ε > 0 の任意の実数に対して、ある実数 K ≥ 1 が存在し、以下が成り立つことを主張する定理。
-任意の自然数 a, b, c に対して a + b = c かつ a と b が互いに素であれば，
-実数として見た c は K * (rad (a * b * c))^(1 + ε) 以下である。
-ここで rad(n) は n の異なる素因数の積（素因数の積で平方冪を除いたもの）を表し，
-(c : ℝ) などは自然数の実数への埋め込みを意味する。
-定数 K は ε に依存するが明示的に与えられるわけではなく，存在性のみが主張されている。
-
-（`abc_main_axiom` に基づく仮定的定理）
-
-この主張はいわゆる abc 予想の形を取った主張であり，
-任意の正の ε に対して冪 1+ε の形で c を rad(abc) の冪で上から抑えるという性質を述べている。
--/
-theorem abc_main (ε : ℝ) (hε : 0 < ε) :
-  ∃ K : ℝ, (1 : ℝ) ≤ K ∧ ∀ (a b c : ℕ), a + b = c → Nat.Coprime a b →
-    (c : ℝ) ≤ K * (rad (a * b * c) : ℝ) ^ (1 + ε) :=
-  abc_main_axiom ε hε
+/-- 旧自然数版も ABC 予想を明示的に仮定して得られる。 -/
+theorem abc_main_natural_of_conjecture (hABC : ABCConjecture) (ε : ℝ) (hε : 0 < ε) :
+    ABCNaturalBoundAt ε := (abcBoundAt_iff_natural ε).1 (hABC ε hε)
 
 end DkMath.ABC
