@@ -14,6 +14,15 @@ branch: `dev/ABC-GN-core-261211-v0`
 | 008  | GN–Kummer–ABC                | 完了（境界 LTE・carry・最小付値・一般 lift・条件付き ABC 橋）       |
 | 009  | Balance Calibration          | 完了（一様同値・限定族・固定 depth cap の反例・条件付き尾部評価）   |
 | 010  | Research Frontier            | 完了（正確な切断・高さ例外・三次殻・整数行列式、整数 ABC は未解決） |
+| 011  | Arithmetic Wronskian         | A–D の核と独立の分離定理を証明。非退化高さの大域評価は未解決        |
+
+## NOTE-011 到達点
+
+- 緩和像 Lℤ、実像 Δℤ、退化傾き Jℤ を計算し、三成分の不足を GAP-001 と対数 calibration に接続した。
+- 平衡な |W|=Δ の最小高さと W≠0 の最小高さの比は非有界。第三成分の gcd に由来する剰余損失と GN の同時平衡に必要な下限も証明した。
+- 既存 371 件と追加 86 件の公理監査、回帰、統合ビルドを完了。次の課題は R<c に限った高さと倍数 k の同時制御。
+
+[研究ノート](ASTRA-RESEARCH-NOTE011.md) ・ [実装報告](IMPLEMENTATION-NOTE011-261213.md) ・ [検証記録](evidence/validation-note011.txt)
 
 ## NOTE-010 到達点
 

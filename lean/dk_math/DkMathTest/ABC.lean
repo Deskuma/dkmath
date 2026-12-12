@@ -12,6 +12,7 @@ import DkMathTest.ABC.GNKummerChannelsAudit
 import DkMathTest.ABC.GNUniformCalibrationAudit
 import DkMathTest.ABC.ABCResearchFrontierAudit
 import DkMathTest.ABC.GapAudit
+import DkMathTest.ABC.ArithmeticWronskianAudit
 
 #print "file: DkMathTest.ABC"
 

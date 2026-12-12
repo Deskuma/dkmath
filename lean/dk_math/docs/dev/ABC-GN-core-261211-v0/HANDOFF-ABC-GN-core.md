@@ -1,5 +1,24 @@
 # ABC × GN Core 引き継ぎ
 
+2026-12-13　NOTE-011 開始時 HEAD `250505ad0a7d5374f581738f1a579b3a905c1b45`
+
+[研究ノート](ASTRA-RESEARCH-NOTE011.md) ・ [実装報告](IMPLEMENTATION-NOTE011-261213.md) ・ [検証記録](evidence/validation-note011.txt)
+
+## NOTE-011 の入口
+
+1. 分離定理のファイルは [ArithmeticSeparation.lean](../../../DkMath/ABC/ArithmeticSeparation.lean)。宣言名は `DkMath.ABC.Arithmetic.unbounded_separation`。生成元に限定する探索では非退化な最小高さを定数倍以内で近似できない。証明では法 q² の Dirichlet を用いた。
+2. `ArithmeticLoss` の剰余損失を `ArithmeticGap` に渡す。U は三つの上界の最小なので、第一の対からの損失をそのまま引かず `forced` を使う。
+3. `ArithmeticGNLift` の `lift_W` と `joint_height` の仮定を区別する。次は rad(abc)<c での非退化重みと k の同時評価が課題。
+
+```bash
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticWronskianAudit
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+```
+
+統合 12,564 ジョブ、エラー・警告ともに零。新規 86 件、既存 371 件の監査を確認した。整数 ABC は未解決。
+
+## NOTE-010 までの記録
+
 2026-12-12　`dev/ABC-GN-core-261211-v0`　実装開始時 HEAD `c301e95c12eba9204cfa07c4d849723a4d38f00d`
 
 **レビュー可能。** NOTE-010 の必須項目、回帰、選択宣言の公理監査、指定の統合ビルドを完了した。develop 向け PR のレビュー対象は NOTE-001〜010 の形式化と部分定理である。整数 ABC の証明は未完。作業木にある新規ファイルもレビューに含める。
@@ -35,7 +54,7 @@ git diff --check
 
 [最終検証](evidence/validation-note010.txt) は 12,548 ジョブ、エラー 0、警告 0。選択した 325 件は `propext`、`Classical.choice`、`Quot.sound` のみ許容。旧 `Keystone_density_zero_fraction` の `MiddleBand_exception_bound` 依存は別枠で表示される。新しい出力密度定理でこの旧経路を使用していない。
 
-## NOTE-011 候補
+## NOTE-010 から持ち越した研究候補
 
 1. **例外出力での入力 radical**。整数 ABC に直結する。`abcHeightExceptionalOutputs_card_le` は \(r=\operatorname{oddPart}(c)\le\operatorname{rad}(c)\) まで使う。次は \(c=rd^2\) を固定し、全ての原始分解に対して \(\operatorname{rad}(ab)\) が小さくなり得る範囲を調べる。特に \(c=2^n\) が出力のみの議論を試す例になる。X に独立な一様上界を補題の前提に置くと `abcConjecture_iff_bounded_height_count` によって循環する。
 2. **三次切片の重み付き計数**。`cubicShellFiber_bounds` は同じ r の下で u と s を別々に数える。次は \(4u^2r^3s=(2a+3)^2+3\) の同時制約を使って、上端の殻で節約できるかを調べる。\(D\) が \(X^2\) 規模なら線形 \(3/8\) モーメントには各殻で \(O(X^{1/4})\) が必要。これだけでは全殻の和の十分条件にはならない。Pell 点を捨てない。

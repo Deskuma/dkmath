@@ -1,8 +1,8 @@
 # ABC × GN の証明境界
 
-2026-12-12　NOTE-001〜010　`dev/ABC-GN-core-261211-v0`
+2026-12-13　NOTE-001〜011　`dev/ABC-GN-core-261211-v0`
 
-整数 `ABCConjecture` は **OPEN**。今回の最も直接的な部分結果は、出力ごとに全ての原始分解を調べたとき、例外出力の個数が \(2X^{1-\eta/2}\) 以下になることである。ABC と同値な目標は、各 \(\eta\) でこの個数が **X に依存せず有界** となること。三次殻には別の部分結果があり、\(b=1\) の全入力で指数 \(1/6\) の線形モーメントを得た。
+整数 `ABCConjecture` は **OPEN**。NOTE-010 の出力計数では、出力ごとに全ての原始分解を調べたとき、例外出力の個数が \(2X^{1-\eta/2}\) 以下になると証明した。ABC と同値な目標は、各 \(\eta\) でこの個数が **X に依存せず有界** となること。三次殻には別の部分結果があり、\(b=1\) の全入力で指数 \(1/6\) の線形モーメントを得た。
 
 ソースの起点は [DkMath/ABC](../../../DkMath/ABC/)。以下の宣言は特記しない限り `DkMath.ABC` 内。
 \(T>0\) は `Triple` の \(a+b=c,\ \gcd(a,b)=1\) に \(a,b>0\) を加えたもの。
@@ -138,6 +138,18 @@
 
 三点の共通因子や同一枝という条件が、仮想的な ABC の失敗列で確保できるかは未解決。導出と反例は [算術研究ノート](ASTRA-RESEARCH-NOTE010.md) に記した。
 
+### 6. NOTE-011 算術 Wronskian
+
+この節だけ H は素数重みの高さ、R は rad(abc) とする。宣言は `DkMath.ABC.Arithmetic` 内。
+正の原始三つ組に対して平衡条件 D(a)+D(b)=D(c) を課す。
+
+- `relaxed_image`、`exact_image`、`slopes` が square tail の緩和像 Lℤ、実像 Δℤ、退化傾き Jℤ を与える。c>2 で Δ>0。1+1=2 では実像は零。
+- `unbounded_separation` は任意の K,N に対し、c>N、a=2、b>1、c 素数の三つ組で、生成元 ±Δ のどの持ち上げもある非退化重みの K 倍より高いことを示す。この族は R≥c である。
+- `residue_bound`、`improved` により、第三成分の gcd と評価上限の差の剰余から Lνk+F≤U を得た。ν=Δ/L、k=|W|/Δ、U=abHσ。F は三対の最小を取った後にも残る強制損失。`log_calibration` は log(U/L)+abcGap=log(U/(ab))。
+- `lift_tail` は GN 持ち上げ先の平衡だけから、補完項の square tail が (n+1)|cD(b)−bD(c)| を割ることを示す。
+
+[研究ノート](ASTRA-RESEARCH-NOTE011.md) に構成、鋭い算例、出典と独立に導いた部分を記した。
+
 ## CONDITIONAL
 
 次の各含意は Lean で証明済み。前提を全範囲で供給する仕事が残る。
@@ -166,7 +178,11 @@ theorem exp_GNExcessMassAt_sum_cubic_three_eighths_le_of_dyadicShellCardBounds
 仮に \(t=3/8,\ B_{\rm total}=CY\) の入力モーメントを得ても、直接の個数評価は \(CY\exp(-3h/8)\)。
 \(h=\lambda\log Y\) なら \(CY^{1-3\lambda/8}\) で、例えば \(\lambda=1\) では例外が消える保証がない。また \(E\) 単独の評価と \(M=S+E\) の評価には差がある。
 
+NOTE-011 で同じ重みが元の三つ組と GN 持ち上げで平衡、かつ元の W≠0 なら `joint_height` により補完項の square tail は (n+1)U 以下。存在の結論を含まない。
+
 ## OPEN
+
+- **算術微分**　rad(abc)<c の族で k を自由に動かして非退化高さを制御すること。最適な一様係数の達成や像の生成元の存在だけではこの評価を与えない。
 
 - **整数 ABC**　\(\forall\varepsilon>0,\exists K\ge1,\forall T>0,\ c\le K\operatorname{rad}(abc)^{1+\varepsilon}\)。同値な未解決の型は `∀ ε : ℝ, 0 < ε → GNCalibrationBoundAt 3 ε`、`ABCHeightFrontier`、上記の出力数の一様有界性。任意に固定した \(K_0\ge1\) で \(A_{K_0}+T_{K_0}\le2(1+\varepsilon)R+C_\varepsilon\) を全正 Triple に同時に示してもよい。
 - **三次殻**　\(\exists C,\forall X,\ W_X\le C(X+1)\) と、これが十分条件になる \(\sum_{a=0}^X\exp(3E(a)/8)=O(X+1)\)。後者から前者への逆向きは確立していない。非自明な個数上界自体と指数 \(1/6\) の線形和は PROVED。
@@ -174,6 +190,8 @@ theorem exp_GNExcessMassAt_sum_cubic_three_eighths_le_of_dyadicShellCardBounds
 - **補助研究**　NOTE-007 の整数係数 factorization certificate の分離、平方自由な有理多項式から bad-prime の有限証明書を自動生成する接続。NOTE-008 の 2 進境界の別 LTE、一般 lift の反復と原始性の維持、非選択桁の正確な停止深さ。NOTE-009 の指数間比較と交換による slack の改善。
 
 ## 監査の範囲
+
+[NOTE-011 の監査](../../../DkMathTest/ABC/ArithmeticWronskianAudit.lean) は 86 件。NOTE-010 までの 325 件と GAP-001 の 46 件を含め、457 項目の検査結果を [検証記録](evidence/validation-note011.txt) にまとめた。
 
 [DkMathTest/ABC/ABCResearchFrontierAudit.lean](../../../DkMathTest/ABC/ABCResearchFrontierAudit.lean) に 54 件の新規公開宣言と 57 件の再利用宣言を登録した。既存 214 件を含む選択した 325 件で `Lean.collectAxioms` の許容集合は `propext`、`Classical.choice`、`Quot.sound` に限る。
 旧研究には `RatioBound.lean` の `MiddleBand_exception_bound`、`ChernoffSinglePrime.lean` の `mgf_padic_excess_bound_uniform`、`AdjacentDiagonalBasic.lean` の `Bad_diagonal_sublinear` 等が残る。今回の高さ例外と指数和にはこの種の独自公理への推移依存がない。リポジトリ全体の無公理性は主張しない。
