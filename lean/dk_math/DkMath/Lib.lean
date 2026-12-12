@@ -6,6 +6,7 @@ Authors: D. and Wise Wolf.
 
 -- Basic
 import DkMath.Lib.Basic
+import DkMath.Lib.Gap.CosmicBridge
 
 -- Algebra
 import DkMath.Lib.Algebra.BinomTail

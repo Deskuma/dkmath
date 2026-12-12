@@ -11,6 +11,7 @@ import DkMathTest.ABC.IntegerPolynomialTransportAudit
 import DkMathTest.ABC.GNKummerChannelsAudit
 import DkMathTest.ABC.GNUniformCalibrationAudit
 import DkMathTest.ABC.ABCResearchFrontierAudit
+import DkMathTest.ABC.GapAudit
 
 #print "file: DkMathTest.ABC"
 

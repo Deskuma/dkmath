@@ -66,6 +66,7 @@ import DkMath.ABC.GNCalibrationExactCutoff
 import DkMath.ABC.ABCHeightDensity
 import DkMath.ABC.GNCubicShellMoment
 import DkMath.ABC.GNCubicDeterminant
+import DkMath.ABC.GNCubicSpacingGap
 import DkMath.ABC.GNBalanceDepthTransport
 import DkMath.ABC.GNBalanceTwoChannelBridge
 import DkMath.ABC.GNBalanceCubicShell

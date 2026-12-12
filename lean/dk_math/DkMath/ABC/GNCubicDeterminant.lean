@@ -177,16 +177,23 @@ theorem cubic_three_overlap_bound {T U V : Triple} {m : ℕ}
     (Int.natAbs_pos.mpr (cubicDet_ne_zero hx huv))) (Int.natAbs_pos.mpr (cubicDet_ne_zero hz hvt)))
     (cubic_three_overlap_dvd ha hb hx hy hz hw hc hT hU hV)
 
-/-- 三つの異なる根を含む区間の幅。m の素因数分解を仮定しない。 -/
-theorem cubic_three_spacing {a x z m : ℕ} (hax : a < x) (hxz : x < z)
+/-- The common divisor divides the product of the three distances. -/
+theorem cubic_three_distance_dvd {a x z m : ℕ} (hax : a < x) (hxz : x < z)
     (ha : m ∣ GN 3 a 1) (hx : m ∣ GN 3 x 1) (hz : m ∣ GN 3 z 1) :
-    4 * m ≤ (z - a) ^ 3 := by
+    m ∣ (x - a) * (z - x) * (z - a) := by
   let P (i : ℕ) : Triple := ⟨i, 1, i + 1, rfl, Nat.coprime_one_right i⟩
   have h := cubic_three_dvd (T := P a) (U := P x) (V := P z) ha hx hz
   simp only [P, cubicDet, Nat.cast_one, one_mul, mul_one] at h
   rw [show ((a : ℤ) - x).natAbs = x - a by omega,
     show ((x : ℤ) - z).natAbs = z - x by omega,
     show ((z : ℤ) - a).natAbs = z - a by omega] at h
+  exact h
+
+/-- 三つの異なる根を含む区間の幅。m の素因数分解を仮定しない。 -/
+theorem cubic_three_spacing {a x z m : ℕ} (hax : a < x) (hxz : x < z)
+    (ha : m ∣ GN 3 a 1) (hx : m ∣ GN 3 x 1) (hz : m ∣ GN 3 z 1) :
+    4 * m ≤ (z - a) ^ 3 := by
+  have h := cubic_three_distance_dvd hax hxz ha hx hz
   have h₁ : 0 < x - a := by omega
   have h₂ : 0 < z - x := by omega
   have h₃ : 0 < z - a := by omega
