@@ -6,6 +6,7 @@ import DkMathTest.ABC.ConjectureAudit
 import DkMathTest.ABC.UniformEquivalenceAudit
 import DkMathTest.ABC.MasonStothersBridgeAudit
 import DkMathTest.ABC.PolynomialGNAudit
+import DkMathTest.ABC.PolynomialMultiplicityDerivativeAudit
 
 #print "file: DkMathTest.ABC"
 
