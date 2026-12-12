@@ -8,6 +8,8 @@ import DkMath.ABC.Main
 import DkMath.ABC.MasonStothersBridge
 import DkMath.ABC.PolynomialGN
 import DkMath.ABC.PolynomialMultiplicityDerivative
+import DkMath.ABC.IntegerPolynomialTaylor
+import DkMath.ABC.PolynomialGNReducedDivisibility
 import DkMath.ABC.ABCFiniteException
 import DkMath.ABC.GNExceptionalExcessOddPrime
 import DkMath.ABC.GNDepthPressure
