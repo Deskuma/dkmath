@@ -1,0 +1,27 @@
+# ROADMAP
+
+branch: `dev/ABC-GN-core-261211-v0`
+
+| NOTE | 研究テーマ                   | 状態                                                                |
+| ---- | ---------------------------- | ------------------------------------------------------------------- |
+| 001  | ABC 公理・依存監査           | 完了（旧研究の独自公理は残存）                                      |
+| 002  | ABCConjecture 正規化         | 完了                                                                |
+| 003  | SquareTail・Quality・Epsilon | 完了（同値と有限例外、ABC 自体は未証明）                            |
+| 004  | Mason–Stothers Bridge        | 完了（多項式の次数分解・評価、整数への輸送は未証明）                |
+| 005  | Polynomial GN                | 完了（Frobenius・Wronskian、整数への輸送は未証明）                  |
+| 006  | Multiplicity Derivative      | 完了（局所則・reduced budget・標数0 gcd bridge）                    |
+| 007  | Integer–Polynomial Transport | 完了（評価 defect・一意 lift・多項式 reduced divisibility）         |
+| 008  | GN–Kummer–ABC                | 完了（境界 LTE・carry・最小付値・一般 lift・条件付き ABC 橋）       |
+| 009  | Balance Calibration          | 完了（一様同値・限定族・固定 depth cap の反例・条件付き尾部評価）   |
+| 010  | Research Frontier            | 完了（正確な切断・高さ例外・三次殻・整数行列式、整数 ABC は未解決） |
+
+## NOTE-010 到達点
+
+- 全ての正の原始分解を対象に、違反する分解が一つでもある出力の個数を `2 X^(1−η/2)` 以下に抑えた。出力の自然密度は 0。各 η の一様な個数上界は ABC と同値で未証明。
+- b=1 では異なる全重複部分の殻個数が `14 (X+1)^(2/3)` 以下。全入力を含む指数 1/6 の線形モーメントを証明した。指数 3/8 の線形評価は未解決。
+- 二点の共通素数冪の分枝と、三点の共通約数・対応成分の gcd を含む行列式制約を証明した。
+- 既存 214 件と追加 111 件の公理監査、回帰、統合ビルドが完了した。
+
+[証明境界](RESEARCH-FRONTIER.md) ・ [研究記録](ASTRA-RESEARCH-NOTE010.md) ・ [実装報告](IMPLEMENTATION-NOTE010-261212.md) ・ [検証記録](evidence/validation-note010.txt) ・ [引き継ぎと次の候補](HANDOFF-ABC-GN-core.md)
+
+次の独立研究候補は、三次殻の重み付き計数、変動する b を持つ原始対の配置、薄い例外出力上での入力 radical の下界。
