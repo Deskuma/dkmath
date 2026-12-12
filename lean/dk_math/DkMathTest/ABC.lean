@@ -10,6 +10,7 @@ import DkMathTest.ABC.PolynomialMultiplicityDerivativeAudit
 import DkMathTest.ABC.IntegerPolynomialTransportAudit
 import DkMathTest.ABC.GNKummerChannelsAudit
 import DkMathTest.ABC.GNUniformCalibrationAudit
+import DkMathTest.ABC.ABCResearchFrontierAudit
 
 #print "file: DkMathTest.ABC"
 

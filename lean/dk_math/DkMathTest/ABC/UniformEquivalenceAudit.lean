@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 import DkMath.ABC.ABCFiniteException
+import DkMath.ABC.ABCHeightDensity
 import DkMath.ABC.GNUniformCalibration
 import Lean.Util.CollectAxioms
 
@@ -68,6 +69,25 @@ example : t112.abcEpsilon = 0 ∧ quality t112 = 1 := by
   · simp [Triple.abcEpsilon, hg]
   · rw [t112.quality_eq_one_add_abcEpsilon (by decide) (by decide)]
     simp [Triple.abcEpsilon, hg]
+
+-- NOTE-010. η = 1/8 では正の gap の例だけが下側の高さ条件を破る。
+private theorem height_signs :
+    t189.radLog < (1 - 1 / 8) * Real.log t189.c ∧
+    (1 - 1 / 8) * Real.log t123.c ≤ t123.radLog ∧
+    (1 - 1 / 8) * Real.log t112.c ≤ t112.radLog := by
+  have h := Real.log_lt_log (by norm_num : (0 : ℝ) < 6 ^ 8)
+    (by norm_num : (6 : ℝ) ^ 8 < 9 ^ 7)
+  have h₁ := Real.log_lt_log (by norm_num : (0 : ℝ) < 3) (by norm_num : (3 : ℝ) < 6)
+  have h₂ := Real.log_pos (by norm_num : (1 : ℝ) < 2)
+  have h₃ := Real.log_pos (by norm_num : (1 : ℝ) < 3)
+  rw [Real.log_pow, Real.log_pow] at h
+  norm_num [Triple.radLog, t189, t123, t112, rad72, rad6, rad2] at h ⊢
+  exact ⟨by linarith, by linarith, by linarith⟩
+
+example : 9 ∈ abcHeightExceptionalOutputs (1/8) 9 := by
+  classical
+  exact Finset.mem_filter.mpr ⟨Finset.mem_Icc.mpr ⟨by decide, by decide⟩,
+    t189, by decide, by decide, rfl, height_signs.1⟩
 
 private theorem cubic_residual_at_zero (T : Triple) (ha : 0 < T.a) (hb : 0 < T.b) :
     GNCalibrationResidual T 3 2 -
