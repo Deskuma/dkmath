@@ -1,0 +1,16 @@
+NOTE-009 validation, cwd lean/dk_math, starting HEAD b70887331
+
+./lean-build.sh --agent --check DkMathTest.ABC.GNUniformCalibrationAudit DkMathTest.ABC.UniformEquivalenceAudit DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+STATUS=SUCCESS
+EXIT_CODE=0
+ELAPSED=21.87s
+ERRORS=0
+WARNINGS=0
+Build completed successfully (12540 jobs).
+
+Lean.collectAxioms: 24 NOTE-009 roots (new declarations and reused endpoints),
+plus the retained 190 audit entries. Allowed only propext, Classical.choice, Quot.sound.
+Regressions cover the cubic mass/slack examples, positive/negative/zero gap,
+depth-two lifting and arbitrary finite depth, degree one, squarefree output,
+and the scope of the uniform constant.
+git diff --check: PASS.

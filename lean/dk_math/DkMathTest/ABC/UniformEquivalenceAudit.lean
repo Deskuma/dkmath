@@ -4,6 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 import DkMath.ABC.ABCFiniteException
+import DkMath.ABC.GNUniformCalibration
 import Lean.Util.CollectAxioms
 
 namespace DkMath.ABC
@@ -67,6 +68,39 @@ example : t112.abcEpsilon = 0 ∧ quality t112 = 1 := by
   · simp [Triple.abcEpsilon, hg]
   · rw [t112.quality_eq_one_add_abcEpsilon (by decide) (by decide)]
     simp [Triple.abcEpsilon, hg]
+
+private theorem cubic_residual_at_zero (T : Triple) (ha : 0 < T.a) (hb : 0 < T.b) :
+    GNCalibrationResidual T 3 2 -
+      GNReturnSlack T 3 + Real.log (GNExceptionalSupportProduct 3 T.a T.b : ℝ) =
+      2 * T.abcGap := by
+  rw [T.GNCalibrationResidual_eq_gap Nat.prime_three (by decide) ha hb]
+  norm_num
+  ring
+
+example : 0 < GNCalibrationResidual t189 3 2 - GNReturnSlack t189 3 +
+    Real.log (GNExceptionalSupportProduct 3 t189.a t189.b : ℝ) := by
+  rw [cubic_residual_at_zero t189 (by decide) (by decide)]
+  have h : 0 < t189.abcGap := by
+    change 0 < Real.log 9 - Real.log (rad 72 : ℝ)
+    rw [rad72]
+    norm_num
+    exact Real.log_lt_log (show 0 < (6 : ℝ) by norm_num) (show (6 : ℝ) < 9 by norm_num)
+  linarith
+
+example : GNCalibrationResidual t123 3 2 - GNReturnSlack t123 3 +
+    Real.log (GNExceptionalSupportProduct 3 t123.a t123.b : ℝ) < 0 := by
+  rw [cubic_residual_at_zero t123 (by decide) (by decide)]
+  have h : t123.abcGap < 0 := by
+    change Real.log 3 - Real.log (rad 6 : ℝ) < 0
+    rw [rad6]
+    norm_num
+    exact Real.log_lt_log (show 0 < (3 : ℝ) by norm_num) (show (3 : ℝ) < 6 by norm_num)
+  linarith
+
+example : GNCalibrationResidual t112 3 2 - GNReturnSlack t112 3 +
+    Real.log (GNExceptionalSupportProduct 3 t112.a t112.b : ℝ) = 0 := by
+  rw [cubic_residual_at_zero t112 (by decide) (by decide)]
+  norm_num [Triple.abcGap, t112, rad2]
 
 end DkMath.ABC
 

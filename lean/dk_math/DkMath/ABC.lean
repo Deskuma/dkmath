@@ -61,6 +61,7 @@ import DkMath.ABC.GNBalanceCalibration
 import DkMath.ABC.ABCBalanceCalibrationBridge
 import DkMath.ABC.ABCCalibrationSourceDecomposition
 import DkMath.ABC.GNBalanceDepthLayers
+import DkMath.ABC.GNCalibrationDepthFrontier
 import DkMath.ABC.GNBalanceDepthTransport
 import DkMath.ABC.GNBalanceTwoChannelBridge
 import DkMath.ABC.GNBalanceCubicShell

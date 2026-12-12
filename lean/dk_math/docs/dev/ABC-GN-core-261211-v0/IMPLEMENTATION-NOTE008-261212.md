@@ -1,5 +1,7 @@
 # NOTE-008 — 必須範囲の実装完了
 
+以下の前半は部分実装時の履歴です。最終状態は Instructions-007 に基づく継続実装の章を参照してください。
+
 開始時 HEAD `8a8077414e6d0ec3a752d0a44645edc2007b410c`。既存の GN valuation split、奇素数境界 LTE、非例外素数の位数、三次 Hensel lift、depth layer および Mathlib `Nat.factorization_choose` を探索した。
 
 `GNKummerChannels.lean` に以下を追加した。
