@@ -9,6 +9,7 @@ import DkMathTest.Algebra.MetallicRatioCore
 import DkMathTest.CFBRC
 import DkMathTest.CompletionFacadeAudit
 
+import DkMathTest.CosmicFormula.MultilinearAudit
 import DkMathTest.CosmicFormula.GTailFactor
 import DkMathTest.CosmicFormula.GTailLibFacade
 import DkMathTest.CosmicFormula.GTailSelection

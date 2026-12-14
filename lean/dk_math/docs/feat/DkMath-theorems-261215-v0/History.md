@@ -1,0 +1,80 @@
+# History of feat/DkMath-theorems-261215-v0
+
+## Log
+
+### 2026/12/15 08:38 JST
+
+#### 目的
+
+ルートの `__talk.md` にある数式を、仮定、結論、既存の定義との対応が追える形で Lean に移した。
+以下の行番号は 5,856 行の会話記録に対応する。重複する解説は一つにまとめた。
+表の件数は各ファイルの公開 `theorem` 宣言数で、定義、非公開補題、テスト例を除く。
+
+#### 実装と入口
+
+| 会話の行 | ファイル（DkMath 配下） | 件数 | 主な定理 |
+| --- | --- | ---: | --- |
+| 35–519, 1420–1591 | [Rotation/CF2D/Bridge/Matrix](../../../DkMath/CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) | 11 | `relative`, `lagrange`, `phi_star`, `phi_unit`, `shoelace` |
+| 519–979, 1667–1804 | [Multilinear/Selection](../../../DkMath/CosmicFormula/Multilinear/Selection.lean) | 30 | `big_split`, `body_eq_det`, `cyclic_support`, `extract_alternating`, `wedge_columns` |
+| 1592–1666 | [Multilinear/Gram](../../../DkMath/CosmicFormula/Multilinear/Gram.lean) | 6 | `hadamard`, `gap_zero_iff`, `gap_columns` |
+| 223–264, 4187–4209 | [Multilinear](../../../DkMath/CosmicFormula/Multilinear.lean) | 3 | `volume_eq_signed_sum`, `signed_sum_limit` |
+| 5376–5497 | [Lib/Cosmic/Tensor](../../../DkMath/Lib/Cosmic/Tensor.lean) | 3 | `ordered_power`, `tensor_power`, `tensor_square` |
+| 5421–5456, 5554–5813 | [Multilinear/Tensor](../../../DkMath/CosmicFormula/Multilinear/Tensor.lean) | 19 | `tensor_cosmic`, `tensor_alternating`, `cosmic_formula_LA_of_tensor`, `stereo_wedge` |
+| 4257–4904 | [QuadraticEnvelope](../../../DkMath/CosmicFormula/QuadraticEnvelope.lean) | 20 | `normalized_tail_limit`, `cross_iff`, `plane`, `rational_dense`, `integer_discrete` |
+| 2601–2974, 3656–3752, 3914–4010 | [PowerCell](../../../DkMath/NumberTheory/Legendre/PowerCell.lean) | 19 | `kummer`, `count_real`, `count_delta`, `legendre_iff`, `count_error` |
+| 2467–2528, 2975–3077, 3194–3913, 5156–5199 | [ShellDefect](../../../DkMath/NumberTheory/Legendre/ShellDefect.lean) | 14 | `shell_moebius`, `overlap_correction`, `capacity_excess`, `Q_lt_capacity`, `log_partition` |
+| 1048–1334 | [EulerDeterminant](../../../DkMath/RH/EulerDeterminant.lean) | 22 | `leibniz_limit`, `beta_det_limit`, `magnitude_det`, `logSum_im`, `first_wave` |
+| 1121–1179, 2349–2397, 5124–5155 | [LeibnizBoundary](../../../DkMath/RH/LeibnizBoundary.lean) | 7 | `LFunction_chi4_one`, `dedekindZeta_rat`, `xi_reflection` |
+
+合計 11 モジュール、公開定理 154 本。入口は `DkMath.Lib`、`DkMath.CosmicFormula`、
+`DkMath.NumberTheory.Legendre`、`DkMath.RH` に接続した。
+
+#### 証明の要点
+
+* **行列式**　行テンソルの全座標を列選択写像で添字付けする。
+  重複のある写像の寄与を R、偶・奇置換の寄与を P・N とすると、
+  Big = R + P + N、permanent = P + N、det = P − N。
+  行列式の符号と幾何学的体積の絶対値を区別した。
+  巡回行列では一行で右隣を選ぶと単射性から次の行でも右隣が必要になり、全周へ伝播する。
+  係数によっては残り二項もゼロになる。
+* **Gram**　零列があれば行列式はゼロ。全列が非零なら各列を正規化する。
+  グラム行列の固有値の和は次元に等しいので、各 λ に対する λ ≤ exp(λ − 1) を掛けると
+  行列式は 1 以下になる。等号のとき全固有値が 1 となり、スペクトル定理から直交性が従う。
+  二次元では既存の `Vec.q2_star` から Gap が内積の二乗となる。
+* **テンソル**　非可換環の冪差は積の順序を固定した望遠和で証明した。
+  中心 M と半差 D は `CosmicFormulaLinear` の規約 D = (C − A)/2 を使った。
+  内積縮約は反対称成分を消し、外積への写像は対称成分を消す。
+  `altPart_ne_zero` は直交単位ベクトルで前者の核に非零元があることを示す。
+* **交点と極限**　異なる二直線の交点には y + u² = (a − b)²/4 > 0 が必要で、
+  正の平方根から逆に二直線を構成できる。鏡像との和集合が除くのは原点だけである。
+  Taylor 係数の回収には穴あき近傍上の商と `GTail` の連続性を使った。
+* **平方間**　上端を除くため幅から 1 を引く。Kummer の床関数差は
+  `Nat.log q ((P+u)^d - 1) < b` を満たす任意の b に対し、1 ≤ j < b の有限和で足りる。
+  平方間の素数の個数は、既存の小素数被覆の補集合、Möbius 和、二重計上を戻す整数式の三通りで表した。
+  Q の標的の単射性により、過剰分を未使用位置と余因子の二つの非負成分に分けた。
+  n ≥ 3 なら中央 n(n + 1) は未使用なので第一成分は正になる。
+* **級数**　正負の部分和はそれぞれ発散する。β(1) は自然順の極限を計算し、
+  実数 x > 1 の交代級数の剰余評価を x → 1⁺ に移して解析接続した L 関数と同定した。
+  素数積の対数には各因子の主値対数の和を用い、指数を取ると元の積に戻ることを示した。
+
+#### 成立範囲と注意点
+
+* 選択数の偶奇等分には次元 2 以上、冪による境界計数には正の次数が必要。
+  正の次数と正の増分を使う Pascal Cell の階乗表示では自然数の切り捨てによる端点の崩れを防いだ。
+* `Q_lt_capacity` は Q とその上界の比較である。全ての平方間での素数存在には
+  Q + E < log B が必要で、`defect_negative_iff` がこの同値を示す。
+  `model_growth` は期待値として使う式のみの極限、`count_error` は素数計数誤差を仮定した変数変換である。
+* 無限 Euler 積の極限と有理数体の Dedekind ゼータの同定は Re(s) > 1。
+  有限素数集合での対数展開は Re(s) > 0。臨界線上の一次波は対数展開の一項である。
+  鏡映対称性だけから零点の実部は決まらない。会話中の RH・ERH の証明報告や歴史的記述は証明の前提に含めていない。
+* 既存の巡回行列式、二項展開、CF2D の測度、Q の床関数表示、θ・ψ の表示を再利用できる。
+  動画の切断操作や、仮説として述べられた予想を恒等式と同一視しない。
+
+#### 検証
+
+* `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。119.06 秒、エラー 0 件、警告 0 件。
+* [MultilinearAudit](../../../DkMathTest/CosmicFormula/MultilinearAudit.lean) は 3 次の重複 21 項、
+  符号が異なる行列、Pascal Cell、平方間の小さい端点、交点集合からの原点除外を検査する。
+  新規 11 モジュールの定理と公理に対して `Lean.collectAxioms` を実行し、
+  `propext`、`Classical.choice`、`Quot.sound` 以外への依存があれば失敗させる。
+* `git diff --check` と新規ファイルの末尾空白・リンク先の検査を行った。

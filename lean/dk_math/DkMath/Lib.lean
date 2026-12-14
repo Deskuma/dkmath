@@ -76,6 +76,7 @@ import DkMath.Lib.Cosmic.CompletionLoan
 import DkMath.Lib.Cosmic.CoreNested
 import DkMath.Lib.Cosmic.CoreNestedTransport
 import DkMath.Lib.Cosmic.CyclicDeterminant
+import DkMath.Lib.Cosmic.Tensor
 import DkMath.Lib.Cosmic.GNPhaseThreeTerm
 import DkMath.Lib.Cosmic.GNPrime37
 import DkMath.Lib.Cosmic.GNProductDegree
