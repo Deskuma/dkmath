@@ -78,3 +78,83 @@
   新規 11 モジュールの定理と公理に対して `Lean.collectAxioms` を実行し、
   `propext`、`Classical.choice`、`Quot.sound` 以外への依存があれば失敗させる。
 * `git diff --check` と新規ファイルの末尾空白・リンク先の検査を行った。
+
+### RPO2 実装チェックポイント（2026-12-15）
+
+[改訂設計書](../../../DkMath/Analysis/docs/real-polygon-phase-overlap-theta-implementation-plan-260725.md)
+の基準から着手時の `dcd01a74ee7f` まで、DkMath 内の変更は設計書のみ。
+以下のコマンドは `lean/dk_math` で実行。各段階で
+`./lean-build.sh --agent DkMathTest.CosmicFormula.Rotation.CF2D.DyadicPhaseReview`
+を再実行し、その時点までの新規モジュールをまとめて検査した。
+[検査コード](../../../DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean)
+は定理・公理の `Lean.collectAxioms` の和集合を検査し、全宣言から
+`ConstantInfo.getUsedConstantsAsSet` を再帰的にたどって
+`Real.pi`、実数・複素数の標準 sin / cos を拒否する。
+`Basic` は Mathlib 全体を import するので、DkMath の import 経路と証明の依存は別に検査した。
+
+#### RPO2-003　符号付き位相と稠密性
+
+* `./lean-build.sh --agent DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseAlgebra`
+  と上記テストが成功。最終検査はエラー・警告とも 0 件。使用公理は
+  `propext`、`Classical.choice`、`Quot.sound`。禁止依存なし。
+* DkMath の推移的 import は本体を含め CF2D 内の 12 ファイル。
+  `DyadicPhase` から `HalfKernelRefinementGeometry`、`IntrinsicBounds`、
+  `IntrinsicPi` に至る経路にも標準円との比較層は含まれない。
+* `sequence_kernel_sq` と `zpow_mul` で負の添字も含めて細分化し、
+  共通の深さで分子を比較した。`initial_kernel_pow_four` と
+  `initial_kernel_sq_val` を周回・半周に使用。
+  `DyadicPhase.vertex_of_index` により元の半開区間の頂点との一致を確認した。
+  `floorPhase_error` から負の位相を含む稠密性を得た。
+
+#### RPO2-004　弦長の一様評価
+
+* `./lean-build.sh --agent DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseBounds`
+  で本体を検証。初版の監査で `PiLp.instDist` → `Real.rpow` → `Complex.cpow` →
+  `Complex.log` → `Complex.arg` → `Real.arcsin` → `Real.sin` の依存を検出した。
+  `Vec.d₂` を平方根で直接定義し、共役積の第一座標を `Vec.q2_star` と
+  `Vec.q2_conj` で評価して三角不等式を証明した。積距離には
+  `Vec.dist_toProd_le` の片方向の評価を使う。
+* `halfPerimeterApprox_eq_areaApprox_succ` で一周の弦長総和を計算。
+  `Vec.d₂_star` により各辺を同じ長さに帰着し、符号付き添字の差について帰納した。
+  `areaApprox_le_four` と `areaApprox_le_intrinsicPi` からそれぞれ定数 8、
+  2 intrinsicPi を得た。31/32 と 33/32 の継ぎ目も検査。
+* 修正後の本体を含むテストビルドがエラー・警告とも 0 件で成功。
+  DkMath の依存は CF2D 内の 14 ファイル（003 に本体と Topology が追加）。
+  2 モジュールの監査は前段と同じ 3 公理、禁止依存なし。
+
+#### RPO2-005　完備な座標対への拡張
+
+* `./lean-build.sh --agent DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseCompletion`
+  で本体を検査し、稠密性の型変換を修正後、上記テストで本体も再ビルド。
+  エラー・警告とも 0 件。DkMath の依存は本体を足した 15 ファイル。
+  3 モジュールで同じ 3 公理、禁止依存なし。
+* `Dense.lipschitzWith_extend` で実座標対へ拡張し、
+  `continuous_vec_iff` と `DenseRange.equalizer` で元の位相での連続性と一意性を得た。
+  `tendsto_dyadicKernel` は任意の収束する二分近似に適用できる。
+  `DenseRange.induction_on₂` により弦長評価を両定数のまま移した。
+  `intrinsicPoint_q2` の後で `intrinsicKernel` を構成。
+  `intrinsicPoint_floor_error` は任意の実位相で 8/(4·2^n) 以下。
+  実数上の非計算的な拡張である。
+
+#### RPO2-006　実数位相核族
+
+* `./lean-build.sh --agent DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelFamily`
+  と上記テストがエラー・警告とも 0 件で成功。新規 4 モジュールの公理の和集合は
+  `propext`、`Classical.choice`、`Quot.sound`。禁止依存なし。
+  テストで import 済みの DkMath モジュールを列挙し、CF2D 内の 17 ファイル
+  （005 に本体と `CFSinCos` を追加）の範囲を外れたら失敗するようにした。
+* 核積の連続性 `Vec.continuous_star` と稠密な位相対から
+  `intrinsicPoint_add` を証明。床関数の加法性は不要。
+  `intrinsicKernelFamily` を構成し、`KernelFamily.kernel_add_star`、
+  `KernelFamily.cfsin_neg`、`UnitKernel.q2_act` の既存 API と接続した。
+  0、1/4、1/2、3/4、1、負の 1/4、整数周回と任意の初期ベクトルの保存則を検査。
+  周期 1 は証明済み。最小正周期と単位境界への全射性は別の課題。
+
+#### 公開入口と全体検証
+
+* `DkMath.CosmicFormula.Rotation.CF2D` から 4 モジュールを、
+  `DkMathTest` から `DyadicPhaseReview` を公開。
+* `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。
+  52.09 秒、終了コード 0、エラー 0 件、警告 0 件。
+* `git diff --check`、新規 Lean ファイルの末尾空白・未証明箇所・追加公理の検査、
+  設計書と履歴の追加リンクの検査に合格。

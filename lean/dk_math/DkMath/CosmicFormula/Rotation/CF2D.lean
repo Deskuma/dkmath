@@ -27,6 +27,10 @@ import DkMath.CosmicFormula.Rotation.CF2D.HalfKernelOrder
 import DkMath.CosmicFormula.Rotation.CF2D.HalfKernelRefinement
 import DkMath.CosmicFormula.Rotation.CF2D.HalfKernelRefinementGeometry
 import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhase
+import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseAlgebra
+import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseBounds
+import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseCompletion
+import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelFamily
 import DkMath.CosmicFormula.Rotation.CF2D.DyadicCone
 import DkMath.CosmicFormula.Rotation.CF2D.DyadicConeSupport
 import DkMath.CosmicFormula.Rotation.CF2D.DirectPolygon

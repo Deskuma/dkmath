@@ -2,7 +2,7 @@
 
 ## Status and scope
 
-**Implementation handoff for Codex Astra.** This revision replaces the July 25 implementation plan in place, not the historical observation note. No Lean code is added by this documentation revision.
+The December revision replaces the July 25 plan in place. The historical observation note is unchanged.
 
 - Repository: `Deskuma/dkmath`.
 - Surveyed branch: `feat/DkMath-theorems-261215-v0`.
@@ -11,7 +11,22 @@
 - [Original July 25 plan (immutable commit)](https://github.com/Deskuma/dkmath/blob/3ea7fda80d562f7882b5814e577ca67b6a76d042/lean/dk_math/DkMath/Analysis/docs/real-polygon-phase-overlap-theta-implementation-plan-260725.md).
 - [Observation and motivation: 実数正多角位相・重なり偏角・連続化観測](../../../../../docs/not_implements/real-polygon-phase-overlap-angle-continuation-260725.md).
 
-The status table below reports declarations inspected in repository source, not a new build or axiom audit. All RPO2 tasks are proposed until implemented and verified. Recheck the live worktree before editing; reuse any equivalent API added since the surveyed commit.
+### Verified implementation checkpoints (2026-12-15)
+
+The Lean sources at the start of implementation (`dcd01a74ee7f`) matched the surveyed source in DkMath.
+See the [checkpoint log](../../../docs/feat/DkMath-theorems-261215-v0/History.md) for commands, dependency paths and results.
+[DyadicPhaseReview](../../../DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean)
+checks examples, collects axioms and follows declaration dependencies. The inherited `Basic` import brings Mathlib into scope.
+The audited proofs use only `propext`, `Classical.choice` and `Quot.sound` and avoid standard trigonometry and `Real.pi`.
+
+| Stage | Verified API |
+|---|---|
+| [RPO2-003](../../CosmicFormula/Rotation/CF2D/DyadicPhaseAlgebra.lean) | `signedDyadics` in ℝ, `phaseAt_rat`, `refine_signed`, `dyadicKernelFamily`, `DyadicPhase.dyadicKernel_toSigned`, `floorPhase_error`, `signedDyadics_dense` |
+| [RPO2-004](../../CosmicFormula/Rotation/CF2D/DyadicPhaseBounds.lean) | `Vec.d₂_star`, `stepChord_sq`, `stepChord_eq`, `phaseCount_mul_stepChord`, `dyadicKernel_bound` (8), `dyadicKernel_bound_intrinsicPi` (2 intrinsicPi), `dyadicKernel_lipschitz` for coordinate pairs |
+| [RPO2-005](../../CosmicFormula/Rotation/CF2D/DyadicPhaseCompletion.lean) | `continuous_intrinsicPoint`, `intrinsicPoint_unique`, `tendsto_dyadicKernel`, `intrinsicPoint_vertex`, `intrinsicPoint_q2`, `intrinsicPoint_bound`, `intrinsicPoint_bound_intrinsicPi`, `intrinsicPoint_floor_error` |
+| [RPO2-006](../../CosmicFormula/Rotation/CF2D/IntrinsicKernelFamily.lean) | `intrinsicKernelFamily`, `intrinsicPoint_add`, `intrinsicKernel_neg`, `intrinsicKernel_periodic`, `intrinsicPoint_add_half`, `intrinsicKernel_quarter` |
+
+The four modules meet the intrinsic milestone. The CF2D and DkMathTest aggregates expose the implementation and review respectively. The incremental root build `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` passed with zero errors and warnings. The separate scalar chart, orbit and comparison stages remain open. The period proof establishes a return after one turn. Minimality and surjectivity remain open.
 
 ### Main objective
 
@@ -19,7 +34,7 @@ Recover a continuous, additive, square-mass-preserving kernel family from finite
 
 A regular polygon is an observation of a conserved phase orbit. A positive real scale is not a cardinality of a literal vertex type. The integer part counts completed cells in a chosen chart, and the fractional part describes the remaining cell. This convention retains the original research proposal without asserting that a literal Euclidean polygon with fractional vertex count exists.
 
-## 1. Current implementation inventory
+## 1. Pre-implementation inventory
 
 Paths below are relative to `lean/dk_math/DkMath/`. CF2D abbreviates `CosmicFormula/Rotation/CF2D`.
 
@@ -89,7 +104,7 @@ The half-period fan contains k cells, its interior k−2 cells and k−3 diagona
 
 ### RPO2-003: additive dyadic parameter domain
 
-Proposed `CF2D/DyadicPhaseAlgebra.lean`. Preserve existing half-open `QuadrantUnitKernel.DyadicPhase`. Introduce or reuse a signed additive dyadic subgroup of ℚ (or ℝ with an explicit rational embedding):
+Implemented in `CF2D/DyadicPhaseAlgebra.lean`. Preserve existing half-open `QuadrantUnitKernel.DyadicPhase`. Introduce or reuse a signed additive dyadic subgroup of ℚ (or ℝ with an explicit rational embedding):
 
     D = { j / N_d | j ∈ ℤ, d ∈ ℕ },   N_d = 4 · 2^d.
 
@@ -111,7 +126,7 @@ Here K_D(1) = 1, K_D(1/2) = (−1,0), and K_D(1/4) = (0,1); these are existing f
 
 ### RPO2-004: quantitative phase-to-state continuity (critical theorem)
 
-Proposed `CF2D/DyadicPhaseBounds.lean`. Let g_d = (c_d,s_d), and use the square-mass distance
+Implemented in `CF2D/DyadicPhaseBounds.lean`. Let g_d = (c_d,s_d), and use the square-mass distance
 
     d₂(u,v) = sqrt((u.core − v.core)^2 + (u.beam − v.beam)^2).
 
@@ -130,28 +145,26 @@ For a,b ∈ D, refine to a common N_d and write a = j/N_d, b = k/N_d with signed
 
     d₂(K_D(a), K_D(b)) ≤ 8 |a−b|.
 
-This is a candidate proof derived from inspected lemmas, not an already implemented result. Handle wraparound and negative indices through the unwrapped integer representation. An optional sharper constant 2 intrinsicPi follows from the same area bound using `areaApprox_le_intrinsicPi`, but 8 is sufficient and should be the initial target.
+Both bounds hold for signed indices across integer seams. The implementation obtains the triangle inequality by bounding the core of a conjugate product using `Vec.q2_star` and `Vec.q2_conj`. The generic `PiLp` distance introduced a dependency through real powers and complex arguments to `Real.sin` in the initial audit. Direct square roots avoid that path. `Vec.dist_toProd_le` bounds the max distance by the chord length for the completion step.
 
 ### RPO2-005: extend from dense dyadics to ℝ
 
-Proposed `CF2D/DyadicPhaseCompletion.lean`. Prefer extending the two coordinate functions (or their paired map) into a complete real target using Mathlib's dense uniform extension API if convenient. Alternatively use explicit approximants
+Implemented in `CF2D/DyadicPhaseCompletion.lean`. `Dense.lipschitzWith_extend` supplies a continuous extension into ℝ × ℝ. `continuous_vec_iff` identifies the coordinate topology on Vec. The closed inequalities on dense pairs retain both chord bounds, including the factor 2 intrinsicPi. The explicit approximants are
 
     q_d(t) = floor(N_d t)/N_d
     0 ≤ t − q_d(t) < 1/N_d.
 
-They are signed dyadics for every real t. By RPO2-004 their state sequences are Cauchy, including near integer seams. Define each real coordinate as the limit in ℝ. Prove existence, sequence independence, agreement with the dyadic kernel, uniqueness of continuous extension and the inherited Lipschitz bound.
+They are signed dyadics for every real t. `tendsto_floorKernel` is a special case of convergence along any dyadic approximation, including near integer seams. `intrinsicPoint_unique` follows by equality on a dense subset. `intrinsicPoint_q2` establishes the unit constraint by closedness before constructing `intrinsicKernel`.
 
-For canonical approximants obtain the useful certified error
+The certified error for canonical approximants is
 
     d₂(K_I(t), K_D(q_d(t))) ≤ 8/N_d.
 
-This is an approximation estimate; it is not the Closing Overlap residual. Do not call this noncomputable Real construction an executable DkReal evaluator.
-
-Acceptance: a total continuous map ℝ → Vec ℝ, defined without standard trigonometric functions, with fixed q2 = 1 and exact agreement with all old dyadic samples. The q2 law follows from continuity and dyadic density (or limits). Construct a unit-kernel subtype only after that law.
+This bound concerns approximation error. Closing Overlap is a separate residual. The construction uses noncomputable real limits. An executable DkReal evaluator remains a separate project.
 
 ### RPO2-006: intrinsic real KernelFamily
 
-Proposed `CF2D/IntrinsicKernelFamily.lean`. Extend addition from dense pairs (a,b) ∈ D × D, or take approximating sequences and use continuity of Vec.star. The sum of approximants converges to the sum; canonical floor approximants need not be exactly additive. Use uniqueness of limits rather than a false floor identity.
+Implemented in `CF2D/IntrinsicKernelFamily.lean`. `Vec.continuous_star` makes the addition law a closed condition on pairs. `DenseRange.induction_on₂` extends it from D × D to ℝ × ℝ, with no additivity assumption on floor approximants.
 
 Required contracts:
 
@@ -164,7 +177,7 @@ Required contracts:
     q2(K_I(t)) = 1
     Continuous (fun t => (K_I(t) : Vec ℝ))
 
-Expose `intrinsicKernelFamily : KernelFamily ℝ ℝ`. Its `cfcos` and `cfsin` inherit the abstract API from `CFSinCos.lean`. Avoid new parallel definitions of addition formulas. Period 1 and half-period sign follow from exact finite anchors and the homomorphism law. Minimal positive period and surjectivity of the unit-boundary parameterization require additional proofs; they do not follow from these two anchors alone. They may be established in the comparison layer first.
+The public family is `intrinsicKernelFamily : KernelFamily ℝ ℝ`. Its `cfcos` and `cfsin` inherit the abstract API from `CFSinCos.lean`. Avoid new parallel definitions of addition formulas. Period 1 and half-period sign follow from exact finite anchors and the homomorphism law. Minimal positive period and surjectivity of the unit-boundary parameterization require additional proofs; they do not follow from these two anchors alone. They may be established in the comparison layer first.
 
 ## 4. Priority B — real scale, overlap and moving coordinates
 
@@ -320,7 +333,7 @@ Check the actual transitive imports of `DyadicPhase` and `HalfKernelRefinementGe
 | RPO-008 Gauss–Wantzel | RPO2-012, independent power-of-two first |
 | RPO-009 computable approximation | Section 7, after semantic proof |
 
-Recommended first Codex work packet: RPO2-003 and RPO2-004 (signed dyadic algebra and Lipschitz bound). RPO2-001–002 may proceed independently or as a short warm-up. Commit focused, compiling milestones; do not wait to close the entire roadmap before reporting a verified checkpoint. Then RPO2-005–006, RPO2-007–010, and only afterward optional inverse argument, affine and GW branches.
+RPO2-003–006 are implemented and audited. The next parameter-side steps are RPO2-001–002 and RPO2-007–010. The inverse argument, affine and GW branches remain separate.
 
 ## 10. Verification and completion checklist
 
