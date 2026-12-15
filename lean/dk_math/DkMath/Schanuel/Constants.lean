@@ -116,10 +116,7 @@ theorem SchanuelConjecture.logarithms (hc : SchanuelConjecture) {ι : Type*} {x 
     exact Or.inr (ha i.val)
   have he : expDifferentialGap ∘ x = fun i => D ℚ ℂ (x i) := by
     funext i
-    have hd : D ℚ ℂ (Complex.exp (x i)) = 0 := by
-      have hm := differential_mem_span_of_isAlgebraic (K := ℚ) (s := ∅)
-        ((ha i).extendScalars (algebraMap ℚ _).injective)
-      simpa using hm
+    have hd : D ℚ ℂ (Complex.exp (x i)) = 0 := differential_eq_zero_iff.mpr (ha i)
     change D ℚ ℂ (x i) - expDifferentialBody (x i) = _
     rw [expDifferentialBody, hd, smul_zero, sub_zero]
   rwa [algebraicIndependent_iff_differential, ← he]

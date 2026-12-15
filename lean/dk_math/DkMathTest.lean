@@ -490,4 +490,6 @@ import DkMathTest.FLT.Note032ResidueFrobeniusGenerationAudit
 import DkMathTest.FLT.FreyResidualFrobeniusBranches
 import DkMathTest.FLT.Note032ResidualFrobeniusBranchesAudit
 
+import DkMathTest.Schanuel
+
 #print "file: DkMathTest"

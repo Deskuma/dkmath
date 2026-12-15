@@ -27,6 +27,19 @@ theorem differential_mem_span_of_isAlgebraic {s : Set L} {z : L}
   exact hf (derivation_zero_of_isAlgebraic (f.compDer (D K L))
     (fun a ha => hker (subset_span ⟨a, ha, rfl⟩)) hz)
 
+/-- 普遍微分が消えることは標数ゼロの体で代数性と同値。 -/
+theorem differential_eq_zero_iff {K L : Type*} [Field K] [Field L] [CharZero L]
+    [Algebra K L] {z : L} : D K L z = 0 ↔ IsAlgebraic K z := by
+  constructor
+  · intro hz
+    by_contra ht
+    have hi : AlgebraicIndependent K ![z] := algebraicIndependent_iff_transcendental.mpr ht
+    exact (differential_independent hi).ne_zero 0 hz
+  · intro ha
+    have hm := differential_mem_span_of_isAlgebraic (K := K) (s := ∅)
+      (ha.extendScalars (algebraMap K _).injective)
+    simpa using hm
+
 omit [CharZero L] in
 theorem differential_mem_span_of_mem_adjoin {s : Set L} {z : L}
     (hz : z ∈ IntermediateField.adjoin K s) :

@@ -4,16 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 
-import DkMath.Schanuel.DifferentialCriterion
-import DkMath.Schanuel.DifferentialRank
-import DkMath.Schanuel.ExponentialRank
-import DkMath.Schanuel.Constants
-import DkMath.Schanuel.Rectangles
-import DkMath.Schanuel.ComplexGN
-import DkMath.Schanuel.PhaseBridge
-import DkMath.Schanuel.ScaleExchange
-import DkMath.Schanuel.EulerExtraction
-import DkMath.Lib.Cosmic.ExpAccumulation
+import DkMath.Schanuel
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.Schanuel"
@@ -60,10 +51,18 @@ example : expDefect unitHalfTurn = 0 ↔
 
 example (d n : ℕ) (δ : Derivation ℚ ℝ ℝ) :
     δ (normalizedGNQ d : ℝ) = 0 ∧ δ (areaApprox n) = 0 ∧ δ (outerApprox n) = 0 := by
-  have h {x : ℝ} (hx : IsAlgebraic ℚ x) : δ x = 0 :=
-    derivation_zero_of_isAlgebraic (s := ∅) δ (by simp)
-      (hx.extendScalars (algebraMap ℚ _).injective)
-  exact ⟨h (isAlgebraic_ratCast _ _), h (areaApprox_algebraic n), h (outerApprox_algebraic n)⟩
+  exact ⟨(derivation_finite_endpoints δ d n).1, (derivation_finite_endpoints δ d n).2.2⟩
+
+example (ht : Transcendental ℚ intrinsicE) : expDefect unitHalfTurn ≤ 1 := by
+  have hn : expDefect unitHalfTurn ≠ 2 := fun h => ht (defect_unitHalfTurn_eq_two_iff.mp h).1
+  have := defect_unitHalfTurn_le_two
+  omega
+
+example (h : SchanuelConjecture) :
+    ∃ δ : Derivation ℚ ℝ ℝ, δ intrinsicE = 1 ∧ δ intrinsicPi = 0 ∧ ¬ ContinuousAt δ intrinsicE := by
+  obtain ⟨δ, _, h₁, h₂, _, _, h₃, _⟩ := defect_unitHalfTurn_iff_coordinate_derivations.mp
+    (defect_unitHalfTurn_iff_real.mpr h.e_pi)
+  exact ⟨δ, h₁, h₂, h₃⟩
 
 open Filter
 open scoped Topology
@@ -90,7 +89,8 @@ example (u : ℤ) :
 
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.DifferentialCriterion,
+  let modules := #[`DkMath.Schanuel.Criteria,
+    `DkMath.Schanuel.DifferentialCriterion,
     `DkMath.Schanuel.DifferentialRank,
     `DkMath.Schanuel.ExponentialRank,
     `DkMath.Schanuel.Constants,

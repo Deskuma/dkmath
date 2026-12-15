@@ -112,11 +112,7 @@ theorem expDefect_eq_zero_iff_schanuel_bound {s : Set ℂ} (hs : s.Finite)
 theorem SchanuelConjecture.defect_zero (hc : SchanuelConjecture) {s : Set ℂ} (hs : s.Finite)
     (h : ∀ z ∈ s, IsAlgebraic ℚ z ∨ IsAlgebraic ℚ (Complex.exp z)) :
     expDefect s = 0 := by
-  have hd {z : ℂ} (hz : IsAlgebraic ℚ z) : D ℚ ℂ z = 0 := by
-    have hm := differential_mem_span_of_isAlgebraic (K := ℚ) (s := ∅)
-      (hz.extendScalars (algebraMap ℚ _).injective)
-    simpa using hm
   exact (expDefect_eq_zero_iff_schanuel_bound hs (fun z hz =>
-    (h z hz).imp hd hd)).mpr (hc s hs)
+    (h z hz).imp differential_eq_zero_iff.mpr differential_eq_zero_iff.mpr)).mpr (hc s hs)
 
 end DkMath.Schanuel
