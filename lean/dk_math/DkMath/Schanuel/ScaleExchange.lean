@@ -6,7 +6,7 @@ Authors: D. and Wise Wolf.
 
 import DkMath.PowerSwap.Contours
 import DkMath.Lib.Cosmic.IntrinsicEBridge
-import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicPiBridge
+import DkMath.Schanuel.Rectangles
 
 #print "file: DkMath.Schanuel.ScaleExchange"
 
@@ -149,8 +149,8 @@ theorem e_pow_gt_of_lt {p : ℝ} (hp : Real.exp 1 < p) :
 theorem e_pow_pi_gt_pi_pow_e : intrinsicPi ^ intrinsicE < intrinsicE ^ intrinsicPi := by
   rw [intrinsicE_eq_exp_one]
   apply e_pow_gt_of_lt
-  rw [← intrinsicE_eq_exp_one, intrinsicPi_eq_real_pi]
-  exact intrinsicE_bounds.2.trans Real.pi_gt_three
+  rw [← intrinsicE_eq_exp_one]
+  exact intrinsicE_lt_intrinsicPi
 
 open Filter
 open scoped Topology

@@ -79,8 +79,13 @@ example (z : ℂ) : complexGN 1 1 z = 1 := by
 example : ∃ a ∈ Set.Ioo (0 : ℝ) 1, ∀ k : ℝ,
     Real.exp k ^ intrinsicPi = intrinsicPi ^ Real.exp k ↔ k = a ∨ k = Real.log intrinsicPi :=
   scale_pow_two_roots (by
-    rw [← intrinsicE_eq_exp_one, intrinsicPi_eq_real_pi]
-    exact intrinsicE_bounds.2.trans Real.pi_gt_three)
+    rw [← intrinsicE_eq_exp_one]
+    exact intrinsicE_lt_intrinsicPi)
+
+example {z : ℝ × ℝ} (hz : z ∈ enclosure 4 2) :
+    observe (MvPolynomial.X 0 - MvPolynomial.X 1) z ≠ 0 := by
+  obtain ⟨he, hp⟩ := enclosure_separated_by_three le_rfl le_rfl hz
+  simp [observe, sub_ne_zero.mpr (he.trans hp).ne]
 
 open Polynomial in
 example (u : ℤ) :

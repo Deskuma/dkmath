@@ -75,3 +75,15 @@ cid: 6b20eaf0-3858-83e8-a7d2-73be6f00fd1e
 * `DkMath.Schanuel` と `DkMathTest.Schanuel` を各入口へ登録。
   `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` は 41.94 秒で成功。
   エラー・警告 0 件。
+
+### 明示的な有限段階と研究ノート
+
+* `enclosure_separated_by_three` は次数 5 以上かつ二分深さ 2 以上で x < 3 < y を保証する。
+  内側の面積は平方根の比較、GN 上界は有理計算で評価した。比較に標準 π の下界を
+  使っていた箇所をこの有限証明に置き換えた。X − Y の零点排除を最初の段階で検査した。
+* [研究ノート](README.md) に同値条件、条件付き帰結、有限計算と極限の境界を整理した。
+  文書内の相対リンク 12 件の参照先を確認した。
+* 公開定理 96 件、非公開補題 2 件、回帰例 17 件。新規 10 モジュールと変更した
+  Lib モジュールの公理監査に成功した。最終的な
+  `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` は 18.82 秒で成功。
+  エラー・警告 0 件。

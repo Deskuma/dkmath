@@ -6,7 +6,6 @@ Authors: D. and Wise Wolf.
 
 import DkMath.Lib.Cosmic.IntrinsicE
 import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicBounds
-import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicPiBridge
 import Mathlib
 
 #print "file: DkMath.Schanuel.Rectangles"
@@ -215,11 +214,35 @@ theorem outerApprox_algebraic (n : ℕ) : IsAlgebraic ℚ (outerApprox n) := by
   rw [outerApprox, div_eq_mul_inv]
   exact (areaApprox_algebraic (n + 1)).mul (sequence_algebraic _).1.inv
 
-/-- 一つの具体例。正の次数を固定しても、十分な二分後には対角線を避ける。 -/
+/-- 二度の二分だけで、内側の面積が 3 を超える。 -/
+theorem three_lt_areaApprox_two : 3 < areaApprox 2 := by
+  rw [← halfPerimeterApprox_eq_areaApprox_succ 1, halfPerimeterApprox]
+  have hc : (QuadrantUnitKernel.sequence 1).core < 23 / 32 := by
+    change Real.sqrt ((1 + 0) / 2) < 23 / 32
+    rw [Real.sqrt_lt' (by norm_num)]
+    norm_num
+  have hr : 3 / 4 < Real.sqrt (2 - 2 * (QuadrantUnitKernel.sequence 1).core) :=
+    (Real.lt_sqrt (by norm_num)).mpr (by linarith)
+  norm_num
+  linarith
+
+/-- GN の次数 5、二分深さ 2 以降は全長方形を直線 x = 3 と y = 3 で分離できる。 -/
+theorem enclosure_separated_by_three {d n : ℕ} (hd : 4 ≤ d) (hn : 2 ≤ n)
+    {z : ℝ × ℝ} (hz : z ∈ enclosure d n) : z.1 < 3 ∧ 3 < z.2 := by
+  have hu := hz.1.2
+  rw [cosmicExpUpperQ_cast] at hu
+  have h₅ : cosmicExpUpper (4 + 1) < 3 := by norm_num [cosmicExpUpper]
+  exact ⟨(hu.trans (cosmicExpUpper_strictAnti.antitone hd)).trans_lt h₅,
+    three_lt_areaApprox_two.trans_le ((areaApprox_monotone hn).trans hz.2.1)⟩
+
+theorem intrinsicE_lt_intrinsicPi : intrinsicE < intrinsicPi := by
+  obtain ⟨he, hp⟩ := enclosure_separated_by_three le_rfl le_rfl (constants_mem_enclosure 4 2)
+  exact he.trans hp
+
 theorem eventually_avoids_diagonal :
     ∀ᶠ k : ℕ × ℕ in atTop, ∀ z ∈ enclosure k.1 k.2, z.1 < z.2 := by
-  apply eventually_enclosure_subset (U := {z | z.1 < z.2})
-  apply (isOpen_lt continuous_fst continuous_snd).mem_nhds
-  exact intrinsicE_bounds.2.trans (by rw [intrinsicPi_eq_real_pi]; exact Real.pi_gt_three)
+  filter_upwards [eventually_ge_atTop ((4, 2) : ℕ × ℕ)] with k hk z hz
+  obtain ⟨he, hp⟩ := enclosure_separated_by_three hk.1 hk.2 hz
+  exact he.trans hp
 
 end DkMath.Schanuel
