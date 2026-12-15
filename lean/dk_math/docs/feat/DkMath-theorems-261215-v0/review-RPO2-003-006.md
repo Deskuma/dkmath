@@ -8,18 +8,18 @@
 
 ## **1. レビュー対象**
 
-| 項目             | 確認結果                                                                                                            |
-| ---------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Repository       | `Deskuma/dkmath`                                                                                                    |
-| Branch           | `feat/DkMath-theorems-261215-v0`                                                                                    |
-| HEAD             | [f8e44cb](https://github.com/Deskuma/dkmath/commit/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb?utm_source=chatgpt.com) |
-| 新規実装         | 4モジュール・560行                                                                                                  |
-| 回帰テスト・監査 | 130行                                                                                                               |
-| 変更ファイル     | 9ファイル                                                                                                           |
-| 設計書からの逸脱 | 重大なものなし                                                                                                      |
-| 修正必須事項     | 現時点で検出なし                                                                                                    |
+| 項目             | 確認結果                                                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------- |
+| Repository       | `Deskuma/dkmath`                                                                             |
+| Branch           | `feat/DkMath-theorems-261215-v0`                                                             |
+| HEAD             | [f8e44cb](https://github.com/Deskuma/dkmath/commit/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb) |
+| 新規実装         | 4モジュール・560行                                                                           |
+| 回帰テスト・監査 | 130行                                                                                        |
+| 変更ファイル     | 9ファイル                                                                                    |
+| 設計書からの逸脱 | 重大なものなし                                                                               |
+| 修正必須事項     | 現時点で検出なし                                                                             |
 
-[設計書改訂時点からの全差分](https://github.com/Deskuma/dkmath/compare/dcd01a74ee7f36c172192b24ba831b33e3e8242c...f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb?utm_source=chatgpt.com)
+[設計書改訂時点からの全差分](https://github.com/Deskuma/dkmath/compare/dcd01a74ee7f36c172192b24ba831b33e3e8242c...f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb)
 
 GitHub から新規4モジュールの全ソース、テスト、履歴、設計書、公開 import を取得して確認した。
 
@@ -27,7 +27,7 @@ GitHub から新規4モジュールの全ソース、テスト、履歴、設計
 
 ## **2. RPO2-003：符号付き二分有理位相**
 
-[DyadicPhaseAlgebra.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseAlgebra.lean?utm_source=chatgpt.com)
+[DyadicPhaseAlgebra.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseAlgebra.lean)
 
 **評価：非常に良い。**
 
@@ -113,7 +113,7 @@ signedDyadics_dense
 
 ## **3. RPO2-004：平方質量から弦長と距離を得る**
 
-[DyadicPhaseBounds.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseBounds.lean?utm_source=chatgpt.com)
+[DyadicPhaseBounds.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseBounds.lean)
 
 **評価：今回の実装で特に価値が高い部分。**
 
@@ -254,7 +254,7 @@ dyadicKernel_bound_intrinsicPi
 
 ## **5. RPO2-005：実数への連続拡張**
 
-[DyadicPhaseCompletion.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseCompletion.lean?utm_source=chatgpt.com)
+[DyadicPhaseCompletion.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/DyadicPhaseCompletion.lean)
 
 **評価：設計意図どおり。**
 
@@ -322,7 +322,7 @@ intrinsicPoint_q2
 
 ## **6. RPO2-006：内在的実数核族の成立**
 
-[IntrinsicKernelFamily.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelFamily.lean?utm_source=chatgpt.com)
+[IntrinsicKernelFamily.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelFamily.lean)
 
 **評価：研究上の主要マイルストーン達成。**
 
@@ -424,7 +424,7 @@ flowchart TD
 
 ## **8. 依存監査のレビュー**
 
-[DyadicPhaseReview.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean?utm_source=chatgpt.com)
+[DyadicPhaseReview.lean](https://github.com/Deskuma/dkmath/blob/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb/lean/dk_math/DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean)
 
 今回の監査コードは、通常の `#print axioms` よりも踏み込んでいる。
 
@@ -751,19 +751,19 @@ CF2D/IntrinsicArgument.lean
 
 ## **1. レビュー対象**
 
-| 項目           | 確認結果                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------------------------- |
-| Repository     | `Deskuma/dkmath`                                                                                                    |
-| Branch         | `feat/DkMath-theorems-261215-v0`                                                                                    |
-| HEAD           | [6097206](https://github.com/Deskuma/dkmath/commit/6097206afcb9c91b9c05f97f2f9368f0f6288566?utm_source=chatgpt.com) |
-| 変更ファイル   | 10ファイル                                                                                                          |
-| 新規モジュール | 5ファイル                                                                                                           |
-| 新規定理・補題 | 33件                                                                                                                |
-| 既存定理の移設 | 3件                                                                                                                 |
-| 重大な設計逸脱 | 検出なし                                                                                                            |
-| 修正必須事項   | 検出なし                                                                                                            |
+| 項目           | 確認結果                                                                                     |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| Repository     | `Deskuma/dkmath`                                                                             |
+| Branch         | `feat/DkMath-theorems-261215-v0`                                                             |
+| HEAD           | [6097206](https://github.com/Deskuma/dkmath/commit/6097206afcb9c91b9c05f97f2f9368f0f6288566) |
+| 変更ファイル   | 10ファイル                                                                                   |
+| 新規モジュール | 5ファイル                                                                                    |
+| 新規定理・補題 | 33件                                                                                         |
+| 既存定理の移設 | 3件                                                                                          |
+| 重大な設計逸脱 | 検出なし                                                                                     |
+| 修正必須事項   | 検出なし                                                                                     |
 
-[前回レビュー時点からの全差分](https://github.com/Deskuma/dkmath/compare/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb...6097206afcb9c91b9c05f97f2f9368f0f6288566?utm_source=chatgpt.com)
+[前回レビュー時点からの全差分](https://github.com/Deskuma/dkmath/compare/f8e44cb03d9257347f1bc12848dfc4d5de0b3ebb...6097206afcb9c91b9c05f97f2f9368f0f6288566)
 
 GitHub から新規モジュール全体、変更された既存モジュール、監査コード、実装履歴、設計書を取得して確認した。
 
@@ -771,7 +771,7 @@ GitHub から新規モジュール全体、変更された既存モジュール�
 
 ## **2. 最適 Lipschitz 定数の確定**
 
-[IntrinsicKernelPeriod.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelPeriod.lean?utm_source=chatgpt.com)
+[IntrinsicKernelPeriod.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelPeriod.lean)
 
 新規定理・補題：8件。
 
@@ -920,7 +920,7 @@ Lipschitz 評価によって、
 
 ## **4. 単位平方質量境界への全射性**
 
-[IntrinsicKernelSurjective.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelSurjective.lean?utm_source=chatgpt.com)
+[IntrinsicKernelSurjective.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicKernelSurjective.lean)
 
 新規定理：4件。
 
@@ -963,7 +963,7 @@ theorem range_intrinsicPoint :
 
 ## **5. 内在的偏角の完成**
 
-[IntrinsicArgument.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicArgument.lean?utm_source=chatgpt.com)
+[IntrinsicArgument.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicArgument.lean)
 
 新規定理：12件。
 
@@ -1051,7 +1051,7 @@ intrinsicArgument_inv
 
 ## **6. 内在的極座標の成立**
 
-[IntrinsicPolar.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicPolar.lean?utm_source=chatgpt.com)
+[IntrinsicPolar.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/IntrinsicPolar.lean)
 
 新規定理：9件。
 
@@ -1120,7 +1120,7 @@ flowchart TD
 
 今回、報告された4モジュールに加えて、もう一つ新規ファイルが存在する。
 
-[RealSquareMass.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/RealSquareMass.lean?utm_source=chatgpt.com)
+[RealSquareMass.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMath/CosmicFormula/Rotation/CF2D/RealSquareMass.lean)
 
 次の三定理が `EuclideanPhase.lean` から分離された。
 
@@ -1164,7 +1164,7 @@ RealSquareMass
 
 ## **8. 依存関係・公理監査**
 
-[DyadicPhaseReview.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean?utm_source=chatgpt.com)
+[DyadicPhaseReview.lean](https://github.com/Deskuma/dkmath/blob/6097206afcb9c91b9c05f97f2f9368f0f6288566/lean/dk_math/DkMathTest/CosmicFormula/Rotation/CF2D/DyadicPhaseReview.lean)
 
 監査対象は前回の4モジュールから9モジュールへ拡張されている。
 
