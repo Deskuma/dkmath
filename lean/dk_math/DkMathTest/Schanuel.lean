@@ -5,12 +5,13 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.Schanuel.DifferentialCriterion
+import DkMath.Schanuel.DifferentialRank
+import DkMath.Schanuel.ExponentialRank
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.Schanuel"
 
 open DkMath.Schanuel
-
 -- 代数的な定数には微分方向がない。
 example (z : ℂ) (h : IsAlgebraic ℚ z) (δ : Derivation ℚ ℂ ℂ) : δ z = 0 := by
   refine derivation_zero_of_isAlgebraic (s := ∅) δ (by simp) ?_
@@ -20,9 +21,23 @@ example {ι : Type*} (x : ι → ℂ) (h : AlgebraicIndependent ℚ x) (v : ι �
     ∃ δ : Derivation ℚ ℂ ℂ, ∀ i, δ (x i) = v i :=
   exists_derivation_of_differential_independent (differential_independent h) v
 
+open DkMath.CosmicFormula KaehlerDifferential
+
+example (s : Set ℂ) : Module.rank ℂ (Submodule.span ℂ (D ℚ ℂ '' s)) =
+    Algebra.trdeg ℚ (IntermediateField.adjoin ℚ s) :=
+  rank_differential_eq_trdeg ℚ s
+
+example (h : ExpRankPreserved) : SchanuelConjecture := h.schanuel
+
+example (h : SchanuelConjecture) (s : Set ℂ) (hs : s.Finite)
+    (ha : ∀ z ∈ s, IsAlgebraic ℚ (Complex.exp z)) : expDefect s = 0 :=
+  h.defect_zero hs (fun z hz => Or.inr (ha z hz))
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.DifferentialCriterion]
+  let modules := #[`DkMath.Schanuel.DifferentialCriterion,
+    `DkMath.Schanuel.DifferentialRank,
+    `DkMath.Schanuel.ExponentialRank]
   let env ← getEnv
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
