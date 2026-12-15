@@ -1,587 +1,343 @@
-# Real Polygon Phase Overlap and Continuous Theta Implementation Plan
+# Real Polygon Phase Overlap and Continuous Theta — Implementation Plan, revision 2026-12-15
 
-## Status
+## Status and scope
 
-Design note only. No Lean implementation is claimed by this document.
+**Implementation handoff for Codex Astra.** This revision replaces the July 25 implementation plan in place, not the historical observation note. No Lean code is added by this documentation revision.
 
-The observation-oriented companion note is:
+- Repository: `Deskuma/dkmath`.
+- Surveyed branch: `feat/DkMath-theorems-261215-v0`.
+- Surveyed source commit: [854513b7026ffa7a0f7a21e5f755478ab2d379e7](https://github.com/Deskuma/dkmath/commit/854513b7026ffa7a0f7a21e5f755478ab2d379e7).
+- Historical finite-orbit checkpoint: [PR #64, EUC-001–010](https://github.com/Deskuma/dkmath/pull/64), merged 2026-07-22.
+- [Original July 25 plan (immutable commit)](https://github.com/Deskuma/dkmath/blob/3ea7fda80d562f7882b5814e577ca67b6a76d042/lean/dk_math/DkMath/Analysis/docs/real-polygon-phase-overlap-theta-implementation-plan-260725.md).
+- [Observation and motivation: 実数正多角位相・重なり偏角・連続化観測](../../../../../docs/not_implements/real-polygon-phase-overlap-angle-continuation-260725.md).
 
-[実数正多角位相・重なり偏角・連続化観測](../../../../../docs/not_implements/real-polygon-phase-overlap-angle-continuation-260725.md)
+The status table below reports declarations inspected in repository source, not a new build or axiom audit. All RPO2 tasks are proposed until implemented and verified. Recheck the live worktree before editing; reuse any equivalent API added since the surveyed commit.
 
-This plan records a parameter-side route from finite CF2D regular orbits to a real phase scale, a local overlap coordinate, a continuous `q2`-preserving orbit, and a later Euclidean `theta` reading.
+### Main objective
 
-## 1. Objective
+Recover a continuous, additive, square-mass-preserving kernel family from finite intrinsic dyadic phase observations, without defining it through pre-existing trigonometric functions. Connect it to arbitrary positive real phase scales, moving frames, exact closing overlap, and intrinsic theta; establish the standard Euclidean interpretation only afterward.
 
-The current DkMath route already has the following layers.
+A regular polygon is an observation of a conserved phase orbit. A positive real scale is not a cardinality of a literal vertex type. The integer part counts completed cells in a chosen chart, and the fractional part describes the remaining cell. This convention retains the original research proposal without asserting that a literal Euclidean polygon with fractional vertex count exists.
 
-| Layer | Current implementation |
+## 1. Current implementation inventory
+
+Paths below are relative to `lean/dk_math/DkMath/`. CF2D abbreviates `CosmicFormula/Rotation/CF2D`.
+
+| Status | Existing module | Reusable facts / API |
+|---|---|---|
+| Implemented | [CF2D/Basic.lean](../../CosmicFormula/Rotation/CF2D/Basic.lean) | `Vec.q2_star`, unit kernels, star action, conjugation and q2 conservation |
+| Implemented | [CF2D/Trig.lean](../../CosmicFormula/Rotation/CF2D/Trig.lean) | `KernelFamily`, `kernel_add`, `act_add`, `actLevel`, coordinate identities |
+| Implemented | [CF2D/CFSinCos.lean](../../CosmicFormula/Rotation/CF2D/CFSinCos.lean) | `KernelFamily.cfcos`, `cfsin`, addition and square-mass identities |
+| Implemented (semantic backend) | [CF2D/Real.lean](../../CosmicFormula/Rotation/CF2D/Real.lean) | `realTrigKernelFamily` uses Mathlib sine and cosine |
+| Implemented (finite/semantic) | [CF2D/CycleDivision.lean](../../CosmicFormula/Rotation/CF2D/CycleDivision.lean) | `normalizedRealKernelFamily`, `regularPhaseStep`, `regularKernel`, `regularKernel_exactOrder` |
+| Implemented | [CF2D/RegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/RegularOrbit.lean) | `kernelOrbitVertex`, `regularVertex`, periodicity, injectivity |
+| Implemented (comparison) | [CF2D/EuclideanRegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/EuclideanRegularOrbit.lean) | standard oriented rotation, `regularStepAngle_eq_two_pi_div` |
+| Implemented | [CF2D/HalfKernel.lean](../../CosmicFormula/Rotation/CF2D/HalfKernel.lean) | `QuadrantUnitKernel.initial`, `half`, `sequence`, `sequence_star` |
+| Implemented | [CF2D/HalfKernelOrder.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelOrder.lean) | `sequence_kernel_sq`, `sequence_kernel_orderOf`, `directVertex`, `directVertex_q2`, antipodal and return laws |
+| Implemented | [CF2D/HalfKernelRefinement.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelRefinement.lean) | `rawVertex_even`, `directVertex_even`, `directVertex_odd_normalized_midpoint` |
+| Implemented | [CF2D/DyadicPhase.lean](../../CosmicFormula/Rotation/CF2D/DyadicPhase.lean) | `dyadicPhase`, `rawVertex_refine`, `directVertex_eq_of_dyadicPhase_eq`, `DyadicPhase.vertex`, `cfcos`, `cfsin` |
+| Implemented | [CF2D/IntrinsicPolygon.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPolygon.lean) | `areaApprox`, `areaApprox_le_four`, `halfPerimeterApprox_eq_areaApprox_succ` |
+| Implemented | [CF2D/IntrinsicPi.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPi.lean) | `intrinsicPi := sSup (Set.range areaApprox)`, positivity and convergence |
+| Implemented | [CF2D/IntrinsicBounds.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicBounds.lean) | inner/outer bounds and quantitative gap collapse |
+| Implemented (comparison) | [CF2D/IntrinsicPiBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPiBridge.lean) | `sequence_trig`, `intrinsicPi_eq_real_pi` |
+| Implemented (comparison) | [CF2D/IntrinsicDirectOrbitBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicDirectOrbitBridge.lean) | `directVertex_eq_regularVertex` |
+| Implemented | [CF2D/Topology.lean](../../CosmicFormula/Rotation/CF2D/Topology.lean) | coordinate-product topology for `Vec`, continuity wrappers, `LevelSet` topology |
+| Implemented | [CF2D/Bridge/Matrix.lean](../../CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) | `Vec.relative`, `lagrange`, `phi_star`, `phi_conj`, `phi_relative`, `phi_unit` |
+| Implemented (path, not additive phase) | [SemanticCF2DPhase](../DkReal/SemanticCF2DPhase.lean), [Normalize](../DkReal/SemanticCF2DNormalize.lean), [Path](../DkReal/SemanticCF2DPath.lean), [PhaseShift](../DkReal/SemanticCF2DPhaseShift.lean) | affine transition, q2 normalization, seams, four-phase paths and scalar center shifts |
+| Implemented (partial GW) | [EuclideanGeometry.lean](../../EuclideanGeometry.lean), [FermatForm.lean](../../NumberTheory/EuclideanGeometry/FermatForm.lean), [QuadraticConstructible.lean](../../NumberTheory/EuclideanGeometry/QuadraticConstructible.lean) | Fermat-form predicate, forward totient theorem, finite quadratic-expression validity and constructibility transport |
+
+Do not reimplement the above. In the inspected directories, the old proposed `RealPhaseOverlap.lean`, `RealPhaseCarry.lean`, `RealPhaseOrbit.lean` and `EuclideanRealPhase.lean` did not yet exist. The current `DyadicPhase` is a half-open rational representative subtype, not yet an additive group or real continuum. A continuous trigonometric backend already exists semantically; the independent intrinsic completion is the new target.
+
+## 2. Mathematical specification and invariants
+
+### 2.1 Phase, argument, chart and observation
+
+Use normalized full-period units; the neutral period is 1. Distinguish:
+
+- unwrapped phase p ∈ ℝ (keeps winding information);
+- oriented phase p modulo ℤ (period 1);
+- unoriented direction p modulo (1/2)ℤ (sign quotient);
+- positive real resolution/period scale n > 0, with local time t and p = t/n;
+- intrinsic radian-scaled theta = 2 intrinsicPi · p;
+- Euclidean angle, a downstream comparison, not a construction input.
+
+For any p ∈ ℝ and n > 0, put j = floor(n p) ∈ ℤ and α = n p − j. Then
+
+    0 ≤ α < 1
+    p = j/n + α/n
+    0 ≤ α/n < 1/n
+
+The local cell is [0,1); its global projection is [0,1/n). For p = 1, put m = floor(n). Recover the original Closing Overlap:
+
+    m/n + (n − m)/n = 1.
+
+For the half-period Big, both summands are divided by two. For 0 < n < 1 the completed count at p = 1 is zero, which is valid arithmetic (not a classical polygon).
+
+Example n = 47/10: completed count 4, local residual 7/10, cell width 10/47, completed width 40/47, closing width 7/47. If one takes a fifth *full* step, the overrun is 3/47. Closing width and overrun are different quantities, summing to the cell width in the noninteger case. Do not conflate a residual cell with an actual overlap of planar edges; a rendering/observation convention is required for the latter.
+
+The seam relation is (j,1) ~ (j+1,0) for closed-cell charts, with reconstruction (j+α)/n invariant. Raw floor and fractional-part functions are discontinuous at carry boundaries; their reconstructed total and appropriately glued charts are continuous. When n varies, closing width itself jumps at integer n, while the completed and closing contributions recombine to 1. Do not assert separate continuity across such carries.
+
+### 2.2 Finite diagonal fan motivation
+
+For a classical regular k-gon (k ≥ 3), rays from one vertex to the other k−1 vertices have equal adjacent angular steps π/k; the two tangent directions supply the two missing steps. Thus, in full-cycle units:
+
+    1/2 = 1/(2k) + (k−2)/(2k) + 1/(2k).
+
+The half-period fan contains k cells, its interior k−2 cells and k−3 diagonals. The step mesh 1/(2k) tends to zero. For an algebraic realization, take a half-step kernel h with h² = r, where r is a primitive regular kernel, and choose the ordered branch; a square root with arbitrary sign need not realize the intended fan orientation. The underlying sign quotient has half-period return. This is the observed motivation, not by itself a proof of continuity of the kernel map. Full chord/direction fan formalization is a follow-up, not a blocker for RPO2 completion.
+
+## 3. Priority A — intrinsic phase completion
+
+### RPO2-003: additive dyadic parameter domain
+
+Proposed `CF2D/DyadicPhaseAlgebra.lean`. Preserve existing half-open `QuadrantUnitKernel.DyadicPhase`. Introduce or reuse a signed additive dyadic subgroup of ℚ (or ℝ with an explicit rational embedding):
+
+    D = { j / N_d | j ∈ ℤ, d ∈ ℕ },   N_d = 4 · 2^d.
+
+The unwrapped domain is intentional: addition, subtraction, negative phases, periodicity and ordinary distance all make sense before quotienting. The existing half-open type can be recovered by taking the phase modulo 1. Do not assume it is closed under ordinary addition.
+
+Let g_d = (QuadrantUnitKernel.sequence d).kernel. Define K_D(j/N_d) = g_d^j using integer powers of the existing commutative group, or equivalent reduction modulo N_d. Prove independence of representation by common refinement to max(d,e), using `sequence_kernel_sq` and `rawVertex_refine` or an integer-power lift. Show agreement with `DyadicPhase.vertex` at existing representatives.
+
+Required contracts (names illustrative):
+
+    dyadicKernel_wellDefined
+    dyadicKernel_zero
+    dyadicKernel_add
+    dyadicKernel_neg
+    dyadicKernel_one
+    dyadicKernel_half
+    dyadicKernel_eq_directVertex
+
+Here K_D(1) = 1, K_D(1/2) = (−1,0), and K_D(1/4) = (0,1); these are existing finite order facts transported to the new domain. Package as `KernelFamily D ℝ`. Prove density of the image of D in ℝ using floor approximants, not trigonometric density. All finite phase and density proofs must be independent of `Real.pi`, `Real.sin` and `Real.cos`.
+
+### RPO2-004: quantitative phase-to-state continuity (critical theorem)
+
+Proposed `CF2D/DyadicPhaseBounds.lean`. Let g_d = (c_d,s_d), and use the square-mass distance
+
+    d₂(u,v) = sqrt((u.core − v.core)^2 + (u.beam − v.beam)^2).
+
+Use the established coordinate-product topology. If an auxiliary metric/norm is needed, prove its compatibility or work with coordinates in ℝ × ℝ. Do not equate the standard product norm (max norm) with the L2 norm. The triangle inequality can be obtained by the L2 norm on a two-coordinate representation or an elementary Cauchy–Schwarz proof. No angles are needed.
+
+For one step, establish
+
+    D_d := d₂(g_d, 1)
+    D_d² = 2(1 − c_d)
+    D_d = 2 s_(d+1)
+    N_d D_d = 2 areaApprox(d+1) ≤ 8.
+
+Reason: `HalfKernel.half` uses nonnegative square roots, and `areaApprox(d+1) = 2^(d+2) s_(d+1)`. The existing `areaApprox_le_four` gives the bound without importing the pi bridge. Prove d₂ invariant under multiplication by a unit kernel by distributivity and `Vec.q2_star`.
+
+For a,b ∈ D, refine to a common N_d and write a = j/N_d, b = k/N_d with signed integers j,k. Telescope along |j−k| neighboring states, using triangle inequality and unit-kernel invariance. This proves the new central target:
+
+    d₂(K_D(a), K_D(b)) ≤ 8 |a−b|.
+
+This is a candidate proof derived from inspected lemmas, not an already implemented result. Handle wraparound and negative indices through the unwrapped integer representation. An optional sharper constant 2 intrinsicPi follows from the same area bound using `areaApprox_le_intrinsicPi`, but 8 is sufficient and should be the initial target.
+
+### RPO2-005: extend from dense dyadics to ℝ
+
+Proposed `CF2D/DyadicPhaseCompletion.lean`. Prefer extending the two coordinate functions (or their paired map) into a complete real target using Mathlib's dense uniform extension API if convenient. Alternatively use explicit approximants
+
+    q_d(t) = floor(N_d t)/N_d
+    0 ≤ t − q_d(t) < 1/N_d.
+
+They are signed dyadics for every real t. By RPO2-004 their state sequences are Cauchy, including near integer seams. Define each real coordinate as the limit in ℝ. Prove existence, sequence independence, agreement with the dyadic kernel, uniqueness of continuous extension and the inherited Lipschitz bound.
+
+For canonical approximants obtain the useful certified error
+
+    d₂(K_I(t), K_D(q_d(t))) ≤ 8/N_d.
+
+This is an approximation estimate; it is not the Closing Overlap residual. Do not call this noncomputable Real construction an executable DkReal evaluator.
+
+Acceptance: a total continuous map ℝ → Vec ℝ, defined without standard trigonometric functions, with fixed q2 = 1 and exact agreement with all old dyadic samples. The q2 law follows from continuity and dyadic density (or limits). Construct a unit-kernel subtype only after that law.
+
+### RPO2-006: intrinsic real KernelFamily
+
+Proposed `CF2D/IntrinsicKernelFamily.lean`. Extend addition from dense pairs (a,b) ∈ D × D, or take approximating sequences and use continuity of Vec.star. The sum of approximants converges to the sum; canonical floor approximants need not be exactly additive. Use uniqueness of limits rather than a false floor identity.
+
+Required contracts:
+
+    K_I(0) = 1
+    K_I(a+b) = K_I(a) * K_I(b)
+    K_I(−t) = (K_I(t))⁻¹
+    K_I(t+1) = K_I(t)
+    K_I(t+1/2) = −K_I(t)       (underlying Vec)
+    K_I(1/4) = (0,1)
+    q2(K_I(t)) = 1
+    Continuous (fun t => (K_I(t) : Vec ℝ))
+
+Expose `intrinsicKernelFamily : KernelFamily ℝ ℝ`. Its `cfcos` and `cfsin` inherit the abstract API from `CFSinCos.lean`. Avoid new parallel definitions of addition formulas. Period 1 and half-period sign follow from exact finite anchors and the homomorphism law. Minimal positive period and surjectivity of the unit-boundary parameterization require additional proofs; they do not follow from these two anchors alone. They may be established in the comparison layer first.
+
+## 4. Priority B — real scale, overlap and moving coordinates
+
+These scalar tasks can be implemented before or independently of Priority A. They should not delay the central completion proof.
+
+### RPO2-001 / RPO2-002: scalar chart and carry
+
+Proposed `Analysis/DkReal/RealPhaseOverlap.lean` and `RealPhaseCarry.lean`. Use existing Mathlib floor and interval lemmas; the following Lean signatures are illustrative, not verified syntax:
+
+```lean
+def phaseCellIndex (n p : ℝ) : ℤ := ⌊n * p⌋
+def phaseLocalOverlap (n p : ℝ) : ℝ := n * p - (phaseCellIndex n p : ℝ)
+def phaseCellWidth (n : ℝ) : ℝ := 1 / n
+def phaseCompletedWidth (n p : ℝ) : ℝ := (phaseCellIndex n p : ℝ) / n
+def phaseOverlapWidth (n p : ℝ) : ℝ := phaseLocalOverlap n p / n
+```
+
+Use n > 0 in chart theorems (or a positive-scale subtype). Specify behavior at zero explicitly; totalized real division at zero is not a meaningful chart. For the old p = 1 API, a natural completed count is valid because n > 0. Preserve convenience wrappers if useful.
+
+Prove reconstruction, uniqueness of (j,α) in ℤ × [0,1), local bounds, overlap interval membership, full and half Closing Overlap, integer-scale zero residual and seam reconstruction. A closed-cell pair quotient or `AddCircle` may be used later; distinguish the unwrapped carry atlas (homeomorphic to ℝ) from the periodic quotient. Do not identify all adjacent integers in the unwrapped chart.
+
+### RPO2-007: generic scaled orbit and exact closing factor
+
+Proposed `CF2D/RealPhaseOrbit.lean`. First write generic lemmas parameterized by F : KernelFamily ℝ ℝ, with explicit neutral/half-period hypotheses where needed. Instantiate with `intrinsicKernelFamily`. The older `normalizedRealKernelFamily` is a comparison/backend test, not the intrinsic definition.
+
+    scaledPhase(n,t) = t/n
+    P_F(n,t,z) = F.kernel(t/n) ⋆ z
+
+Prove action composition, q2 preservation, full-period return, half-period sign reversal, continuity for the intrinsic instance, and packaging as `LevelSet ℝ (Vec.q2 z)`. For the zero state all times return, so do not assert exact orbit period without a nonzero/faithful base.
+
+For n > 0, m = floor(n) ∈ ℕ, α = n−m, prove
+
+    R_n = K_I(1/n),  G_n = K_I(α/n)
+    R_n^m * G_n = 1.
+
+Also show the more general arbitrary-phase factorization K_I(p) = K_I(j/n) * K_I(α/n), with j ∈ ℤ, and zero residual at integer n. This is exact closure, not numerical error. A separate observation of repeated integer-time samples yields period a when n = a/b > 0 in lowest terms; irrational n has no finite return for a faithful orbit. Do not make these optional number-theory/density results prerequisites.
+
+### RPO2-008: moving frame and relative phase
+
+Proposed `CF2D/RealPhaseFrame.lean`. Use the generic conjugation/inverse action first:
+
+    frame(n,t,w) = K_I(−t/n) ⋆ w
+    frame(n,t,P_I(n,t,z)) = z.
+
+For any phases p,q prove the relative kernel law conj(K_I(p)) ⋆ K_I(q) = K_I(q−p). For unit reference frames, this is the intrinsic relative coordinate. For a nonunit reference vector, conj(u) ⋆ v alone has extra scale; division by q2(u) is needed for the inverse, and u = 0 is invalid as a frame.
+
+The new `Bridge/Matrix.lean` already proves `Vec.relative`, `Vec.phi_star`, `Vec.phi_conj`, `Vec.phi_unit`. Reuse it in a downstream matrix wrapper if needed, rather than introducing a dependency on matrices in the core completion. The width α/n is invariant under translation of the entire chart together with its reference, not under arbitrary changes of resolution or of the reference alone.
+
+## 5. Priority C — theta and external comparison
+
+### RPO2-009: normalized phase and intrinsic radian scale
+
+Use names that distinguish the unwrapped phase p, the cyclic phase class, local overlap α/n and the radian-scaled theta. Define
+
+    dkPhaseArgument(n,t) = t/n
+    dkOverlapArgument(n,p) = phaseOverlapWidth(n,p)
+    intrinsicTheta(p) = 2 * intrinsicPi * p.
+
+Proposed `CF2D/IntrinsicTheta.lean` (may be a small wrapper if existing APIs suffice). Define continuous intrinsic cosine and sine as projections of `intrinsicKernelFamily`. Normalized-turn input and radian input must have distinct names or clear conversion: radian input θ uses p = θ/(2 intrinsicPi). Positivity of intrinsicPi is already proved. State explicitly that the map from phase to theta is not yet an inverse argument extractor for arbitrary vectors.
+
+For a continuous global *cyclic* argument from nonzero vectors, later prove the induced map ℝ/ℤ → unit level set is a homeomorphism (or use an existing equivalent circle theorem after comparison), normalize nonzero vectors, and compose with its inverse. A single-valued real representative in [0,1) has a cut discontinuity; no global continuous real lift of the whole circle is claimed. The origin has no defined direction. Keep this inverse API separately tracked if it cannot be closed in the first patch.
+
+### RPO2-010: comparison with standard trigonometry and existing regular orbits
+
+Proposed `CF2D/EuclideanRealPhase.lean`. This is the layer permitted to import `IntrinsicPiBridge`, `IntrinsicDirectOrbitBridge` and `CycleDivision`.
+
+On dyadic samples, `directVertex_eq_regularVertex` and the existing kernel definitions show K_I(p) = normalizedRealKernelFamily.kernel p; extend to signed dyadics using period 1, then to all reals by continuity and density. Prove equality of underlying Vec and lift via unit-kernel extensionality. Do not define K_I by this equality.
+
+Required outcomes:
+
+    K_I(p) = normalizedRealKernelFamily.kernel p
+    cfcos_I(p) = Real.cos(2 * Real.pi * p)
+    cfsin_I(p) = Real.sin(2 * Real.pi * p)
+    intrinsicTheta(p) = 2 * Real.pi * p
+
+For k > 0 natural, K_I(1/k) = regularKernel k and P_I(k,j,1) = kernelOrbitVertex (regularKernel k) (Vec.one ℝ) j for j ∈ ℕ. Provide `Fin k` compatibility with `regularVertex` and the existing Euclidean rotation theorem, including cyclic successor. Exact period and phase classification for nonzero vectors can follow from the faithful action and existing trigonometric period facts. Verify the induced sign quotient has period 1/2.
+
+### RPO2-011: normalized affine path comparison (follow-up)
+
+Existing `SemanticCF2DNormalize` gives a boundary-valued continuous path, not uniform additive phase. On the first quarter its normalized affine formula is ((1−s),s)/sqrt((1−s)^2+s^2), s ∈ [0,1]. It agrees with the intrinsic family at endpoints and midpoint, but generally not at parameter p = s/4. First prove endpoint and image-set compatibility; an explicit strictly monotone reparameterization is a separate target (e.g. derive via the cyclic argument or arctan in the comparison layer). Avoid claiming affine parameter additivity.
+
+## 6. Independent Gauss–Wantzel continuation (RPO2-012)
+
+PR #64 does not establish the complete classical equivalence. The inspected `FermatForm.lean` and `QuadraticConstructible.lean` still expose only the forward arithmetic and kernel-to-orbit transport pieces.
+
+Known in source:
+
+```lean
+IsGaussWantzelIndex n → ∃ e, Nat.totient n = 2 ^ e
+QuadraticallyConstructibleUnitKernel (regularKernel k) →
+  QuadraticallyConstructibleRegularOrbit k
+```
+
+Missing: converse arithmetic classification (for positive n); Fermat form → quadratically constructible regular kernel; necessity from constructibility via cyclotomic degree/towers; equivalence of the finite expression model with literal straightedge-and-compass incidence constructions. The classical polygon theorem concerns n ≥ 3.
+
+A concrete near-term partial theorem is the power-of-two case. Prove constructibility of `QuadrantUnitKernel.initial` and of `half u` from constructibility of u using the existing rational, add, sub, mul, inv and sqrt closure laws. The radicands (1±core)/2 are nonnegative by the existing quadrant and norm properties. Induct on `sequence`; use `regularKernel_dyadic` in the comparison layer to obtain constructibility at k = 4·2^d, with k=1,2 treated separately if generalizing to every power of two. Then lift to regular orbits. Place this in a separate NumberTheory/EuclideanGeometry file so intrinsic completion has no GW dependency.
+
+The remaining Fermat-prime factors require a separate quadratic tower/cyclotomic argument. Neither density nor the limit construction implies finite quadratic constructibility (constructible numbers are not closed under arbitrary limits). Keep the GW research branch logically independent.
+
+## 7. DkReal approximation and relative multi-scale follow-up
+
+Old RPO-009 remains open as a computational interface. Real-valued noncomputable limits are not executable interval approximations. After the semantic core is closed, use rational enclosures for the half-kernel square roots and propagate certified coordinate errors, together with the explicit 8/N_d phase error. A computable input representation of the real scale and phase is needed. Exact floor at an integer cannot in general be decided from arbitrary real approximations; handle seam uncertainty by compatible neighboring charts or use known floor certificates.
+
+For rational finite phase scales with different denominators, synchronize on their least common multiple, as in [design-p-scale-sync-refinement.md](design-p-scale-sync-refinement.md). Dyadic refinement is the nested special case. Do not infer arbitrary prime-scale intrinsic finite constructibility from dyadic approximation.
+
+## 8. Dependency and public API plan
+
+Proposed new filenames are suggestions, not compulsory if equivalent modules already exist. Avoid changing stable APIs unnecessarily. All paths are relative to DkMath/.
+
+```text
+Analysis/DkReal/RealPhaseOverlap.lean
+Analysis/DkReal/RealPhaseCarry.lean
+
+CF2D/DyadicPhaseAlgebra.lean
+CF2D/DyadicPhaseBounds.lean
+CF2D/DyadicPhaseCompletion.lean
+CF2D/IntrinsicKernelFamily.lean
+
+CF2D/RealPhaseOrbit.lean
+CF2D/RealPhaseFrame.lean
+CF2D/IntrinsicTheta.lean
+CF2D/EuclideanRealPhase.lean
+```
+
+Here CF2D = CosmicFormula/Rotation/CF2D. Dependency direction:
+
+```text
+Basic / Trig / Topology / HalfKernelOrder / DyadicPhase / IntrinsicPolygon
+  -> DyadicPhaseAlgebra + DyadicPhaseBounds
+  -> DyadicPhaseCompletion
+  -> IntrinsicKernelFamily
+  -> RealPhaseOrbit <- scalar overlap / carry
+  -> RealPhaseFrame
+  -> IntrinsicTheta <- IntrinsicPi
+  -> EuclideanRealPhase <- existing comparison modules
+```
+
+Check the actual transitive imports of `DyadicPhase` and `HalfKernelRefinementGeometry` before claiming an import-level pi-free closure. If a mixed file imports a comparison layer, split out only the needed algebraic declarations, or depend on the lower `HalfKernelOrder` and `HalfKernelRefinement` modules and provide a separate compatibility lemma. The intrinsic proof dependency must not rely on the standard trigonometric or pi comparison results. Mathlib real arithmetic, square roots, metric/topological tools and completeness are allowed. Do not infer absence of forbidden dependencies from a text search alone.
+
+`CycleDivision` imports `SemanticCF2DPhaseShift`; avoid an Analysis ↔ CF2D import cycle. Add scalar chart exports to `DkMath.Analysis`; intrinsic family and generic phase exports to the CF2D aggregate after validation; Euclidean bridge exports to `DkMath.EuclideanGeometry` if appropriate. Do not import the entire geometry aggregate into scalar Analysis. Matrix wrappers stay downstream.
+
+## 9. Execution order and old-plan crosswalk
+
+| Old milestone | December replacement / status |
 |---|---|
-| Exact four-state semantic action | `DkMath.Analysis.DkReal.SemanticCF2D` |
-| Affine phase filling and half-fold `q2` profile | `DkMath.Analysis.DkReal.SemanticCF2DPhase` |
-| Normalized fixed-`q2` phase path | `DkMath.Analysis.DkReal.SemanticCF2DNormalize` |
-| Scalar phase-center shifts | `DkMath.Analysis.DkReal.SemanticCF2DPhaseShift` |
-| Abstract and normalized finite cycle division | `DkMath.CosmicFormula.Rotation.CF2D.CycleDivision` |
-| Exact finite regular orbit | `DkMath.CosmicFormula.Rotation.CF2D.RegularOrbit` |
-| Euclidean equal-step reading | `DkMath.CosmicFormula.Rotation.CF2D.EuclideanRegularOrbit` |
-| Gauss-Wantzel arithmetic form | `DkMath.NumberTheory.EuclideanGeometry.FermatForm` |
-| Algebraic quadratic-expression model | `DkMath.NumberTheory.EuclideanGeometry.QuadraticConstructible` |
+| RPO-001 scalar decomposition | RPO2-001, generalize to arbitrary phase p |
+| RPO-002 carry | RPO2-002, integer-index closed-cell seam |
+| RPO-003 semantic kernel | Existing semantic backend; RPO2-003–006 intrinsic completion, RPO2-007 orbit |
+| RPO-004 finite compatibility | RPO2-010, reuse direct/regular bridge |
+| RPO-005 continuity | RPO2-004–006, intrinsic Lipschitz and completion; RPO2-007 LevelSet |
+| RPO-006 Euclidean theta | RPO2-009–010, intrinsicPi-based scale then comparison |
+| RPO-007 affine path | RPO2-011, separate reparameterization |
+| RPO-008 Gauss–Wantzel | RPO2-012, independent power-of-two first |
+| RPO-009 computable approximation | Section 7, after semantic proof |
 
-The missing parameter architecture is a common object that can express all of the following without first defining polygon edges.
+Recommended first Codex work packet: RPO2-003 and RPO2-004 (signed dyadic algebra and Lipschitz bound). RPO2-001–002 may proceed independently or as a short warm-up. Commit focused, compiling milestones; do not wait to close the entire roadmap before reporting a verified checkpoint. Then RPO2-005–006, RPO2-007–010, and only afterward optional inverse argument, affine and GW branches.
 
-1. A positive real cycle scale $n$.
-2. A basic phase cell of width $1/n$.
-3. The completed-cell count $\lfloor n\rfloor$.
-4. The local overlap $n-\lfloor n\rfloor$ in $[0,1)$.
-5. The global overlap argument $(n-\lfloor n\rfloor)/n$.
-6. Exact closure of completed cells and the overlap cell.
-7. Natural-number regular orbits as integer samples.
-8. A continuous semantic orbit on a fixed `q2` level.
-9. A Euclidean `theta` reading attached only at the final bridge.
+## 10. Verification and completion checklist
 
-## 2. Central scalar laws
+Before implementation, inspect the current project instructions, toolchain, existing imports and `lean/dk_math/lean-build.sh`. Use the project's current build wrapper and supported options; avoid needless clean builds. Check new module targets and relevant tests first, then aggregate targets. A full root build is required before marking the integration complete; report if not executed.
 
-Let $n>0$.
+For each task:
 
-$$
-m=\lfloor n\rfloor
-$$
+- Reuse existing lemmas and record their exact names; candidate names in this plan are not asserted to exist.
+- No `sorry`, `admit`, new axioms or opaque assumed existence of the desired kernel. Do not use `native_decide` to bypass the intended mathematical proof.
+- Add focused tests and axiom checks in `DkMathTest` following local conventions. Report actual command, result and axiom dependencies; standard axioms may be expected, project-specific assumptions must not be introduced.
+- Audit intrinsic proof/import boundaries separately from the Euclidean bridge. Do not count a semantic alias to `Real.sin`/`Real.cos` as completion.
+- Record implemented/partial/open status, touched modules, build results, and unresolved proof obligations in this document or linked checkpoint reports.
 
-$$
-\alpha=n-\lfloor n\rfloor
-$$
+Regression cases: phases 0, 1/4, 1/2, 3/4, 1, negative phase, integer winding; dyadic equivalent representations across depths; rational scale 47/10 (closing 7/47); integer scale 5 (zero closing); 0<n<1; arbitrary signed p, carry at integer np; zero vector (q2 preserved, no unique argument); nonzero base for exact return; natural regular kernels k=3,4,5,6,7,13 (comparison, not a claim of quadratic constructibility).
 
-$$
-0\leq\alpha<1
-$$
+**Minimum complete intrinsic milestone:** a continuous real `KernelFamily` defined via the dyadic completion, agreement with finite direct vertices, additive law, unit q2, quarter/half/full return and explicit approximation bound, verified without standard trig in the construction.
 
-The normalized full-cycle cell width is:
+**Complete parameter-side milestone:** general phase chart, exact closing factor, moving-frame cancellation, q2-preserving real-scale orbit, intrinsic theta, and exact compatibility with existing natural finite orbits and standard Euclidean interpretation. The inverse cyclic argument API, computable DkReal backend and complete Gauss–Wantzel theorem are tracked separately.
 
-$$
-h_n=\frac{1}{n}
-$$
-
-The local cell chart is:
-
-$$
-\frac{[0,1)}{n}=\left[0,\frac{1}{n}\right)
-$$
-
-The overlap argument is:
-
-$$
-\omega_n=\frac{\alpha}{n}
-$$
-
-The closure law is:
-
-$$
-\frac{m}{n}+\frac{\alpha}{n}=1
-$$
-
-The unoriented-direction version is:
-
-$$
-\frac{m}{2n}+\frac{\alpha}{2n}=\frac{1}{2}
-$$
-
-These identities are the first implementation milestone. They require no CF2D kernel, circle, angle, or trigonometric function.
-
-## 3. Proposed module boundary
-
-### 3.1 Scalar real-phase chart
-
-Proposed file:
-
-```text
-DkMath/Analysis/DkReal/RealPhaseOverlap.lean
-```
-
-This file should contain only real scalar arithmetic, floor/fractional-part facts, interval membership, closure laws, and carry-chart data.
-
-Candidate definitions:
-
-```lean
-def completedPhaseCells (n : ℝ) : ℕ := ⌊n⌋₊
-
-def localPhaseOverlap (n : ℝ) : ℝ :=
-  n - (completedPhaseCells n : ℝ)
-
-def phaseCellWidth (n : ℝ) : ℝ :=
-  1 / n
-
-def completedPhaseWidth (n : ℝ) : ℝ :=
-  (completedPhaseCells n : ℝ) / n
-
-def overlapPhaseWidth (n : ℝ) : ℝ :=
-  localPhaseOverlap n / n
-```
-
-The exact floor API may be adjusted after checking the current Mathlib version. The semantic content must remain the same.
-
-Primary theorem candidates:
-
-```lean
-theorem completedCells_add_localOverlap
-    {n : ℝ} (hn : 0 ≤ n) :
-    (completedPhaseCells n : ℝ) + localPhaseOverlap n = n
-
-theorem localPhaseOverlap_nonneg
-    {n : ℝ} (hn : 0 ≤ n) :
-    0 ≤ localPhaseOverlap n
-
-theorem localPhaseOverlap_lt_one
-    {n : ℝ} (hn : 0 ≤ n) :
-    localPhaseOverlap n < 1
-
-theorem completedWidth_add_overlapWidth
-    {n : ℝ} (hn : 0 < n) :
-    completedPhaseWidth n + overlapPhaseWidth n = 1
-
-theorem overlapPhaseWidth_mem_cell
-    {n : ℝ} (hn : 0 < n) :
-    overlapPhaseWidth n ∈ Set.Ico 0 (phaseCellWidth n)
-
-theorem completedDirectionWidth_add_overlapDirectionWidth
-    {n : ℝ} (hn : 0 < n) :
-    completedPhaseWidth n / 2 + overlapPhaseWidth n / 2 = 1 / 2
-```
-
-### 3.2 Carry seam
-
-A raw fractional-part coordinate has a jump at each integer. Continuity must therefore be stated on a chart system or quotient carrying the identification:
-
-$$
-(m,1)\sim(m+1,0)
-$$
-
-The first implementation may avoid a custom quotient and prove local chart laws on `Set.Ico 0 1`.
-
-A later file may introduce:
-
-```text
-DkMath/Analysis/DkReal/RealPhaseCarry.lean
-```
-
-Possible representations include a quotient of closed cells, an `AddCircle`-based phase, or an atlas whose transition map performs the carry.
-
-The implementation must not claim continuity of the standalone fractional-part function at integers.
-
-### 3.3 CF2D real phase orbit
-
-Proposed file:
-
-```text
-DkMath/CosmicFormula/Rotation/CF2D/RealPhaseOrbit.lean
-```
-
-This file should import the scalar phase chart and `CycleDivision.lean`.
-
-It must not be placed below a module that would create an import cycle with `CycleDivision.lean`, because `CycleDivision.lean` already imports the semantic phase-shift layer.
-
-The first semantic realization may use the existing `normalizedRealKernelFamily`.
-
-Candidate definitions:
-
-```lean
-def scaledPhase (n t : ℝ) : ℝ :=
-  t / n
-
-def realPhaseKernel (n t : ℝ) : UnitKernel ℝ :=
-  normalizedRealKernelFamily.kernel (scaledPhase n t)
-
-def realPhaseOrbit (n : ℝ) (z : Vec ℝ) (t : ℝ) : Vec ℝ :=
-  UnitKernel.act (realPhaseKernel n t) z
-```
-
-Primary theorem candidates:
-
-```lean
-theorem scaledPhase_add_period
-    {n : ℝ} (hn : n ≠ 0) (t : ℝ) :
-    scaledPhase n (t + n) = scaledPhase n t + 1
-
-theorem realPhaseKernel_add_period
-    {n : ℝ} (hn : n ≠ 0) (t : ℝ) :
-    realPhaseKernel n (t + n) = realPhaseKernel n t
-
-theorem realPhaseOrbit_add_period
-    {n : ℝ} (hn : n ≠ 0) (z : Vec ℝ) (t : ℝ) :
-    realPhaseOrbit n z (t + n) = realPhaseOrbit n z t
-
-theorem realPhaseOrbit_q2
-    (n : ℝ) (z : Vec ℝ) (t : ℝ) :
-    Vec.q2 (realPhaseOrbit n z t) = Vec.q2 z
-```
-
-The half-cycle theorem should distinguish oriented states from unoriented directions.
-
-```lean
-theorem realPhaseOrbit_add_halfPeriod
-    {n : ℝ} (hn : n ≠ 0) (z : Vec ℝ) (t : ℝ) :
-    realPhaseOrbit n z (t + n / 2) = -realPhaseOrbit n z t
-```
-
-The corresponding direction-level theorem should identify the two states only after quotienting by sign.
-
-## 4. Closing Overlap kernel law
-
-Let $m=\lfloor n\rfloor$ and $\alpha=n-m$.
-
-Define the completed-step kernel and overlap kernel by phases $m/n$ and $\alpha/n$.
-
-The central kernel theorem should be:
-
-$$
-K\left(\frac{m}{n}\right)\star K\left(\frac{\alpha}{n}\right)=K(1)=1
-$$
-
-Candidate theorem shape:
-
-```lean
-theorem completedKernel_mul_overlapKernel_eq_one
-    {n : ℝ} (hn : 0 < n) :
-    realPhaseKernel n (completedPhaseCells n : ℝ) *
-      realPhaseKernel n (localPhaseOverlap n) = 1
-```
-
-This theorem is the kernel-level form of:
-
-$$
-\frac{m}{n}+\frac{\alpha}{n}=1
-$$
-
-The overlap kernel must not be described as a numerical error term. It is the exact closing factor for the chosen moving phase chart.
-
-## 5. Moving coordinate frame
-
-Proposed definitions in `RealPhaseOrbit.lean`:
-
-```lean
-def movingPhaseFrame (n t : ℝ) (w : Vec ℝ) : Vec ℝ :=
-  UnitKernel.act (realPhaseKernel n (-t)) w
-```
-
-Expected cancellation theorem:
-
-```lean
-theorem movingFrame_realPhaseOrbit
-    {n : ℝ} (hn : n ≠ 0) (z : Vec ℝ) (t : ℝ) :
-    movingPhaseFrame n t (realPhaseOrbit n z t) = z
-```
-
-This theorem formalizes the observation that the orbit moves in a fixed frame but is stationary in the co-moving frame.
-
-The Euclidean location of the overlap chart is coordinate-dependent. The overlap width is the invariant scalar datum.
-
-## 6. Natural-number compatibility
-
-The real-scale API must recover the existing finite regular orbit exactly.
-
-For positive $k\in\mathbb N$, the one-unit-time real phase kernel should equal the existing `regularKernel k`.
-
-Candidate theorem:
-
-```lean
-theorem realPhaseKernel_nat_one_eq_regularKernel
-    {k : ℕ} (hk : 0 < k) :
-    realPhaseKernel (k : ℝ) 1 = regularKernel k
-```
-
-Integer samples should recover `kernelOrbitVertex` and `regularVertex`.
-
-```lean
-theorem realPhaseOrbit_natSample_eq_kernelOrbitVertex
-    {k j : ℕ} (hk : 0 < k) :
-    realPhaseOrbit (k : ℝ) (Vec.one ℝ) (j : ℝ) =
-      kernelOrbitVertex (regularKernel k) (Vec.one ℝ) j
-```
-
-A `Fin k` wrapper should then identify the sample with `regularVertex k j`.
-
-This bridge is essential. Without it, the real phase scale would be a parallel API rather than a genuine extension of the existing regular-orbit layer.
-
-## 7. Continuous semantic realization
-
-The first backend may use `normalizedRealKernelFamily`, whose coordinates are realized through Mathlib real sine and cosine.
-
-This gives a semantic continuity theorem candidate:
-
-```lean
-theorem continuous_realPhaseOrbit
-    {n : ℝ} (hn : n ≠ 0) (z : Vec ℝ) :
-    Continuous (fun t : ℝ => realPhaseOrbit n z t)
-```
-
-This result would provide a global continuous fixed-`q2` orbit immediately.
-
-It must be labeled as a semantic real realization. It does not yet construct an intrinsic DkMath kernel continuum without trigonometric functions.
-
-The distinction is:
-
-| Layer | Meaning |
-|---|---|
-| Real phase chart | Intrinsic normalized parameter architecture |
-| `normalizedRealKernelFamily` | First semantic backend using `Real.cos` and `Real.sin` |
-| Future intrinsic kernel continuum | DkMath construction from refinement and completion |
-| Euclidean theta | Final interpretation through `Real.pi` |
-
-## 8. Relation to the existing normalized affine path
-
-`SemanticCF2DPhase.lean` and `SemanticCF2DNormalize.lean` construct a path between four exact semantic states by affine filling followed by `q2` normalization.
-
-`RealPhaseOrbit.lean` would instead use a continuously parameterized unit kernel and therefore preserve `q2` directly.
-
-These two paths have the same quarter-state endpoints after the appropriate bridge, but they must not be claimed equal with the same local parameter.
-
-The normalized affine chord generally induces a nonuniform Euclidean angular speed. Equality with the uniform real phase orbit requires a reparameterization theorem.
-
-A later milestone should prove one of the following.
-
-1. Equality after an explicit monotone local reparameterization.
-2. Equality of image sets on each quarter boundary.
-3. Homotopy or path equivalence preserving endpoints and orientation.
-
-The first implementation should stop at endpoint compatibility and fixed-`q2` image comparison.
-
-## 9. DkMath argument and Euclidean theta
-
-Proposed pre-geometric argument definitions:
-
-```lean
-def dkPhaseArgument (n t : ℝ) : ℝ :=
-  t / n
-
-def dkOverlapArgument (n : ℝ) : ℝ :=
-  overlapPhaseWidth n
-```
-
-The scalar argument is normalized in full-cycle units. No `Real.pi` is required.
-
-Proposed Euclidean bridge file:
-
-```text
-DkMath/CosmicFormula/Rotation/CF2D/EuclideanRealPhase.lean
-```
-
-Candidate Euclidean definition:
-
-```lean
-def euclideanTheta (n t : ℝ) : ℝ :=
-  normalizedPhaseAngle (dkPhaseArgument n t)
-```
-
-Expected theorem:
-
-```lean
-theorem euclideanTheta_eq_two_pi_mul
-    (n t : ℝ) :
-    euclideanTheta n t = (t / n) * (2 * Real.pi)
-```
-
-Natural-number compatibility should recover the existing theorem `regularStepAngle_eq_two_pi_div`.
-
-The implementation order must remain:
-
-```text
-real phase scale
-  -> local cell and overlap coordinate
-  -> kernel-family action
-  -> q2-preserving continuous orbit
-  -> Euclidean theta reading
-```
-
-## 10. Gauss-Wantzel extension analysis
-
-The current public entry `DkMath.EuclideanGeometry` explicitly does not claim a complete Gauss-Wantzel theorem.
-
-The present implementation has four relevant pieces.
-
-1. `IsGaussWantzelIndex n` records the arithmetic Fermat-prime form.
-2. `regularKernel n` and `regularVertex n` produce an exact finite CF2D orbit for every positive natural $n$.
-3. `EuclideanRegularOrbit.lean` reads the successor as rotation by $2\pi/n$.
-4. `QuadraticConstructible.lean` proves that a quadratically constructible one-step kernel generates a quadratically constructible orbit.
-
-The principal missing implication remains:
-
-```lean
-IsGaussWantzelIndex n ->
-  QuadraticallyConstructibleUnitKernel (regularKernel n)
-```
-
-The Real Polygon Phase work does not prove this implication.
-
-It can, however, fill a separate missing layer:
-
-```text
-finite exact-order orbit
-  -> normalized phase sample
-  -> real phase chart
-  -> continuous q2 orbit
-  -> Euclidean theta interpretation
-```
-
-It also supplies a clean compatibility target for Gauss-Wantzel samples:
-
-```lean
-IsGaussWantzelIndex n ->
-  QuadraticallyConstructibleRegularOrbit n ->
-  finite samples of realPhaseOrbit (n : ℝ)
-```
-
-The following questions should be recorded, but not answered prematurely.
-
-1. Can the Fermat-prime quadratic tower construct the phase kernel at every natural Gauss-Wantzel index?
-2. Can the resulting finite constructible samples be embedded into the real phase orbit without importing polygon edges?
-3. Does the overlap chart provide a useful completion interface for nonconstructible or noninteger phase scales?
-4. Can a DkReal refinement backend realize the same phase continuum without defining it through `Real.sin` and `Real.cos`?
-
-The new phase layer may complete the finite-to-continuous and parameter-to-theta sides of the DkMath program. It does not replace the arithmetic-to-quadratic or quadratic-to-incidence bridges required by the classical theorem.
-
-## 11. Proposed implementation roadmap
-
-### Milestone RPO-001: Scalar phase decomposition
-
-Implement `RealPhaseOverlap.lean`.
-
-Required results:
-
-```text
-floor decomposition
-local overlap bounds
-cell-width positivity
-closing overlap identity
-overlap interval membership
-half-cycle identity
-```
-
-### Milestone RPO-002: Carry chart
-
-Record the seam relation:
-
-$$
-(m,1)\sim(m+1,0)
-$$
-
-Prove that the reconstructed total scale is compatible across the seam.
-
-Do not require a quotient topology in the first patch.
-
-### Milestone RPO-003: Semantic real phase kernel
-
-Implement `RealPhaseOrbit.lean` using `normalizedRealKernelFamily` as the first backend.
-
-Required results:
-
-```text
-period n
-half-period sign reversal
-q2 preservation
-closing overlap kernel law
-moving-frame cancellation
-```
-
-### Milestone RPO-004: Natural finite-orbit compatibility
-
-Prove exact compatibility with:
-
-```text
-regularPhaseStep
-regularKernel
-kernelOrbitVertex
-regularVertex
-```
-
-### Milestone RPO-005: Continuity and level-set packaging
-
-Package the orbit directly in `LevelSet ℝ (Vec.q2 z)`.
-
-Prove continuity in the semantic real backend.
-
-Avoid reconstructing a Euclidean circle at this stage.
-
-### Milestone RPO-006: Euclidean theta bridge
-
-Implement `EuclideanRealPhase.lean`.
-
-Prove agreement with the existing natural-step angle theorem.
-
-Keep all `Real.pi` references in this interpretation layer.
-
-### Milestone RPO-007: Existing path comparison
-
-Compare the real phase orbit with the normalized affine four-edge path.
-
-Start with endpoint and image-set theorems. Defer uniform-parameter equality until a correct reparameterization is available.
-
-### Milestone RPO-008: Gauss-Wantzel bridge assessment
-
-Add theorem statements or TODO documentation for:
-
-```text
-Gauss-Wantzel index to constructible regular kernel
-constructible regular kernel to real-phase finite sample
-quadratic expression to geometric construction
-```
-
-No theorem should be added with an unproved geometric meaning hidden in a definition.
-
-### Milestone RPO-009: DkReal computable approximation
-
-After the semantic real API is stable, design rational or DkReal approximants for:
-
-```text
-real cycle scale
-local overlap argument
-phase kernel samples
-moving-frame samples
-```
-
-Use common-refinement or least-common-multiple synchronization for comparisons between distinct rational scales.
-
-## 12. Public import plan
-
-After each layer is implemented and stable, update imports in this order.
-
-```text
-DkMath.Analysis
-  -> RealPhaseOverlap
-
-DkMath.EuclideanGeometry
-  -> RealPhaseOrbit
-  -> EuclideanRealPhase
-```
-
-The scalar Analysis entry should not import the Gauss-Wantzel arithmetic layer.
-
-The EuclideanGeometry aggregate may import the final compatibility bridge after dependency-cycle review.
-
-## 13. Guardrails
-
-1. Do not define real $n$ as the cardinality of a literal vertex type.
-2. Do not treat the overlap kernel as an approximation error.
-3. Do not confuse overlap location with overlap width.
-4. Do not claim continuity of raw fractional part across integer carries.
-5. Do not place `Real.pi` in the scalar overlap module.
-6. Do not identify the semantic trigonometric backend with an intrinsic DkMath construction.
-7. Do not claim the real phase orbit equals the normalized affine path without a reparameterization theorem.
-8. Do not claim that this plan completes the Gauss-Wantzel constructibility theorem.
-9. Preserve the existing principle that polygon edges and interiors are downstream Euclidean interpretations.
-10. Preserve `q2` as the primary boundary detector.
-
-## 14. Completion criterion
-
-The parameter-side task is complete when Lean proves a commuting compatibility diagram of the following form.
-
-```text
-positive natural k and finite index j
-  -> existing regularVertex k j
-  -> realPhaseOrbit (k : ℝ) at integer time j
-  -> same q2 state
-  -> Euclidean rotation reading by 2*pi*j/k
-```
-
-The real extension is complete when the same orbit is defined for every positive real scale $n$, is periodic with period $n$, preserves `q2`, carries the exact Closing Overlap factor, and admits a continuous semantic realization.
-
-The intrinsic DkMath theta task remains open until that semantic realization is replaced or justified by a phase-continuum construction independent of pre-existing trigonometric functions.
-
-This plan fixes the implementation boundary between the newly observed phase-overlap coordinate and the already implemented finite Gauss-Wantzel-facing orbit layers.
+The central proof target is the dyadic Lipschitz estimate. The scalar overlap chart preserves the July observation; the completed intrinsic kernel supplies the missing analytic realization. Geometry remains a downstream observation of the conserved action.
