@@ -16,6 +16,8 @@ import DkMath.Schanuel.Transcendence
 
 import DkMath.Schanuel.HalfTurnTranscendence
 
+import DkMath.Schanuel.EulerGate
+
 #print "file: DkMath.Schanuel"
 
 /-!

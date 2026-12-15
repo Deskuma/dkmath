@@ -112,9 +112,17 @@ example : Transcendental ℚ Real.pi := by
 example : Transcendental ℚ (-(Real.pi * Complex.I)) :=
   transcendental_of_exp_eq_neg_one Complex.exp_neg_pi_mul_I
 
+example : ¬ Function.Bijective (fun w : ℂˣ => w ^ (2 : ℤ)) := by
+  rw [units_zpow_bijective_iff]
+  norm_num
+
+example : Function.Bijective (fun w : ℂˣ => w ^ (-1 : ℤ)) :=
+  (units_zpow_bijective_iff _).mpr (.inr rfl)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.HalfTurnTranscendence,
+  let modules := #[`DkMath.Schanuel.EulerGate,
+    `DkMath.Schanuel.HalfTurnTranscendence,
     `DkMath.Schanuel.ExponentialSum,
     `DkMath.Schanuel.Transcendence,
     `DkMath.Schanuel.ExponentialQuotient,

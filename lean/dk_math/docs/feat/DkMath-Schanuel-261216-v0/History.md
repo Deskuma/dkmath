@@ -113,3 +113,9 @@ cid: 6b20eaf0-3858-83e8-a7d2-73be6f00fd1e
   ガロア不変性と整性により多項式和の分母を制御し `exp_sum_ne_int` と矛盾させた。
 * i の代数性から `transcendental_intrinsicPi` を得た。二つの微分は個別に非零で、
   欠損 1 は互いに非零の実数倍になることと同値。負の半周を含むテスト・公理監査に成功。
+
+### Euler Gate の可逆性
+
+* 非零複素数に降りる入力尺度は整数である。可逆性から逆尺度も整数となるため、
+  `expUnit_scale_equiv_iff` と `units_zpow_bijective_iff` で ±1 に分類した。
+  尺度 2 と −1 の回帰例と公理監査に成功。
