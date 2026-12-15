@@ -17,6 +17,39 @@ example : cosmicExpQ 1 = 2 := by norm_num [cosmicExpQ]
 example : cosmicExpQ 2 = 9 / 4 := by norm_num [cosmicExpQ]
 example : cosmicExpQ 3 = 64 / 27 := by norm_num [cosmicExpQ]
 
+-- 次数 0 の上側の値は 1 で、下限に含めると e を挟めない。
+example : normalizedGNQ 0 = 0 ∧ cosmicExpUpperQ 0 = 1 := by decide +kernel
+example : cosmicExpUpper 0 < intrinsicE := by
+  norm_num [cosmicExpUpper]
+  exact lt_trans (by norm_num) intrinsicE_bounds.1
+
+-- 正次数の始点と、整数冪から計算した既約分数。
+example : normalizedGNQ 1 = 1 ∧ cosmicExpUpperQ 1 = 4 := by decide +kernel
+example : normalizedGNQ 2 = 2 ∧ cosmicExpUpperQ 2 = 27 / 8 := by decide +kernel
+example : normalizedGNQ 3 = 7 / 3 ∧ cosmicExpUpperQ 3 = 256 / 81 := by decide +kernel
+example : normalizedGNQ 10 = 129687123 / 50000000 := by decide +kernel
+
+example : (7 : ℝ) / 3 < intrinsicE ∧ intrinsicE < 256 / 81 := by
+  have h := intrinsicE_rational_bounds (d := 3) (by decide)
+  norm_num [normalizedGNQ, cosmicExpUpperQ, cosmicExpQ] at h
+  exact h
+
+-- U₃ − E₃ と U₃ − G₃ の差は単位項 1/27。
+example : cosmicExpUpperQ 3 - cosmicExpQ 3 = 64 / 81 ∧
+    cosmicExpUpperQ 3 - normalizedGNQ 3 = 67 / 81 := by decide +kernel
+
+example (n : ℕ) :
+    cosmicExpUpperQ (n + 1) - normalizedGNQ (n + 1) =
+      cosmicExpQ (n + 1) / (n + 1 : ℚ) + 1 / (n + 1 : ℚ) ^ (n + 1) := by
+  rw [cosmicExpUpperQ_sub_normalizedGNQ, Nat.cast_succ]
+
+example : (⨆ n : ℕ, (normalizedGNQ (n + 1) : ℝ)) =
+    ⨅ n : ℕ, cosmicExpUpper (n + 1) :=
+  intrinsicE_eq_iSup_normalizedGNQ.symm.trans intrinsicE_eq_iInf_cosmicExpUpper
+
+example (n : ℕ) : (normalizedGNQ (n + 1) : ℝ) = normalizedGN (n + 1) (-3) :=
+  normalizedGNQ_cast (Nat.succ_pos n) (by norm_num)
+
 example : normalizedGN 2 (-3) = 2 := by
   norm_num [normalizedGN, GTail, Finset.sum_range_succ]
 

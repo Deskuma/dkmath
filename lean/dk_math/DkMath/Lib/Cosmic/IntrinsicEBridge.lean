@@ -22,6 +22,11 @@ open Filter Topology
 theorem intrinsicE_eq_exp_one : intrinsicE = Real.exp 1 :=
   tendsto_nhds_unique tendsto_cosmicExp_intrinsicE (Real.tendsto_one_add_div_pow_exp 1)
 
+/-- e は正次数 d の有理数 ((d+1)^d − 1)/d^d を実数に埋めた列の上限。 -/
+theorem exp_one_eq_iSup_normalizedGNQ :
+    Real.exp 1 = ⨆ n : ℕ, (normalizedGNQ (n + 1) : ℝ) :=
+  intrinsicE_eq_exp_one.symm.trans intrinsicE_eq_iSup_normalizedGNQ
+
 theorem tendsto_relative_power_exp_one {u : ℝ} (hu : u ≠ 0) :
     Tendsto (fun d : ℕ => (((d : ℝ) + 1) * u) ^ d / ((d : ℝ) * u) ^ d)
       atTop (𝓝 (Real.exp 1)) := by

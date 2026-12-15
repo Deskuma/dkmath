@@ -80,6 +80,12 @@ theorem tendsto_cosmicExpUpper_intrinsicE : Tendsto cosmicExpUpper atTop (𝓝 i
     (tendsto_natCast_atTop_atTop (R := ℝ))
   simpa only [add_zero, ← cosmicExpUpper_eq] using tendsto_cosmicExp_intrinsicE.add h
 
+/-- 次数 0 では上側の式も 1 になるので、下限は正次数に限って取る。 -/
+theorem intrinsicE_eq_iInf_cosmicExpUpper :
+    intrinsicE = ⨅ n : ℕ, cosmicExpUpper (n + 1) := by
+  have h := tendsto_cosmicExpUpper_intrinsicE.comp (tendsto_add_atTop_nat 1)
+  exact (isGLB_of_tendsto_atTop cosmicExpUpper_strictAnti.antitone h).ciInf_eq.symm
+
 /-- 単位量は各段階で変えてよい。十分大きな次数で非零なら極限は同じ。 -/
 theorem tendsto_relative_power_intrinsicE {u : ℕ → ℝ} (hu : ∀ᶠ d in atTop, u d ≠ 0) :
     Tendsto (fun d : ℕ => (((d : ℝ) + 1) * u d) ^ d / ((d : ℝ) * u d) ^ d)
@@ -145,5 +151,24 @@ theorem intrinsicE_eq_sSup_normalizedGN {u : ℝ} (hu : u ≠ 0) :
   have h := (tendsto_normalizedGN_intrinsicE hu).comp (tendsto_add_atTop_nat 1)
   exact ((isLUB_of_tendsto_atTop (normalizedGN_strictMono hu).monotone h).csSup_eq
     (Set.range_nonempty _)).symm
+
+/-- 有理数で計算した両端点が内在的定数を厳密に挟む。 -/
+theorem intrinsicE_rational_bounds {d : ℕ} (hd : 0 < d) :
+    (normalizedGNQ d : ℝ) < intrinsicE ∧ intrinsicE < (cosmicExpUpperQ d : ℝ) := by
+  rw [normalizedGNQ_cast hd one_ne_zero, cosmicExpUpperQ_cast]
+  exact ⟨sub_pos.mp (lt_trans (by positivity) (normalizedGN_error hd one_ne_zero).1),
+    intrinsicE_lt_upper hd⟩
+
+theorem tendsto_normalizedGNQ_intrinsicE :
+    Tendsto (fun d => (normalizedGNQ d : ℝ)) atTop (𝓝 intrinsicE) := by
+  apply (tendsto_normalizedGN_intrinsicE one_ne_zero).congr'
+  filter_upwards [eventually_gt_atTop 0] with d hd
+  exact (normalizedGNQ_cast hd one_ne_zero).symm
+
+/-- 整数の冪と引き算から得た有理数列だけで上限を記述する。 -/
+theorem intrinsicE_eq_iSup_normalizedGNQ :
+    intrinsicE = ⨆ n : ℕ, (normalizedGNQ (n + 1) : ℝ) := by
+  rw [intrinsicE_eq_sSup_normalizedGN one_ne_zero, sSup_range]
+  exact congrArg iSup (funext fun n => (normalizedGNQ_cast (Nat.succ_pos n) one_ne_zero).symm)
 
 end DkMath.CosmicFormula

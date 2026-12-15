@@ -81,6 +81,19 @@ theorem expDifferentialGap_halfTurn :
   rw [expDifferentialBody, intrinsicPi_eq_real_pi, Complex.exp_pi_mul_I, map_neg,
     Derivation.map_one_eq_zero, neg_zero, smul_zero, sub_zero]
 
+/-- i² = −1 を普遍微分すると (2i) • D i = 0。複素数体では 2i を消去できる。 -/
+theorem kaehlerDifferential_I : D ℚ ℂ Complex.I = 0 := by
+  have h : (Complex.I + Complex.I) • D ℚ ℂ Complex.I = 0 := by
+    rw [add_smul, ← Derivation.leibniz, Complex.I_mul_I, map_neg,
+      Derivation.map_one_eq_zero, neg_zero]
+  rw [← two_mul] at h
+  exact (smul_eq_zero.mp h).resolve_left (mul_ne_zero two_ne_zero Complex.I_ne_zero)
+
+/-- 半周点での差分は π の普遍微分に i を掛けたものに等しい。 -/
+theorem expDifferentialGap_halfTurn_eq_I_smul :
+    expDifferentialGap (intrinsicPi * Complex.I) = Complex.I • D ℚ ℂ (intrinsicPi : ℂ) := by
+  rw [expDifferentialGap_halfTurn, Derivation.leibniz, kaehlerDifferential_I, smul_zero, zero_add]
+
 /-- 1 と虚軸上の半周点の有理線形独立性。 -/
 theorem one_halfTurn_linearIndependent :
     LinearIndependent ℚ ![(1 : ℂ), intrinsicPi * Complex.I] := by

@@ -276,3 +276,27 @@
 * `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。
   36.04 秒、終了コード 0、エラー 0 件、警告 0 件。
 * 新規ファイルの未証明箇所・追加公理・末尾空白と `git diff --check` を検査した。
+
+### 2026/12/15 18:19 JST
+
+#### 正規化 GN の有理近似と半周点の微分
+
+* `normalizedGNQ` は自然数で (d+1)^d − 1 と d^d を計算してから有理数の商を取る。
+  正次数と任意の非零単位について `normalizedGNQ_cast` で実数の GN に接続。
+  `cosmicExpUpperQ` と合わせた幅は E_d/d + 1/d^d に等しい。
+* `intrinsicE_eq_iSup_normalizedGNQ` と `intrinsicE_eq_iInf_cosmicExpUpper` は
+  ともに d = n+1 を使う。次数 0 の上側近似は 1 であるため、下限の対象から除いた。
+  標準指数関数との同定は比較層の `exp_one_eq_iSup_normalizedGNQ` に置いた。
+* i² = −1 の普遍微分から D i = 0 を示し、積の微分則と既存の半周点の定理で
+  `expDifferentialGap_halfTurn_eq_I_smul` を得た。
+* [12 月の研究日誌](../../../../../Journal/261215-1819-rational-gn-approximations-converge-to-e.md)
+  に 7 月 5 日の Gap 累積設計と 7 月 31 日の冪交換の極限を結ぶ記事を登録した。
+
+#### 検証
+
+* `./lean-build.sh --agent DkMathTest.Lib.Cosmic.IntrinsicEAudit DkMathTest.CosmicFormula.GapAccumulation`
+  成功。次数 0・1・2・3・10、負の単位、上下の挟み込み、幅と上限・下限の一致、
+  標準の π による半周点の式を検査した。内在的構成の禁止依存なし。
+  検査対象の公理は `propext`、`Classical.choice`、`Quot.sound` の範囲内。
+* `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。
+  35.84 秒、終了コード 0、エラー 0 件、警告 0 件。

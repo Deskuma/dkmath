@@ -14,6 +14,13 @@ import Lean.Util.CollectAxioms
 
 open DkMath.CosmicFormula DkMath.PowerSwap Filter Topology
 
+example : Real.exp 1 = ⨆ n : ℕ, (normalizedGNQ (n + 1) : ℝ) :=
+  exp_one_eq_iSup_normalizedGNQ
+
+example : expDifferentialGap (Complex.I * Real.pi) =
+    Complex.I • KaehlerDifferential.D ℚ ℂ (Real.pi : ℂ) := by
+  rw [mul_comm, ← Rotation.CF2D.intrinsicPi_eq_real_pi, expDifferentialGap_halfTurn_eq_I_smul]
+
 example (u : ℝ) (hu : 0 < u) :
     Tendsto (fun d : ℕ => GN d (d * u) u / (d * u) ^ (d - 1))
       atTop (𝓝 (Real.exp 1)) :=

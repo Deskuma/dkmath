@@ -29,6 +29,21 @@ namespace DkMath.CosmicFormula
 /-- 有理数だけで計算できる有限近似。 -/
 def cosmicExpQ (d : ℕ) : ℚ := ((d : ℚ) + 1) ^ d / (d : ℚ) ^ d
 
+/-- 分子と分母を自然数で計算し、最後に有理数の商を取る。次数 0 の値は 0。 -/
+def normalizedGNQ (d : ℕ) : ℚ :=
+  (((d + 1) ^ d - 1 : ℕ) : ℚ) / ((d ^ d : ℕ) : ℚ)
+
+/-- 単位項を除いたことによる差は有理数の段階で正確に 1/d^d である。 -/
+theorem normalizedGNQ_eq_sub (d : ℕ) :
+    normalizedGNQ d = cosmicExpQ d - 1 / (d : ℚ) ^ d := by
+  have h : 1 ≤ (d + 1) ^ d := Nat.one_le_iff_ne_zero.mpr (by positivity)
+  rw [normalizedGNQ, Nat.cast_sub h, cosmicExpQ, ← sub_div]
+  push_cast
+  rfl
+
+/-- 同じ有理近似から上側の端点も計算する。上界として使う次数は正とする。 -/
+def cosmicExpUpperQ (d : ℕ) : ℚ := cosmicExpQ d + cosmicExpQ d / d
+
 noncomputable section
 
 /-- 相対増分 1/d を d 回掛ける。 -/
@@ -113,6 +128,15 @@ theorem cosmicExpUpper_eq (d : ℕ) :
   rw [cosmicExpUpper, pow_succ, cosmicExp]
   ring
 
+theorem cosmicExpUpperQ_cast (d : ℕ) : (cosmicExpUpperQ d : ℝ) = cosmicExpUpper d := by
+  simp [cosmicExpUpperQ, cosmicExpQ_cast, cosmicExpUpper_eq]
+
+/-- 上下の有理端点の幅。GN の下側端点には除去した単位項も寄与する。 -/
+theorem cosmicExpUpperQ_sub_normalizedGNQ (d : ℕ) :
+    cosmicExpUpperQ d - normalizedGNQ d = cosmicExpQ d / d + 1 / (d : ℚ) ^ d := by
+  rw [cosmicExpUpperQ, normalizedGNQ_eq_sub]
+  ring
+
 /-- 任意の下側近似は、正次数のどの上側近似よりも小さい。 -/
 theorem cosmicExp_lt_upper (n : ℕ) {d : ℕ} (hd : 0 < d) :
     cosmicExp n < cosmicExpUpper d := by
@@ -144,6 +168,12 @@ theorem cosmicExp_eq_gap_add_normalizedGN {d : ℕ} (hd : 0 < d) {u : ℝ} (hu :
     relative_power_eq_gap_add_GN hd (mul_ne_zero hd'.ne' hu),
     show u / (↑d * u) = 1 / (d : ℝ) by field_simp, div_pow, one_pow]
   rfl
+
+/-- 有理近似の実数値は任意の非零単位で正規化した GN と一致する。 -/
+theorem normalizedGNQ_cast {d : ℕ} (hd : 0 < d) {u : ℝ} (hu : u ≠ 0) :
+    (normalizedGNQ d : ℝ) = normalizedGN d u := by
+  rw [normalizedGNQ_eq_sub, Rat.cast_sub, cosmicExpQ_cast, Rat.cast_div, Rat.cast_one,
+    Rat.cast_pow, Rat.cast_natCast, cosmicExp_eq_gap_add_normalizedGN hd hu, add_sub_cancel_left]
 
 end
 end DkMath.CosmicFormula
