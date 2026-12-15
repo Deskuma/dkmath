@@ -11,6 +11,9 @@ import DkMath.Schanuel.ScaleExchange
 
 import DkMath.Schanuel.ExponentialQuotient
 
+import DkMath.Schanuel.ExponentialSum
+import DkMath.Schanuel.Transcendence
+
 #print "file: DkMath.Schanuel"
 
 /-!

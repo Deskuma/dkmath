@@ -53,11 +53,6 @@ example (d n : ℕ) (δ : Derivation ℚ ℝ ℝ) :
     δ (normalizedGNQ d : ℝ) = 0 ∧ δ (areaApprox n) = 0 ∧ δ (outerApprox n) = 0 := by
   exact ⟨(derivation_finite_endpoints δ d n).1, (derivation_finite_endpoints δ d n).2.2⟩
 
-example (ht : Transcendental ℚ intrinsicE) : expDefect unitHalfTurn ≤ 1 := by
-  have hn : expDefect unitHalfTurn ≠ 2 := fun h => ht (defect_unitHalfTurn_eq_two_iff.mp h).1
-  have := defect_unitHalfTurn_le_two
-  omega
-
 example (h : SchanuelConjecture) :
     ∃ δ : Derivation ℚ ℝ ℝ, δ intrinsicE = 1 ∧ δ intrinsicPi = 0 ∧ ¬ ContinuousAt δ intrinsicE := by
   obtain ⟨δ, _, h₁, h₂, _, _, h₃, _⟩ := defect_unitHalfTurn_iff_coordinate_derivations.mp
@@ -104,9 +99,18 @@ example {s : Set ℂ} (z : s) :
       (Complex.exp z)⁻¹ • Submodule.Quotient.mk (outputDifferential z) :=
   expQuotient_relation z
 
+example : Transcendental ℚ (Real.exp 1) := by
+  simpa only [intrinsicE_eq_exp_one] using transcendental_intrinsicE
+
+example : expDefect unitHalfTurn = 0 ∨ expDefect unitHalfTurn = 1 := by
+  have := defect_unitHalfTurn_le_one
+  omega
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.ExponentialQuotient,
+  let modules := #[`DkMath.Schanuel.ExponentialSum,
+    `DkMath.Schanuel.Transcendence,
+    `DkMath.Schanuel.ExponentialQuotient,
     `DkMath.Schanuel.Criteria,
     `DkMath.Schanuel.DifferentialCriterion,
     `DkMath.Schanuel.DifferentialRank,

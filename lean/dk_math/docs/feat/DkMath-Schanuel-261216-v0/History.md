@@ -95,3 +95,12 @@ cid: 6b20eaf0-3858-83e8-a7d2-73be6f00fd1e
   欠損が商の次元以下であることが同値。二点の商は自明である。
 * さらに商が非自明であることは、集合上で指数の連鎖律を満たし入力の少なくとも
   一点で消えない有理導分が存在することと同値。`DkMathTest.Schanuel` と公理監査に成功。
+
+### e の超越性と欠損 2 の除外
+
+* `exp_sum_ne_int` は整数重みの指数和を扱う。各指数が非零の代数的数で、対応する
+  多項式和の分母を固定した整数の次数乗で払える場合、指数和は非零整数にならない。
+  Mathlib の `LindemannWeierstrass.exp_polynomial_approx` で得られる誤差を
+  階乗で抑え、素数で割り切れない整数の絶対値が 1 以上であることと矛盾させた。
+* 整数多項式を正次数の項と非零定数項に分けて `transcendental_intrinsicE` を証明。
+  `defect_unitHalfTurn_le_one` には追加の仮定がない。`DkMathTest.Schanuel` と公理監査に成功。
