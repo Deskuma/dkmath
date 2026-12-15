@@ -7,6 +7,7 @@ Authors: D. and Wise Wolf.
 import DkMath.Schanuel.DifferentialCriterion
 import DkMath.Schanuel.DifferentialRank
 import DkMath.Schanuel.ExponentialRank
+import DkMath.Schanuel.Constants
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.Schanuel"
@@ -33,11 +34,26 @@ example (h : SchanuelConjecture) (s : Set ℂ) (hs : s.Finite)
     (ha : ∀ z ∈ s, IsAlgebraic ℚ (Complex.exp z)) : expDefect s = 0 :=
   h.defect_zero hs (fun z hz => Or.inr (ha z hz))
 
+open DkMath.CosmicFormula.Rotation.CF2D
+
+example : expDefect unitHalfTurn = 0 ↔ ∃ δ ε : Derivation ℚ ℝ ℝ,
+    δ intrinsicE * ε intrinsicPi - δ intrinsicPi * ε intrinsicE ≠ 0 :=
+  defect_unitHalfTurn_iff_real.trans (algebraicIndependent_pair_iff_det _ _)
+
+example (hc : SchanuelConjecture) :
+    AlgebraicIndependent ℚ ![Real.exp 1, Real.pi] := by
+  simpa only [intrinsicE_eq_exp_one, intrinsicPi_eq_real_pi] using hc.e_pi
+
+example (hc : SchanuelConjecture) :
+    AlgebraicIndependent ℚ (fun p : Nat.Primes => Real.log p.val) :=
+  hc.pi_primeLog.comp some (Option.some_injective _)
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Schanuel.DifferentialCriterion,
     `DkMath.Schanuel.DifferentialRank,
-    `DkMath.Schanuel.ExponentialRank]
+    `DkMath.Schanuel.ExponentialRank,
+    `DkMath.Schanuel.Constants]
   let env ← getEnv
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
