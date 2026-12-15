@@ -11,6 +11,8 @@ import DkMath.Schanuel.Constants
 import DkMath.Schanuel.Rectangles
 import DkMath.Schanuel.ComplexGN
 import DkMath.Schanuel.PhaseBridge
+import DkMath.Schanuel.ScaleExchange
+import DkMath.Schanuel.EulerExtraction
 import DkMath.Lib.Cosmic.ExpAccumulation
 import Lean.Util.CollectAxioms
 
@@ -75,6 +77,17 @@ example (z : ℂ) : complexGN 1 1 z = 1 := by
   rw [complexGN_eq (by decide) one_ne_zero]
   simp
 
+example : ∃ a ∈ Set.Ioo (0 : ℝ) 1, ∀ k : ℝ,
+    Real.exp k ^ intrinsicPi = intrinsicPi ^ Real.exp k ↔ k = a ∨ k = Real.log intrinsicPi :=
+  scale_pow_two_roots (by
+    rw [← intrinsicE_eq_exp_one, intrinsicPi_eq_real_pi]
+    exact intrinsicE_bounds.2.trans Real.pi_gt_three)
+
+open Polynomial in
+example (u : ℤ) :
+    eulerExtract 3 ((X + C u) ^ 4 - C (u ^ 4)) = C (-6) * X ^ 4 := by
+  simpa [Nat.factorial, show (-1 : ℤ) ^ 3 * 6 = -6 by decide] using eulerExtract_cosmic u 3
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Schanuel.DifferentialCriterion,
@@ -84,6 +97,8 @@ run_cmd do
     `DkMath.Schanuel.Rectangles,
     `DkMath.Schanuel.ComplexGN,
     `DkMath.Schanuel.PhaseBridge,
+    `DkMath.Schanuel.ScaleExchange,
+    `DkMath.Schanuel.EulerExtraction,
     `DkMath.Lib.Cosmic.ExpAccumulation]
   let env ← getEnv
   for mod in modules do
