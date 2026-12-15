@@ -9,6 +9,9 @@ import DkMath.Schanuel.DifferentialRank
 import DkMath.Schanuel.ExponentialRank
 import DkMath.Schanuel.Constants
 import DkMath.Schanuel.Rectangles
+import DkMath.Schanuel.ComplexGN
+import DkMath.Schanuel.PhaseBridge
+import DkMath.Lib.Cosmic.ExpAccumulation
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.Schanuel"
@@ -60,13 +63,28 @@ example (d n : ℕ) (δ : Derivation ℚ ℝ ℝ) :
       (hx.extendScalars (algebraMap ℚ _).injective)
   exact ⟨h (isAlgebraic_ratCast _ _), h (areaApprox_algebraic n), h (outerApprox_algebraic n)⟩
 
+open Filter
+open scoped Topology
+
+example (t : ℝ) :
+    Tendsto (fun m => complexGN m 1 ((2 * areaApprox m * t : ℝ) * Complex.I))
+      atTop (𝓝 (kernelComplex (intrinsicKernel t))) :=
+  tendsto_complexGN_intrinsicKernel t
+
+example (z : ℂ) : complexGN 1 1 z = 1 := by
+  rw [complexGN_eq (by decide) one_ne_zero]
+  simp
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Schanuel.DifferentialCriterion,
     `DkMath.Schanuel.DifferentialRank,
     `DkMath.Schanuel.ExponentialRank,
     `DkMath.Schanuel.Constants,
-    `DkMath.Schanuel.Rectangles]
+    `DkMath.Schanuel.Rectangles,
+    `DkMath.Schanuel.ComplexGN,
+    `DkMath.Schanuel.PhaseBridge,
+    `DkMath.Lib.Cosmic.ExpAccumulation]
   let env ← getEnv
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"

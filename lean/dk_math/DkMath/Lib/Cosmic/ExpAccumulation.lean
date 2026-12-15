@@ -154,7 +154,8 @@ def normalizedGN (d : ℕ) (u : ℝ) : ℝ :=
   GTail d 1 ((d : ℝ) * u) u / ((d : ℝ) * u) ^ (d - 1)
 
 /-- 一般の基点で単位項と GN 項を分離する。 -/
-theorem relative_power_eq_gap_add_GN {d : ℕ} (hd : 0 < d) {x : ℝ} (hx : x ≠ 0) (u : ℝ) :
+theorem relative_power_eq_gap_add_GN {K : Type*} [Field K] {d : ℕ} (hd : 0 < d)
+    {x : K} (hx : x ≠ 0) (u : K) :
     (x + u) ^ d / x ^ d = (u / x) ^ d + GTail d 1 x u / x ^ (d - 1) := by
   rw [add_pow_eq_mul_GTail_one_add_gap, add_div, div_pow, add_comm]
   congr 1
