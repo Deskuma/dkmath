@@ -1,0 +1,33 @@
+/-
+Copyright (c) 2026 D. and Wise Wolf. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: D. and Wise Wolf.
+-/
+
+import DkMath.Schanuel.DifferentialCriterion
+import Lean.Util.CollectAxioms
+
+#print "file: DkMathTest.Schanuel"
+
+open DkMath.Schanuel
+
+-- 代数的な定数には微分方向がない。
+example (z : ℂ) (h : IsAlgebraic ℚ z) (δ : Derivation ℚ ℂ ℂ) : δ z = 0 := by
+  refine derivation_zero_of_isAlgebraic (s := ∅) δ (by simp) ?_
+  exact h.extendScalars (algebraMap ℚ _).injective
+
+example {ι : Type*} (x : ι → ℂ) (h : AlgebraicIndependent ℚ x) (v : ι → ℂ) :
+    ∃ δ : Derivation ℚ ℂ ℂ, ∀ i, δ (x i) = v i :=
+  exists_derivation_of_differential_independent (differential_independent h) v
+
+open Lean Elab Command in
+run_cmd do
+  let modules := #[`DkMath.Schanuel.DifferentialCriterion]
+  let env ← getEnv
+  for mod in modules do
+    let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
+    for decl in env.header.moduleData[(idx : Nat)]!.constants do
+      if decl.isTheorem || decl.isAxiom then
+        for ax in (← liftCoreM <| Lean.collectAxioms decl.name) do
+          unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+            throwError "{decl.name} uses {ax}"
