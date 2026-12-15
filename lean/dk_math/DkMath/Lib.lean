@@ -76,6 +76,9 @@ import DkMath.Lib.Cosmic.CompletionLoan
 import DkMath.Lib.Cosmic.CoreNested
 import DkMath.Lib.Cosmic.CoreNestedTransport
 import DkMath.Lib.Cosmic.CyclicDeterminant
+import DkMath.Lib.Cosmic.ExpAccumulation
+import DkMath.Lib.Cosmic.IntrinsicE
+import DkMath.Lib.Cosmic.IntrinsicEBridge
 import DkMath.Lib.Cosmic.Tensor
 import DkMath.Lib.Cosmic.GNPhaseThreeTerm
 import DkMath.Lib.Cosmic.GNPrime37
@@ -349,6 +352,7 @@ import DkMath.Lib.NumberTheory.IdealGaloisTransport
 import DkMath.Lib.NumberTheory.IdealPowerObstruction
 import DkMath.Lib.NumberTheory.IntegralClosureInertiaLift
 import DkMath.Lib.NumberTheory.KummerInertia
+import DkMath.Lib.NumberTheory.PrimeLogIndependence
 import DkMath.Lib.NumberTheory.PrimeRadicalTower
 import DkMath.Lib.NumberTheory.InertiaRadicalCharacter
 import DkMath.Lib.NumberTheory.InertiaRadicalGenerator

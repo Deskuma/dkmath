@@ -16,6 +16,8 @@ import DkMath.CosmicFormula.SquareGnomon  -- Degree-two square Gnomon algebra
 import DkMath.CosmicFormula.QuadraticCenteredBridge
 import DkMath.CosmicFormula.QuadraticEnvelope
 import DkMath.CosmicFormula.Multilinear
+import DkMath.CosmicFormula.GapAccumulation
+import DkMath.CosmicFormula.ExponentialDifferential
 import DkMath.CosmicFormula.Mass  -- Cosmic mass and Body/Gap split layer
 import DkMath.CosmicFormula.ThreeElement.Basic  -- Core/interaction-Beam/Gap exact decomposition
 import DkMath.CosmicFormula.ThreeElement.MagicCore  -- Static nonnegative-Big realizations

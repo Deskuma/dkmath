@@ -10,6 +10,8 @@ import DkMathTest.CFBRC
 import DkMathTest.CompletionFacadeAudit
 
 import DkMathTest.CosmicFormula.MultilinearAudit
+import DkMathTest.Lib.Cosmic.IntrinsicEAudit
+import DkMathTest.CosmicFormula.GapAccumulation
 import DkMathTest.CosmicFormula.GTailFactor
 import DkMathTest.CosmicFormula.GTailLibFacade
 import DkMathTest.CosmicFormula.GTailSelection

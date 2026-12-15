@@ -6,13 +6,13 @@
 
 #### 目的
 
-ルートの `__talk.md` にある数式を、仮定、結論、既存の定義との対応が追える形で Lean に移した。
+会話の `6b1fdb5d-5b68-83ee-89bf-3dd56be27717` にある数式を、仮定、結論、既存の定義との対応が追える形で Lean に移した。
 以下の行番号は 5,856 行の会話記録に対応する。重複する解説は一つにまとめた。
 表の件数は各ファイルの公開 `theorem` 宣言数で、定義、非公開補題、テスト例を除く。
 
 #### 実装と入口
 
-| 会話の行                                   | ファイル（DkMath 配下）                                                                       | 件数 | 主な定理                                                                                   |
+| 会話の行（docは現在不在なので目安）        | ファイル（DkMath 配下）                                                                       | 件数 | 主な定理                                                                                   |
 | ------------------------------------------ | --------------------------------------------------------------------------------------------- | ---: | ------------------------------------------------------------------------------------------ |
 | 35–519, 1420–1591                          | [Rotation/CF2D/Bridge/Matrix](../../../DkMath/CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) |   11 | `relative`, `lagrange`, `phi_star`, `phi_unit`, `shoelace`                                 |
 | 519–979, 1667–1804                         | [Multilinear/Selection](../../../DkMath/CosmicFormula/Multilinear/Selection.lean)             |   30 | `big_split`, `body_eq_det`, `cyclic_support`, `extract_alternating`, `wedge_columns`       |
@@ -220,3 +220,59 @@
 * `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が 139.08 秒で成功。
   終了コード 0、エラー 0 件、警告 0 件。
 * `git diff --check`、新規ファイルの末尾空白と未証明箇所、設計書に追加したリンクを検査した。
+
+### 直進 Gap と GN からの内在的 e（2026-12-15）
+
+着手時 `429ac9194` では冪交換の連続極限、Wallis 積、
+銀比係数は既存。相対成長と GN の極限および上限の内在的な構成を追加した。
+
+#### 有限段階と上限
+
+* `DkMath.Lib.Cosmic.ExpAccumulation` は有限有理近似 `cosmicExpQ` を定義する。
+  d ≥ 1 の下側 E_d と上側 U_d は同じ因子 1 + 1/d の d 乗と d+1 乗。
+  隣接する因子の比 1 − 1/(d+1)² と逆比 1 + 1/(d(d+2)) に
+  `one_add_mul_le_pow` を適用して両側の狭義単調性を得た。U₅ < 3 が共通上界になる。
+* `DkMath.Lib.Cosmic.IntrinsicE` は正次数の有理数列を実数に埋めた値域の上限。
+  2 < intrinsicE < 3 と 0 < intrinsicE − E_d < 3/d を証明した。
+  `add_pow_eq_mul_GTail_one_add_gap` で正規化 GN と E_d の差は正確に 1/d^d。
+  非零単位 u で GN 単独でも狭義単調な正次数列の上限が同じと示した。
+  収束定理は次数ごとに異なる単位でも十分大きな次数で非零なら成立する。
+* `./lean-build.sh --agent DkMathTest.Lib.Cosmic.IntrinsicEAudit` 成功。エラー・警告 0 件。
+  DkMath の依存は上記 2 ファイルと既存の `Lib.Cosmic.GTail` のみ。
+  全宣言の依存をたどり実数・複素数の指数、対数、標準 sin / cos、実数冪、標準 π への依存なし。
+  依存公理は `propext`、`Classical.choice`、`Quot.sound` のみ。
+
+#### 既存研究との比較
+
+* `./lean-build.sh --agent DkMath.Lib.Cosmic.IntrinsicEBridge` と
+  `./lean-build.sh --agent DkMath.CosmicFormula.GapAccumulation` が成功。エラー・警告 0 件。
+  `Real.tendsto_one_add_div_pow_exp` と極限の一意性で標準の exp 1 に一致。
+  `powerSwap_branch_y_eq_t_mul_x` で二座標が (E_d, U_d) と一致し、
+  `powerSwap_branch_limit_to_e` から穴あき近傍の極限も得た。
+  `inv_alpha_eq_e_mul_delta` により銀比係数と接続。直進成長と対称積を対にした
+  極限の第二座標は `tendsto_cosmicPartialQ_pi_div_two` と
+  `intrinsicPi_eq_real_pi` を使う比較層の結果。
+
+#### 素数対数と指数微分差分
+
+* [PrimeLogIndependence](../../../DkMath/Lib/NumberTheory/PrimeLogIndependence.lean)
+  で全素数を添字とする実対数族の有理線形独立性を証明した。
+  `LinearIndependent.iff_fractionRing` で整数係数に帰着して、正負の部分を自然数の積に分ける。
+  対数の単射性で積を同定し、`Nat.factorization_prod_apply` で各係数を回収した。
+* [ExponentialDifferential](../../../DkMath/CosmicFormula/ExponentialDifferential.lean)
+  で 1 と i intrinsicPi の組、素数対数族に i intrinsicPi を加えた族の有理線形独立性を証明した。
+  有理数体上の複素数体の普遍微分 D から w(z) = D z − exp(z)⁻¹ • D(exp z)
+  を構成し、加法性・有理線形性、1・半周点・素数対数での値を証明。
+  有限集合 s に対し dimℂ span(w(s)) ≤ dimℚ span(s) を証明した。
+  逆の次元不等式、シャヌエル予想、e と π や素数対数族の代数的独立性はこの証明には含まれない。
+* `./lean-build.sh --agent DkMathTest.CosmicFormula.GapAccumulation` 成功。エラー・警告 0 件。
+  比較層と素数対数・微分差分の 4 モジュールを `Lean.collectAxioms` で検査した。
+  許可した 3 公理以外への依存なし。
+
+#### 公開と全体検証
+
+* 新規 6 モジュールで補題を含む 50 定理を追加。DkMath.Lib、DkMath.CosmicFormula、
+  DkMathTest から各層を公開した。
+* `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。
+  36.04 秒、終了コード 0、エラー 0 件、警告 0 件。
+* 新規ファイルの未証明箇所・追加公理・末尾空白と `git diff --check` を検査した。
