@@ -9,6 +9,8 @@ import DkMath.Schanuel.EulerExtraction
 import DkMath.Schanuel.PhaseBridge
 import DkMath.Schanuel.ScaleExchange
 
+import DkMath.Schanuel.ExponentialQuotient
+
 #print "file: DkMath.Schanuel"
 
 /-!

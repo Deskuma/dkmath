@@ -92,9 +92,22 @@ example (u : ℤ) :
     eulerExtract 3 ((X + C u) ^ 4 - C (u ^ 4)) = C (-6) * X ^ 4 := by
   simpa [Nat.factorial, show (-1 : ℤ) ^ 3 * 6 = -6 by decide] using eulerExtract_cosmic u 3
 
+example (s : Finset ℂ) (h : SchanuelConjecture) :
+    expDefectFinset s ≤ Module.finrank ℂ (ExpQuotient (s : Set ℂ)) :=
+  schanuel_iff_finset_defect_le_quotient.mp h s
+
+example : Module.finrank ℂ (ExpQuotient unitHalfTurn) = 0 :=
+  expQuotient_unitHalfTurn_finrank
+
+example {s : Set ℂ} (z : s) :
+    (Submodule.Quotient.mk (inputDifferential z) : ExpQuotient s) =
+      (Complex.exp z)⁻¹ • Submodule.Quotient.mk (outputDifferential z) :=
+  expQuotient_relation z
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.Criteria,
+  let modules := #[`DkMath.Schanuel.ExponentialQuotient,
+    `DkMath.Schanuel.Criteria,
     `DkMath.Schanuel.DifferentialCriterion,
     `DkMath.Schanuel.DifferentialRank,
     `DkMath.Schanuel.ExponentialRank,

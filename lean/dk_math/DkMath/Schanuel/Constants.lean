@@ -85,12 +85,8 @@ theorem defect_unitHalfTurn_iff_real :
   rw [defect_unitHalfTurn_iff, ← hf]
   exact ⟨AlgebraicIndependent.of_comp f, fun h => h.map (f := f) f.injective.injOn⟩
 
-theorem unitHalfTurn_bound_iff :
-    Module.rank ℚ (Submodule.span ℚ unitHalfTurn) ≤
-      Algebra.trdeg ℚ (IntermediateField.adjoin ℚ (unitHalfTurn ∪ Complex.exp '' unitHalfTurn)) ↔
-      AlgebraicIndependent ℚ ![intrinsicE, intrinsicPi] := by
-  rw [← defect_unitHalfTurn_iff_real]
-  refine (expDefect_eq_zero_iff_schanuel_bound (Set.finite_range _) ?_).symm
+theorem unitHalfTurn_vanishing :
+    ∀ z ∈ unitHalfTurn, D ℚ ℂ z = 0 ∨ D ℚ ℂ (Complex.exp z) = 0 := by
   rintro _ ⟨i, rfl⟩
   fin_cases i
   · exact Or.inl (D ℚ ℂ).map_one_eq_zero
@@ -98,6 +94,13 @@ theorem unitHalfTurn_bound_iff :
     change D ℚ ℂ (Complex.exp (intrinsicPi * Complex.I)) = 0
     rw [intrinsicPi_eq_real_pi, Complex.exp_pi_mul_I, map_neg,
       Derivation.map_one_eq_zero, neg_zero]
+
+theorem unitHalfTurn_bound_iff :
+    Module.rank ℚ (Submodule.span ℚ unitHalfTurn) ≤
+      Algebra.trdeg ℚ (IntermediateField.adjoin ℚ (unitHalfTurn ∪ Complex.exp '' unitHalfTurn)) ↔
+      AlgebraicIndependent ℚ ![intrinsicE, intrinsicPi] := by
+  rw [← defect_unitHalfTurn_iff_real]
+  exact (expDefect_eq_zero_iff_schanuel_bound (Set.finite_range _) unitHalfTurn_vanishing).symm
 
 theorem SchanuelConjecture.e_pi (hc : SchanuelConjecture) :
     AlgebraicIndependent ℚ ![intrinsicE, intrinsicPi] :=

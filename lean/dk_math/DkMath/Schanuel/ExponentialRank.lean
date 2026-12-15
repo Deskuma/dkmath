@@ -20,7 +20,7 @@ noncomputable section
 namespace DkMath.Schanuel
 open CosmicFormula KaehlerDifferential Submodule Module
 
-/-- 有限集合で測る有理次元から複素次元への損失。 -/
+/-- 有限集合で測る有理次元から複素次元への損失。無限集合では階数保存を判定できない。 -/
 def expDefect (s : Set ℂ) : ℕ :=
   finrank ℚ (span ℚ s) - finrank ℂ (span ℂ (expDifferentialGap '' s))
 
