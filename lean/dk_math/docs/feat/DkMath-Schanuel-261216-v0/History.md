@@ -104,3 +104,12 @@ cid: 6b20eaf0-3858-83e8-a7d2-73be6f00fd1e
   階乗で抑え、素数で割り切れない整数の絶対値が 1 以上であることと矛盾させた。
 * 整数多項式を正次数の項と非零定数項に分けて `transcendental_intrinsicE` を証明。
   `defect_unitHalfTurn_le_one` には追加の仮定がない。`DkMathTest.Schanuel` と公理監査に成功。
+
+### π の超越性
+
+* `transcendental_of_exp_eq_neg_one` は exp z = −1 となる全ての z に適用できる。
+  代数性を仮定し全共役で ∏(1 + exp x) を展開すると、零和を与える部分集合の
+  個数の負数が、残りの部分集合和の指数和に等しくなる。空集合があるので非零である。
+  ガロア不変性と整性により多項式和の分母を制御し `exp_sum_ne_int` と矛盾させた。
+* i の代数性から `transcendental_intrinsicPi` を得た。二つの微分は個別に非零で、
+  欠損 1 は互いに非零の実数倍になることと同値。負の半周を含むテスト・公理監査に成功。

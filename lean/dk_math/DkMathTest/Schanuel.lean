@@ -106,9 +106,16 @@ example : expDefect unitHalfTurn = 0 ∨ expDefect unitHalfTurn = 1 := by
   have := defect_unitHalfTurn_le_one
   omega
 
+example : Transcendental ℚ Real.pi := by
+  simpa only [intrinsicPi_eq_real_pi] using transcendental_intrinsicPi
+
+example : Transcendental ℚ (-(Real.pi * Complex.I)) :=
+  transcendental_of_exp_eq_neg_one Complex.exp_neg_pi_mul_I
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.ExponentialSum,
+  let modules := #[`DkMath.Schanuel.HalfTurnTranscendence,
+    `DkMath.Schanuel.ExponentialSum,
     `DkMath.Schanuel.Transcendence,
     `DkMath.Schanuel.ExponentialQuotient,
     `DkMath.Schanuel.Criteria,

@@ -14,6 +14,8 @@ import DkMath.Schanuel.ExponentialQuotient
 import DkMath.Schanuel.ExponentialSum
 import DkMath.Schanuel.Transcendence
 
+import DkMath.Schanuel.HalfTurnTranscendence
+
 #print "file: DkMath.Schanuel"
 
 /-!
