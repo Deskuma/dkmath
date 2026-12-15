@@ -19,14 +19,22 @@ See the [checkpoint log](../../../docs/feat/DkMath-theorems-261215-v0/History.md
 checks examples, collects axioms and follows declaration dependencies. The inherited `Basic` import brings Mathlib into scope.
 The audited proofs use only `propext`, `Classical.choice` and `Quot.sound` and avoid standard trigonometry and `Real.pi`.
 
-| Stage | Verified API |
-|---|---|
-| [RPO2-003](../../CosmicFormula/Rotation/CF2D/DyadicPhaseAlgebra.lean) | `signedDyadics` in ℝ, `phaseAt_rat`, `refine_signed`, `dyadicKernelFamily`, `DyadicPhase.dyadicKernel_toSigned`, `floorPhase_error`, `signedDyadics_dense` |
-| [RPO2-004](../../CosmicFormula/Rotation/CF2D/DyadicPhaseBounds.lean) | `Vec.d₂_star`, `stepChord_sq`, `stepChord_eq`, `phaseCount_mul_stepChord`, `dyadicKernel_bound` (8), `dyadicKernel_bound_intrinsicPi` (2 intrinsicPi), `dyadicKernel_lipschitz` for coordinate pairs |
+| Stage                                                                    | Verified API                                                                                                                                                                                                         |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [RPO2-003](../../CosmicFormula/Rotation/CF2D/DyadicPhaseAlgebra.lean)    | `signedDyadics` in ℝ, `phaseAt_rat`, `refine_signed`, `dyadicKernelFamily`, `DyadicPhase.dyadicKernel_toSigned`, `floorPhase_error`, `signedDyadics_dense`                                                           |
+| [RPO2-004](../../CosmicFormula/Rotation/CF2D/DyadicPhaseBounds.lean)     | `Vec.d₂_star`, `stepChord_sq`, `stepChord_eq`, `phaseCount_mul_stepChord`, `dyadicKernel_bound` (8), `dyadicKernel_bound_intrinsicPi` (2 intrinsicPi), `dyadicKernel_lipschitz` for coordinate pairs                 |
 | [RPO2-005](../../CosmicFormula/Rotation/CF2D/DyadicPhaseCompletion.lean) | `continuous_intrinsicPoint`, `intrinsicPoint_unique`, `tendsto_dyadicKernel`, `intrinsicPoint_vertex`, `intrinsicPoint_q2`, `intrinsicPoint_bound`, `intrinsicPoint_bound_intrinsicPi`, `intrinsicPoint_floor_error` |
-| [RPO2-006](../../CosmicFormula/Rotation/CF2D/IntrinsicKernelFamily.lean) | `intrinsicKernelFamily`, `intrinsicPoint_add`, `intrinsicKernel_neg`, `intrinsicKernel_periodic`, `intrinsicPoint_add_half`, `intrinsicKernel_quarter` |
+| [RPO2-006](../../CosmicFormula/Rotation/CF2D/IntrinsicKernelFamily.lean) | `intrinsicKernelFamily`, `intrinsicPoint_add`, `intrinsicKernel_neg`, `intrinsicKernel_periodic`, `intrinsicPoint_add_half`, `intrinsicKernel_quarter`                                                               |
 
-The four modules meet the intrinsic milestone. The CF2D and DkMathTest aggregates expose the implementation and review respectively. The incremental root build `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` passed with zero errors and warnings. The separate scalar chart, orbit and comparison stages remain open. The period proof establishes a return after one turn. Minimality and surjectivity remain open.
+The four modules above meet the original intrinsic milestone. The following extension completes the inverse construction. The scalar chart, scaled orbit and Euclidean comparison remain separate work.
+The CF2D aggregate exports the extension. The incremental root build `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` passed with zero errors and warnings. The review covers all nine modules including the shared real square-mass lemmas.
+
+| Additional result                                                                      | Verified API                                                                                                                                                                                         |
+| -------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Sharp bound and period](../../CosmicFormula/Rotation/CF2D/IntrinsicKernelPeriod.lean) | `intrinsicPoint_optimal_lipschitz`, `intrinsicKernel_least_period`, `intrinsicKernel_eq_one_iff`, `intrinsicKernel_eq_iff`                                                                           |
+| [Surjectivity](../../CosmicFormula/Rotation/CF2D/IntrinsicKernelSurjective.lean)       | `intrinsicKernel_exists_half`, `intrinsicKernel_surjective`, `range_intrinsicPoint`                                                                                                                  |
+| [Cyclic argument](../../CosmicFormula/Rotation/CF2D/IntrinsicArgument.lean)            | `intrinsicPhaseHomeomorph`, `intrinsicArgument`, `continuous_intrinsicArgument`, `intrinsicArgument_mul`, `intrinsicArgument_inv`                                                                    |
+| [Polar coordinates](../../CosmicFormula/Rotation/CF2D/IntrinsicPolar.lean)             | `NonzeroState.radius`, `direction`, `argument`, `ofPolar`, `intrinsicPolarHomeomorph`. The origin lemmas are shared through [RealSquareMass](../../CosmicFormula/Rotation/CF2D/RealSquareMass.lean). |
 
 ### Main objective
 
@@ -38,28 +46,28 @@ A regular polygon is an observation of a conserved phase orbit. A positive real 
 
 Paths below are relative to `lean/dk_math/DkMath/`. CF2D abbreviates `CosmicFormula/Rotation/CF2D`.
 
-| Status | Existing module | Reusable facts / API |
-|---|---|---|
-| Implemented | [CF2D/Basic.lean](../../CosmicFormula/Rotation/CF2D/Basic.lean) | `Vec.q2_star`, unit kernels, star action, conjugation and q2 conservation |
-| Implemented | [CF2D/Trig.lean](../../CosmicFormula/Rotation/CF2D/Trig.lean) | `KernelFamily`, `kernel_add`, `act_add`, `actLevel`, coordinate identities |
-| Implemented | [CF2D/CFSinCos.lean](../../CosmicFormula/Rotation/CF2D/CFSinCos.lean) | `KernelFamily.cfcos`, `cfsin`, addition and square-mass identities |
-| Implemented (semantic backend) | [CF2D/Real.lean](../../CosmicFormula/Rotation/CF2D/Real.lean) | `realTrigKernelFamily` uses Mathlib sine and cosine |
-| Implemented (finite/semantic) | [CF2D/CycleDivision.lean](../../CosmicFormula/Rotation/CF2D/CycleDivision.lean) | `normalizedRealKernelFamily`, `regularPhaseStep`, `regularKernel`, `regularKernel_exactOrder` |
-| Implemented | [CF2D/RegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/RegularOrbit.lean) | `kernelOrbitVertex`, `regularVertex`, periodicity, injectivity |
-| Implemented (comparison) | [CF2D/EuclideanRegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/EuclideanRegularOrbit.lean) | standard oriented rotation, `regularStepAngle_eq_two_pi_div` |
-| Implemented | [CF2D/HalfKernel.lean](../../CosmicFormula/Rotation/CF2D/HalfKernel.lean) | `QuadrantUnitKernel.initial`, `half`, `sequence`, `sequence_star` |
-| Implemented | [CF2D/HalfKernelOrder.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelOrder.lean) | `sequence_kernel_sq`, `sequence_kernel_orderOf`, `directVertex`, `directVertex_q2`, antipodal and return laws |
-| Implemented | [CF2D/HalfKernelRefinement.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelRefinement.lean) | `rawVertex_even`, `directVertex_even`, `directVertex_odd_normalized_midpoint` |
-| Implemented | [CF2D/DyadicPhase.lean](../../CosmicFormula/Rotation/CF2D/DyadicPhase.lean) | `dyadicPhase`, `rawVertex_refine`, `directVertex_eq_of_dyadicPhase_eq`, `DyadicPhase.vertex`, `cfcos`, `cfsin` |
-| Implemented | [CF2D/IntrinsicPolygon.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPolygon.lean) | `areaApprox`, `areaApprox_le_four`, `halfPerimeterApprox_eq_areaApprox_succ` |
-| Implemented | [CF2D/IntrinsicPi.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPi.lean) | `intrinsicPi := sSup (Set.range areaApprox)`, positivity and convergence |
-| Implemented | [CF2D/IntrinsicBounds.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicBounds.lean) | inner/outer bounds and quantitative gap collapse |
-| Implemented (comparison) | [CF2D/IntrinsicPiBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPiBridge.lean) | `sequence_trig`, `intrinsicPi_eq_real_pi` |
-| Implemented (comparison) | [CF2D/IntrinsicDirectOrbitBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicDirectOrbitBridge.lean) | `directVertex_eq_regularVertex` |
-| Implemented | [CF2D/Topology.lean](../../CosmicFormula/Rotation/CF2D/Topology.lean) | coordinate-product topology for `Vec`, continuity wrappers, `LevelSet` topology |
-| Implemented | [CF2D/Bridge/Matrix.lean](../../CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) | `Vec.relative`, `lagrange`, `phi_star`, `phi_conj`, `phi_relative`, `phi_unit` |
-| Implemented (path, not additive phase) | [SemanticCF2DPhase](../DkReal/SemanticCF2DPhase.lean), [Normalize](../DkReal/SemanticCF2DNormalize.lean), [Path](../DkReal/SemanticCF2DPath.lean), [PhaseShift](../DkReal/SemanticCF2DPhaseShift.lean) | affine transition, q2 normalization, seams, four-phase paths and scalar center shifts |
-| Implemented (partial GW) | [EuclideanGeometry.lean](../../EuclideanGeometry.lean), [FermatForm.lean](../../NumberTheory/EuclideanGeometry/FermatForm.lean), [QuadraticConstructible.lean](../../NumberTheory/EuclideanGeometry/QuadraticConstructible.lean) | Fermat-form predicate, forward totient theorem, finite quadratic-expression validity and constructibility transport |
+| Status                                 | Existing module                                                                                                                                                                                                                  | Reusable facts / API                                                                                                |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Implemented                            | [CF2D/Basic.lean](../../CosmicFormula/Rotation/CF2D/Basic.lean)                                                                                                                                                                  | `Vec.q2_star`, unit kernels, star action, conjugation and q2 conservation                                           |
+| Implemented                            | [CF2D/Trig.lean](../../CosmicFormula/Rotation/CF2D/Trig.lean)                                                                                                                                                                    | `KernelFamily`, `kernel_add`, `act_add`, `actLevel`, coordinate identities                                          |
+| Implemented                            | [CF2D/CFSinCos.lean](../../CosmicFormula/Rotation/CF2D/CFSinCos.lean)                                                                                                                                                            | `KernelFamily.cfcos`, `cfsin`, addition and square-mass identities                                                  |
+| Implemented (semantic backend)         | [CF2D/Real.lean](../../CosmicFormula/Rotation/CF2D/Real.lean)                                                                                                                                                                    | `realTrigKernelFamily` uses Mathlib sine and cosine                                                                 |
+| Implemented (finite/semantic)          | [CF2D/CycleDivision.lean](../../CosmicFormula/Rotation/CF2D/CycleDivision.lean)                                                                                                                                                  | `normalizedRealKernelFamily`, `regularPhaseStep`, `regularKernel`, `regularKernel_exactOrder`                       |
+| Implemented                            | [CF2D/RegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/RegularOrbit.lean)                                                                                                                                                    | `kernelOrbitVertex`, `regularVertex`, periodicity, injectivity                                                      |
+| Implemented (comparison)               | [CF2D/EuclideanRegularOrbit.lean](../../CosmicFormula/Rotation/CF2D/EuclideanRegularOrbit.lean)                                                                                                                                  | standard oriented rotation, `regularStepAngle_eq_two_pi_div`                                                        |
+| Implemented                            | [CF2D/HalfKernel.lean](../../CosmicFormula/Rotation/CF2D/HalfKernel.lean)                                                                                                                                                        | `QuadrantUnitKernel.initial`, `half`, `sequence`, `sequence_star`                                                   |
+| Implemented                            | [CF2D/HalfKernelOrder.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelOrder.lean)                                                                                                                                              | `sequence_kernel_sq`, `sequence_kernel_orderOf`, `directVertex`, `directVertex_q2`, antipodal and return laws       |
+| Implemented                            | [CF2D/HalfKernelRefinement.lean](../../CosmicFormula/Rotation/CF2D/HalfKernelRefinement.lean)                                                                                                                                    | `rawVertex_even`, `directVertex_even`, `directVertex_odd_normalized_midpoint`                                       |
+| Implemented                            | [CF2D/DyadicPhase.lean](../../CosmicFormula/Rotation/CF2D/DyadicPhase.lean)                                                                                                                                                      | `dyadicPhase`, `rawVertex_refine`, `directVertex_eq_of_dyadicPhase_eq`, `DyadicPhase.vertex`, `cfcos`, `cfsin`      |
+| Implemented                            | [CF2D/IntrinsicPolygon.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPolygon.lean)                                                                                                                                            | `areaApprox`, `areaApprox_le_four`, `halfPerimeterApprox_eq_areaApprox_succ`                                        |
+| Implemented                            | [CF2D/IntrinsicPi.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPi.lean)                                                                                                                                                      | `intrinsicPi := sSup (Set.range areaApprox)`, positivity and convergence                                            |
+| Implemented                            | [CF2D/IntrinsicBounds.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicBounds.lean)                                                                                                                                              | inner/outer bounds and quantitative gap collapse                                                                    |
+| Implemented (comparison)               | [CF2D/IntrinsicPiBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicPiBridge.lean)                                                                                                                                          | `sequence_trig`, `intrinsicPi_eq_real_pi`                                                                           |
+| Implemented (comparison)               | [CF2D/IntrinsicDirectOrbitBridge.lean](../../CosmicFormula/Rotation/CF2D/IntrinsicDirectOrbitBridge.lean)                                                                                                                        | `directVertex_eq_regularVertex`                                                                                     |
+| Implemented                            | [CF2D/Topology.lean](../../CosmicFormula/Rotation/CF2D/Topology.lean)                                                                                                                                                            | coordinate-product topology for `Vec`, continuity wrappers, `LevelSet` topology                                     |
+| Implemented                            | [CF2D/Bridge/Matrix.lean](../../CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean)                                                                                                                                                  | `Vec.relative`, `lagrange`, `phi_star`, `phi_conj`, `phi_relative`, `phi_unit`                                      |
+| Implemented (path, not additive phase) | [SemanticCF2DPhase](../DkReal/SemanticCF2DPhase.lean), [Normalize](../DkReal/SemanticCF2DNormalize.lean), [Path](../DkReal/SemanticCF2DPath.lean), [PhaseShift](../DkReal/SemanticCF2DPhaseShift.lean)                           | affine transition, q2 normalization, seams, four-phase paths and scalar center shifts                               |
+| Implemented (partial GW)               | [EuclideanGeometry.lean](../../EuclideanGeometry.lean), [FermatForm.lean](../../NumberTheory/EuclideanGeometry/FermatForm.lean), [QuadraticConstructible.lean](../../NumberTheory/EuclideanGeometry/QuadraticConstructible.lean) | Fermat-form predicate, forward totient theorem, finite quadratic-expression validity and constructibility transport |
 
 Do not reimplement the above. In the inspected directories, the old proposed `RealPhaseOverlap.lean`, `RealPhaseCarry.lean`, `RealPhaseOrbit.lean` and `EuclideanRealPhase.lean` did not yet exist. The current `DyadicPhase` is a half-open rational representative subtype, not yet an additive group or real continuum. A continuous trigonometric backend already exists semantically; the independent intrinsic completion is the new target.
 
@@ -177,7 +185,17 @@ Required contracts:
     q2(K_I(t)) = 1
     Continuous (fun t => (K_I(t) : Vec ℝ))
 
-The public family is `intrinsicKernelFamily : KernelFamily ℝ ℝ`. Its `cfcos` and `cfsin` inherit the abstract API from `CFSinCos.lean`. Avoid new parallel definitions of addition formulas. Period 1 and half-period sign follow from exact finite anchors and the homomorphism law. Minimal positive period and surjectivity of the unit-boundary parameterization require additional proofs; they do not follow from these two anchors alone. They may be established in the comparison layer first.
+The public family is `intrinsicKernelFamily : KernelFamily ℝ ℝ`. Its `cfcos` and `cfsin` inherit the abstract API from `CFSinCos.lean`.
+
+### Sharpness, minimal period and the inverse map
+
+On a single step of size 1/N_d the chord divided by the phase increment is exactly 2 areaApprox(d+1). Taking the supremum proves optimality of 2 intrinsicPi for the chord bound. The max metric on coordinate pairs enters only in the extension argument.
+
+For any positive period p, round (1/2)/p to an integer k. The point at kp is the identity, at chord distance 2 from the half-turn point. Thus 2 ≤ 8 |1/2 − kp| ≤ 4p. If p < 1, apply the same bound to 1 − p to force p = 1/2, contradicting the half-turn anchor. Subtracting the floor then shows K(s) = K(t) exactly when s − t is an integer.
+
+The first coordinate takes every value in [−1,1] on [0,1/2] by continuity. For a prescribed unit vector, the square-mass law determines the second coordinate up to sign. Negating the phase selects the opposite sign when needed. Every unit kernel therefore has a representative with |t| ≤ 1/2.
+
+The induced map from `AddCircle (1 : ℝ)` to `UnitKernel ℝ` is a continuous bijection from a compact space to a Hausdorff space. Its continuous inverse gives the cyclic argument. Normalization extends this to a homeomorphism between nonzero states and (0,∞) × (ℝ/ℤ).
 
 ## 4. Priority B — real scale, overlap and moving coordinates
 
@@ -238,7 +256,7 @@ Use names that distinguish the unwrapped phase p, the cyclic phase class, local 
 
 Proposed `CF2D/IntrinsicTheta.lean` (may be a small wrapper if existing APIs suffice). Define continuous intrinsic cosine and sine as projections of `intrinsicKernelFamily`. Normalized-turn input and radian input must have distinct names or clear conversion: radian input θ uses p = θ/(2 intrinsicPi). Positivity of intrinsicPi is already proved. State explicitly that the map from phase to theta is not yet an inverse argument extractor for arbitrary vectors.
 
-For a continuous global *cyclic* argument from nonzero vectors, later prove the induced map ℝ/ℤ → unit level set is a homeomorphism (or use an existing equivalent circle theorem after comparison), normalize nonzero vectors, and compose with its inverse. A single-valued real representative in [0,1) has a cut discontinuity; no global continuous real lift of the whole circle is claimed. The origin has no defined direction. Keep this inverse API separately tracked if it cannot be closed in the first patch.
+The cyclic inverse is available as `intrinsicArgument` on unit states and `NonzeroState.argument` after normalization. These return turns modulo integers. A representative in [0,1) has a cut discontinuity. The origin is excluded from the argument domain.
 
 ### RPO2-010: comparison with standard trigonometry and existing regular orbits
 
@@ -295,6 +313,11 @@ CF2D/DyadicPhaseAlgebra.lean
 CF2D/DyadicPhaseBounds.lean
 CF2D/DyadicPhaseCompletion.lean
 CF2D/IntrinsicKernelFamily.lean
+CF2D/IntrinsicKernelPeriod.lean
+CF2D/IntrinsicKernelSurjective.lean
+CF2D/IntrinsicArgument.lean
+CF2D/RealSquareMass.lean
+CF2D/IntrinsicPolar.lean
 
 CF2D/RealPhaseOrbit.lean
 CF2D/RealPhaseFrame.lean
@@ -309,6 +332,8 @@ Basic / Trig / Topology / HalfKernelOrder / DyadicPhase / IntrinsicPolygon
   -> DyadicPhaseAlgebra + DyadicPhaseBounds
   -> DyadicPhaseCompletion
   -> IntrinsicKernelFamily
+     -> IntrinsicKernelPeriod + IntrinsicKernelSurjective
+     -> IntrinsicArgument -> IntrinsicPolar <- RealSquareMass
   -> RealPhaseOrbit <- scalar overlap / carry
   -> RealPhaseFrame
   -> IntrinsicTheta <- IntrinsicPi
@@ -321,19 +346,19 @@ Check the actual transitive imports of `DyadicPhase` and `HalfKernelRefinementGe
 
 ## 9. Execution order and old-plan crosswalk
 
-| Old milestone | December replacement / status |
-|---|---|
-| RPO-001 scalar decomposition | RPO2-001, generalize to arbitrary phase p |
-| RPO-002 carry | RPO2-002, integer-index closed-cell seam |
-| RPO-003 semantic kernel | Existing semantic backend; RPO2-003–006 intrinsic completion, RPO2-007 orbit |
-| RPO-004 finite compatibility | RPO2-010, reuse direct/regular bridge |
-| RPO-005 continuity | RPO2-004–006, intrinsic Lipschitz and completion; RPO2-007 LevelSet |
-| RPO-006 Euclidean theta | RPO2-009–010, intrinsicPi-based scale then comparison |
-| RPO-007 affine path | RPO2-011, separate reparameterization |
-| RPO-008 Gauss–Wantzel | RPO2-012, independent power-of-two first |
-| RPO-009 computable approximation | Section 7, after semantic proof |
+| Old milestone                    | December replacement / status                                                |
+| -------------------------------- | ---------------------------------------------------------------------------- |
+| RPO-001 scalar decomposition     | RPO2-001, generalize to arbitrary phase p                                    |
+| RPO-002 carry                    | RPO2-002, integer-index closed-cell seam                                     |
+| RPO-003 semantic kernel          | Existing semantic backend; RPO2-003–006 intrinsic completion, RPO2-007 orbit |
+| RPO-004 finite compatibility     | RPO2-010, reuse direct/regular bridge                                        |
+| RPO-005 continuity               | RPO2-004–006, intrinsic Lipschitz and completion; RPO2-007 LevelSet          |
+| RPO-006 Euclidean theta          | RPO2-009–010, intrinsicPi-based scale then comparison                        |
+| RPO-007 affine path              | RPO2-011, separate reparameterization                                        |
+| RPO-008 Gauss–Wantzel            | RPO2-012, independent power-of-two first                                     |
+| RPO-009 computable approximation | Section 7, after semantic proof                                              |
 
-RPO2-003–006 are implemented and audited. The next parameter-side steps are RPO2-001–002 and RPO2-007–010. The inverse argument, affine and GW branches remain separate.
+RPO2-003–006 are implemented and audited. The next parameter-side steps are RPO2-001–002 and RPO2-007–010. The inverse argument branch is complete. The affine and GW branches remain separate.
 
 ## 10. Verification and completion checklist
 
@@ -351,6 +376,6 @@ Regression cases: phases 0, 1/4, 1/2, 3/4, 1, negative phase, integer winding; d
 
 **Minimum complete intrinsic milestone:** a continuous real `KernelFamily` defined via the dyadic completion, agreement with finite direct vertices, additive law, unit q2, quarter/half/full return and explicit approximation bound, verified without standard trig in the construction.
 
-**Complete parameter-side milestone:** general phase chart, exact closing factor, moving-frame cancellation, q2-preserving real-scale orbit, intrinsic theta, and exact compatibility with existing natural finite orbits and standard Euclidean interpretation. The inverse cyclic argument API, computable DkReal backend and complete Gauss–Wantzel theorem are tracked separately.
+**Complete parameter-side milestone:** general phase chart, exact closing factor, moving-frame cancellation, q2-preserving real-scale orbit, intrinsic theta, and exact compatibility with existing natural finite orbits and standard Euclidean interpretation. The computable DkReal backend and complete Gauss–Wantzel theorem are tracked separately.
 
 The central proof target is the dyadic Lipschitz estimate. The scalar overlap chart preserves the July observation; the completed intrinsic kernel supplies the missing analytic realization. Geometry remains a downstream observation of the conserved action.

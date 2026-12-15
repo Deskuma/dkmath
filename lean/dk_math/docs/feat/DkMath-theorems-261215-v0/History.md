@@ -12,19 +12,19 @@
 
 #### 実装と入口
 
-| 会話の行 | ファイル（DkMath 配下） | 件数 | 主な定理 |
-| --- | --- | ---: | --- |
-| 35–519, 1420–1591 | [Rotation/CF2D/Bridge/Matrix](../../../DkMath/CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) | 11 | `relative`, `lagrange`, `phi_star`, `phi_unit`, `shoelace` |
-| 519–979, 1667–1804 | [Multilinear/Selection](../../../DkMath/CosmicFormula/Multilinear/Selection.lean) | 30 | `big_split`, `body_eq_det`, `cyclic_support`, `extract_alternating`, `wedge_columns` |
-| 1592–1666 | [Multilinear/Gram](../../../DkMath/CosmicFormula/Multilinear/Gram.lean) | 6 | `hadamard`, `gap_zero_iff`, `gap_columns` |
-| 223–264, 4187–4209 | [Multilinear](../../../DkMath/CosmicFormula/Multilinear.lean) | 3 | `volume_eq_signed_sum`, `signed_sum_limit` |
-| 5376–5497 | [Lib/Cosmic/Tensor](../../../DkMath/Lib/Cosmic/Tensor.lean) | 3 | `ordered_power`, `tensor_power`, `tensor_square` |
-| 5421–5456, 5554–5813 | [Multilinear/Tensor](../../../DkMath/CosmicFormula/Multilinear/Tensor.lean) | 19 | `tensor_cosmic`, `tensor_alternating`, `cosmic_formula_LA_of_tensor`, `stereo_wedge` |
-| 4257–4904 | [QuadraticEnvelope](../../../DkMath/CosmicFormula/QuadraticEnvelope.lean) | 20 | `normalized_tail_limit`, `cross_iff`, `plane`, `rational_dense`, `integer_discrete` |
-| 2601–2974, 3656–3752, 3914–4010 | [PowerCell](../../../DkMath/NumberTheory/Legendre/PowerCell.lean) | 19 | `kummer`, `count_real`, `count_delta`, `legendre_iff`, `count_error` |
-| 2467–2528, 2975–3077, 3194–3913, 5156–5199 | [ShellDefect](../../../DkMath/NumberTheory/Legendre/ShellDefect.lean) | 14 | `shell_moebius`, `overlap_correction`, `capacity_excess`, `Q_lt_capacity`, `log_partition` |
-| 1048–1334 | [EulerDeterminant](../../../DkMath/RH/EulerDeterminant.lean) | 22 | `leibniz_limit`, `beta_det_limit`, `magnitude_det`, `logSum_im`, `first_wave` |
-| 1121–1179, 2349–2397, 5124–5155 | [LeibnizBoundary](../../../DkMath/RH/LeibnizBoundary.lean) | 7 | `LFunction_chi4_one`, `dedekindZeta_rat`, `xi_reflection` |
+| 会話の行                                   | ファイル（DkMath 配下）                                                                       | 件数 | 主な定理                                                                                   |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- | ---: | ------------------------------------------------------------------------------------------ |
+| 35–519, 1420–1591                          | [Rotation/CF2D/Bridge/Matrix](../../../DkMath/CosmicFormula/Rotation/CF2D/Bridge/Matrix.lean) |   11 | `relative`, `lagrange`, `phi_star`, `phi_unit`, `shoelace`                                 |
+| 519–979, 1667–1804                         | [Multilinear/Selection](../../../DkMath/CosmicFormula/Multilinear/Selection.lean)             |   30 | `big_split`, `body_eq_det`, `cyclic_support`, `extract_alternating`, `wedge_columns`       |
+| 1592–1666                                  | [Multilinear/Gram](../../../DkMath/CosmicFormula/Multilinear/Gram.lean)                       |    6 | `hadamard`, `gap_zero_iff`, `gap_columns`                                                  |
+| 223–264, 4187–4209                         | [Multilinear](../../../DkMath/CosmicFormula/Multilinear.lean)                                 |    3 | `volume_eq_signed_sum`, `signed_sum_limit`                                                 |
+| 5376–5497                                  | [Lib/Cosmic/Tensor](../../../DkMath/Lib/Cosmic/Tensor.lean)                                   |    3 | `ordered_power`, `tensor_power`, `tensor_square`                                           |
+| 5421–5456, 5554–5813                       | [Multilinear/Tensor](../../../DkMath/CosmicFormula/Multilinear/Tensor.lean)                   |   19 | `tensor_cosmic`, `tensor_alternating`, `cosmic_formula_LA_of_tensor`, `stereo_wedge`       |
+| 4257–4904                                  | [QuadraticEnvelope](../../../DkMath/CosmicFormula/QuadraticEnvelope.lean)                     |   20 | `normalized_tail_limit`, `cross_iff`, `plane`, `rational_dense`, `integer_discrete`        |
+| 2601–2974, 3656–3752, 3914–4010            | [PowerCell](../../../DkMath/NumberTheory/Legendre/PowerCell.lean)                             |   19 | `kummer`, `count_real`, `count_delta`, `legendre_iff`, `count_error`                       |
+| 2467–2528, 2975–3077, 3194–3913, 5156–5199 | [ShellDefect](../../../DkMath/NumberTheory/Legendre/ShellDefect.lean)                         |   14 | `shell_moebius`, `overlap_correction`, `capacity_excess`, `Q_lt_capacity`, `log_partition` |
+| 1048–1334                                  | [EulerDeterminant](../../../DkMath/RH/EulerDeterminant.lean)                                  |   22 | `leibniz_limit`, `beta_det_limit`, `magnitude_det`, `logSum_im`, `first_wave`              |
+| 1121–1179, 2349–2397, 5124–5155            | [LeibnizBoundary](../../../DkMath/RH/LeibnizBoundary.lean)                                    |    7 | `LFunction_chi4_one`, `dedekindZeta_rat`, `xi_reflection`                                  |
 
 合計 11 モジュール、公開定理 154 本。入口は `DkMath.Lib`、`DkMath.CosmicFormula`、
 `DkMath.NumberTheory.Legendre`、`DkMath.RH` に接続した。
@@ -158,3 +158,65 @@
   52.09 秒、終了コード 0、エラー 0 件、警告 0 件。
 * `git diff --check`、新規 Lean ファイルの末尾空白・未証明箇所・追加公理の検査、
   設計書と履歴の追加リンクの検査に合格。
+
+### RPO2 追加案件　最適定数・最小周期・内在的偏角（2026-12-15）
+
+着手時 `f8e44cb03` の RPO2-003〜006 に対する `__feat.md` 第 9〜12 節の追加提案。
+追加の各段階で `lean/dk_math` から
+`./lean-build.sh --agent DkMathTest.CosmicFormula.Rotation.CF2D.DyadicPhaseReview`
+を実行。前節と同じ import・証明依存・公理の検査を追加モジュールにも適用した。
+
+#### 最適 Lipschitz 定数と周期分類
+
+* `IntrinsicKernelPeriod` の一辺の比は `phaseCount_mul_stepChord` により
+  2 areaApprox(n+1) となる。`areaApprox_monotone` と上限の性質から、
+  弦長に対する定数 2 intrinsicPi の最適性を `IsLeast` として証明した。
+* 正周期 p の整数倍を `abs_sub_round` で半周点に近づける。距離 2 と
+  `intrinsicPoint_bound` から p ≥ 1/2。0 < p < 1 なら 1−p にも適用して
+  p = 1/2 を得るが、`intrinsicKernel_half` と矛盾する。
+  床を引いて整数周回を分類し、位相差が整数のときに限り核が一致すると示した。
+* テストと本体が成功。エラー・警告とも 0 件。5 モジュールの監査で
+  許可した 3 公理のみ、禁止依存なし。
+
+#### 単位境界への全射性
+
+* `IntrinsicKernelSurjective` の `intrinsicPoint_core_surjOn` は半周区間の
+  第一座標に `intermediate_value_Icc'` を適用する。`intrinsicPoint_q2`
+  で第二座標の符号以外が定まり、`intrinsicKernel_neg` で符号を選べる。
+  全ての単位核に絶対値 1/2 以下の位相が存在し、`range_intrinsicPoint`
+  は像を二乗和 1 の集合と同定する。
+* (3/5, −4/5) を検査。テストと本体が成功。エラー・警告とも 0 件。
+  6 モジュールの監査で同じ 3 公理のみ、禁止依存なし。
+
+#### 周期商と内在的偏角
+
+* `IntrinsicArgument` は `Function.Periodic.lift` で核を
+  `IntrinsicPhase = AddCircle (1 : ℝ)` へ降ろす。位相差の分類と全射性から
+  `intrinsicPhaseKernel_bijective` を得て、商のコンパクト性と二座標の
+  Hausdorff 性を `Continuous.homeoOfEquivCompactToT2` に渡した。
+* 同相写像の逆 `intrinsicArgument` の連続性、相互の逆写像則、積と逆元の
+  偏角を証明。整数周回と相対位相を検査。テストと本体はエラー・警告とも 0 件。
+  7 モジュールの監査で同じ 3 公理のみ、禁止依存なし。
+
+#### 非零状態の極座標
+
+* `Vec.q2_nonneg`、`Vec.q2_eq_zero_iff`、`Vec.q2_pos_iff_ne_zero` の三つを
+  `EuclideanPhase` から `RealSquareMass` へ名前・型・証明を保って分離した。
+  `./lean-build.sh --agent DkMath.CosmicFormula.Rotation.CF2D.RealSquareMass DkMath.CosmicFormula.Rotation.CF2D.EuclideanPhase`
+  で既存側の import を検証し、エラー・警告とも 0 件。
+* `NonzeroState` は原点を型で除く。`Vec.q2_scale` で正規化した方向が単位核になることを示し、
+  `NonzeroState.argument` によって連続な周期商値の偏角を得た。
+  `intrinsicPolarHomeomorph` は正の半径と偏角による復元、逆向きの再抽出、
+  双方向の連続性を含む。全周で連続な実数代表の選択は行わない。
+* `IntrinsicPolar` とテストが成功し、エラー・警告とも 0 件。
+  DkMath の推移的 import は CF2D 内の 22 モジュール。前段の 4、追加の 4、分離した 1 の
+  計 9 モジュールの監査で `propext`、`Classical.choice`、`Quot.sound` のみ。
+  標準三角関数・`Real.pi` への禁止依存なし。
+
+#### 追加分の統合検証
+
+* CF2D の集約に追加した 5 ファイルで、新規定理・補題 33 件と既存補題 3 件の分離を確認した。
+  `RealSquareMass` へ移した 3 件は旧ファイルの該当箇所と一致する。
+* `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が 139.08 秒で成功。
+  終了コード 0、エラー 0 件、警告 0 件。
+* `git diff --check`、新規ファイルの末尾空白と未証明箇所、設計書に追加したリンクを検査した。

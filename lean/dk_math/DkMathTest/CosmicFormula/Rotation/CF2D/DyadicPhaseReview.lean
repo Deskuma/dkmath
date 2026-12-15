@@ -8,6 +8,11 @@ import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseAlgebra
 import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseBounds
 import DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseCompletion
 import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelFamily
+import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelPeriod
+import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelSurjective
+import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicArgument
+import DkMath.CosmicFormula.Rotation.CF2D.RealSquareMass
+import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicPolar
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.CosmicFormula.Rotation.CF2D.DyadicPhaseReview"
@@ -76,13 +81,54 @@ example (t : ℝ) (k : ℤ) : intrinsicKernel (t + k) = intrinsicKernel t := by
 example (t : ℝ) (x : Vec ℝ) : Vec.q2 (UnitKernel.act (intrinsicKernelFamily.kernel t) x) =
     Vec.q2 x := UnitKernel.q2_act _ _
 
+example : intrinsicKernel (1 / 47) ≠ 1 :=
+  intrinsicKernel_ne_one_of_pos_of_lt (by norm_num) (by norm_num)
+
+example : intrinsicKernel (-3 / 4) = intrinsicKernel (1 / 4) :=
+  (intrinsicKernel_eq_iff _ _).mpr ⟨-1, by norm_num⟩
+
+example {C : ℝ} (h : ∀ s t : ℝ, (intrinsicPoint s).d₂ (intrinsicPoint t) ≤ C * |s - t|) :
+    2 * intrinsicPi ≤ C := intrinsicPoint_optimal_lipschitz.2 h
+
+-- 下半分の非軸上の単位状態にも半周以内で到達できる。
+example : ∃ t : ℝ, |t| ≤ 1 / 2 ∧ intrinsicPoint t = ⟨3 / 5, -4 / 5⟩ := by
+  obtain ⟨t, ht, he⟩ := intrinsicKernel_exists_half
+    ⟨⟨3 / 5, -4 / 5⟩, by norm_num [Vec.q2]⟩
+  exact ⟨t, ht, congrArg UnitKernel.val he⟩
+
+example (z : UnitKernel ℝ) :
+    intrinsicPhaseKernel (intrinsicArgument z) = z := intrinsicPhaseKernel_argument z
+
+example (t : ℝ) : intrinsicArgument (intrinsicKernel (t + 1)) = (t : IntrinsicPhase) := by
+  rw [intrinsicKernel_periodic t, intrinsicArgument_kernel]
+
+example (z w : UnitKernel ℝ) :
+    intrinsicArgument (z⁻¹ * w) = intrinsicArgument w - intrinsicArgument z := by
+  rw [intrinsicArgument_mul, intrinsicArgument_inv, sub_eq_add_neg, add_comm]
+
+example (z : NonzeroState) :
+    NonzeroState.ofPolar z.radius z.argument = z := NonzeroState.ofPolar_radius_argument z
+
+example (r : Set.Ioi (0 : ℝ)) (t : ℝ) :
+    (NonzeroState.ofPolar r t).argument = (t : IntrinsicPhase) :=
+  NonzeroState.argument_ofPolar _ _
+
+example : ¬∃ z : NonzeroState, z.val.q2 = 0 := by
+  rintro ⟨z, hz⟩
+  exact z.property ((Vec.q2_eq_zero_iff _).mp hz)
+
 -- Audit
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseAlgebra,
     `DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseBounds,
     `DkMath.CosmicFormula.Rotation.CF2D.DyadicPhaseCompletion,
-    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelFamily]
+    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelFamily,
+    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelPeriod,
+    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicKernelSurjective,
+    `DkMath.CosmicFormula.Rotation.CF2D.RealSquareMass,
+    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicArgument,
+    `DkMath.CosmicFormula.Rotation.CF2D.IntrinsicPolar]
   let env ← getEnv
   -- 比較層が証明に使われず import だけされた場合も検出する。
   let base := #[`Basic, `Trig, `KernelPower, `Topology, `CFSinCos, `HalfKernel, `HalfKernelOrder,
