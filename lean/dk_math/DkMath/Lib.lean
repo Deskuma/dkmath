@@ -12,6 +12,8 @@ import DkMath.Lib.Gap.CosmicBridge
 import DkMath.Lib.Algebra.BinomTail
 import DkMath.Lib.Algebra.CoprimeFieldGeneration
 import DkMath.Lib.Algebra.DedekindValuationEquiv
+import DkMath.Lib.Algebra.DifferentialCriterion
+import DkMath.Lib.Algebra.DifferentialRank
 import DkMath.Lib.Algebra.DiscreteValuationRigidity
 import DkMath.Lib.Algebra.FiniteInversionHalf
 import DkMath.Lib.Algebra.FiniteInversionHalfTransport

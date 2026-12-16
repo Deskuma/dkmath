@@ -126,3 +126,9 @@ cid: 6b20eaf0-3858-83e8-a7d2-73be6f00fd1e
   内在核の一次近似誤差を (8t)² で抑えた。位相が収束する列でも反復の極限が内在核に一致する。
 * `tendsto_complexGN_intrinsicKernel` の証明を置き換え、標準指数との比較は別層に残した。
   `DkMathTest.Schanuel` と公理監査に成功。警告 0 件。
+
+### 汎用微分 API の移設
+
+* 体拡大に関する判定と階数計算を `DkMath.Lib.Algebra` に移設し、旧入口では
+  `export` で従来の名前を保存した。公理監査は移設先を対象とする。
+* `DkMathTest.Schanuel DkMath.Lib` のビルドと公理監査に成功。警告 0 件。
