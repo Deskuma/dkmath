@@ -4,7 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 
-import DkMath.CosmicFormula.Defs
+import DkMath.Schanuel.DirectGN
 import DkMath.Lib.Cosmic.IntrinsicEBridge
 import DkMath.CosmicFormula.Rotation.CF2D.IntrinsicPiBridge
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
@@ -19,36 +19,6 @@ noncomputable section
 namespace DkMath.Schanuel
 open CosmicFormula CosmicFormula.Rotation.CF2D Filter
 open scoped Topology
-
-/-- 背景単位 u と増分 z を独立に変えられる複素 GN 近似。 -/
-def complexGN (m : ℕ) (u z : ℂ) : ℂ :=
-  GN m (m * u) (z * u) / (m * u) ^ (m - 1)
-
-theorem complexGN_eq {m : ℕ} (hm : 0 < m) {u : ℂ} (hu : u ≠ 0) (z : ℂ) :
-    complexGN m u z = (1 + z / m) ^ m - (z / m) ^ m := by
-  have hm' : (m : ℂ) ≠ 0 := by exact_mod_cast hm.ne'
-  have h := relative_power_eq_gap_add_GN hm (mul_ne_zero hm' hu) (z * u)
-  rw [← div_pow, add_div, div_self (mul_ne_zero hm' hu), mul_div_mul_right _ _ hu] at h
-  exact eq_sub_iff_add_eq.mpr ((add_comm _ _).trans h.symm)
-
-theorem complexGN_unit_invariant {m : ℕ} (hm : 0 < m) {u v : ℂ} (hu : u ≠ 0)
-    (hv : v ≠ 0) (z : ℂ) : complexGN m u z = complexGN m v z := by
-  rw [complexGN_eq hm hu, complexGN_eq hm hv]
-
-/-- 指数方向が収束すれば、除いた最終項も 0 に収束する。 -/
-theorem tendsto_complexGap_zero {z : ℕ → ℂ} {w : ℂ} (hz : Tendsto z atTop (𝓝 w)) :
-    Tendsto (fun m : ℕ => (z m / m) ^ m) atTop (𝓝 0) := by
-  have hi : Tendsto (fun m : ℕ => (m : ℂ)⁻¹) atTop (𝓝 0) := by
-    simpa [Function.comp_def] using (Complex.continuous_ofReal.tendsto 0).comp
-      (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))
-  have h : Tendsto (fun m : ℕ => ‖z m / m‖) atTop (𝓝 0) := by
-    simpa [div_eq_mul_inv] using (hz.mul hi).norm
-  apply tendsto_zero_iff_norm_tendsto_zero.mpr
-  refine squeeze_zero' (Eventually.of_forall fun _ => norm_nonneg _)
-    ?_ (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num : (0 : ℝ) ≤ 1 / 2) (by norm_num))
-  filter_upwards [h.eventually (gt_mem_nhds (by norm_num : (0 : ℝ) < 1 / 2))] with m hm
-  rw [norm_pow]
-  exact pow_le_pow_left₀ (norm_nonneg _) (le_of_lt hm) _
 
 /-- 単位は最終的に非零であればよく、大きさにも収束にも条件を課さない。 -/
 theorem tendsto_complexGN {u z : ℕ → ℂ} {w : ℂ}

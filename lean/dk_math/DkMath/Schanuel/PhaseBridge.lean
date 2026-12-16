@@ -20,16 +20,6 @@ namespace DkMath.Schanuel
 open CosmicFormula.Rotation.CF2D QuadrantUnitKernel SignedDyadic Filter
 open scoped Topology
 
-def kernelComplex : UnitKernel ℝ →* ℂ where
-  toFun k := ⟨k.val.core, k.val.beam⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-
-theorem kernelComplex_zpow (k : UnitKernel ℝ) (j : ℤ) :
-    kernelComplex (k ^ j) = kernelComplex k ^ j :=
-  (congrArg Units.val (map_zpow kernelComplex.toHomUnits k j)).trans
-    (Units.val_zpow_eq_zpow_val _ _)
-
 theorem kernelComplex_sequence (n : ℕ) :
     kernelComplex (sequence n).kernel = Complex.exp (dyadicAngle n * Complex.I) := by
   apply Complex.ext
@@ -68,14 +58,5 @@ theorem kernelComplex_intrinsic (t : ℝ) :
       rfl
   change Complex.mk (intrinsicPoint t).core (intrinsicPoint t).beam = g t
   rw [← hf]
-
-/-- 内接多角形の面積を尺度にして任意の内在位相を単一の GN 列で回収する。 -/
-theorem tendsto_complexGN_intrinsicKernel (t : ℝ) :
-    Tendsto (fun m => complexGN m 1 ((2 * areaApprox m * t : ℝ) * Complex.I))
-      atTop (𝓝 (kernelComplex (intrinsicKernel t))) := by
-  rw [kernelComplex_intrinsic]
-  exact tendsto_complexGN (Eventually.of_forall fun _ => one_ne_zero)
-    (((Complex.continuous_ofReal.tendsto _).comp
-      ((tendsto_areaApprox_intrinsicPi.const_mul 2).mul_const t)).mul_const Complex.I)
 
 end DkMath.Schanuel

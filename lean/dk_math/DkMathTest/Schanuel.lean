@@ -119,9 +119,15 @@ example : ¬ Function.Bijective (fun w : ℂˣ => w ^ (2 : ℤ)) := by
 example : Function.Bijective (fun w : ℂˣ => w ^ (-1 : ℤ)) :=
   (units_zpow_bijective_iff _).mpr (.inr rfl)
 
+example (t : ℝ) :
+    Tendsto (fun m : ℕ => (1 + ((2 * intrinsicPi * t : ℝ) * Complex.I) / m) ^ m)
+      atTop (𝓝 (kernelComplex (intrinsicKernel t))) :=
+  tendsto_linear_pow_intrinsicKernel (u := fun _ => t) tendsto_const_nhds
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.EulerGate,
+  let modules := #[`DkMath.Schanuel.DirectGN,
+    `DkMath.Schanuel.EulerGate,
     `DkMath.Schanuel.HalfTurnTranscendence,
     `DkMath.Schanuel.ExponentialSum,
     `DkMath.Schanuel.Transcendence,
