@@ -124,9 +124,17 @@ example (t : ℝ) :
       atTop (𝓝 (kernelComplex (intrinsicKernel t))) :=
   tendsto_linear_pow_intrinsicKernel (u := fun _ => t) tendsto_const_nhds
 
+open DkMath.Schanuel.Certificate in
+example : check 5 [(1, 1, 0)] [(1, 0, 1)] = true := by decide +kernel
+
+example : (Certificate.candidates 1 (Certificate.monomials 1)).length = 27 := by decide +kernel
+
+example : Certificate.unresolved 1 1 5 = [] := Certificate.linear_height_one
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Schanuel.DirectGN,
+  let modules := #[`DkMath.Schanuel.SeparationCertificate,
+    `DkMath.Schanuel.DirectGN,
     `DkMath.Schanuel.EulerGate,
     `DkMath.Schanuel.HalfTurnTranscendence,
     `DkMath.Schanuel.ExponentialSum,
