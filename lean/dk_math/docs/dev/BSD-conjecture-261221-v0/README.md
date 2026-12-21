@@ -2,3 +2,110 @@
 
 see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
+## 検証範囲
+
+2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
+
+[BSD 予想の解説](https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture) のうち、対象は有理数体上の階数等式
+
+$$
+\operatorname{ord}_{s=1} L(E,s)=\operatorname{rank}_{\mathbb Z}E(\mathbb Q)
+$$
+
+である。[会話が取り上げた論文の要旨](https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture) はこの等式の証明を主張している。今回 Lean で証明したのは、等式を特徴付ける同値条件と、それを支える局所計算である。**階数等式そのもの、論文の証明全体、先頭係数の算術的精密公式は未検証**である。
+
+## 階数等式をどこまで分解できたか
+
+[Rank.lean](../../../DkMath/BSD/Rank.lean) の `RankConjecture` は全ての楕円曲線 `E : WeierstrassCurve ℚ` について、有理点群が有限生成であり、階数等式を満たす解析接続が存在するという命題である。`rankConjecture_iff` はこの二つの存在条件を保持し、各解析接続について次の両方向を要求する形に書き換える。
+
+| Lean の命題 | 任意の自然数 m に対する内容 | 同値な不等式 |
+|---|---|---|
+| `VanishingFromPoints F` | 整数係数で独立な有理点が m 個あれば、最初の m 個の Taylor 係数は全て 0 | $r_{\rm alg}\le r_{\rm an}$ |
+| `PointsFromVanishing F` | 最初の m 個の Taylor 係数が全て 0 なら、そのような点が m 個ある | $r_{\rm an}\le r_{\rm alg}$ |
+
+ここで $c_i=L^{(i)}(E,1)/i!$ とする。`points_iff` では `Fin m → E.toAffine.Point` と `LinearIndependent ℤ` を使う。有限生成性の下で存在する独立族の大きさを `Module.finrank ℤ` と比較できる。群にねじれがあってもよい。`vanish_iff` は $c_i$ が $i<m$ で全て消えることを、解析的消失次数が m 以上であることに変換する。この二つの補題から、それぞれの含意と不等式の同値が従う。
+
+[Continuation.lean](../../../DkMath/BSD/Continuation.lean) は、全平面で解析的な関数 $F.L$、ある右半平面での級数の収束と `E.LSeries` との一致を入力とする。中心での級数の収束は仮定しない。二つの接続は右半平面の共通部分で一致し、恒等定理により全平面で一致する。さらに局所逆級数の定数項と Euler 積から `E.LFunction 1 = 1` が従う。これは Dirichlet 係数の第 1 項である。この事実から実軸上で $F.L(x)\to 1$（$x\to+\infty$）となり、恒等零と無限消失次数が排除される。
+
+各曲線について $r=r_{\rm alg}$ とおくと、以下は `RankFormula F` の同値な表現である。
+
+| 定理 | 判定 |
+|---|---|
+| `rankFormula_iff_directions` | 上記二方向の含意がともに成立 |
+| `rankFormula_iff_first_nonzero` | $i<r$ で $c_i=0$ かつ $c_r\ne0$ |
+| `rankFormula_iff_factor` | 1 の近傍で $F.L(s)=(s-1)^r g(s)$、$g$ は解析的で $g(1)\ne0$ |
+| `rankFormula_iff_limit` | $\lim_{s\to1}(s-1) F.L'(s)/F.L(s)=r$（穿孔近傍） |
+
+等式を仮定すると `rankFormula_leading_limit` から $F.L(s)/(s-1)^r\to c_r$ を得る。`rankFormula_shifted` は変数 $u=s-1$ に移して $F.L(1+u)/g(u)=u^r$ と表す。解析的な非消失因子を取り除く操作が、会話の Gap と次数の議論をつなぐ。
+
+## GAP-001〜013 と実装の対応
+
+[多項式と解析の入口](../../../DkMath/Lib/Cosmic/Gap.lean) は `DkMath.Lib.Cosmic.Gap`、[BSD の入口](../../../DkMath/BSD.lean) は `DkMath.BSD`。
+
+| 会話内の番号 | ファイル | 検証した内容 |
+|---|---|---|
+| 001・002 | [Basic](../../../DkMath/Lib/Cosmic/Gap/Basic.lean) | $X^d$ の評価、積、合成、反復、尺度、GTail による Body の消去 |
+| 003・004 | [Euler](../../../DkMath/Lib/Cosmic/Gap/Euler.lean) | $X\partial_X$ の固有値と反復の係数、単位微分、`gap_observation` |
+| 005・006 | [Basic](../../../DkMath/Lib/Cosmic/Gap/Basic.lean) | 原点重複度、整域での非零多項式の積、一般の中心での非消失因子と指数の一意性 |
+| 007 | [Observation](../../../DkMath/BSD/Observation.lean) | KUS の可視係数が同じでも、保存した整数係数多項式から指数を復元 |
+| 008・009 | [Hasse](../../../DkMath/Lib/Cosmic/Gap/Hasse.lean) | Hasse 微分の二項係数、GTail と展開の尾部、最終剰余の重複度 |
+| 010 | [Moment](../../../DkMath/Lib/Cosmic/Gap/Moment.lean) | 多項式の係数モーメント、基数代入で元の数、単位代入で桁和 |
+| 011 | [Series](../../../DkMath/Lib/Cosmic/Gap/Series.lean) | 整域上の非零形式冪級数の標準分解 |
+| 012 | [Analytic](../../../DkMath/Lib/Cosmic/Gap/Analytic.lean) | 全 Taylor 係数と消失次数、局所分解、対数微分と先頭係数の極限 |
+| 013 | [Continuation](../../../DkMath/BSD/Continuation.lean)・[Rank](../../../DkMath/BSD/Rank.lean) | 楕円曲線の L 級数への接続と階数等式の同値条件 |
+
+**境界条件**　次数 0 では原点評価も 1 である。微分値が自然数の次数を一意に決めるには標数零が十分であり、標数 5 の $X^5$ の通常微分は消える。第 5 Hasse 微分は 1 で、原点重複度は 5 のまま保たれる。解析関数が近傍で恒等零なら消失次数は $\top$ となるため、対数微分極限の逆向きには有限次数を課した。
+
+## 会話前半の検算
+
+### 交差と独立性
+
+[Intersection.lean](../../../DkMath/BSD/Intersection.lean) では、法 $p\ne0$ で $(u,v)\mapsto(u,u+pv)$ の像が対角線となり、大きさが $p^2$ から $p$ に落ちることを示した。対数差は $\log p$ である。
+
+双線形形式について偏極公式を確認した。水平・垂直成分との交差数を仮定すれば、正規化した交差数は $N-1-q=-(q+1-N)$ になる。幾何学的な交差理論を構成する作業は残る。また Gram 行列式の正値性は実ベクトル二本の独立性と同値だが、直線 $\mathbb R(1,\sqrt 2)$ 上の有理点は原点だけである。これが実方向から有理点を復元する推論に追加条件を要する具体例になる。
+
+### 局所因子と素数冪
+
+[Local.lean](../../../DkMath/BSD/Local.lean) の `good_localPolynomial` は良い還元における Mathlib の局所多項式を $P(T)=1-aT+qT^2$ と同定する。有限剰余体で $q$ は体の元の数、$a=q+1-\#E(\mathbb F_q)$ である。形式的な等式には Mathlib の `Nat.card` を用いており、無限剰余体では個数として読めない。
+
+$A_0=2, A_1=a, A_{j+2}=aA_{j+1}-qA_j$ と定義し、$P(T)\sum_{j\ge0} A_jT^j=2-aT$ を係数比較で示した。従って
+
+$$
+-\frac{TP'(T)}{P(T)}=\sum_{j\ge1} A_j T^j.
+$$
+
+`local_logDeriv_coeff` では実際に `E.localPowerSeries R` を使う。拡大体上の点数 $1+q^j-\#E(\mathbb F_{q^j})$ と $A_j$ の同定は未証明である。
+
+### 三角形の重みと中心の抽出
+
+[Window.lean](../../../DkMath/BSD/Window.lean) では $I=[0,L]$、$L\ge0$ として
+
+$$
+K_L(u)=\int_{\mathbb R}\mathbf 1_I(x)\mathbf 1_I(x+u)\,dx=\max(L-|u|,0),
+\qquad
+\int_{\mathbb R} K_L(u)e^{-i\omega u}\,du=L^2\operatorname{sinc}^2(\omega L/2)
+$$
+
+を示した。零周波数で右辺は $L^2$ となる。分数表示をそのまま 0 に代入すると Lean の除算規約で誤った値を与えるため、$\operatorname{sinc}(0)=1$ とした。
+
+`frequency_sum_limit` は実周波数族について、中心の添字が有限で、非零周波数の逆二乗和が収束する場合に、正規化した和の極限が中心の重複度になることを示す。$L\ge1$ では非零周波数の各項は $4/\omega^2$ 以下となる。この評価で極限と無限和を交換した。楕円曲線の零点がこの条件に従うことや、零点の和と素数冪和を結ぶ明示公式は未検証である。
+
+[PrimeSum.lean](../../../DkMath/BSD/PrimeSum.lean) では $p$ が素数、$p\nmid N$、$j\ge1$、$p^j<e^L$ となる全組を有限集合に取り、$a(p)$ を入力して
+
+$$
+T_L=-\frac{2}{L^2}\sum_{p,j}(L-j\log p)
+\frac{A_j(p,a(p))\log p}{p^j}
+$$
+
+を定義した。`mem_primePowers` が有限探索範囲の完全性、`primeSum_triangle` が重みとの一致を保証する。`PrimeEstimate F N a` は $T_L-r_{\rm an}=O(1/L)$ という**追加仮定**である。このとき $T_L\to r_{\rm an}$ となり、$T_L\to r_{\rm alg}$ は階数等式と同値になる。曲線から導手 N と係数列を生成すること、およびこの誤差評価の証明は残る。
+
+## 再検証
+
+`lean/dk_math` で次を実行する。
+
+```bash
+./lean-build.sh --agent DkMathTest.BSD
+./lean-build.sh --agent DkMath DkMath.Lib DkMathTest
+```
+
+[回帰テストと公理検査](../../../DkMathTest/BSD.lean) は公開入口を読み込み、対象モジュールに含まれる全ての定理と公理について推移的依存を検査する。許容した公理は `propext`、`Classical.choice`、`Quot.sound` のみである。条件付き定理の仮定は定理の引数であり、検査に成功してもその仮定が成立することまでは保証しない。

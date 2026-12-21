@@ -68,3 +68,17 @@
 - `./lean-build.sh --agent DkMathTest.BSD` はエラー 0、警告 0。公理検査も成功。
 - `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` は終了コード 0、エラー 0、警告 0。
 - 追加した Lean 実装には `sorry`、`admit`、独自公理、`native_decide` を使用していない。
+
+## 実装コミット
+
+| 段階 | コミット |
+|---|---|
+| 01 | `220fb1337` |
+| 02 | `ba65cc4f8` |
+| 03 | `8efd6869c` |
+| 04 | `d40ef96a0` |
+| 05 | `e81359b45` |
+| 06 | `863858edb` |
+| 07 | `9e201bf07` |
+
+[検証報告](./README.md) のローカルリンクと `git diff --check` を確認した。
