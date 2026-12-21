@@ -71,9 +71,32 @@ example : (2, 1) ∈ primePowers 1 2 := by
   push_cast
   linarith [Real.add_one_le_exp 2]
 
+-- 同じ 18 行目を 3, 9, 27 の精度で観測する。
+example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail 18 1 X
+    (C (1 : ZMod (3 ^ 1)))) = 8 := by
+  rw [gn_order Nat.prime_three (by decide) (by decide) isUnit_one]
+  decide +kernel
+
+example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail 18 1 X
+    (C (1 : ZMod (3 ^ 2)))) = 2 := by
+  rw [gn_order Nat.prime_three (by decide) (by decide) isUnit_one]
+  decide +kernel
+
+example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail 18 1 X
+    (C (1 : ZMod (3 ^ 3)))) = 0 := by
+  rw [gn_order Nat.prime_three (by decide) (by decide) isUnit_one]
+  decide +kernel
+
+example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail (3 ^ 3) 10 X
+    (C (1 : ZMod (3 ^ 2)))) = 8 := by
+  rw [tail_order_prime_pow Nat.prime_three 3 (by decide) (by decide) (by decide) isUnit_one]
+  decide
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD, `DkMath.Lib.Cosmic.Gap,
+  let modules := #[`DkMath.Lib.NumberTheory.PascalInitial,
+    `DkMath.Lib.Cosmic.Gap.PascalTail,
+    `DkMath.BSD, `DkMath.Lib.Cosmic.Gap,
     `DkMath.BSD.Window,
     `DkMath.BSD.PrimeSum,
     `DkMath.BSD.Intersection,

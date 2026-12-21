@@ -82,3 +82,11 @@
 | 07 | `9e201bf07` |
 
 [検証報告](./README.md) のローカルリンクと `git diff --check` を確認した。
+
+## 08　Pascal 行と GTail の初区間
+
+- `Lib.NumberTheory.PascalInitial` で任意の正の d の第 1 列から第 p^vₚ(d) 列まで付値の和を決定。
+- `Lib.Cosmic.Gap.PascalTail` で任意の法での最初の非零列の判定と、法 p^s での初区間の重複度公式を証明。
+  基点に単元を仮定し、零因子のある係数環でも適用可能。
+- `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。
+  法 3、9、27 での GN の重複度と、27 行目の第 10 列から切った GTail を検査。公理検査に成功。
