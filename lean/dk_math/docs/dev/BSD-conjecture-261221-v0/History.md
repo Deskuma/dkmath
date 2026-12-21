@@ -90,3 +90,9 @@
   基点に単元を仮定し、零因子のある係数環でも適用可能。
 - `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。
   法 3、9、27 での GN の重複度と、27 行目の第 10 列から切った GTail を検査。公理検査に成功。
+
+## 09　Core・Beam・Gap と係数の gcd
+
+- `CosmicFormula.PascalBeam` で差冪と純冪を接続し、単元を基点とする Beam の多項式としての消失を分類。
+  内項の gcd の評価には Mathlib の `Choose` の二定理を使用した。
+- `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。9 行目の法 3 と法 9、18 行目の法 3 を比較。公理検査に成功。

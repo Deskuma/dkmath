@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.BSD
+import DkMath.CosmicFormula.PascalBeam
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -92,9 +93,26 @@ example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail (3 ^ 3) 10 X
   rw [tail_order_prime_pow Nat.prime_three 3 (by decide) (by decide) (by decide) isUnit_one]
   decide
 
+section
+open DkMath.CosmicFormula.CoreBeamGap
+
+example : Beam 9 X (C (1 : ZMod 3)) = 0 := by
+  rw [DkMath.CosmicFormula.beam_zero_iff_content (by decide) isUnit_one]
+  decide +kernel
+
+example : Beam 9 X (C (1 : ZMod 9)) ≠ 0 := by
+  rw [Ne, DkMath.CosmicFormula.beam_zero_iff_content (by decide) isUnit_one]
+  decide +kernel
+
+example : Beam 18 X (C (1 : ZMod 3)) ≠ 0 := by
+  rw [Ne, DkMath.CosmicFormula.beam_zero_iff_content (by decide) isUnit_one]
+  decide +kernel
+end
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.NumberTheory.PascalInitial,
+  let modules := #[`DkMath.CosmicFormula.PascalBeam,
+    `DkMath.Lib.NumberTheory.PascalInitial,
     `DkMath.Lib.Cosmic.Gap.PascalTail,
     `DkMath.BSD, `DkMath.Lib.Cosmic.Gap,
     `DkMath.BSD.Window,
