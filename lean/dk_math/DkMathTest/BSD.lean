@@ -14,6 +14,8 @@ import DkMath.Lib.Cosmic.Gap.Series
 import DkMath.Lib.Cosmic.Gap.Analytic
 import DkMath.BSD.Continuation
 import DkMath.BSD.Rank
+import DkMath.BSD.Intersection
+import DkMath.BSD.Local
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -62,9 +64,20 @@ example (h : RankFormula F) (hr : algebraicRank E = 2) :
   exact ⟨hz 0 (by decide), hz 1 (by decide), hne⟩
 end
 
+open DkMath.BSD
+
+example : (Set.range (paired 5)).ncard = 5 := (paired_count 5).2
+
+example : tracePower 5 (-2) 2 = -6 := by decide
+
+example (x : ℤ) : rootMultiplicity 0 ((C x + X) ^ 2 - C x * (C x + 2 * X)) = 2 := by
+  rw [show (C x + X) ^ 2 - C x * (C x + 2 * X) = gap 2 by unfold gap; ring, gap_order]
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.Continuation,
+  let modules := #[`DkMath.BSD.Intersection,
+    `DkMath.BSD.Local,
+    `DkMath.BSD.Continuation,
     `DkMath.BSD.Rank,
     `DkMath.Lib.Cosmic.Gap.Series,
     `DkMath.Lib.Cosmic.Gap.Analytic,

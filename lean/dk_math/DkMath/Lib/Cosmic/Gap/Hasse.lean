@@ -57,4 +57,14 @@ theorem final_remainder (d : ℕ) (x u : R) :
   rw [add_comm x u, hasse_expansion d d u x le_rfl, add_sub_cancel_left, gTail_hasse]
   simp [hasse_gap_top]
 
+/-- 最終項だけを残した二項展開を u の多項式とみなすと、重複度は x に依存しない。 -/
+theorem remainder_order [Nontrivial R] (d : ℕ) (x : R) :
+    rootMultiplicity 0 ((C x + X) ^ d -
+      ∑ k ∈ Finset.range d, C (d.choose k : R) * C x ^ (d - k) * X ^ k) = d := by
+  have he := final_remainder d (C x) X
+  simp only [hasse_gap, eval_mul, eval_gap, eval_C] at he
+  simp only [map_natCast] at he ⊢
+  rw [he]
+  exact gap_order d
+
 end DkMath.Lib.Cosmic.Gap
