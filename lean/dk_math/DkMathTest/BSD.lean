@@ -10,6 +10,8 @@ import Mathlib.Data.ZMod.Basic
 import DkMath.BSD.Observation
 import DkMath.Lib.Cosmic.Gap.Hasse
 import DkMath.Lib.Cosmic.Gap.Moment
+import DkMath.Lib.Cosmic.Gap.Series
+import DkMath.Lib.Cosmic.Gap.Analytic
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -32,9 +34,21 @@ example : DkMath.KUS.toUS (DkMath.BSD.observe 0 2) ≠
     DkMath.KUS.toUS (DkMath.BSD.observe 0 3) :=
   fun h => absurd (DkMath.BSD.observe_support_injective 0 h) (by decide)
 
+open Filter Topology
+
+example : analyticOrderAt (fun z : ℂ => (z - 1) ^ 3 * (z + 1)) 1 = (3 : ℕ) := by
+  apply (local_factor_iff (by fun_prop)).mpr
+  exact ⟨fun z => z + 1, by fun_prop, by norm_num, by simp⟩
+
+example : (taylorSeries (fun _ : ℂ => 0) 1).order = ⊤ := by
+  rw [taylor_order analyticAt_const, analyticOrderAt_eq_top]
+  simp
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.Observation,
+  let modules := #[`DkMath.Lib.Cosmic.Gap.Series,
+    `DkMath.Lib.Cosmic.Gap.Analytic,
+    `DkMath.BSD.Observation,
     `DkMath.Lib.Cosmic.Gap.Hasse,
     `DkMath.Lib.Cosmic.Gap.Moment,
     `DkMath.Lib.Cosmic.Gap.Basic,
