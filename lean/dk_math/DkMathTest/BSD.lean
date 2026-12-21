@@ -12,6 +12,8 @@ import DkMath.Lib.Cosmic.Gap.Hasse
 import DkMath.Lib.Cosmic.Gap.Moment
 import DkMath.Lib.Cosmic.Gap.Series
 import DkMath.Lib.Cosmic.Gap.Analytic
+import DkMath.BSD.Continuation
+import DkMath.BSD.Rank
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -44,9 +46,27 @@ example : (taylorSeries (fun _ : ℂ => 0) 1).order = ⊤ := by
   rw [taylor_order analyticAt_const, analyticOrderAt_eq_top]
   simp
 
+section
+open DkMath.BSD
+variable {E : WeierstrassCurve ℚ} [E.IsElliptic] [Module.Finite ℤ E.toAffine.Point]
+  (F : Continuation E)
+
+example (hp : VanishingFromPoints F) (hv : PointsFromVanishing F) :
+    analyticOrderAt F.L 1 = (Module.finrank ℤ E.toAffine.Point : ℕ∞) :=
+  (rankFormula_iff_directions F).mpr ⟨hp, hv⟩
+
+example (h : RankFormula F) (hr : algebraicRank E = 2) :
+    centralCoeff F 0 = 0 ∧ centralCoeff F 1 = 0 ∧ centralCoeff F 2 ≠ 0 := by
+  obtain ⟨hne, hz⟩ := (rankFormula_iff_first_nonzero F).mp h
+  rw [hr] at hne hz
+  exact ⟨hz 0 (by decide), hz 1 (by decide), hne⟩
+end
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.Cosmic.Gap.Series,
+  let modules := #[`DkMath.BSD.Continuation,
+    `DkMath.BSD.Rank,
+    `DkMath.Lib.Cosmic.Gap.Series,
     `DkMath.Lib.Cosmic.Gap.Analytic,
     `DkMath.BSD.Observation,
     `DkMath.Lib.Cosmic.Gap.Hasse,
