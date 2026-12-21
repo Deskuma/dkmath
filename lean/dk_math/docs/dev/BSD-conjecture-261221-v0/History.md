@@ -96,3 +96,10 @@
 - `CosmicFormula.PascalBeam` で差冪と純冪を接続し、単元を基点とする Beam の多項式としての消失を分類。
   内項の gcd の評価には Mathlib の `Choose` の二定理を使用した。
 - `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。9 行目の法 3 と法 9、18 行目の法 3 を比較。公理検査に成功。
+
+## 10　局所冪和の合同
+
+- `BSD.PascalTrace` は二根の冪和の差を Beam で表し、整数上の二次代数から整数の整除性を引き戻す。
+  GN により精度を持ち上げ、良い還元の局所対数微分の係数に適用した。
+- `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。
+  q = 3、a = 2 の第 9 項では差が 27 で割れ 81 で割れないこと、p = 2 の場合も検査。公理検査に成功。

@@ -5,7 +5,6 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.BSD
-import DkMath.CosmicFormula.PascalBeam
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -109,9 +108,20 @@ example : Beam 18 X (C (1 : ZMod 3)) ≠ 0 := by
   decide +kernel
 end
 
+-- 符号付きの二根の冪和と p 進精度。第 9 項の差は 27 で割れ、81 では割れない。
+example : tracePower 3 2 9 = -190 := by decide
+example : (3 : ℤ) ^ 3 ∣ 2 ^ 9 - tracePower 3 2 9 :=
+  tracePower_prime_power Nat.prime_three (q := 3) (by decide) 2 2
+example : ¬ (3 : ℤ) ^ 4 ∣ 2 ^ 9 - tracePower 3 2 9 := by decide
+example : (3 : ℤ) ^ 2 ∣ tracePower 3 2 9 - tracePower 3 2 3 :=
+  tracePower_successive Nat.prime_three (q := 3) (by decide) 2 Nat.one_pos 1
+example : (2 : ℤ) ^ 2 * 2 ∣ 1 ^ 4 - tracePower 2 1 4 :=
+  tracePower_prime_power Nat.prime_two (q := 2) (by decide) 1 2
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.CosmicFormula.PascalBeam,
+  let modules := #[`DkMath.BSD.PascalTrace,
+    `DkMath.CosmicFormula.PascalBeam,
     `DkMath.Lib.NumberTheory.PascalInitial,
     `DkMath.Lib.Cosmic.Gap.PascalTail,
     `DkMath.BSD, `DkMath.Lib.Cosmic.Gap,

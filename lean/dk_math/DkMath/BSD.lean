@@ -7,6 +7,7 @@ Authors: D. and Wise Wolf.
 import DkMath.Lib.Cosmic.Gap
 import DkMath.BSD.Intersection
 import DkMath.BSD.Observation
+import DkMath.BSD.PascalTrace
 import DkMath.BSD.PrimeSum
 
 #print "file: DkMath.BSD"
