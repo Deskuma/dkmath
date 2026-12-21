@@ -118,9 +118,27 @@ example : (3 : ℤ) ^ 2 ∣ tracePower 3 2 9 - tracePower 3 2 3 :=
 example : (2 : ℤ) ^ 2 * 2 ∣ 1 ^ 4 - tracePower 2 1 4 :=
   tracePower_prime_power Nat.prime_two (q := 2) (by decide) 1 2
 
+-- d=10 の初区間は 2 まで。第 3 列からの法 2 の最初の生存列は 8。
+example : carryOrder Nat.prime_two (show 3 ≤ 10 by decide) (show 0 < 1 by decide) = 5 :=
+  by decide +kernel
+
+example : rootMultiplicity 0 (DkMath.CosmicFormula.GTail 10 3 X
+    (C (1 : ZMod (2 ^ 1)))) = 5 := by
+  rw [tail_order_eq_carryOrder Nat.prime_two (by decide) (by decide) isUnit_one]
+  decide +kernel
+
+example : pascalCarries 2 12 5 = 3 := by decide +kernel
+
+example : carryOrder Nat.prime_three (show 9 ≤ 9 by decide) (show 0 < 2 by decide) = 0 :=
+  by decide +kernel
+
+example : carryOrder Nat.prime_three (show 0 ≤ 9 by decide) (show 0 < 1 by decide) = 0 :=
+  by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.PascalTrace,
+  let modules := #[`DkMath.Lib.Cosmic.Gap.CarryOrder,
+    `DkMath.BSD.PascalTrace,
     `DkMath.CosmicFormula.PascalBeam,
     `DkMath.Lib.NumberTheory.PascalInitial,
     `DkMath.Lib.Cosmic.Gap.PascalTail,

@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.Lib.Cosmic.Gap.Analytic
+import DkMath.Lib.Cosmic.Gap.CarryOrder
 import DkMath.Lib.Cosmic.Gap.Hasse
 import DkMath.Lib.Cosmic.Gap.Moment
 import DkMath.Lib.Cosmic.Gap.PascalTail

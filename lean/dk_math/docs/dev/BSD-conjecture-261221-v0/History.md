@@ -103,3 +103,10 @@
   GN により精度を持ち上げ、良い還元の局所対数微分の係数に適用した。
 - `./lean-build.sh --agent DkMathTest.BSD` は警告・エラーともに 0 件。
   q = 3、a = 2 の第 9 項では差が 27 で割れ 81 で割れないこと、p = 2 の場合も検査。公理検査に成功。
+
+## 11　桁上がりによる実行可能な計算
+
+- `carryOrder` は d 行目の r 列以降を繰り上がり数で選別する。
+  `tail_order_eq_carryOrder` で多項式の重複度との一致、`carryOrder_initial` で初区間の閉じた式との一致を証明。
+- 初区間を越える d = 10、p = 2、r = 3 の重複度 5 と両端の切断を検査。
+- `./lean-build.sh --agent DkMathTest.BSD` と `./lean-build.sh --agent DkMath.CosmicFormula DkMath.BSD DkMath DkMath.Lib DkMathTest` は警告・エラーともに 0 件。
