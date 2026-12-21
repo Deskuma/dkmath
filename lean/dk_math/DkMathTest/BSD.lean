@@ -6,6 +6,10 @@ Authors: D. and Wise Wolf.
 
 import DkMath.Lib.Cosmic.Gap.Basic
 import DkMath.Lib.Cosmic.Gap.Euler
+import Mathlib.Data.ZMod.Basic
+import DkMath.BSD.Observation
+import DkMath.Lib.Cosmic.Gap.Hasse
+import DkMath.Lib.Cosmic.Gap.Moment
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -18,9 +22,22 @@ example : (euler^[3] (gap 5)).eval (1 : ℤ) = 125 := by
   rw [euler_iterate_eval_one]
   decide
 
+example : derivative (gap 5 : (ZMod 5)[X]) = 0 := derivative_gap_char 5
+example : hasseDeriv 5 (gap 5 : (ZMod 5)[X]) = 1 := hasse_gap_top 5
+example : (digitPoly 10 123).eval (1 : ℤ) = 6 := by
+  rw [digitPoly_one]
+  decide
+example : (DkMath.BSD.observe 0 2).coeff = (DkMath.BSD.observe 0 3).coeff := rfl
+example : DkMath.KUS.toUS (DkMath.BSD.observe 0 2) ≠
+    DkMath.KUS.toUS (DkMath.BSD.observe 0 3) :=
+  fun h => absurd (DkMath.BSD.observe_support_injective 0 h) (by decide)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.Cosmic.Gap.Basic,
+  let modules := #[`DkMath.BSD.Observation,
+    `DkMath.Lib.Cosmic.Gap.Hasse,
+    `DkMath.Lib.Cosmic.Gap.Moment,
+    `DkMath.Lib.Cosmic.Gap.Basic,
     `DkMath.Lib.Cosmic.Gap.Euler,
     `DkMath.Lib.Cosmic.GTail]
   let env ← getEnv
