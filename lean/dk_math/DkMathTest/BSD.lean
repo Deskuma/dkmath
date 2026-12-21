@@ -16,6 +16,8 @@ import DkMath.BSD.Continuation
 import DkMath.BSD.Rank
 import DkMath.BSD.Intersection
 import DkMath.BSD.Local
+import DkMath.BSD.Window
+import DkMath.BSD.PrimeSum
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -73,9 +75,20 @@ example : tracePower 5 (-2) 2 = -6 := by decide
 example (x : ℤ) : rootMultiplicity 0 ((C x + X) ^ 2 - C x * (C x + 2 * X)) = 2 := by
   rw [show (C x + X) ^ 2 - C x * (C x + 2 * X) = gap 2 by unfold gap; ring, gap_order]
 
+example : triangle 10 (-3) = 7 := by norm_num [triangle]
+example : frequency 10 0 = 1 := frequency_zero _
+example : (2, 1) ∉ primePowers 6 10 := by simp [mem_primePowers]
+example : (2, 1) ∈ primePowers 1 2 := by
+  rw [mem_primePowers]
+  refine ⟨Nat.prime_two, by decide, by decide, ?_⟩
+  push_cast
+  linarith [Real.add_one_le_exp 2]
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.Intersection,
+  let modules := #[`DkMath.BSD.Window,
+    `DkMath.BSD.PrimeSum,
+    `DkMath.BSD.Intersection,
     `DkMath.BSD.Local,
     `DkMath.BSD.Continuation,
     `DkMath.BSD.Rank,
