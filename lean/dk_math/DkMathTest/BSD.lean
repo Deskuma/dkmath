@@ -4,20 +4,7 @@ Released under MIT license as described in the file LICENSE.
 Authors: D. and Wise Wolf.
 -/
 
-import DkMath.Lib.Cosmic.Gap.Basic
-import DkMath.Lib.Cosmic.Gap.Euler
-import Mathlib.Data.ZMod.Basic
-import DkMath.BSD.Observation
-import DkMath.Lib.Cosmic.Gap.Hasse
-import DkMath.Lib.Cosmic.Gap.Moment
-import DkMath.Lib.Cosmic.Gap.Series
-import DkMath.Lib.Cosmic.Gap.Analytic
-import DkMath.BSD.Continuation
-import DkMath.BSD.Rank
-import DkMath.BSD.Intersection
-import DkMath.BSD.Local
-import DkMath.BSD.Window
-import DkMath.BSD.PrimeSum
+import DkMath.BSD
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.BSD"
@@ -86,7 +73,8 @@ example : (2, 1) ∈ primePowers 1 2 := by
 
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.Window,
+  let modules := #[`DkMath.BSD, `DkMath.Lib.Cosmic.Gap,
+    `DkMath.BSD.Window,
     `DkMath.BSD.PrimeSum,
     `DkMath.BSD.Intersection,
     `DkMath.BSD.Local,

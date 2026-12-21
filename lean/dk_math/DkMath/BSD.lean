@@ -1,0 +1,23 @@
+/-
+Copyright (c) 2026 D. and Wise Wolf. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: D. and Wise Wolf.
+-/
+
+import DkMath.Lib.Cosmic.Gap
+import DkMath.BSD.Intersection
+import DkMath.BSD.Observation
+import DkMath.BSD.PrimeSum
+
+#print "file: DkMath.BSD"
+
+/-!
+# Birch and Swinnerton-Dyer 予想と局所消失次数
+
+`DkMath.BSD.RankConjecture` は ℚ 上の階数版の命題。
+`rankConjecture_iff` は必要な存在条件を保持して二つの含意に分解する。
+`rankFormula_iff_limit` は各曲線の階数等式を対数微分の極限で特徴付ける。
+`rankFormula_iff_primeSum` には素数冪和の誤差評価が必要となる。
+
+実装と仮定の対応は `docs/dev/BSD-conjecture-261221-v0/README.md` に記載。
+-/

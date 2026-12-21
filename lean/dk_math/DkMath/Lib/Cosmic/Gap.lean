@@ -1,0 +1,21 @@
+/-
+Copyright (c) 2026 D. and Wise Wolf. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: D. and Wise Wolf.
+-/
+
+import DkMath.Lib.Cosmic.Gap.Analytic
+import DkMath.Lib.Cosmic.Gap.Hasse
+import DkMath.Lib.Cosmic.Gap.Moment
+
+#print "file: DkMath.Lib.Cosmic.Gap"
+
+/-!
+# Gap の構造と次数の復元
+
+* `gap_observation` は単位評価、微分、重複度、Euler 作用を比較する。
+* `remainder_order` は二項展開から定数パラメータに依存しない重複度を取り出す。
+* `taylor_order`、`leading_limit`、`order_iff_logDeriv_limit` は複素解析での観測を比較する。
+
+名前空間は `DkMath.Lib.Cosmic.Gap`。
+-/

@@ -79,6 +79,7 @@ import DkMath.Lib.Cosmic.CoreNested
 import DkMath.Lib.Cosmic.CoreNestedTransport
 import DkMath.Lib.Cosmic.CyclicDeterminant
 import DkMath.Lib.Cosmic.ExpAccumulation
+import DkMath.Lib.Cosmic.Gap
 import DkMath.Lib.Cosmic.IntrinsicE
 import DkMath.Lib.Cosmic.IntrinsicEBridge
 import DkMath.Lib.Cosmic.Tensor

@@ -59,3 +59,12 @@
 - `PrimeSum` で指数カットオフに入る素数冪を有限集合として定義し、重みを同定。
   `PrimeEstimate` から極限と階数等式の判定を導出。誤差評価の証明は含まない。
 - 負の移動量、零周波数、除外素数、範囲内の素数の例と公理検査に成功。
+
+## 07　公開入口と統合ビルド
+
+- `RankConjecture` に有理点の有限生成性と解析接続の存在を含め、`rankConjecture_iff` を証明。
+  `rankFormula_shifted` で変数を s = 1 + u に移した。
+- `DkMath.Lib.Cosmic.Gap` と `DkMath.BSD` を公開し、`DkMathTest.BSD` を公開入口経由に変更。
+- `./lean-build.sh --agent DkMathTest.BSD` はエラー 0、警告 0。公理検査も成功。
+- `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` は終了コード 0、エラー 0、警告 0。
+- 追加した Lean 実装には `sorry`、`admit`、独自公理、`native_decide` を使用していない。

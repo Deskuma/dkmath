@@ -95,4 +95,40 @@ theorem rank_zero_iff (h : RankFormula F) : algebraicRank E = 0 ↔ F.L 1 ≠ 0 
   rw [← (F.entire 1).analyticOrderAt_eq_zero, show analyticOrderAt F.L 1 = _ from h]
   simp
 
+/-- 階数等式から、中心を u = 0 に移した会話の Gap 表現を得る。 -/
+theorem rankFormula_shifted (h : RankFormula F) :
+    ∃ g : ℂ → ℂ, AnalyticAt ℂ g 0 ∧ g 0 ≠ 0 ∧
+      ∀ᶠ u in 𝓝 0, F.L (1 + u) / g u = u ^ algebraicRank E := by
+  obtain ⟨g, hg, hne, he⟩ := (rankFormula_iff_factor F).mp h
+  have ht : Tendsto (fun u : ℂ => 1 + u) (𝓝 0) (𝓝 1) := by
+    have hc : Continuous (fun u : ℂ => 1 + u) := by fun_prop
+    simpa only [add_zero] using hc.tendsto 0
+  refine ⟨fun u => g (1 + u), ?_, by simpa using hne, ?_⟩
+  · exact AnalyticAt.comp (by simpa using hg : AnalyticAt ℂ g (1 + 0))
+      (show AnalyticAt ℂ (fun u => 1 + u) 0 by fun_prop)
+  · filter_upwards [ht.eventually he, ht.eventually (hg.continuousAt.eventually_ne hne)]
+      with u hu hgu
+    rw [hu, mul_div_cancel_right₀ _ hgu, add_sub_cancel_left]
+
+/-- 有限生成性と解析接続の存在を含めた ℚ 上の階数版の主張。 -/
+def RankConjecture : Prop :=
+  ∀ (C : WeierstrassCurve ℚ) [C.IsElliptic],
+    ∃ (_ : Module.Finite ℤ C.toAffine.Point) (G : Continuation C), RankFormula G
+
+/-- 両方向の算術的主張は個別の解析接続の選択に依存しない。 -/
+theorem rankConjecture_iff :
+    RankConjecture ↔ ∀ (C : WeierstrassCurve ℚ) [C.IsElliptic],
+      Module.Finite ℤ C.toAffine.Point ∧ Nonempty (Continuation C) ∧
+      ∀ G : Continuation C, VanishingFromPoints G ∧ PointsFromVanishing G := by
+  constructor
+  · intro h C hC
+    obtain ⟨hfin, G, hG⟩ := h C
+    refine ⟨hfin, ⟨G⟩, fun H => (rankFormula_iff_directions H).mp ?_⟩
+    unfold RankFormula at *
+    rw [H.unique G]
+    exact hG
+  · intro h C hC
+    obtain ⟨hfin, ⟨G⟩, hd⟩ := h C
+    exact ⟨hfin, G, (rankFormula_iff_directions G).mpr (hd G)⟩
+
 end DkMath.BSD
