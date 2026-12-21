@@ -2,6 +2,8 @@
 
 see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
+続編の [GN・GTail、Pascal 行、Core と局所係数の考察](./Pascal-Core-GN-GTail.md) では、法の精度を変えたときの重複度と、局所冪和の合同を検証した。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。

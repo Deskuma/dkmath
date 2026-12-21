@@ -118,3 +118,17 @@
 - `./lean-build.sh --agent DkMathTest.BSD` でテストと公理検査に成功。
   `./lean-build.sh --agent DkMath.CosmicFormula DkMath.KUS DkMath.BSD DkMath DkMath.Lib DkMathTest`
   は終了コード 0、エラー 0、警告 0。追加 6 ファイルの定理宣言は計 51 件。
+
+## 13　考察ノートと整数検算
+
+[GN・GTail、Pascal 行、Core と局所係数](./Pascal-Core-GN-GTail.md) に仮定、証明の流れ、適用範囲、既存モジュールとの接続を記録。
+[整数検算](./evidence/pascal_core.py) は切断と精度 128,750 組、局所冪和 1,248 組で一致。
+ノート内のローカルリンク 50 件を確認。
+
+| 段階 | コミット |
+|---|---|
+| 08 | `ac2f52233` |
+| 09 | `1f45e7cbc` |
+| 10 | `fbaa2c16e` |
+| 11 | `4c0c2e6a0` |
+| 12 | `7dcd2c458` |
