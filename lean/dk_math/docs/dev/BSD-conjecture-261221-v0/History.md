@@ -110,3 +110,11 @@
   `tail_order_eq_carryOrder` で多項式の重複度との一致、`carryOrder_initial` で初区間の閉じた式との一致を証明。
 - 初区間を越える d = 10、p = 2、r = 3 の重複度 5 と両端の切断を検査。
 - `./lean-build.sh --agent DkMathTest.BSD` と `./lean-build.sh --agent DkMath.CosmicFormula DkMath.BSD DkMath DkMath.Lib DkMathTest` は警告・エラーともに 0 件。
+
+## 12　KUS と Euler 作用
+
+- `KUS.PascalObservation` で GN の係数を `cosmicTerm` および前行の隣接和に同定。
+  反復 Euler 作用後の Body の係数付値を初区間で証明し、素数冪行全体へ特殊化した。
+- `./lean-build.sh --agent DkMathTest.BSD` でテストと公理検査に成功。
+  `./lean-build.sh --agent DkMath.CosmicFormula DkMath.KUS DkMath.BSD DkMath DkMath.Lib DkMathTest`
+  は終了コード 0、エラー 0、警告 0。追加 6 ファイルの定理宣言は計 51 件。

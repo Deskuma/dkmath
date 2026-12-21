@@ -9,6 +9,7 @@ import DkMath.BSD.Intersection
 import DkMath.BSD.Observation
 import DkMath.BSD.PascalTrace
 import DkMath.BSD.PrimeSum
+import DkMath.KUS.PascalObservation
 
 #print "file: DkMath.BSD"
 
@@ -19,6 +20,7 @@ import DkMath.BSD.PrimeSum
 `rankConjecture_iff` は必要な存在条件を保持して二つの含意に分解する。
 `rankFormula_iff_limit` は各曲線の階数等式を対数微分の極限で特徴付ける。
 `rankFormula_iff_primeSum` には素数冪和の誤差評価が必要となる。
+`localTrace_lift` は良い還元の局所係数を GN と Beam の整除性に接続する。
 
 実装と仮定の対応は `docs/dev/BSD-conjecture-261221-v0/README.md` に記載。
 -/

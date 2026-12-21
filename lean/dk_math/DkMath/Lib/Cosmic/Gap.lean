@@ -16,6 +16,7 @@ import DkMath.Lib.Cosmic.Gap.PascalTail
 # Gap の構造と次数の復元
 
 * `gap_observation` は単位評価、微分、重複度、Euler 作用を比較する。
+* `gn_order`、`tail_order_eq_carryOrder` は法 p^s での次数を Pascal 行から求める。
 * `remainder_order` は二項展開から定数パラメータに依存しない重複度を取り出す。
 * `taylor_order`、`leading_limit`、`order_iff_logDeriv_limit` は複素解析での観測を比較する。
 

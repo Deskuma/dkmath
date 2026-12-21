@@ -135,9 +135,20 @@ example : carryOrder Nat.prime_three (show 9 ≤ 9 by decide) (show 0 < 2 by dec
 example : carryOrder Nat.prime_three (show 0 ≤ 9 by decide) (show 0 < 1 by decide) = 0 :=
   by decide +kernel
 
+-- 第 9 行の第 3 列は 84、Euler 作用後は 252 = 3^2 * 28。
+example : padicValNat 3 ((euler (DkMath.Lib.Cosmic.powerCore (3 ^ 2) 1
+    (X : ℤ[X]))).coeff (2 + 1)).natAbs = 2 :=
+  DkMath.KUS.CosmicBridge.euler_body_prime_pow Nat.prime_three 2 (by decide)
+
+example : (DkMath.CosmicFormula.GN (8 + 1) (X : (ZMod 3)[X]) 1).coeff 2 = 0 := by
+  rw [DkMath.KUS.CosmicBridge.gn_coeff_cancellation 3 (show 2 ≤ 8 by decide),
+    DkMath.NumberTheory.pascalCancellationDefect_eq_zero_iff]
+  decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.Cosmic.Gap.CarryOrder,
+  let modules := #[`DkMath.KUS.PascalObservation,
+    `DkMath.Lib.Cosmic.Gap.CarryOrder,
     `DkMath.BSD.PascalTrace,
     `DkMath.CosmicFormula.PascalBeam,
     `DkMath.Lib.NumberTheory.PascalInitial,

@@ -20,6 +20,7 @@ import DkMath.KUS.StructuralRatio
 import DkMath.KUS.Examples
 import DkMath.KUS.Bridge
 import DkMath.KUS.CosmicBridge
+import DkMath.KUS.PascalObservation
 import DkMath.KUS.DynamicArithmeticSequence
 
 #print "file: DkMath.KUS"
