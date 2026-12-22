@@ -68,7 +68,8 @@ example : multiplier 1 = 4 := by decide +kernel
 
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Criterion,
+  let modules := #[`DkMath.EulerGamma.Wallis,
+    `DkMath.EulerGamma.Criterion,
     `DkMath.EulerGamma.Sondow,
     `DkMath.EulerGamma.Pascal,
     `DkMath.EulerGamma.LogCancellation,

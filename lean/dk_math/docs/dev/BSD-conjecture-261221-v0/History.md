@@ -236,3 +236,9 @@ GTail の単位基点の各係数を D_d で割った場合の最小整数化倍
 `Criterion` に原論文の整数積・調和線形形式を実装。積の対数の展開と調和部分の整数化を証明。
 式 (5) を仮定して、小数部分による判定と候補分母の桁上がり条件を証明。式 (5) は Prop として定義しており、証明は残る。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査と S₁, S₂, A₁, 倍率 4 を検証。
+
+## 30 Wallis 積との接続
+
+中断時の修正 f965e8fb1 を引き継いだ。第 0 層の有限和の Wallis 表示から極限を取り、C₀ = 4 − 2 log π − 2γ を証明した。
+残余評価から (4 − 2 log π)/3 < γ ≤ 9(4 − 2 log π)/26 を導いた。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公開入口と公理監査に Wallis を追加した。
