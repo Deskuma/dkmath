@@ -203,3 +203,8 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 
 [研究メモ](./定数%20γ%20は有理数か、無理数か？.md) を起点に、有理数での下界、Dirichlet 近似を使う逆向き、幾何級数による十分条件を `Lib.NumberTheory.IntegerGap` に実装した。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査と分母 3 の例を通過。
+
+## 24 EGI-002・003　局所誤差
+
+`Kernel` で正の実数 n に対する積分表示、GN₂ による分母の同定、両側の狭義不等式を証明。既存の `harmonic_error_hasSum` と接続した。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査と n = 1 の区間を検証。

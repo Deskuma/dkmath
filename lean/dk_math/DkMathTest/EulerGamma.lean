@@ -14,9 +14,14 @@ open DkMath.Lib.NumberTheory
 example : 1 / (3 : ℝ) ≤ |(2 : ℝ) * (1 / 3) - 1| := by
   simpa using rational_gap_lower (1 / 3) 1 2 (by norm_num)
 
+open DkMath.EulerGamma in
+example : 1 / 4 < localGap 1 ∧ localGap 1 < 1 / 2 := by
+  convert localGap_bounds (n := 1) (by norm_num) using 2 <;> norm_num
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.NumberTheory.IntegerGap, `DkMath.EulerGamma]
+  let modules := #[`DkMath.EulerGamma.Kernel,
+    `DkMath.Lib.NumberTheory.IntegerGap, `DkMath.EulerGamma]
   let env ← getEnv
   for mod in modules do
     let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"

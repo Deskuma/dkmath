@@ -6,6 +6,7 @@ Authors: D. and Wise Wolf.
 
 import DkMath.Lib.NumberTheory.IntegerGap
 
+import DkMath.EulerGamma.Kernel
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
