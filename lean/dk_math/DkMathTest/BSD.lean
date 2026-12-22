@@ -145,9 +145,15 @@ example : (DkMath.CosmicFormula.GN (8 + 1) (X : (ZMod 3)[X]) 1).coeff 2 = 0 := b
     DkMath.NumberTheory.pascalCancellationDefect_eq_zero_iff]
   decide +kernel
 
+example : gapState (1 : ℕ) 1 8 = (255, 1) := by decide +kernel
+example : gapState (0 : ℕ) 0 0 = (0, 1) := rfl
+example : (gapState (0 : ℕ) 1 7).1 = 7 := by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.KUS.PascalObservation,
+  let modules := #[`DkMath.Lib.Cosmic.Gap.Generation,
+    `DkMath.Lib.Cosmic.Gap.Closure,
+    `DkMath.KUS.PascalObservation,
     `DkMath.Lib.Cosmic.Gap.CarryOrder,
     `DkMath.BSD.PascalTrace,
     `DkMath.CosmicFormula.PascalBeam,

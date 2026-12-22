@@ -132,3 +132,11 @@
 | 10 | `fbaa2c16e` |
 | 11 | `4c0c2e6a0` |
 | 12 | `7dcd2c458` |
+
+## 14 同時生成と保存
+
+cid: 6b28d93b-a53c-83ec-bacf-97847a08bc82
+
+`Gap.Generation` で再帰と行列の冪、GN、宇宙式の一致を証明。
+`Gap.Closure` で有限保存から残余を含む極限、非負項の和、二分分割を導出。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。両モジュールの公理監査と自然数の境界例を通過。
