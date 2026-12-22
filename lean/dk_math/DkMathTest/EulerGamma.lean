@@ -60,9 +60,16 @@ example : scaled 256 < 1 := by
   rw [div_lt_iff₀ (by positivity), one_mul]
   exact Real.lt_sqrt_of_sq_lt (by norm_num)
 
+example : sondowProduct 1 = 16 := by decide +kernel
+example : sondowProduct 2 = 12 ^ 36 := by decide +kernel
+example : harmonicForm 1 = 5 / 2 := by
+  norm_num [harmonicForm, Finset.sum_range_succ, harmonic, Nat.choose]
+example : multiplier 1 = 4 := by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Sondow,
+  let modules := #[`DkMath.EulerGamma.Criterion,
+    `DkMath.EulerGamma.Sondow,
     `DkMath.EulerGamma.Pascal,
     `DkMath.EulerGamma.LogCancellation,
     `DkMath.EulerGamma.HarmonicTail,
