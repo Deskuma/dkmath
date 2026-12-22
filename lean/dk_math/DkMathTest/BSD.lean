@@ -149,9 +149,16 @@ example : gapState (1 : ℕ) 1 8 = (255, 1) := by decide +kernel
 example : gapState (0 : ℕ) 0 0 = (0, 1) := rfl
 example : (gapState (0 : ℕ) 1 7).1 = 7 := by decide +kernel
 
+example : DkMath.BSD.teichLift (0 : ZMod 2) = 0 := by simp
+example : (3 : ℤ_[3]) ^ 3 ∣ (DkMath.BSD.tracePower 3 (-1) 9 : ℤ_[3]) -
+    DkMath.BSD.teichLift (-1 : ZMod 3) := by
+  simpa [DkMath.BSD.tracePower] using DkMath.BSD.tracePower_precision
+    (p := 3) (q := 3) (dvd_refl _) (-1) Nat.one_pos 2
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.Cosmic.Gap.Generation,
+  let modules := #[`DkMath.BSD.TraceLimit,
+    `DkMath.Lib.Cosmic.Gap.Generation,
     `DkMath.Lib.Cosmic.Gap.Closure,
     `DkMath.KUS.PascalObservation,
     `DkMath.Lib.Cosmic.Gap.CarryOrder,

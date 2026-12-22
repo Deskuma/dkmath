@@ -140,3 +140,9 @@ cid: 6b28d93b-a53c-83ec-bacf-97847a08bc82
 `Gap.Generation` で再帰と行列の冪、GN、宇宙式の一致を証明。
 `Gap.Closure` で有限保存から残余を含む極限、非負項の和、二分分割を導出。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。両モジュールの公理監査と自然数の境界例を通過。
+
+## 15 BSD-001・002
+
+`TraceLimit` で整数の反復冪から Teichmüller 代表を構成し、同じ剰余での固定点の一意性を GN から証明。
+p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰余体で良い還元の局所対数微分にも極限を移した。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査、p = 2 の零剰余と p = 3 の負のトレースの例を通過。

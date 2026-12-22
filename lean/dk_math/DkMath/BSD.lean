@@ -8,6 +8,7 @@ import DkMath.Lib.Cosmic.Gap
 import DkMath.BSD.Intersection
 import DkMath.BSD.Observation
 import DkMath.BSD.PascalTrace
+import DkMath.BSD.TraceLimit
 import DkMath.BSD.PrimeSum
 import DkMath.KUS.PascalObservation
 
