@@ -208,3 +208,8 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 
 `Kernel` で正の実数 n に対する積分表示、GN₂ による分母の同定、両側の狭義不等式を証明。既存の `harmonic_error_hasSum` と接続した。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査と n = 1 の区間を検証。
+
+## 25 EGI-004〜006　内部次数による収束
+
+`Expansion` で有限幾何展開と局所積分の正の残余を証明。正項比較から全体の分解、0 < R_m ≤ γ / 9^m、係数級数の和を導いた。整数化とその増大率を仮定したときの無理数性も証明した。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、境界比 1/9 と m = 2 の評価を検証。

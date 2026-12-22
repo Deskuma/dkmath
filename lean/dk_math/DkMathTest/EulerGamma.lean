@@ -18,9 +18,18 @@ open DkMath.EulerGamma in
 example : 1 / 4 < localGap 1 ∧ localGap 1 < 1 / 2 := by
   convert localGap_bounds (n := 1) (by norm_num) using 2 <;> norm_num
 
+open DkMath.EulerGamma Real in
+example : 0 < remainder 2 ∧ remainder 2 ≤ eulerMascheroniConstant / 81 := by
+  convert remainder_bounds 2 using 2
+  ring
+
+open DkMath.EulerGamma in
+example : fraction 1 1 = 1 / 9 := by norm_num [fraction]
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Kernel,
+  let modules := #[`DkMath.EulerGamma.Expansion,
+    `DkMath.EulerGamma.Kernel,
     `DkMath.Lib.NumberTheory.IntegerGap, `DkMath.EulerGamma]
   let env ← getEnv
   for mod in modules do
