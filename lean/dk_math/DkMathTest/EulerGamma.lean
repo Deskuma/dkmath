@@ -66,9 +66,22 @@ example : harmonicForm 1 = 5 / 2 := by
   norm_num [harmonicForm, Finset.sum_range_succ, harmonic, Nat.choose]
 example : multiplier 1 = 4 := by decide +kernel
 
+example : reducedScale 3 = 12 := by decide +kernel
+example : Nat.lcmUpto 6 = 60 := by decide +kernel
+example : reducedScale 5 = 1260 := by decide +kernel
+example : reducedMultiplier 3 = 240 := by decide +kernel
+example : multiplier 3 = 1200 := by decide +kernel
+
+example : reducedScaled 3 < 1 := by
+  have h := (sondow_bounds 2).2
+  rw [reducedScaled, show reducedScale 3 = 12 by decide +kernel]
+  norm_num at h ⊢
+  linarith
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Wallis,
+  let modules := #[`DkMath.EulerGamma.EffectiveScale,
+    `DkMath.EulerGamma.Wallis,
     `DkMath.EulerGamma.Criterion,
     `DkMath.EulerGamma.Sondow,
     `DkMath.EulerGamma.Pascal,

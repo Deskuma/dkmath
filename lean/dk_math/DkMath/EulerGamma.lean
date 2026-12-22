@@ -15,6 +15,7 @@ import DkMath.EulerGamma.LogCancellation
 import DkMath.EulerGamma.Sondow
 import DkMath.EulerGamma.Criterion
 import DkMath.EulerGamma.Wallis
+import DkMath.EulerGamma.EffectiveScale
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
