@@ -259,3 +259,9 @@ GTail の単位基点の各係数を D_d で割った場合の最小整数化倍
 レビュー §4〜§7 の追加候補を検証した。ZetaLayers で座標変換、隣接層差、奇数項ゼータ級数、C₁ の Apéry 定数公式を証明。ZetaMoments で有限保存則、重み 1 と k+1 の和、intrinsicPi への接続を証明した。
 ReductionGrowth で削減因子 Fₙ の積・付値公式、残余上界と条件付き無理数性判定を追加した。evidence/euler_gamma_reduction.py により n=1〜300 を有理数の厳密演算で計算した。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。エラー・警告 0。公理監査を通過した。
+
+## 34 EGI-S01 の解析部分
+
+SondowMoments で原論文の負対数逆数の積分、単項式二重積分の対角・非対角評価、有限の幾何展開と優収束による極限を証明した。
+SondowSeries で各対角・非対角和の極限を求め、符号付き二項和 alternativeLog を用いた Sondow 積分の評価式を無条件に証明した。残る SondowIdentity は alternativeLog = log(Sₙ)/D₂ₙ という有限対数係数恒等式と同値。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、単項式の逆数・対数の例を通過した。

@@ -81,9 +81,19 @@ example : reducedScaled 3 < 1 := by
 example : reductionFactor 3 = 5 := by decide +kernel
 example : reductionFactor 5 = 2 := by decide +kernel
 
+example : (∫ z in square, monomialKernel 0 0 z) = 1 := by
+  rw [(monomialKernel_integral 0 0).2]
+  norm_num [rationalIntegralValue]
+
+example : (∫ z in square, monomialKernel 0 1 z) = Real.log 2 := by
+  rw [(monomialKernel_integral 0 1).2]
+  norm_num [rationalIntegralValue]
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.ZetaLayers,
+  let modules := #[`DkMath.EulerGamma.SondowMoments,
+    `DkMath.EulerGamma.SondowSeries,
+    `DkMath.EulerGamma.ZetaLayers,
     `DkMath.EulerGamma.ZetaMoments,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
