@@ -89,9 +89,13 @@ example : (∫ z in square, monomialKernel 0 1 z) = Real.log 2 := by
   rw [(monomialKernel_integral 0 1).2]
   norm_num [rationalIntegralValue]
 
+example : SondowIdentity 3 := sondowIdentity_proved 3 (by decide)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.SondowMoments,
+  let modules := #[`DkMath.EulerGamma.SondowPascal,
+    `DkMath.EulerGamma.SondowTheorems,
+    `DkMath.EulerGamma.SondowMoments,
     `DkMath.EulerGamma.SondowSeries,
     `DkMath.EulerGamma.ZetaLayers,
     `DkMath.EulerGamma.ZetaMoments,

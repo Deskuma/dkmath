@@ -19,6 +19,7 @@ import DkMath.EulerGamma.EffectiveScale
 import DkMath.EulerGamma.ZetaMoments
 import DkMath.EulerGamma.ReductionGrowth
 import DkMath.EulerGamma.SondowSeries
+import DkMath.EulerGamma.SondowTheorems
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/

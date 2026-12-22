@@ -265,3 +265,9 @@ ReductionGrowth で削減因子 Fₙ の積・付値公式、残余上界と条�
 SondowMoments で原論文の負対数逆数の積分、単項式二重積分の対角・非対角評価、有限の幾何展開と優収束による極限を証明した。
 SondowSeries で各対角・非対角和の極限を求め、符号付き二項和 alternativeLog を用いた Sondow 積分の評価式を無条件に証明した。残る SondowIdentity は alternativeLog = log(Sₙ)/D₂ₙ という有限対数係数恒等式と同値。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、単項式の逆数・対数の例を通過した。
+
+## 35 EGI-S01 の完了と実効分母の判定
+
+SondowPascal で片側の交代二項和を調和数差で評価し、Pascal 行の横断和を求めた。対数の有限和を再添字付けして alternativeLog = log(Sₙ)/D₂ₙ を証明した。これで全ての正の n に対する SondowIdentity が無条件で成立する。
+SondowTheorems に原論文の小数部分判定と、実効分母での判定を追加。n+1 が中央二項係数を割ることから、実効分母での有理性判定も必要十分条件となった。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、n=1 の評価と n=3 の SondowIdentity を検証。
