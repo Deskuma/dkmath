@@ -183,3 +183,18 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 
 `bodyRatio_eq` と `scale_invariant`、`projectedGap_width` により一般の構造比を指数座標へ移し、逆数を代入して単位幅の級数を復元。
 `./lean-build.sh --agent DkMathTest.BSD` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` はエラー・警告ともに 0。
+
+## 22 会話の検証ノート
+
+[Gap の生成・保存と BSD への接続](./Gap-Generation-and-BSD.md) に、局所係数と点数、有限和、生成・保存、相対観測、中心次数の関係と仮定を記録。ノート内のローカルリンク 21 件を確認した。
+
+| 段階 | コミット |
+|---|---|
+| 14 | `f2df59248` |
+| 15 | `e433109c9` |
+| 16 | `4c837f315` |
+| 17 | `6244688bf` |
+| 18 | `c5fa3c76e` |
+| 19 | `da12296da` |
+| 20 | `ddabe3f50` |
+| 21 | `2ebce7a36` |

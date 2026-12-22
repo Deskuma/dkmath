@@ -4,6 +4,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 続編の [GN・GTail、Pascal 行、Core と局所係数の考察](./Pascal-Core-GN-GTail.md) では、法の精度を変えたときの重複度と、局所冪和の合同を検証した。
 
+[Gap の生成・保存と BSD への接続](./Gap-Generation-and-BSD.md) では、続く会話をもとに、局所係数の Teichmüller 極限、拡大体上の点数の具体例、曲線から作る有限素数冪和、中心次数の観測をまとめた。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
@@ -76,7 +78,7 @@ $$
 -\frac{TP'(T)}{P(T)}=\sum_{j\ge1} A_j T^j.
 $$
 
-`local_logDeriv_coeff` では実際に `E.localPowerSeries R` を使う。拡大体上の点数 $1+q^j-\#E(\mathbb F_{q^j})$ と $A_j$ の同定は未証明である。
+`local_logDeriv_coeff` では実際に `E.localPowerSeries R` を使う。拡大体上の点数差 $1+q^j-\#E(\mathbb F_{q^j})$ と $A_j$ の同定については、[BinaryPointCount](../../../DkMath/BSD/BinaryPointCount.lean) で $y^2+y=x^3$ の $\mathbb F_2$ 上の奇数次拡大と二次拡大を証明した。一般の場合は未証明である。[TraceLimit](../../../DkMath/BSD/TraceLimit.lean) の局所係数の $p$ 進極限は、この点数差との同定を仮定せずに成立する。
 
 ### 三角形の重みと中心の抽出
 
@@ -99,7 +101,7 @@ T_L=-\frac{2}{L^2}\sum_{p,j}(L-j\log p)
 \frac{A_j(p,a(p))\log p}{p^j}
 $$
 
-を定義した。`mem_primePowers` が有限探索範囲の完全性、`primeSum_triangle` が重みとの一致を保証する。`PrimeEstimate F N a` は $T_L-r_{\rm an}=O(1/L)$ という**追加仮定**である。このとき $T_L\to r_{\rm an}$ となり、$T_L\to r_{\rm alg}$ は階数等式と同値になる。曲線から導手 N と係数列を生成すること、およびこの誤差評価の証明は残る。
+を定義した。`mem_primePowers` が有限探索範囲の完全性、`primeSum_triangle` が重みとの一致を保証する。`PrimeEstimate F N a` は $T_L-r_{\rm an}=O(1/L)$ という**追加仮定**である。このとき $T_L\to r_{\rm an}$ となり、$T_L\to r_{\rm alg}$ は階数等式と同値になる。[LocalWindow](../../../DkMath/BSD/LocalWindow.lean) では、良い還元を仮定した範囲で曲線から係数列を生成し、この有限和と接続した。導手 N の算出と誤差評価の証明は残る。
 
 ## 再検証
 
