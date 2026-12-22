@@ -146,3 +146,10 @@ cid: 6b28d93b-a53c-83ec-bacf-97847a08bc82
 `TraceLimit` で整数の反復冪から Teichmüller 代表を構成し、同じ剰余での固定点の一意性を GN から証明。
 p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰余体で良い還元の局所対数微分にも極限を移した。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査、p = 2 の零剰余と p = 3 の負のトレースの例を通過。
+
+## 16 中心の次数と保存則
+
+`Rank` で有限な中心次数を取り出し、中心移動した局所因子、先頭係数、対数微分極限を証明。
+`GapObservation` で再帰の第二成分、任意の有限分割、KUS の Hasse 観測を接続。
+`RankFormula` は解析次数と算術階数の一致に相当する。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と中心次数の Hasse 観測例を通過。

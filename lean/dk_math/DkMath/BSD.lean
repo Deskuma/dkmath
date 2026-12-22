@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.Lib.Cosmic.Gap
+import DkMath.BSD.GapObservation
 import DkMath.BSD.Intersection
 import DkMath.BSD.Observation
 import DkMath.BSD.PascalTrace

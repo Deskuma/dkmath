@@ -155,9 +155,15 @@ example : (3 : ℤ_[3]) ^ 3 ∣ (DkMath.BSD.tracePower 3 (-1) 9 : ℤ_[3]) -
   simpa [DkMath.BSD.tracePower] using DkMath.BSD.tracePower_precision
     (p := 3) (q := 3) (dvd_refl _) (-1) Nat.one_pos 2
 
+example {E : WeierstrassCurve ℚ} (F : DkMath.BSD.Continuation E) :
+    (hasseDeriv (DkMath.BSD.analyticRank F)
+      (DkMath.BSD.observe 0 (DkMath.BSD.analyticRank F)).blueprint).eval 0 = 1 :=
+  (DkMath.BSD.central_hasse_iff F _).mpr (DkMath.BSD.analyticRank_first_nonzero F)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.TraceLimit,
+  let modules := #[`DkMath.BSD.GapObservation,
+    `DkMath.BSD.TraceLimit,
     `DkMath.Lib.Cosmic.Gap.Generation,
     `DkMath.Lib.Cosmic.Gap.Closure,
     `DkMath.KUS.PascalObservation,

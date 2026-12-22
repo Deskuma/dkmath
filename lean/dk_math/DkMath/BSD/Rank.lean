@@ -43,9 +43,52 @@ theorem vanish_iff (m : ℕ) :
   exact ⟨PowerSeries.nat_le_order _ m, fun h i hi =>
     PowerSeries.coeff_of_lt_order i ((Nat.cast_lt.mpr hi).trans_le h)⟩
 
+/-- 解析接続データが与えられれば、その有限な中心次数を自然数として読める。 -/
+def analyticRank : ℕ := (analyticOrderAt F.L 1).toNat
+
+theorem analyticRank_spec : analyticOrderAt F.L 1 = (analyticRank F : ℕ∞) :=
+  (ENat.natCast_toNat_eq_self.mpr (F.order_finite 1)).symm
+
+theorem analyticRank_first_nonzero :
+    centralCoeff F (analyticRank F) ≠ 0 ∧ ∀ i < analyticRank F, centralCoeff F i = 0 := by
+  have h := analyticRank_spec F
+  rw [← taylor_order (F.entire 1), PowerSeries.order_eq_nat] at h
+  exact h
+
+private theorem shift_center : Tendsto (fun u : ℂ => 1 + u) (𝓝 0) (𝓝 1) := by
+  have hc : Continuous (fun u : ℂ => 1 + u) := by fun_prop
+  simpa only [add_zero] using hc.tendsto 0
+
+/-- 算術的階数の仮定を使わず、非消失因子の中心値まで同定する。 -/
+theorem analyticRank_shifted :
+    ∃ g : ℂ → ℂ, AnalyticAt ℂ g 0 ∧ g 0 = centralCoeff F (analyticRank F) ∧
+      g 0 ≠ 0 ∧ ∀ᶠ u in 𝓝 0, F.L (1 + u) = u ^ analyticRank F * g u := by
+  obtain ⟨g, hg, hne, he⟩ := (local_factor_iff (F.entire 1)).mp (analyticRank_spec F)
+  refine ⟨fun u => g (1 + u), ?_, ?_, by simpa using hne, ?_⟩
+  · exact AnalyticAt.comp (by simpa using hg : AnalyticAt ℂ g (1 + 0))
+      (show AnalyticAt ℂ (fun u => 1 + u) 0 by fun_prop)
+  · dsimp only
+    rw [add_zero, centralCoeff, taylorSeries, PowerSeries.coeff_mk, iteratedDeriv_of_factor hg he,
+      mul_div_cancel_left₀ _ (by exact_mod_cast Nat.factorial_ne_zero (analyticRank F))]
+  · filter_upwards [shift_center.eventually he] with u hu
+    rw [hu, add_sub_cancel_left]
+
+theorem analyticRank_logDeriv :
+    Tendsto (fun u => u * logDeriv F.L (1 + u)) (𝓝[≠] 0) (𝓝 (analyticRank F : ℂ)) := by
+  have ht : Tendsto (fun u : ℂ => 1 + u) (𝓝[≠] 0) (𝓝[≠] 1) := by
+    apply tendsto_nhdsWithin_iff.mpr
+    refine ⟨shift_center.mono_left nhdsWithin_le_nhds, ?_⟩
+    filter_upwards [self_mem_nhdsWithin] with u hu
+    simpa using (show u ≠ 0 from hu)
+  simpa only [Function.comp_def, add_sub_cancel_left] using
+    (tendsto_mul_logDeriv (F.entire 1) (analyticRank_spec F)).comp ht
+
 variable [E.IsElliptic] [Module.Finite ℤ E.toAffine.Point]
 
 def RankFormula : Prop := analyticOrderAt F.L 1 = (algebraicRank E : ℕ∞)
+
+theorem rankFormula_iff_analyticRank : RankFormula F ↔ analyticRank F = algebraicRank E := by
+  rw [RankFormula, analyticRank_spec, Nat.cast_inj]
 
 theorem points_iff (m : ℕ) : IndependentPoints E m ↔ m ≤ algebraicRank E := by
   refine ⟨?_, exists_linearIndependent_of_le_finrank⟩
@@ -99,16 +142,11 @@ theorem rank_zero_iff (h : RankFormula F) : algebraicRank E = 0 ↔ F.L 1 ≠ 0 
 theorem rankFormula_shifted (h : RankFormula F) :
     ∃ g : ℂ → ℂ, AnalyticAt ℂ g 0 ∧ g 0 ≠ 0 ∧
       ∀ᶠ u in 𝓝 0, F.L (1 + u) / g u = u ^ algebraicRank E := by
-  obtain ⟨g, hg, hne, he⟩ := (rankFormula_iff_factor F).mp h
-  have ht : Tendsto (fun u : ℂ => 1 + u) (𝓝 0) (𝓝 1) := by
-    have hc : Continuous (fun u : ℂ => 1 + u) := by fun_prop
-    simpa only [add_zero] using hc.tendsto 0
-  refine ⟨fun u => g (1 + u), ?_, by simpa using hne, ?_⟩
-  · exact AnalyticAt.comp (by simpa using hg : AnalyticAt ℂ g (1 + 0))
-      (show AnalyticAt ℂ (fun u => 1 + u) 0 by fun_prop)
-  · filter_upwards [ht.eventually he, ht.eventually (hg.continuousAt.eventually_ne hne)]
-      with u hu hgu
-    rw [hu, mul_div_cancel_right₀ _ hgu, add_sub_cancel_left]
+  obtain ⟨g, hg, _, hn, he⟩ := analyticRank_shifted F
+  refine ⟨g, hg, hn, ?_⟩
+  rw [← (rankFormula_iff_analyticRank F).mp h]
+  filter_upwards [he, hg.continuousAt.eventually_ne hn] with u hu hgu
+  rw [hu, mul_div_cancel_right₀ _ hgu]
 
 /-- 有限生成性と解析接続の存在を含めた ℚ 上の階数版の主張。 -/
 def RankConjecture : Prop :=
