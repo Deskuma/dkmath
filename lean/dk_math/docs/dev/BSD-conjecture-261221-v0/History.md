@@ -165,3 +165,9 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 `DynamicHarmonic` で観測者移動、区間和と上下界、調和近似の累積誤差が Euler–Mascheroni 定数に収束することを証明。
 底と指数の両座標で 1 の差を復元し、GN、容量不変量、対数級数、減衰の漸近式を接続。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査、等容量と 8-bit の例を通過。
+
+## 19 BSD-003 の具体例
+
+`BinaryPointCount` で y² + y = x³ の非特異性、奇数次拡大での点数 2^n + 1 と二次拡大での点数 9 を証明。
+基礎体の点数 3 から得る Newton 列と基底変換後の点数差が一致し、最初の Beam 合同も満たす。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と 8 元体上の点数例を通過。

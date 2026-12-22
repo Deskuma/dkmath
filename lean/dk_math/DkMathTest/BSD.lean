@@ -182,9 +182,16 @@ open DkMath.DynamicHarmonic in
 example : baseGap 2 8 * DkMath.CosmicFormula.GTail 8 1 (baseGap 2 8) (2 - baseGap 2 8) = 1 :=
   baseGap_gn (by norm_num) (by decide)
 
+example : Nat.card (DkMath.BSD.Binary.curve (GaloisField 2 3)).toAffine.Point = 9 := by
+  let := Fintype.ofFinite (GaloisField 2 3)
+  apply DkMath.BSD.Binary.card_odd _ (m := 1)
+  rw [← Nat.card_eq_fintype_card]
+  exact GaloisField.card 2 3 (by decide)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.DynamicHarmonic.Relative,
+  let modules := #[`DkMath.BSD.BinaryPointCount,
+    `DkMath.DynamicHarmonic.Relative,
     `DkMath.DynamicHarmonic.Projection,
     `DkMath.Lib.Cosmic.Gap.Structure,
     `DkMath.BSD.GapObservation,
