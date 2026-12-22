@@ -12,6 +12,7 @@ import DkMath.BSD.PascalTrace
 import DkMath.BSD.TraceLimit
 import DkMath.BSD.PrimeSum
 import DkMath.KUS.PascalObservation
+import DkMath.DynamicHarmonic.Projection
 
 #print "file: DkMath.BSD"
 

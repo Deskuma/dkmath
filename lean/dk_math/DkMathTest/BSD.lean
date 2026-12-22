@@ -169,9 +169,24 @@ example : (∑ k ∈ Finset.range 8, pascalWeight (1 : ℕ) 1 8 (k + 1)) = 255 :
   rw [pascalWeight_body, ← gapState_gn]
   decide +kernel
 
+open DkMath.DynamicHarmonic in
+example : exponentGap 2 4 * Real.log 2 = exponentGap 4 2 * Real.log 4 :=
+  exponentGap_invariant (by norm_num) (by decide) (by norm_num) (by decide) (by norm_num)
+
+open DkMath.DynamicHarmonic in
+example : exponentGap 2 8 * Real.log 2 = adjacent 255 := by
+  simpa only [Nat.cast_ofNat, card_radixSpace, show 2 ^ 8 - 1 = (255 : ℕ) by decide] using
+    exponentGap_radix (m := 2) (d := 8) (by decide) (by decide)
+
+open DkMath.DynamicHarmonic in
+example : baseGap 2 8 * DkMath.CosmicFormula.GTail 8 1 (baseGap 2 8) (2 - baseGap 2 8) = 1 :=
+  baseGap_gn (by norm_num) (by decide)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.Lib.Cosmic.Gap.Structure,
+  let modules := #[`DkMath.DynamicHarmonic.Relative,
+    `DkMath.DynamicHarmonic.Projection,
+    `DkMath.Lib.Cosmic.Gap.Structure,
     `DkMath.BSD.GapObservation,
     `DkMath.BSD.TraceLimit,
     `DkMath.Lib.Cosmic.Gap.Generation,
