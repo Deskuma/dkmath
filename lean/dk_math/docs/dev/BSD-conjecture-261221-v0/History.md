@@ -253,3 +253,9 @@ GTail の単位基点の各係数を D_d で割った場合の最小整数化倍
 
 [EulerGamma-GN-GTail.md](./EulerGamma-GN-GTail.md) に EGI-001〜011 の対応、定理、仮定、未証明範囲をまとめた。
 `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。エラー 0、警告 0。追加コードの公理監査と差分検査を確認した。
+
+## 33 EGI-Z01〜Z07 と S03
+
+レビュー §4〜§7 の追加候補を検証した。ZetaLayers で座標変換、隣接層差、奇数項ゼータ級数、C₁ の Apéry 定数公式を証明。ZetaMoments で有限保存則、重み 1 と k+1 の和、intrinsicPi への接続を証明した。
+ReductionGrowth で削減因子 Fₙ の積・付値公式、残余上界と条件付き無理数性判定を追加した。evidence/euler_gamma_reduction.py により n=1〜300 を有理数の厳密演算で計算した。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。エラー・警告 0。公理監査を通過した。

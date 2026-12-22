@@ -78,9 +78,15 @@ example : reducedScaled 3 < 1 := by
   norm_num at h ⊢
   linarith
 
+example : reductionFactor 3 = 5 := by decide +kernel
+example : reductionFactor 5 = 2 := by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.EffectiveScale,
+  let modules := #[`DkMath.EulerGamma.ZetaLayers,
+    `DkMath.EulerGamma.ZetaMoments,
+    `DkMath.EulerGamma.ReductionGrowth,
+    `DkMath.EulerGamma.EffectiveScale,
     `DkMath.EulerGamma.Wallis,
     `DkMath.EulerGamma.Criterion,
     `DkMath.EulerGamma.Sondow,
