@@ -191,6 +191,15 @@ example : Nat.card (DkMath.BSD.Binary.curve (GaloisField 2 3)).toAffine.Point = 
 example : Nat.card (IsLocalRing.ResidueField (DkMath.BSD.localRing ⟨2, Nat.prime_two⟩)) = 2 :=
   DkMath.BSD.card_local_residue ⟨2, Nat.prime_two⟩
 
+open DkMath.DynamicHarmonic in
+example : bodyRatio 1 1 8 = 255 / 256 := by
+  rw [bodyRatio_eq (by norm_num)]
+  norm_num
+
+open DkMath.DynamicHarmonic in
+example : bodyRatio 2 2 8 = bodyRatio 1 1 8 := by
+  simpa using (scale_invariant (x := 1) (u := 1) (s := 2) (by norm_num) (by norm_num) 8).1
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.BSD.LocalWindow,

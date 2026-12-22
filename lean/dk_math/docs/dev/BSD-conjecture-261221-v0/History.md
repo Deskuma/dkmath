@@ -178,3 +178,8 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 `GoodOutside E N` の下で実際の局所係数から有限和を構成し、従来の `primeSum` との一致を証明。
 階数等式の極限表示は `PrimeEstimate` を仮定する。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と素数 2 の剰余体の例を通過。
+
+## 21 正規化から指数座標へ
+
+`bodyRatio_eq` と `scale_invariant`、`projectedGap_width` により一般の構造比を指数座標へ移し、逆数を代入して単位幅の級数を復元。
+`./lean-build.sh --agent DkMathTest.BSD` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` はエラー・警告ともに 0。

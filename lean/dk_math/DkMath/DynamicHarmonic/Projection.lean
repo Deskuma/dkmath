@@ -86,15 +86,6 @@ theorem exponentGap_tendsto (ha : 1 < a) :
   simp only [sub_zero, log_one, neg_zero, zero_div] at hl
   exact hl.congr' ((eventually_gt_atTop 0).mono fun _ hd => (exponentGap_eq_log ha hd).symm)
 
-theorem exponentGap_hasSum (ha : 1 < a) (hd : 0 < d) :
-    HasSum (fun n : ℕ => ((a ^ d)⁻¹ ^ (n + 1) / (n + 1)) / log a) (exponentGap a d) := by
-  rw [exponentGap_eq_log ha hd]
-  have h := one_lt_pow₀ ha hd.ne'
-  apply HasSum.div_const
-  exact hasSum_pow_div_log_of_abs_lt_one (by
-    rw [abs_of_pos (inv_pos.mpr (zero_lt_one.trans h))]
-    exact inv_lt_one_of_one_lt₀ h)
-
 
 theorem exponentGap_bounds (ha : 1 < a) (hd : 0 < d) :
     1 / a ^ d ≤ exponentGap a d * log a ∧ exponentGap a d * log a ≤ 1 / (a ^ d - 1) := by
@@ -127,5 +118,53 @@ theorem exponentGap_asymptotic (ha : 1 < a) :
     apply le_of_eq
     field_simp
     ring
+
+
+/-- Big の非零性のみで正規化できる。 -/
+def bodyRatio (x u : ℝ) (d : ℕ) := x * GTail d 1 x u / (x + u) ^ d
+
+theorem bodyRatio_eq {x u : ℝ} (h : x + u ≠ 0) (d : ℕ) :
+    bodyRatio x u d = 1 - (u / (x + u)) ^ d := by
+  apply eq_sub_of_add_eq
+  rw [bodyRatio, div_pow, ← add_div, ← add_pow_eq_mul_GTail_one_add_gap,
+    div_self (pow_ne_zero d h)]
+
+theorem scale_invariant {x u s : ℝ} (h : x + u ≠ 0) (hs : s ≠ 0) (d : ℕ) :
+    bodyRatio (s * x) (s * u) d = bodyRatio x u d ∧
+      (s * u / (s * x + s * u)) ^ d = (u / (x + u)) ^ d := by
+  have hn : s * x + s * u ≠ 0 := by rw [← mul_add]; exact mul_ne_zero hs h
+  rw [bodyRatio_eq hn, bodyRatio_eq h, ← mul_add, mul_div_mul_left _ _ hs]
+  exact ⟨rfl, rfl⟩
+
+/-- 一般の正規化された残余を指数座標へ投影する。 -/
+def projectedGap (a r : ℝ) (d : ℕ) := -log (1 - r ^ d) / log a
+
+theorem projectedGap_width (ha : 1 < a) {x u : ℝ} (hx : 0 < x) (hu : 0 ≤ u) (hd : 0 < d) :
+    projectedGap a (u / (x + u)) d * log a = logGap (bodyRatio x u d) 1 := by
+  have h := add_pos_of_pos_of_nonneg hx hu
+  have hr : u / (x + u) < 1 := (div_lt_one h).mpr (by linarith)
+  have hb : 0 < 1 - (u / (x + u)) ^ d :=
+    sub_pos.mpr (pow_lt_one₀ (div_nonneg hu h.le) hr hd.ne')
+  rw [bodyRatio_eq h.ne', logGap_eq hb zero_lt_one, log_one, zero_sub, projectedGap,
+    div_mul_cancel₀ _ (log_pos ha).ne']
+
+/-- 分母による一律の除算としての級数恒等式。指数座標としては 1 < a で使う。 -/
+theorem projectedGap_hasSum (a : ℝ) {r : ℝ} (hr : |r| < 1) (hd : 0 < d) :
+    HasSum (fun n : ℕ => ((r ^ d) ^ (n + 1) / (n + 1)) / log a) (projectedGap a r d) := by
+  apply HasSum.div_const
+  exact hasSum_pow_div_log_of_abs_lt_one (by
+    rw [abs_pow]; exact pow_lt_one₀ (abs_nonneg _) hr hd.ne')
+
+theorem exponentGap_projected (ha : 1 < a) (hd : 0 < d) :
+    exponentGap a d = projectedGap a a⁻¹ d := by
+  rw [exponentGap_eq_log ha hd, projectedGap, inv_pow]
+
+theorem exponentGap_hasSum (ha : 1 < a) (hd : 0 < d) :
+    HasSum (fun n : ℕ => ((a ^ d)⁻¹ ^ (n + 1) / (n + 1)) / log a) (exponentGap a d) := by
+  rw [exponentGap_projected ha hd]
+  have h : |a⁻¹| < 1 := by
+    rw [abs_of_pos (inv_pos.mpr (zero_lt_one.trans ha))]
+    exact inv_lt_one_of_one_lt₀ ha
+  simpa only [inv_pow a d] using projectedGap_hasSum a h hd
 
 end DkMath.DynamicHarmonic
