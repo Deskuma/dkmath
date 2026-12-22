@@ -188,9 +188,13 @@ example : Nat.card (DkMath.BSD.Binary.curve (GaloisField 2 3)).toAffine.Point = 
   rw [← Nat.card_eq_fintype_card]
   exact GaloisField.card 2 3 (by decide)
 
+example : Nat.card (IsLocalRing.ResidueField (DkMath.BSD.localRing ⟨2, Nat.prime_two⟩)) = 2 :=
+  DkMath.BSD.card_local_residue ⟨2, Nat.prime_two⟩
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.BinaryPointCount,
+  let modules := #[`DkMath.BSD.LocalWindow,
+    `DkMath.BSD.BinaryPointCount,
     `DkMath.DynamicHarmonic.Relative,
     `DkMath.DynamicHarmonic.Projection,
     `DkMath.Lib.Cosmic.Gap.Structure,

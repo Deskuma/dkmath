@@ -171,3 +171,10 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 `BinaryPointCount` で y² + y = x³ の非特異性、奇数次拡大での点数 2^n + 1 と二次拡大での点数 9 を証明。
 基礎体の点数 3 から得る Newton 列と基底変換後の点数差が一致し、最初の Beam 合同も満たす。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と 8 元体上の点数例を通過。
+
+## 20 BSD-004 の有限和
+
+`LocalWindow` は有理素数を ℚ の整数環の高さ 1 の素イデアルに対応させ、完備化の剰余体の濃度を証明。
+`GoodOutside E N` の下で実際の局所係数から有限和を構成し、従来の `primeSum` との一致を証明。
+階数等式の極限表示は `PrimeEstimate` を仮定する。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と素数 2 の剰余体の例を通過。
