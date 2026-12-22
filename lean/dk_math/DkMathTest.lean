@@ -7,6 +7,7 @@ Authors: D. and Wise Wolf.
 import DkMathTest.ABC
 import DkMathTest.Algebra.MetallicRatioCore
 import DkMathTest.BSD
+import DkMathTest.EulerGamma
 import DkMathTest.CFBRC
 import DkMathTest.CompletionFacadeAudit
 

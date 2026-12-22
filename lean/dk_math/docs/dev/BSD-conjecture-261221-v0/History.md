@@ -198,3 +198,8 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 | 19 | `da12296da` |
 | 20 | `ddabe3f50` |
 | 21 | `2ebce7a36` |
+
+## 23 EGI-001・010　整数線形形式
+
+[研究メモ](./定数%20γ%20は有理数か、無理数か？.md) を起点に、有理数での下界、Dirichlet 近似を使う逆向き、幾何級数による十分条件を `Lib.NumberTheory.IntegerGap` に実装した。
+`./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査と分母 3 の例を通過。

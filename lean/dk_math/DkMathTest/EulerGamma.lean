@@ -1,0 +1,27 @@
+/-
+Copyright (c) 2026 D. and Wise Wolf. All rights reserved.
+Released under MIT license as described in the file LICENSE.
+Authors: D. and Wise Wolf.
+-/
+
+import DkMath.EulerGamma
+import Lean.Util.CollectAxioms
+
+#print "file: DkMathTest.EulerGamma"
+
+open DkMath.Lib.NumberTheory
+
+example : 1 / (3 : ℝ) ≤ |(2 : ℝ) * (1 / 3) - 1| := by
+  simpa using rational_gap_lower (1 / 3) 1 2 (by norm_num)
+
+open Lean Elab Command in
+run_cmd do
+  let modules := #[`DkMath.Lib.NumberTheory.IntegerGap, `DkMath.EulerGamma]
+  let env ← getEnv
+  for mod in modules do
+    let some idx := env.getModuleIdx? mod | throwError "missing module {mod}"
+    for decl in env.header.moduleData[(idx : Nat)]!.constants do
+      if decl.isTheorem || decl.isAxiom then
+        for ax in (← liftCoreM <| Lean.collectAxioms decl.name) do
+          unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
+            throwError "{decl.name} uses {ax}"
