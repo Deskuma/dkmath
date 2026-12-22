@@ -248,3 +248,8 @@ GTail の単位基点の各係数を D_d で割った場合の最小整数化倍
 `EffectiveScale` で整数積を展開せずに各素数指数を有限和で計算する。調和形式の分母と素数別対数係数の分母の最小公倍数 Eₙ を定義し、その最小性、Eₙ ∣ D₂ₙ、素数付値の最大値公式を証明した。
 縮小した積分の正値性・零収束と、候補分母に対する Eₙ と Kummer の桁上がりによる判定を導いた。判定には従来通り Sondow の積分評価式を仮定する。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、E₃ = 12、D₆ = 60、E₅ = 1260 および n = 3 の倍率 1200 → 240 を検証。
+
+## 32 γ の研究ノートと全体検証
+
+[EulerGamma-GN-GTail.md](./EulerGamma-GN-GTail.md) に EGI-001〜011 の対応、定理、仮定、未証明範囲をまとめた。
+`./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。エラー 0、警告 0。追加コードの公理監査と差分検査を確認した。

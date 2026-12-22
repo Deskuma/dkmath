@@ -6,6 +6,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [Gap の生成・保存と BSD への接続](./Gap-Generation-and-BSD.md) では、続く会話をもとに、局所係数の Teichmüller 極限、拡大体上の点数の具体例、曲線から作る有限素数冪和、中心次数の観測をまとめた。
 
+[Euler–Mascheroni 定数 γ と GN・GTail の可除性](./EulerGamma-GN-GTail.md) では、調和誤差の指数型分解、Wallis 積への接続、可除性による整数化の障害および Sondow 型線形形式の実効分母を検証した。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
