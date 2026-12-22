@@ -54,9 +54,16 @@ example : (∑ i ∈ Finset.range 2, ((if i = 0 then 2 else -1 : ℤ) : ℝ) *
   apply (log_sum_zero_iff_bounded _ _ (by intro i _; split <;> decide) _).mpr
   decide +kernel
 
+example : weight (1 / 2) (1 / 2) = 1 / 16 := by norm_num [weight]
+example : scaled 256 < 1 := by
+  apply (scaled_bounds (n := 256) (by decide)).2.trans_lt
+  rw [div_lt_iff₀ (by positivity), one_mul]
+  exact Real.lt_sqrt_of_sq_lt (by norm_num)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Pascal,
+  let modules := #[`DkMath.EulerGamma.Sondow,
+    `DkMath.EulerGamma.Pascal,
     `DkMath.EulerGamma.LogCancellation,
     `DkMath.EulerGamma.HarmonicTail,
     `DkMath.EulerGamma.Denominator,

@@ -12,6 +12,7 @@ import DkMath.EulerGamma.HarmonicTail
 import DkMath.EulerGamma.Denominator
 import DkMath.EulerGamma.Pascal
 import DkMath.EulerGamma.LogCancellation
+import DkMath.EulerGamma.Sondow
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
