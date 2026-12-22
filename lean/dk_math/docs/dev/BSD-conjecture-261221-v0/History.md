@@ -271,3 +271,14 @@ SondowSeries で各対角・非対角和の極限を求め、符号付き二項�
 SondowPascal で片側の交代二項和を調和数差で評価し、Pascal 行の横断和を求めた。対数の有限和を再添字付けして alternativeLog = log(Sₙ)/D₂ₙ を証明した。これで全ての正の n に対する SondowIdentity が無条件で成立する。
 SondowTheorems に原論文の小数部分判定と、実効分母での判定を追加。n+1 が中央二項係数を割ることから、実効分母での有理性判定も必要十分条件となった。
 `./lean-build.sh --agent DkMathTest.EulerGamma` 成功。公理監査、n=1 の評価と n=3 の SondowIdentity を検証。
+
+## 36 レビュー §4〜§8 の研究記録
+
+[EulerGamma-Zeta-Sondow.md](./EulerGamma-Zeta-Sondow.md) に EGI-Z01〜Z07、S01〜S06 の成果、有限計算、判定と残る課題をまとめた。厳密有理数で n=1〜1000 を調べ、977 件で共通分母の削減を確認した。
+`./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` 成功。エラー 0、警告 0。追加モジュールの公理監査、差分検査および新規ノート内のローカルリンクを確認した。
+
+| 段階 | コミット |
+|---|---|
+| 33 | `cb32b1aa1` |
+| 34 | `a47a57d63` |
+| 35 | `2c25dc4f6` |
