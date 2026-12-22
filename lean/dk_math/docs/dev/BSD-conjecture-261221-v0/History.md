@@ -153,3 +153,9 @@ p ∣ q、n > 0 で冪和の極限と法 p^(t+1) の精度を証明。有限剰�
 `GapObservation` で再帰の第二成分、任意の有限分割、KUS の Hasse 観測を接続。
 `RankFormula` は解析次数と算術階数の一致に相当する。
 `./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と中心次数の Hasse 観測例を通過。
+
+## 17 空積と次数の保持
+
+一種類の生成履歴、零次の残余、基数空間の濃度、KUS の観測を接続。
+正規化した Pascal 行の総和と、任意の切断位置の尾部を GTail で表す恒等式を証明。
+`./lean-build.sh --agent DkMathTest.BSD` 成功。公理監査と空の桁列、等濃度、8 行目の中央と尾部を検証。

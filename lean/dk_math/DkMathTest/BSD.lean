@@ -160,9 +160,19 @@ example {E : WeierstrassCurve ℚ} (F : DkMath.BSD.Continuation E) :
       (DkMath.BSD.observe 0 (DkMath.BSD.analyticRank F)).blueprint).eval 0 = 1 :=
   (DkMath.BSD.central_hasse_iff F _).mpr (DkMath.BSD.analyticRank_first_nonzero F)
 
+example : Fintype.card (radixSpace 0 0) = 1 := radix_empty 0
+example : Nonempty (radixSpace 2 8 ≃ radixSpace 16 2) := (radix_equiv_iff ..).mpr (by decide)
+example : pascalWeight (1 / 2 : ℝ) (1 / 2) 8 4 = 70 / 256 := by
+  rw [pascalWeight_half (by decide)]
+  norm_num [Nat.choose]
+example : (∑ k ∈ Finset.range 8, pascalWeight (1 : ℕ) 1 8 (k + 1)) = 255 := by
+  rw [pascalWeight_body, ← gapState_gn]
+  decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.BSD.GapObservation,
+  let modules := #[`DkMath.Lib.Cosmic.Gap.Structure,
+    `DkMath.BSD.GapObservation,
     `DkMath.BSD.TraceLimit,
     `DkMath.Lib.Cosmic.Gap.Generation,
     `DkMath.Lib.Cosmic.Gap.Closure,
