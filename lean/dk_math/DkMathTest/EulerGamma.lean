@@ -26,9 +26,23 @@ example : 0 < remainder 2 ∧ remainder 2 ≤ eulerMascheroniConstant / 81 := by
 open DkMath.EulerGamma in
 example : fraction 1 1 = 1 / 9 := by norm_num [fraction]
 
+open DkMath.EulerGamma in
+example : squareApprox 2 = 1 / 6 := by norm_num [squareApprox, harmonic, Finset.sum_range_succ]
+
+open DkMath.EulerGamma in
+example : padicValNat 2 (squareApprox 10).den = 6 := by
+  rw [square_den_two (by decide)]
+  decide +kernel
+
+open DkMath.EulerGamma Real in
+example : 1 < (squareApprox 4).den * eulerMascheroniConstant - (squareApprox 4).num := by
+  simpa using square_cleared_lower (n := 4) (by decide)
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.Expansion,
+  let modules := #[`DkMath.EulerGamma.HarmonicTail,
+    `DkMath.EulerGamma.Denominator,
+    `DkMath.EulerGamma.Expansion,
     `DkMath.EulerGamma.Kernel,
     `DkMath.Lib.NumberTheory.IntegerGap, `DkMath.EulerGamma]
   let env ← getEnv

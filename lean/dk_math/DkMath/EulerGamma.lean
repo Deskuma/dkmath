@@ -8,6 +8,8 @@ import DkMath.Lib.NumberTheory.IntegerGap
 
 import DkMath.EulerGamma.Kernel
 import DkMath.EulerGamma.Expansion
+import DkMath.EulerGamma.HarmonicTail
+import DkMath.EulerGamma.Denominator
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
