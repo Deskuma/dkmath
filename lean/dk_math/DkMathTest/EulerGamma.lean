@@ -38,9 +38,27 @@ open DkMath.EulerGamma Real in
 example : 1 < (squareApprox 4).den * eulerMascheroniConstant - (squareApprox 4).num := by
   simpa using square_cleared_lower (n := 4) (by decide)
 
+open DkMath.EulerGamma
+example : effective 8 4 = 12 := by decide +kernel
+
+example : padicValNat 2 (effective 8 4) = 2 := by
+  rw [effective_valuation Nat.prime_two (by decide)]
+  decide +kernel
+
+example : padicValNat 2 (Nat.lcmUpto 8 * Nat.centralBinom 4) = 4 := by
+  rw [central_multiplier_valuation Nat.prime_two 4]
+  decide +kernel
+
+example : (∑ i ∈ Finset.range 2, ((if i = 0 then 2 else -1 : ℤ) : ℝ) *
+    Real.log ((if i = 0 then 2 else 4 : ℕ) : ℝ)) = 0 := by
+  apply (log_sum_zero_iff_bounded _ _ (by intro i _; split <;> decide) _).mpr
+  decide +kernel
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.HarmonicTail,
+  let modules := #[`DkMath.EulerGamma.Pascal,
+    `DkMath.EulerGamma.LogCancellation,
+    `DkMath.EulerGamma.HarmonicTail,
     `DkMath.EulerGamma.Denominator,
     `DkMath.EulerGamma.Expansion,
     `DkMath.EulerGamma.Kernel,
