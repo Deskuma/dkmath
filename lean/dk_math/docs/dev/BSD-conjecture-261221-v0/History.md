@@ -282,3 +282,13 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 | 33 | `cb32b1aa1` |
 | 34 | `a47a57d63` |
 | 35 | `2c25dc4f6` |
+
+## 37 会話抽出と観測位相・有理区間
+
+2026-12-24、cid: 6b2bba8b-edbc-83ec-b631-3ce5e6714691 の会話分岐を抽出した。再利用できる抽出ツールを `baaae5c9d` で確定した。
+
+`bec3d274e` では前方と後方の対数残差、入れ子観測窓、固定整数倍率の位相比の二分定理、Sondow 位相比の等値判定、一般の整数基数における有理位相の周期性、円分多項式による無理性の特徴付けを証明した。既存の対数消去調和近似を用いて γ の DkReal を構成し、任意の正分母を有限の有理区間計算で排除するための必要十分条件を与えた。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加モジュールの公理監査と、分母 1、3 の排除のカーネル計算を通過した。
+
+詳細は [EulerGamma-ObserverPhase.md](./EulerGamma-ObserverPhase.md) に記録した。
