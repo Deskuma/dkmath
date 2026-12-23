@@ -173,9 +173,10 @@ theorem gamma_irrational_iff_denominator_diagonal :
       have hden := r.den_pos
       omega
     have hdiv : r.den ∣ (257 * r.den - 1) + 1 := by
-      rw [Nat.sub_add_cancel (by
+      have hpositive : 1 ≤ 257 * r.den := by
         have hden := r.den_pos
-        omega : 1 ≤ 257 * r.den)]
+        omega
+      rw [Nat.sub_add_cancel hpositive]
       exact ⟨257, by omega⟩
     exact hm r.den r.den_pos
       (reduced_fract_eq_on_progression hn hr hdiv)
