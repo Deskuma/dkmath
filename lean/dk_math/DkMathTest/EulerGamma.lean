@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.EulerGamma
+import DkMath.Lib.NumberTheory.RationalGrid
 import Lean.Util.CollectAxioms
 
 #print "file: DkMathTest.EulerGamma"
@@ -91,9 +92,27 @@ example : (∫ z in square, monomialKernel 0 1 z) = Real.log 2 := by
 
 example : SondowIdentity 3 := sondowIdentity_proved 3 (by decide)
 
+open DkMath.Lib.NumberTheory in
+example : gridCorrection 10 3 ((1 : ℝ) / 7) = 1 / 7 := by
+  have h := gridCorrection_nat_fraction 10 3 1 7 (by decide)
+  norm_num at h
+  exact h
+
+example : gammaLowerQ 0 = 1 / 6 := by decide +kernel
+
+example : ¬ IntegerMultiple 1 Real.eulerMascheroniConstant :=
+  (gamma_not_integerMultiple_iff_rational_window 1).mpr ⟨1, by decide +kernel⟩
+
+example : ¬ IntegerMultiple 3 Real.eulerMascheroniConstant :=
+  (gamma_not_integerMultiple_iff_rational_window 3).mpr ⟨3, by decide +kernel⟩
+
 open Lean Elab Command in
 run_cmd do
-  let modules := #[`DkMath.EulerGamma.SondowPascal,
+  let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
+    `DkMath.EulerGamma.RationalWindow,
+    `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
+    `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,
+    `DkMath.EulerGamma.SondowPascal,
     `DkMath.EulerGamma.SondowTheorems,
     `DkMath.EulerGamma.SondowMoments,
     `DkMath.EulerGamma.SondowSeries,

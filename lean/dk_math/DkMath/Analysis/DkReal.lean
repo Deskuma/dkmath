@@ -15,6 +15,7 @@ import DkMath.Analysis.DkReal.DkNNRealQ
 import DkMath.Analysis.DkReal.Order
 import DkMath.Analysis.DkReal.CanonicalOrder
 import DkMath.Analysis.DkReal.Semantic
+import DkMath.Analysis.DkReal.IntegerGrid
 import DkMath.Analysis.DkReal.SemanticCF2DLogLimit
 import DkMath.Analysis.DkReal.SemanticCF2DPhaseShift
 
