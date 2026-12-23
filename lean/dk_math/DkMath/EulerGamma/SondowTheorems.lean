@@ -144,4 +144,40 @@ theorem gamma_irrational_iff_all_reduced_ne :
   rw [← not_iff_not, gamma_rational_iff_exists_reduced_fract]
   simp
 
+/-- A finite reduced-fraction mismatch rules out every rational candidate whose
+    denominator divides the effective multiplier at this index. -/
+theorem reduced_mismatch_excludes_denominator {n : ℕ} (hn : 256 ≤ n)
+    (hm : Int.fract (reducedLog n) ≠ reducedScaled n)
+    (r : ℚ) (hr : (r : ℝ) = eulerMascheroniConstant) :
+    ¬ r.den ∣ reducedMultiplier n := by
+  intro hd
+  exact hm ((reduced_fract_iff (sondowIdentity_proved n (by omega)) hn hr).mpr hd)
+
+/-- A canonical test index for each hypothetical rational denominator.
+    Irrationality is equivalent to mismatching at every index 257*b - 1,
+    with b ranging over positive natural numbers. This is a reduction of
+    the quantifier domain, not a proof of irrationality. -/
+theorem gamma_irrational_iff_denominator_diagonal :
+    Irrational eulerMascheroniConstant ↔
+      ∀ b : ℕ, 0 < b →
+        Int.fract (reducedLog (257 * b - 1)) ≠
+          reducedScaled (257 * b - 1) := by
+  constructor
+  · intro hi b hb
+    exact (gamma_irrational_iff_all_reduced_ne.mp hi) _ (by omega)
+  · intro hm
+    by_contra hi
+    unfold Irrational at hi
+    obtain ⟨r, hr⟩ := not_not.mp hi
+    have hn : 256 ≤ 257 * r.den - 1 := by
+      have hden := r.den_pos
+      omega
+    have hdiv : r.den ∣ (257 * r.den - 1) + 1 := by
+      rw [Nat.sub_add_cancel (by
+        have hden := r.den_pos
+        omega : 1 ≤ 257 * r.den)]
+      exact ⟨257, by omega⟩
+    exact hm r.den r.den_pos
+      (reduced_fract_eq_on_progression hn hr hdiv)
+
 end DkMath.EulerGamma
