@@ -12,6 +12,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [γ の観測窓・整数格子・位相](./EulerGamma-ObserverPhase.md) では、固定倍率での位相比の二分定理、有理数の周期性、円分多項式との対応、計算可能な DkReal の区間と分母排除を扱う。
 
+[γ の Farey 窓と最小正単位](./EulerGamma-FareyGap.md) では、減算の停止条件、分母 122 までの一括排除、DkReal の共通観測深度を検証した。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。

@@ -292,3 +292,12 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 `./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加モジュールの公理監査と、分母 1、3 の排除のカーネル計算を通過した。
 
 詳細は [EulerGamma-ObserverPhase.md](./EulerGamma-ObserverPhase.md) に記録した。
+
+## 38 Farey 窓の衝突と最小正単位
+
+2026-12-25　[レビュー 002 の検証](./EulerGamma-FareyGap.md)。
+`5b8a5efb6` で行列式と整数生成群の保存、分母による停止段の上界、γ の分母 122 までの排除を証明した。
+`a5e30c81f` で最小正元・任意に小さい残差による判定、格子点数の単調性、有限範囲の共通排除深度を証明した。
+
+各段階で `./lean-build.sh --agent DkMathTest.EulerGamma` が成功。追加 4 モジュールの定理・公理の推移的依存を検査し、許容集合は `propext`、`Classical.choice`、`Quot.sound` とした。
+レビューの 8 窓の回帰検査および `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。
