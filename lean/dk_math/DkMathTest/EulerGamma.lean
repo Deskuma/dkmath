@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.EulerGamma
+import DkMath.Lib.NumberTheory.UnitDetChain
 import DkMath.Analysis.DkReal.FareyUpdate
 import DkMath.Analysis.DkReal.AdaptiveFarey
 import DkMath.Analysis.DkReal.FareyReconstruction
@@ -157,6 +158,7 @@ example : Int.fract (reducedLog 3) ≠ reducedScaled 3 :=
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
+    `DkMath.Lib.NumberTheory.UnitDetChain,
     `DkMath.Lib.NumberTheory.FareyGap, `DkMath.Lib.NumberTheory.SternBrocot,
     `DkMath.EulerGamma.FareyCertificate,
     `DkMath.EulerGamma.FareyUpdate,

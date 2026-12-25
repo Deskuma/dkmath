@@ -354,6 +354,7 @@ import DkMath.Lib.NumberTheory.HomogeneousPowerQuotient
 import DkMath.Lib.NumberTheory.IdealGaloisTransport
 import DkMath.Lib.NumberTheory.IdealPowerObstruction
 import DkMath.Lib.NumberTheory.IntegerGap
+import DkMath.Lib.NumberTheory.UnitDetChain
 import DkMath.Lib.NumberTheory.IntegerWindow
 import DkMath.Lib.NumberTheory.SternBrocot
 import DkMath.Lib.NumberTheory.RationalGrid
