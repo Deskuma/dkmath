@@ -301,3 +301,11 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 
 各段階で `./lean-build.sh --agent DkMathTest.EulerGamma` が成功。追加 4 モジュールの定理・公理の推移的依存を検査し、許容集合は `propext`、`Classical.choice`、`Quot.sound` とした。
 レビューの 8 窓の回帰検査および `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。
+
+## 39 有理区間による Stern–Brocot 更新
+
+2026-12-25　[レビュー 003 の検証](./EulerGamma-FareyUpdate.md)。
+`38f9a706b` で有理区間による更新、全深度での保留と衝突の同値、有限経路の健全性と確定条件を証明した。
+`d5651f663` で γ の第 16 窓からの再開と 21 手の経路を検証し、分母 3282 以下を排除した。前後の残差和の係数下限と Sondow の不一致から分岐を保証する条件も証明した。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。閉区間の端点一致の回帰検査と、追加 2 モジュールを含む推移的公理検査を通過した。
