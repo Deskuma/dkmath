@@ -19,6 +19,7 @@ import DkMath.Analysis.DkReal.IntegerGrid
 import DkMath.Analysis.DkReal.GridCount
 import DkMath.Analysis.DkReal.FareyUpdate
 import DkMath.Analysis.DkReal.AdaptiveFarey
+import DkMath.Analysis.DkReal.FareySeries
 import DkMath.Analysis.DkReal.SemanticCF2DLogLimit
 import DkMath.Analysis.DkReal.SemanticCF2DPhaseShift
 

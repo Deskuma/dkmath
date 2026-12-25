@@ -129,6 +129,12 @@ example : selectStep ⟨0, 1 / 2, by norm_num⟩ initial = none ∧
   simp [follow, pending_iff, mediantQ, initial]
   norm_num
 
+-- 17 回目と 23 回目に精度不足で保留し、再開後も同じ 24 手に到達する。
+open DkMath.Analysis.DkReal in
+example : FareyState.run (fun n =>
+    if n < 17 then observation512 else if n < 23 then observation1024 else observation2048)
+    26 = ⟨gammaFarey4468, 24⟩ := by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -138,6 +144,7 @@ run_cmd do
     `DkMath.Analysis.DkReal.GridCount,
     `DkMath.Analysis.DkReal.FareyUpdate,
     `DkMath.Analysis.DkReal.AdaptiveFarey, `DkMath.EulerGamma.FareyRefinement,
+    `DkMath.Analysis.DkReal.FareySeries, `DkMath.EulerGamma.FareySeries,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,
