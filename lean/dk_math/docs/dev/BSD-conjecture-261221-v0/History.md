@@ -309,3 +309,11 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 `d5651f663` で γ の第 16 窓からの再開と 21 手の経路を検証し、分母 3282 以下を排除した。前後の残差和の係数下限と Sondow の不一致から分岐を保証する条件も証明した。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。閉区間の端点一致の回帰検査と、追加 2 モジュールを含む推移的公理検査を通過した。
+
+## 40 観測の自動細分と符号付き単位分数展開
+
+2026-12-25　[レビュー 004 の検証と一般化](./EulerGamma-FareySeries.md)。
+`7d17e17a0` で任意の発散深度列に対する適応更新の到達条件を証明し、2048 の証明書で第 24 窓と分母下限 4468 を得た。
+`894b2db39` で符号付き単位分数の絶対収束、総変動の尾部上界、非零項の無限性と階乗添字での Sondow 不一致の同値を証明した。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 4 モジュールの推移的公理監査と、保留を含む 26 回の観測で第 24 窓に達する回帰検査を通過した。

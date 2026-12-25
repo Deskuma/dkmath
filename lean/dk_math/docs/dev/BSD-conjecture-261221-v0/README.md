@@ -16,6 +16,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [有理区間による Farey 更新](./EulerGamma-FareyUpdate.md) では、保留と再開を検証し、γ の分母下限と前後の残差和の相殺に必要な係数和の下限を 3283 とした。
 
+[符号付き単位分数展開](./EulerGamma-FareySeries.md) では、観測の自動細分、絶対収束と尾部評価、γ の分母下限 4468、階乗添字の Sondow 判定を扱う。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
