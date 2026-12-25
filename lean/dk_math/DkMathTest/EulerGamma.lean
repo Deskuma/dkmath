@@ -6,6 +6,7 @@ Authors: D. and Wise Wolf.
 
 import DkMath.EulerGamma
 import DkMath.Analysis.DkReal.FareyUpdate
+import DkMath.Analysis.DkReal.AdaptiveFarey
 import DkMath.Lib.NumberTheory.RationalGrid
 import Lean.Util.CollectAxioms
 
@@ -136,6 +137,7 @@ run_cmd do
     `DkMath.EulerGamma.FareyUpdate,
     `DkMath.Analysis.DkReal.GridCount,
     `DkMath.Analysis.DkReal.FareyUpdate,
+    `DkMath.Analysis.DkReal.AdaptiveFarey, `DkMath.EulerGamma.FareyRefinement,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,
