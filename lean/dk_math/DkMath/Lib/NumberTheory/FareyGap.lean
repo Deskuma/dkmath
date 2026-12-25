@@ -20,6 +20,7 @@ structure FareyWindow where
   hb : 0 < b
   hd : 0 < d
   det : (b : ℤ) * c - a * d = 1
+  deriving DecidableEq
 
 namespace FareyWindow
 variable (w : FareyWindow) (x : ℝ)

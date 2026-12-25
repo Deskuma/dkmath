@@ -133,6 +133,7 @@ run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
     `DkMath.Lib.NumberTheory.FareyGap, `DkMath.Lib.NumberTheory.SternBrocot,
     `DkMath.EulerGamma.FareyCertificate,
+    `DkMath.EulerGamma.FareyUpdate,
     `DkMath.Analysis.DkReal.GridCount,
     `DkMath.Analysis.DkReal.FareyUpdate,
     `DkMath.EulerGamma.RationalWindow,
