@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.EulerGamma
+import DkMath.Analysis.DkReal.FareyUpdate
 import DkMath.Lib.NumberTheory.RationalGrid
 import Lean.Util.CollectAxioms
 
@@ -120,12 +121,20 @@ example :
   rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     norm_num <;> constructor <;> linarith
 
+open DkMath.Analysis DkMath.Analysis.DkReal FareyWindow in
+example : selectStep ⟨0, 1 / 2, by norm_num⟩ initial = none ∧
+    selectStep ⟨1 / 2, 1, by norm_num⟩ initial = none ∧
+    follow ⟨1 / 2, 1 / 2, by norm_num⟩ initial 1 = none := by
+  simp [follow, pending_iff, mediantQ, initial]
+  norm_num
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
     `DkMath.Lib.NumberTheory.FareyGap, `DkMath.Lib.NumberTheory.SternBrocot,
     `DkMath.EulerGamma.FareyCertificate,
     `DkMath.Analysis.DkReal.GridCount,
+    `DkMath.Analysis.DkReal.FareyUpdate,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,
