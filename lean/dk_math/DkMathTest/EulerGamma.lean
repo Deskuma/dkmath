@@ -144,6 +144,16 @@ example : ((finiteExpansion (fun _ : Fin 1 => 1 / 6)).decode.interval 1) =
 open DkMath.Analysis.DkReal in
 example : adaptiveError (ofRat (2 / 3)) id 1 = 0 := by decide +kernel
 
+-- S = 2 は 3 より小さい。保留時の誤差を使う第二の分岐で排除する。
+example : gammaMediantDen 6 = 2 ∧ fareyExcludes 3 6 = true := by decide +kernel
+
+example : ∃ p : ℕ, p.Prime ∧ padicValNat p (reducedScale 1) +
+    DkMath.Lib.Cosmic.Gap.pascalCarries p (2 * 1) 1 < padicValNat p (gammaMediantDen 12) :=
+  (farey_not_dvd_iff_carry_deficit 12 1).mp (by decide +kernel)
+
+example : Int.fract (reducedLog 3) ≠ reducedScaled 3 :=
+  reduced_mismatch_of_small_multiplier (by decide) (by decide +kernel)
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -155,6 +165,7 @@ run_cmd do
     `DkMath.Analysis.DkReal.AdaptiveFarey, `DkMath.EulerGamma.FareyRefinement,
     `DkMath.Analysis.DkReal.FareySeries, `DkMath.EulerGamma.FareySeries,
     `DkMath.Analysis.DkReal.FareyReconstruction,
+    `DkMath.EulerGamma.FareyMultiplier,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,
