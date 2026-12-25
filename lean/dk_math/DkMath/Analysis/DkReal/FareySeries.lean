@@ -35,20 +35,15 @@ theorem mediant_error {w : FareyWindow} {x : ℝ} (hi : w.Inside x) :
 theorem observe_variation (s : FareyState) (I : GapInterval) :
     |(s.observe I).window.mediant - s.window.mediant| ≤
       radius s.window - radius (s.observe I).window := by
-  let w := s.window
-  have hb : (1 : ℝ) ≤ w.b := by exact_mod_cast w.hb
-  have hd : (1 : ℝ) ≤ w.d := by exact_mod_cast w.hd
-  have hb' : (0 : ℝ) < w.b := by linarith
-  have hd' : (0 : ℝ) < w.d := by linarith
-  have det : (w.b : ℝ) * w.c - w.a * w.d = 1 := by exact_mod_cast w.det
+  have hchild (v : FareyWindow) (h : v = s.window.lowerRight ∨ v = s.window.raiseLeft) :
+      |v.mediant - s.window.mediant| ≤ radius s.window - radius v := by
+    rw [child_distance _ h]
+    simpa only [radius, denomSum, Nat.cast_add] using
+      reciprocal_drop s.window.denomSum_pos (s.window.child_growth h)
   unfold observe selectStep
   split_ifs
-  · change |w.lowerRight.mediant - w.mediant| ≤ radius w - radius w.lowerRight
-    simp only [mediant, radius, lowerRight, Int.cast_add, Nat.cast_add, abs_le]
-    constructor <;> field_simp <;> linarith only [det, hb]
-  · change |w.raiseLeft.mediant - w.mediant| ≤ radius w - radius w.raiseLeft
-    simp only [mediant, radius, raiseLeft, Int.cast_add, Nat.cast_add, abs_le]
-    constructor <;> field_simp <;> linarith only [det, hd]
+  · exact hchild _ (.inl rfl)
+  · exact hchild _ (.inr rfl)
   · simp
 
 /-- 決定時の項は連続する二つの媒介分母の積を分母とする符号付き単位分数。 -/
@@ -57,20 +52,12 @@ theorem observe_term (s : FareyState) (I : GapInterval) :
       (if I.hi < mediantQ s.window then (-1 : ℝ)
         else if mediantQ s.window < I.lo then 1 else 0) *
         radius s.window * radius (s.observe I).window := by
-  let w := s.window
-  have hb := w.hb
-  have hd := w.hd
-  have det : (w.b : ℝ) * w.c - w.a * w.d = 1 := by exact_mod_cast w.det
   unfold observe selectStep
   split_ifs
-  · change w.lowerRight.mediant - w.mediant = -1 * radius w * radius w.lowerRight
-    simp only [mediant, radius, lowerRight, Int.cast_add, Nat.cast_add]
-    field_simp
-    linarith only [det]
-  · change w.raiseLeft.mediant - w.mediant = 1 * radius w * radius w.raiseLeft
-    simp only [mediant, radius, raiseLeft, Int.cast_add, Nat.cast_add]
-    field_simp
-    linarith only [det]
+  · simp only [lowerRight_delta, radius, denomSum, Nat.cast_add, div_eq_mul_inv, mul_inv_rev]
+    ring
+  · simp only [raiseLeft_delta, radius, denomSum, Nat.cast_add, div_eq_mul_inv, mul_inv_rev]
+    ring
   · simp
 
 theorem variation_bound (obs : ℕ → GapInterval) (N : ℕ) :
@@ -125,22 +112,24 @@ theorem adaptive_stops (hd : Tendsto depth atTop atTop)
   rw [he, le_antisymm hu hl]
   exact ((collision_iff _ _).mp (Nat.find_spec hc)).symm
 
+theorem adaptive_denomSum_atTop (hd : Tendsto depth atTop atTop)
+    (hx : semanticValue x ∈ Set.Ioo (0 : ℝ) 1) (hi : Irrational (semanticValue x)) :
+    Tendsto (fun n => (adaptive x depth n).window.denomSum) atTop atTop := by
+  apply tendsto_atTop_mono _ ((adaptive_unbounded_iff x hd hx).mpr hi)
+  intro n
+  obtain ⟨he, hn⟩ := adaptive_valid x depth n
+  rw [he]
+  exact Nat.le_trans (Nat.le_add_right _ 2) (growth _ hn)
+
 theorem adaptive_tendsto (hd : Tendsto depth atTop atTop)
     (hx : semanticValue x ∈ Set.Ioo (0 : ℝ) 1) :
     Tendsto (fun n => (adaptive x depth n).window.mediant) atTop (𝓝 (semanticValue x)) := by
   by_cases hi : Irrational (semanticValue x)
-  · have ht := (adaptive_unbounded_iff x hd hx).mpr hi
-    have hs : Tendsto (fun n => (adaptive x depth n).window.b +
-        (adaptive x depth n).window.d) atTop atTop := by
-      apply tendsto_atTop_mono _ ht
-      intro n
-      obtain ⟨he, hn⟩ := adaptive_valid x depth n
-      rw [he]
-      exact Nat.le_trans (Nat.le_add_right _ 2) (growth _ hn)
+  · have hs := adaptive_denomSum_atTop x hd hx hi
     rw [tendsto_iff_dist_tendsto_zero]
     apply squeeze_zero (fun _ => dist_nonneg) _ (tendsto_one_div_atTop_nhds_zero_nat.comp hs)
     intro n
-    simp only [Real.dist_eq, Function.comp_apply, Nat.cast_add]
+    simp only [Real.dist_eq, Function.comp_apply, denomSum, Nat.cast_add]
     apply mediant_error
     rw [(adaptive_valid x depth n).1]
     exact orbit_inside hx _
@@ -195,4 +184,26 @@ theorem irrational_iff_frequently_term (hd : Tendsto depth atTop atTop)
     exact not_not.mpr ((he n).mpr ((hN _ (Nat.le_succ_of_le hn)).trans (hN n hn).symm))
 
 end
+
+/-- 任意の固定倍率について、媒介分母の可除性は対象の整数化判定に安定する。 -/
+theorem eventual_mediant_dvd (x : DkMath.Analysis.DkReal) {depth : ℕ → ℕ}
+    (hd : Tendsto depth atTop atTop) (hx : semanticValue x ∈ Set.Ioo (0 : ℝ) 1)
+    (q : ℕ) :
+    ∀ᶠ n in atTop, (adaptive x depth n).window.b + (adaptive x depth n).window.d ∣ q ↔
+      IntegerMultiple q (semanticValue x) := by
+  simp only [← mediant_integerMultiple_iff]
+  by_cases hi : Irrational (semanticValue x)
+  · by_cases hq : q = 0
+    · subst q
+      simp [IntegerMultiple]
+    have hn := (irrational_iff_no_integer_multiple _).mp hi q (by omega)
+    have ht := (adaptive_tendsto x hd hx).const_mul (q : ℝ)
+    have he := no_integer_eventually ht ht (fun ⟨z, hz⟩ => hn ⟨z, hz.symm⟩)
+    filter_upwards [he] with n h
+    exact iff_of_false (fun ⟨z, hz⟩ => h ⟨z, hz.le, hz.ge⟩) hn
+  · rw [irrational_iff_no_collision hx] at hi
+    push Not at hi
+    filter_upwards [adaptive_stops x hd hi] with n hn
+    rw [hn]
+
 end DkMath.Analysis.DkReal

@@ -7,6 +7,7 @@ Authors: D. and Wise Wolf.
 import DkMath.EulerGamma
 import DkMath.Analysis.DkReal.FareyUpdate
 import DkMath.Analysis.DkReal.AdaptiveFarey
+import DkMath.Analysis.DkReal.FareyReconstruction
 import DkMath.Lib.NumberTheory.RationalGrid
 import Lean.Util.CollectAxioms
 
@@ -135,6 +136,14 @@ example : FareyState.run (fun n =>
     if n < 17 then observation512 else if n < 23 then observation1024 else observation2048)
     26 = ⟨gammaFarey4468, 24⟩ := by decide +kernel
 
+open DkMath.Analysis.DkReal in
+example : ((finiteExpansion (fun _ : Fin 1 => 1 / 6)).decode.interval 1) =
+    GapInterval.singleton (2 / 3) := by
+  ext <;> decide +kernel
+
+open DkMath.Analysis.DkReal in
+example : adaptiveError (ofRat (2 / 3)) id 1 = 0 := by decide +kernel
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -145,6 +154,7 @@ run_cmd do
     `DkMath.Analysis.DkReal.FareyUpdate,
     `DkMath.Analysis.DkReal.AdaptiveFarey, `DkMath.EulerGamma.FareyRefinement,
     `DkMath.Analysis.DkReal.FareySeries, `DkMath.EulerGamma.FareySeries,
+    `DkMath.Analysis.DkReal.FareyReconstruction,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,

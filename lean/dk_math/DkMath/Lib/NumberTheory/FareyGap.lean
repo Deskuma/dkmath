@@ -155,5 +155,67 @@ theorem dense_gaps_iff :
     Dense (AddSubgroup.closure {w.leftGap x, w.rightGap x} : Set ℝ) ↔ Irrational x := by
   rw [gap_integerSpan_invariant, dense_addSubgroupClosure_pair_iff, div_one]
 
+/-- 行列式 1 により媒介分数は既約。整数化できる倍率は分母和の倍数に限る。 -/
+theorem mediant_integerMultiple_iff (w : FareyWindow) (q : ℕ) :
+    IntegerMultiple q w.mediant ↔ w.b + w.d ∣ q := by
+  have hb := w.hb
+  have hm : ((w.b : ℝ) + w.d) * w.mediant = w.a + (w.c : ℝ) := by
+    rw [mediant, mul_div_cancel₀ _ (by positivity)]
+  constructor
+  · rintro ⟨z, hz⟩
+    have he : (q : ℤ) = ((w.b : ℤ) + w.d) * (w.b * z - w.a * q) := by
+      have h : (q : ℝ) = ((w.b : ℝ) + w.d) * (w.b * (z : ℝ) - w.a * q) := by
+        have hd : (w.b : ℝ) * w.c - w.a * w.d = 1 := by exact_mod_cast w.det
+        rw [← hz]
+        linarith only [congrArg (fun t : ℝ => q * (w.b : ℝ) * t) hm,
+          congrArg (fun t : ℝ => q * t) hd]
+      exact_mod_cast h
+    exact_mod_cast (show ((w.b : ℤ) + w.d) ∣ (q : ℤ) from ⟨_, he⟩)
+  · intro h
+    apply integerMultiple_of_dvd h
+    exact ⟨w.a + w.c, by push_cast; exact hm⟩
+
+/-- 隣接窓の媒介分母。 -/
+def denomSum : ℕ := w.b + w.d
+
+theorem denomSum_pos : 0 < w.denomSum := Nat.add_pos_left w.hb _
+
+theorem child_growth {v : FareyWindow} (h : v = w.lowerRight ∨ v = w.raiseLeft) :
+    w.denomSum + 1 ≤ v.denomSum := by
+  have hb := w.hb
+  have hd := w.hd
+  rcases h with rfl | rfl <;> simp only [denomSum, lowerRight, raiseLeft] <;> omega
+
+theorem lowerRight_delta : w.lowerRight.mediant - w.mediant =
+    -1 / ((w.denomSum : ℝ) * w.lowerRight.denomSum) := by
+  have hb := w.hb
+  have hd := w.hd
+  have det : (w.b : ℝ) * w.c - w.a * w.d = 1 := by exact_mod_cast w.det
+  simp only [mediant, denomSum, lowerRight, Int.cast_add, Nat.cast_add]
+  field_simp
+  linarith only [det]
+
+theorem raiseLeft_delta : w.raiseLeft.mediant - w.mediant =
+    1 / ((w.denomSum : ℝ) * w.raiseLeft.denomSum) := by
+  have hb := w.hb
+  have hd := w.hd
+  have det : (w.b : ℝ) * w.c - w.a * w.d = 1 := by exact_mod_cast w.det
+  simp only [mediant, denomSum, raiseLeft, Int.cast_add, Nat.cast_add]
+  field_simp
+  linarith only [det]
+
+theorem child_distance {v : FareyWindow} (h : v = w.lowerRight ∨ v = w.raiseLeft) :
+    |v.mediant - w.mediant| = 1 / ((w.denomSum : ℝ) * v.denomSum) := by
+  rcases h with rfl | rfl
+  · rw [lowerRight_delta, neg_div, abs_neg, abs_of_nonneg (by positivity)]
+  · rw [raiseLeft_delta, abs_of_nonneg (by positivity)]
+
+theorem reciprocal_drop {s t : ℕ} (hs : 0 < s) (hst : s + 1 ≤ t) :
+    1 / ((s : ℝ) * t) ≤ 1 / (s : ℝ) - 1 / (t : ℝ) := by
+  have ht : 0 < t := by omega
+  have h : (s : ℝ) + 1 ≤ t := by exact_mod_cast hst
+  field_simp
+  linarith
+
 end FareyWindow
 end DkMath.Lib.NumberTheory
