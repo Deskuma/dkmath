@@ -106,11 +106,26 @@ example : ¬ IntegerMultiple 1 Real.eulerMascheroniConstant :=
 example : ¬ IntegerMultiple 3 Real.eulerMascheroniConstant :=
   (gamma_not_integerMultiple_iff_rational_window 3).mpr ⟨3, by decide +kernel⟩
 
+-- レビューの各窓の包含と行列式を最終窓から検証する。
+example :
+    ∀ t ∈ ([(1, 2, 2, 3), (1, 2, 3, 5), (4, 7, 3, 5), (4, 7, 7, 12),
+      (4, 7, 11, 19), (15, 26, 11, 19), (15, 26, 26, 45),
+      (15, 26, 41, 71)] : List (ℕ × ℕ × ℕ × ℕ)),
+      let (a, b, c, d) := t
+      b * c = a * d + 1 ∧ (a : ℝ) / b < Real.eulerMascheroniConstant ∧
+        Real.eulerMascheroniConstant < (c : ℝ) / d := by
+  obtain ⟨hl, hu⟩ := gamma_farey_bounds
+  intro t ht
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at ht
+  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
+    norm_num <;> constructor <;> linarith
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
     `DkMath.Lib.NumberTheory.FareyGap, `DkMath.Lib.NumberTheory.SternBrocot,
     `DkMath.EulerGamma.FareyCertificate,
+    `DkMath.Analysis.DkReal.GridCount,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,

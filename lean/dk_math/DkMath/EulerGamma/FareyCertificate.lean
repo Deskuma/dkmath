@@ -6,6 +6,7 @@ Authors: D. and Wise Wolf.
 import DkMath.Lib.NumberTheory.SternBrocot
 import DkMath.EulerGamma.ObserverGap
 import DkMath.EulerGamma.RationalWindow
+import DkMath.Analysis.DkReal.GridCount
 import Mathlib.Analysis.Complex.ExponentialBounds
 
 #print "file: DkMath.EulerGamma.FareyCertificate"
@@ -83,5 +84,17 @@ theorem gamma_rational_iff_gap_sums :
     refine ⟨p + q, by omega, q, ?_⟩
     push_cast
     linarith
+
+theorem gamma_common_depth_122 :
+    ∃ n, ∀ q : ℕ, 0 < q → q ≤ 122 → Analysis.DkReal.gridCount gammaDkReal q n = 0 := by
+  apply Analysis.DkReal.common_depth_of_farey gammaDkReal (w := gammaFarey123)
+  rw [gammaDkReal_semantic]
+  exact gamma_inside_123
+
+theorem gamma_irrational_iff_common_depth :
+    Irrational γ ↔ ∀ B : ℕ, ∃ n, ∀ q : ℕ, 0 < q → q ≤ B →
+      Analysis.DkReal.gridCount gammaDkReal q n = 0 := by
+  rw [← gammaDkReal_semantic]
+  exact Analysis.DkReal.irrational_iff_common_depth gammaDkReal
 
 end DkMath.EulerGamma

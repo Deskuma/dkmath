@@ -48,6 +48,22 @@ theorem width : (w.c : ℝ) / w.d - (w.a : ℝ) / w.b = 1 / ((w.b : ℝ) * w.d) 
   field_simp
   linarith only [h]
 
+theorem normalized_position :
+    w.d * w.leftGap x = (x - (w.a : ℝ) / w.b) / ((w.c : ℝ) / w.d - (w.a : ℝ) / w.b) ∧
+    w.b * w.rightGap x = ((w.c : ℝ) / w.d - x) / ((w.c : ℝ) / w.d - (w.a : ℝ) / w.b) := by
+  have hb := w.hb
+  have hd := w.hd
+  rw [width]
+  unfold leftGap rightGap
+  constructor <;> field_simp
+
+theorem normalized_bounds (hi : w.Inside x) :
+    w.d * w.leftGap x ∈ Set.Ioo (0 : ℝ) 1 ∧ w.b * w.rightGap x ∈ Set.Ioo (0 : ℝ) 1 := by
+  have hl := mul_pos (Nat.cast_pos.mpr w.hd) hi.1
+  have hr := mul_pos (Nat.cast_pos.mpr w.hb) hi.2
+  have he := w.conservation x
+  exact ⟨⟨hl, by linarith⟩, ⟨hr, by linarith⟩⟩
+
 theorem mediant_gap_eq_sub :
     ((w.b : ℝ) + w.d) * x - (w.a + (w.c : ℝ)) = w.leftGap x - w.rightGap x := by
   unfold leftGap rightGap
