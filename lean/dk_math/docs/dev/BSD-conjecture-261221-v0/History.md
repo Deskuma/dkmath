@@ -317,3 +317,12 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 `894b2db39` で符号付き単位分数の絶対収束、総変動の尾部上界、非零項の無限性と階乗添字での Sondow 不一致の同値を証明した。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 4 モジュールの推移的公理監査と、保留を含む 26 回の観測で第 24 窓に達する回帰検査を通過した。
+
+## 41 Farey 級数の復元と実効倍率の位相差
+
+2026-12-26　[レビュー 005 の検証と一般化](./EulerGamma-FareyMultiplier.md)。
+`043fd335a` で観測保留時の区間幅を誤差に取り込み、単位開区間上の DkReal を Farey 級数と誤差列から復元できることを証明した。
+`40d2c9adb` で部分和が消える可除条件、固定した Sondow 添字での不一致の有限証明書、Pascal の桁上がりを用いた γ の無理性の同値条件を証明した。
+同じ添字での項別同値には n = 2, 3 で反例があり、後者では位相差の絶対値が 2/5 を超える。付値の超過が任意に大きな階乗添字で起きるかは未解決。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 2 モジュールを含む推移的公理監査と、2/3 の有限復元、倍率 3 の排除、素数付値の回帰検査を通過した。

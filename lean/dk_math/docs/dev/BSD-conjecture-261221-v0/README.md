@@ -18,6 +18,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [符号付き単位分数展開](./EulerGamma-FareySeries.md) では、観測の自動細分、絶対収束と尾部評価、γ の分母下限 4468、階乗添字の Sondow 判定を扱う。
 
+[Farey 級数の復元と Sondow の位相差](./EulerGamma-FareyMultiplier.md) では、DkReal への復元、項別同値の反例、固定倍率での有限証明書、Pascal の桁上がりによる無理性の同値条件を扱う。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
