@@ -168,6 +168,7 @@ run_cmd do
     `DkMath.Analysis.DkReal.FareySeries, `DkMath.EulerGamma.FareySeries,
     `DkMath.Analysis.DkReal.FareyReconstruction,
     `DkMath.EulerGamma.FareyMultiplier,
+    `DkMath.EulerGamma.FareyEscape,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,

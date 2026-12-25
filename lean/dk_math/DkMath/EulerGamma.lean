@@ -28,6 +28,7 @@ import DkMath.EulerGamma.FareyUpdate
 import DkMath.EulerGamma.FareyRefinement
 import DkMath.EulerGamma.FareySeries
 import DkMath.EulerGamma.FareyMultiplier
+import DkMath.EulerGamma.FareyEscape
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
