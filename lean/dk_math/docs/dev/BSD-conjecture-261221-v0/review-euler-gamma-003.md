@@ -128,7 +128,7 @@ if w.rightGap x < w.leftGap x then ...
 
 現在の Farey 窓を、
 
-\[ \frac ab\le x<\frac cd \]
+\[ \frac ab\lt x<\frac cd \]
 
 とし、次の媒介分数を、
 
@@ -138,13 +138,13 @@ if w.rightGap x < w.leftGap x then ...
 
 DkReal の観測窓を、
 
-\[ \ell_n\le x\le u_n \]
+\[ \ell_n\lt x\lt u_n \]
 
 とすれば、三つの状況がある。
 
 | 有理区間による判定     | 実行する操作             |
 | ---------------------- | ------------------------ |
-| \(u_n\le m\)           | 右端を媒介分数へ更新     |
+| \(u_n\lt m\)           | 右端を媒介分数へ更新     |
 | \(m<\ell_n\)           | 左端を媒介分数へ更新     |
 | \(\ell_n\le m\le u_n\) | 判断を保留し、区間を細分 |
 
@@ -158,7 +158,7 @@ DkReal の観測窓を、
 
 したがって、
 
-\[ \boxed{ x\ne m \Longrightarrow \exists n,\quad u_n\le m\ \lor\ m<\ell_n } \]
+\[ \boxed{ x\ne m \Longrightarrow \exists n,\quad u_n\lt m\ \lor\ m<\ell_n } \]
 
 が成立する。
 
