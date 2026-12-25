@@ -17,6 +17,7 @@ import DkMath.EulerGamma.Criterion
 import DkMath.EulerGamma.Wallis
 import DkMath.EulerGamma.EffectiveScale
 import DkMath.EulerGamma.ZetaMoments
+import DkMath.EulerGamma.LayerGenerating
 import DkMath.EulerGamma.ReductionGrowth
 import DkMath.EulerGamma.SondowSeries
 import DkMath.EulerGamma.SondowTheorems
