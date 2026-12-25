@@ -109,6 +109,8 @@ example : ¬ IntegerMultiple 3 Real.eulerMascheroniConstant :=
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
+    `DkMath.Lib.NumberTheory.FareyGap, `DkMath.Lib.NumberTheory.SternBrocot,
+    `DkMath.EulerGamma.FareyCertificate,
     `DkMath.EulerGamma.RationalWindow,
     `DkMath.Lib.NumberTheory.IntegerWindow, `DkMath.EulerGamma.ObserverGap,
     `DkMath.EulerGamma.NestedWindow, `DkMath.EulerGamma.PhaseLock,

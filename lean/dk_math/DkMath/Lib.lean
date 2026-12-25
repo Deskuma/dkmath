@@ -355,6 +355,7 @@ import DkMath.Lib.NumberTheory.IdealGaloisTransport
 import DkMath.Lib.NumberTheory.IdealPowerObstruction
 import DkMath.Lib.NumberTheory.IntegerGap
 import DkMath.Lib.NumberTheory.IntegerWindow
+import DkMath.Lib.NumberTheory.SternBrocot
 import DkMath.Lib.NumberTheory.RationalGrid
 import DkMath.Lib.NumberTheory.ObserverCoordinates
 import DkMath.Lib.NumberTheory.IntegralClosureInertiaLift

@@ -23,6 +23,7 @@ import DkMath.EulerGamma.SondowTheorems
 import DkMath.EulerGamma.ObserverGap
 import DkMath.EulerGamma.PhaseLock
 import DkMath.EulerGamma.RationalWindow
+import DkMath.EulerGamma.FareyCertificate
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
