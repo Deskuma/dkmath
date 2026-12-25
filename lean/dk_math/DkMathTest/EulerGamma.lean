@@ -179,6 +179,7 @@ run_cmd do
     `DkMath.EulerGamma.ZetaLayers,
     `DkMath.EulerGamma.ZetaMoments,
     `DkMath.EulerGamma.LayerGenerating,
+    `DkMath.EulerGamma.MomentAsymptotic, `DkMath.EulerGamma.TailReturn,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
     `DkMath.EulerGamma.Wallis,

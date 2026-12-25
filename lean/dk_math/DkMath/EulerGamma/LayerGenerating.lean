@@ -150,6 +150,20 @@ private theorem oddZeta_shift_bound (k s : ℕ) (hs : 1 < s) :
   field_simp
   exact pow_le_pow_left₀ (by norm_num) (by nlinarith : 9 ≤ a ^ 2) _
 
+theorem weightedDrop_upper (k : ℕ) : 9 ^ k * ((k : ℝ) + 1) * layerDrop k ≤
+    2 * (oddZeta 2 + oddZeta 3) := by
+  have hp := oddZeta_pos (2 * k + 3) (by omega)
+  rw [layerDrop_oddZeta]
+  calc
+    _ ≤ 9 ^ k * ((k : ℝ) + 1) * (4 * (oddZeta (2 * k + 2) / (2 * k + 2) +
+        oddZeta (2 * k + 3) / (2 * k + 2))) := by gcongr; linarith
+    _ = 2 * (9 ^ k * oddZeta (2 * k + 2) + 9 ^ k * oddZeta (2 * k + 3)) := by
+      field_simp
+      ring
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      (add_le_add (oddZeta_shift_bound k 2 (by decide))
+        (oddZeta_shift_bound k 3 (by decide))) (by norm_num)
+
 /-- 一次モーメントの打切り誤差。 -/
 def momentTail (m : ℕ) := γ - ∑ k ∈ Finset.range m, ((k : ℝ) + 1) * layerDrop k
 
@@ -170,20 +184,7 @@ theorem momentTail_bounds (m : ℕ) :
     nlinarith only [hl, mul_le_mul_of_nonneg_left (hc.trans hm)
       (by positivity : (0 : ℝ) ≤ 9 ^ m),
       mul_le_mul_of_nonneg_left hc (by positivity : (0 : ℝ) ≤ 9 ^ m * m)]
-  · have hb (k : ℕ) : 9 ^ k * ((k : ℝ) + 1) * layerDrop k ≤
-        2 * (oddZeta 2 + oddZeta 3) := by
-      have hp := oddZeta_pos (2 * k + 3) (by omega)
-      rw [layerDrop_oddZeta]
-      calc
-        _ ≤ 9 ^ k * ((k : ℝ) + 1) * (4 * (oddZeta (2 * k + 2) / (2 * k + 2) +
-            oddZeta (2 * k + 3) / (2 * k + 2))) := by gcongr; linarith
-        _ = 2 * (9 ^ k * oddZeta (2 * k + 2) + 9 ^ k * oddZeta (2 * k + 3)) := by
-          field_simp
-          ring
-        _ ≤ _ := mul_le_mul_of_nonneg_left
-          (add_le_add (oddZeta_shift_bound k 2 (by decide))
-            (oddZeta_shift_bound k 3 (by decide))) (by norm_num)
-    have hs := ((hasSum_nat_add_iff' m).mpr hasSum_weightedDrop).mul_left ((9 : ℝ)^m)
+  · have hs := ((hasSum_nat_add_iff' m).mpr hasSum_weightedDrop).mul_left ((9 : ℝ)^m)
     have hg := (hasSum_geometric_of_lt_one (r := (1 : ℝ) / 9) (by norm_num)
       (by norm_num)).mul_left (2 * (oddZeta 2 + oddZeta 3))
     rw [show 9 / 4 * (oddZeta 2 + oddZeta 3) =
@@ -191,7 +192,7 @@ theorem momentTail_bounds (m : ℕ) :
     apply hasSum_le _ hs hg
     intro i
     rw [div_pow, one_pow, ← mul_div_assoc, mul_one, le_div_iff₀ (by positivity)]
-    convert hb (i + m) using 1
+    convert weightedDrop_upper (i + m) using 1
     rw [pow_add]
     ring
 

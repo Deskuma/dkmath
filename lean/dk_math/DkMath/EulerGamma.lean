@@ -18,6 +18,7 @@ import DkMath.EulerGamma.Wallis
 import DkMath.EulerGamma.EffectiveScale
 import DkMath.EulerGamma.ZetaMoments
 import DkMath.EulerGamma.LayerGenerating
+import DkMath.EulerGamma.MomentAsymptotic
 import DkMath.EulerGamma.ReductionGrowth
 import DkMath.EulerGamma.SondowSeries
 import DkMath.EulerGamma.SondowTheorems
@@ -30,6 +31,7 @@ import DkMath.EulerGamma.FareyRefinement
 import DkMath.EulerGamma.FareySeries
 import DkMath.EulerGamma.FareyMultiplier
 import DkMath.EulerGamma.FareyEscape
+import DkMath.EulerGamma.TailReturn
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
