@@ -206,6 +206,10 @@ example :
     (fiveCorrectedWindow_prime_dvd_den_iff (p := 7) (by decide)
       (by decide) (by decide) (by decide)).mpr (by decide)⟩
 
+example : fivePrimeProduct 1 = 77 := by decide +kernel
+
+example : fiveSurvivingProduct 1 (1 / 7) = 11 := by decide +kernel
+
 example : fiveApprox 0 = 34 / 375 := by decide +kernel
 
 example : ¬ ((3 * 9 ^ 1 : ℚ) * fiveApprox 1).den ∣ reducedMultiplier 2036 := by
@@ -243,6 +247,7 @@ run_cmd do
     `DkMath.EulerGamma.TernaryCarries,
     `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
     `DkMath.EulerGamma.FiveWindow, `DkMath.EulerGamma.FiveCorrection,
+    `DkMath.EulerGamma.FivePrimeProduct, `DkMath.EulerGamma.LogThreeHalvesPade,
     `DkMath.Lib.NumberTheory.RatDenominator,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
