@@ -20,6 +20,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [Farey 級数の復元と Sondow の位相差](./EulerGamma-FareyMultiplier.md) では、DkReal への復元、項別同値の反例、固定倍率での有限証明書、Pascal の桁上がりによる無理性の同値条件を扱う。
 
+[整数帰還と層残余の漸近定数](./EulerGamma-MomentPhase.md) では、重み付き残余の極限 1/3、固定素数での付値超過、Sondow 尾部の判定、第二補正による分母下限 21427 を扱う。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
