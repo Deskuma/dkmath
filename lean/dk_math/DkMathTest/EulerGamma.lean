@@ -187,6 +187,17 @@ example : 1 / 3 < 9 ^ 2 * momentTail 2 ∧ 9 ^ 3 * momentTail 3 < 1 / 3 :=
 example : ∀ p : ℕ, p.Prime → p ≠ 3 → padicValNat p 54 ≤ padicValNat p 2 :=
   (ternary_dvd_iff (by decide : 0 < 54) (by decide : 0 < 2)).mp ⟨1, by decide⟩
 
+example : oddLead 2 = 1 / 21 ∧
+    1 / (oddBase 2 * (oddBase 2 ^ 2 - 1)) = 1 / 336 := by
+  norm_num [oddLead, oddBase]
+
+example : fiveApprox 0 = 34 / 375 := by decide +kernel
+
+example : ¬ ((3 * 9 ^ 1 : ℚ) * fiveApprox 1).den ∣ reducedMultiplier 2036 := by
+  intro h
+  have := (fiveApprox_clearing_cost h).2
+  norm_num at this
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -216,6 +227,7 @@ run_cmd do
     `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
     `DkMath.EulerGamma.TernaryCarries,
     `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
+    `DkMath.EulerGamma.FiveWindow,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
