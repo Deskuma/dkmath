@@ -19,6 +19,7 @@ import DkMath.EulerGamma.EffectiveScale
 import DkMath.EulerGamma.ZetaMoments
 import DkMath.EulerGamma.LayerGenerating
 import DkMath.EulerGamma.MomentAsymptotic
+import DkMath.EulerGamma.OddComponent
 import DkMath.EulerGamma.ReductionGrowth
 import DkMath.EulerGamma.SondowSeries
 import DkMath.EulerGamma.SondowTheorems

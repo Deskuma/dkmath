@@ -204,6 +204,7 @@ run_cmd do
     `DkMath.EulerGamma.ZetaMoments,
     `DkMath.EulerGamma.LayerGenerating,
     `DkMath.EulerGamma.MomentAsymptotic, `DkMath.EulerGamma.TailReturn,
+    `DkMath.EulerGamma.OddComponent,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
