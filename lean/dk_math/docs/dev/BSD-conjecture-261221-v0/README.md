@@ -28,6 +28,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [共通背景を加えた基底 5 の有限和と誤差積](./EulerGamma-ShiftedWindow.md) では、二候補の同時相殺を排除し、分母を残す候補での誤差積の下界を証明した。
 
+[基底 5 の幾何主項補正と分母に残る素数](./EulerGamma-FiveCorrection.md) では、対数線形形式を導き、補正後の誤差積にも一様な下界が残ることを証明した。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
