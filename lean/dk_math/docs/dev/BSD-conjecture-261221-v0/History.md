@@ -348,3 +348,12 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 - `700b9caaf` 3 の冪での整数化と Farey 分母の最終的な可除性を結び、3 を除外した Pascal の付値超過による無理性の同値条件を証明した。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 4 モジュールの推移的公理監査、符号転換と分母 54 の回帰検査を通過した。全ての正整数倍率で三進位相が閾値 1/10 に無限回到達するかは未解決。
+
+## 44 奇数基底の帰還と基底 5 の有限有理和
+
+2026-12-26　[レビュー 008 の検証](./EulerGamma-RadixReturn.md)。
+
+- `ba828a7f2` 奇数基底の係数を Pascal 係数で正規化し、一般の整数倍率 r で端点 1/r を含む帰還判定と三進位相の閾値 1/9 を証明した。
+- `62ca254a0` 基底 5 の隣接する有限和から、実誤差と 5 進付値を同時に制御できる近似を構成し、実効倍率で分母を払う添字の下限を証明した。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 3 モジュールの推移的公理監査と回帰検査を通過した。他の層との相殺の制御と γ の無理性は未解決。
