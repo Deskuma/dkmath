@@ -31,4 +31,15 @@ theorem den_prime_pow_shift_pair (p n : ℕ) (hp : p.Prime) (x y h : ℚ)
   apply den_prime_pow_dvd_or_of_sub p n hp
   rwa [show (h + y) - (h + x) = y - x by ring]
 
+/-- 分母に p を含まない有理数を加えても、もう一方の p による可除性は保存される。 -/
+theorem prime_dvd_den_add_iff_of_not_dvd {p : ℕ} (hp : p.Prime) (x y : ℚ)
+    (hy : ¬ p ∣ y.den) : p ∣ (x + y).den ↔ p ∣ x.den := by
+  constructor
+  · intro h
+    exact (hp.dvd_mul.mp (h.trans (Rat.add_den_dvd x y))).resolve_right hy
+  · intro h
+    have hx : p ^ 1 ∣ ((x + y) - y).den := by simpa using h
+    simpa only [pow_one] using (den_prime_pow_dvd_or_of_sub p 1 hp y (x + y) hx).resolve_left
+      (by simpa using hy)
+
 end DkMath.Lib.NumberTheory

@@ -199,6 +199,13 @@ example : 5 ^ 3 ∣ (-(34 / 375 : ℚ) + fiveWindow 0 0).den := by
     rw [show 4 * (0 : ℕ) + 1 = 1 by decide, he] at h
     norm_num at h
 
+example :
+    7 ∣ (fiveCorrectedWindow 1 4).den ∧ 7 ∣ (fiveCorrectedWindow 1 5).den := by
+  exact ⟨(fiveCorrectedWindow_prime_dvd_den_iff (p := 7) (by decide)
+      (by decide) (by decide) (by decide)).mpr (by decide),
+    (fiveCorrectedWindow_prime_dvd_den_iff (p := 7) (by decide)
+      (by decide) (by decide) (by decide)).mpr (by decide)⟩
+
 example : fiveApprox 0 = 34 / 375 := by decide +kernel
 
 example : ¬ ((3 * 9 ^ 1 : ℚ) * fiveApprox 1).den ∣ reducedMultiplier 2036 := by
@@ -235,7 +242,8 @@ run_cmd do
     `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
     `DkMath.EulerGamma.TernaryCarries,
     `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
-    `DkMath.EulerGamma.FiveWindow, `DkMath.Lib.NumberTheory.RatDenominator,
+    `DkMath.EulerGamma.FiveWindow, `DkMath.EulerGamma.FiveCorrection,
+    `DkMath.Lib.NumberTheory.RatDenominator,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
