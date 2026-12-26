@@ -22,6 +22,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [整数帰還と層残余の漸近定数](./EulerGamma-MomentPhase.md) では、重み付き残余の極限 1/3、固定素数での付値超過、Sondow 尾部の判定、第二補正による分母下限 21427 を扱う。
 
+[奇数基底の分離と三進位相の整数帰還](./EulerGamma-OddComponent.md) では、先頭補正の符号転換、基底 3 と 5 の分離、3 以外の素数での付値超過を検証した。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。
