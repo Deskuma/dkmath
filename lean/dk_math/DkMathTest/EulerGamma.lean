@@ -179,6 +179,14 @@ example : ¬ IntegerMultiple 4468 Real.eulerMascheroniConstant := fun hm => by
   have := gamma_denominator_lower_21427 (by decide : 0 < 4468) hm
   omega
 
+-- 主項の過小評価から過大評価に切り替わる隣接二段。
+example : 1 / 3 < 9 ^ 2 * momentTail 2 ∧ 9 ^ 3 * momentTail 3 < 1 / 3 :=
+  ⟨momentTail_above le_rfl, momentTail_below le_rfl⟩
+
+-- 固定倍率 2 で 54 = 2·3³ を消すには、3 以外の付値だけを検査すればよい。
+example : ∀ p : ℕ, p.Prime → p ≠ 3 → padicValNat p 54 ≤ padicValNat p 2 :=
+  (ternary_dvd_iff (by decide : 0 < 54) (by decide : 0 < 2)).mp ⟨1, by decide⟩
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -206,6 +214,7 @@ run_cmd do
     `DkMath.EulerGamma.MomentAsymptotic, `DkMath.EulerGamma.TailReturn,
     `DkMath.EulerGamma.OddComponent,
     `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
+    `DkMath.EulerGamma.TernaryCarries,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
