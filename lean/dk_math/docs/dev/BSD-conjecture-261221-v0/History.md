@@ -357,3 +357,11 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 - `62ca254a0` 基底 5 の隣接する有限和から、実誤差と 5 進付値を同時に制御できる近似を構成し、実効倍率で分母を払う添字の下限を証明した。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma` と `./lean-build.sh --agent DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 3 モジュールの推移的公理監査と回帰検査を通過した。他の層との相殺の制御と γ の無理性は未解決。
+
+## 45 共通背景に対する分母保存と誤差積の下界
+
+2026-12-26　[レビュー 009 の検証](./EulerGamma-ShiftedWindow.md)。
+
+- `8ee5806bf` 差の既約分母を割る素数冪が少なくとも一方の分母を割ること、基底 5 の二候補に任意の共通背景を加えた場合の Sondow 整数化条件、分母を残す候補での誤差積の下界 11/25 を証明した。奇数基底の第二係数を第三の二項係数でも表した。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。有理分母の補題を含む推移的公理監査と、一方の候補が完全に相殺される例の回帰検査を通過した。
