@@ -32,6 +32,8 @@ see: <https://en.wikipedia.org/wiki/Birch_and_Swinnerton-Dyer_conjecture>
 
 [補正窓の素数積と log(3/2) の Padé 型整数化](./EulerGamma-PrimeProductPade.md) では、背景の分母を考慮した素数積の下界と、対数の整数線形形式による無理性証明を形式化した。
 
+[DHNT と e・γ の接続](./EulerGamma-DHNTGate.md) に、単位換算、指数の変形、奇数基底および γ の無理性判定の再開点をまとめた。
+
 ## 検証範囲
 
 2026-12-21　[会話データ](./__ChatGPT-clog-6b274865-4eac-83ec-9b9a-9bb40f116a9f.json)（cid `6b274865-4eac-83ec-9b9a-9bb40f116a9f`）の数学的主張を、証明できた式と追加の入力が必要な命題に分けた。各段階の記録は [History.md](./History.md) にある。

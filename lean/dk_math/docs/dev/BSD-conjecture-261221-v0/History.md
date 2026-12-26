@@ -381,3 +381,11 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 - `3287c5212` 区間素数積の分母可除性と Pascal 側の指数 1、可変背景による最大公約数の除去、素数定理を仮定した誤差積の発散を証明した。Padé 型積分の正値性、指数減衰と最小公倍数による整数化を証明し、log(3/2) と各固定基底 5 成分の無理性を得た。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。推移的公理監査と素数積の回帰検査を通過した。
+
+## 48 DHNT と e・γ の接続と研究の総まとめ
+
+2026-12-26　[総まとめ](./EulerGamma-DHNTGate.md)。cid `6b2eeb87-a958-83ec-a733-65f148f237f0`。
+
+- `592c0ba3e` DHNT の既存換算に位相、相対格子、正規化誤差、γ の判定群を接続した。内在的 e の有限近似による γ の和・積表示、変形定数のガンマ関数表示、全奇数基底の対数表示と固定成分の無理性を証明した。一般隣接比の Padé 型積分に対する最小公倍数を掛けた後の減衰も証明した。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma DkMath.DHNT DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。追加 6 モジュールと既存 Padé モジュールの推移的公理監査、変形定数と基底 3 の回帰検査を通過した。
