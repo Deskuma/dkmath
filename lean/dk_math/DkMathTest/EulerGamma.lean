@@ -215,6 +215,7 @@ run_cmd do
     `DkMath.EulerGamma.OddComponent,
     `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
     `DkMath.EulerGamma.TernaryCarries,
+    `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
