@@ -373,3 +373,11 @@ SondowTheorems に原論文の小数部分判定と、実効分母での判定�
 - `c23b46711` 幾何主項による補正の誤差評価と対数表示、補正後の隣接差の既約分母を証明した。Bertrand の仮説で両候補に残る共通素数を取り出し、5 冪分母を保存する候補の誤差積に一様な下界 1/40 を得た。
 
 `./lean-build.sh --agent DkMathTest.EulerGamma DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。新規モジュールを含む推移的公理監査と、二つの候補に素数 7 が残る回帰検査を通過した。
+
+## 47 補正窓の素数積と Padé 型整数化
+
+2026-12-26　[レビュー 011 の検証](./EulerGamma-PrimeProductPade.md)。
+
+- `3287c5212` 区間素数積の分母可除性と Pascal 側の指数 1、可変背景による最大公約数の除去、素数定理を仮定した誤差積の発散を証明した。Padé 型積分の正値性、指数減衰と最小公倍数による整数化を証明し、log(3/2) と各固定基底 5 成分の無理性を得た。
+
+`./lean-build.sh --agent DkMathTest.EulerGamma DkMath DkMath.Lib DkMathTest` が成功。エラー 0、警告 0。推移的公理監査と素数積の回帰検査を通過した。
