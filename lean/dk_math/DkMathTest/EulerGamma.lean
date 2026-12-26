@@ -206,6 +206,13 @@ example :
     (fiveCorrectedWindow_prime_dvd_den_iff (p := 7) (by decide)
       (by decide) (by decide) (by decide)).mpr (by decide)⟩
 
+example : gammaDeformation 2 = 2 * Real.eulerMascheroniConstant + Real.log 2 := by
+  simpa using gammaDeformation_nat 2
+
+example : oddComponent 0 0 = 1 - Real.log 2 := by
+  rw [oddComponent_zero_harmonicGap]
+  norm_num [localGap, DkMath.DynamicHarmonic.logGap, DkMath.DynamicHarmonic.ratio]
+
 example : fivePrimeProduct 1 = 77 := by decide +kernel
 
 example : fiveSurvivingProduct 1 (1 / 7) = 11 := by decide +kernel
@@ -248,6 +255,9 @@ run_cmd do
     `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
     `DkMath.EulerGamma.FiveWindow, `DkMath.EulerGamma.FiveCorrection,
     `DkMath.EulerGamma.FivePrimeProduct, `DkMath.EulerGamma.LogThreeHalvesPade,
+    `DkMath.EulerGamma.OddComponentLog, `DkMath.EulerGamma.OddComponentIrrational,
+    `DkMath.DHNT.Lattices, `DkMath.EulerGamma.ExponentialGap, `DkMath.EulerGamma.DHNTGate,
+    `DkMath.EulerGamma.AdjacentPade,
     `DkMath.Lib.NumberTheory.RatDenominator,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,

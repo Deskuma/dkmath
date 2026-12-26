@@ -253,12 +253,14 @@ theorem logThreeHalvesPade_linearForm (n : ℕ) :
   (padeLogForm n).1
 
 /-- Chebyshev の上界から、十分大きい添字で使える指数評価を得る。 -/
-theorem eventually_lcmUpto_le_six_pow :
-    ∀ᶠ n : ℕ in atTop, (Nat.lcmUpto n : ℝ) ≤ 6 ^ n := by
+theorem eventually_lcmUpto_le_pow {c : ℝ} (hc : 4 < c) :
+    ∀ᶠ n : ℕ in atTop, (Nat.lcmUpto n : ℝ) ≤ c ^ n := by
   have hlog := ((isLittleO_log_rpow_atTop (r := 1 / 2) (by norm_num)).tendsto_div_nhds_zero).comp
     (tendsto_natCast_atTop_atTop (R := ℝ))
-  have hthreshold : 0 < Real.log (3 / 2) / 2 := by
-    exact div_pos (Real.log_pos (by norm_num)) (by norm_num)
+  have hc0 : 0 < c := by linarith
+  have hc1 : 1 < c / 4 := by linarith
+  have hthreshold : 0 < Real.log (c / 4) / 2 := by
+    exact div_pos (Real.log_pos hc1) (by norm_num)
   filter_upwards [hlog.eventually (gt_mem_nhds hthreshold), eventually_gt_atTop (0 : ℕ)]
     with n hn hn'
   have hn0 : (0 : ℝ) < n := by positivity
@@ -267,13 +269,17 @@ theorem eventually_lcmUpto_le_six_pow :
   rw [← Real.sqrt_eq_rpow] at hn
   have hh := (div_lt_iff₀ hs).mp hn
   have hh' := mul_lt_mul_of_pos_left hh (by positivity : (0 : ℝ) < 2 * Real.sqrt n)
-  have hle : 2 * Real.sqrt n * Real.log n ≤ Real.log (3 / 2) * n := by
+  have hle : 2 * Real.sqrt n * Real.log n ≤ Real.log (c / 4) * n := by
     nlinarith [Real.sq_sqrt hn0.le]
   apply (Real.log_le_log_iff (by exact_mod_cast Nat.lcmUpto_pos n) (by positivity)).mp
   rw [← Chebyshev.psi_eq_log_lcmUpto, Real.log_pow,
-    show (6 : ℝ) = 4 * (3 / 2) by norm_num, Real.log_mul (by norm_num) (by norm_num)]
-  have hc := Chebyshev.psi_le (show (1 : ℝ) ≤ n by exact_mod_cast hn')
+    show c = 4 * (c / 4) by ring, Real.log_mul (by norm_num) (by positivity)]
+  have hpsi := Chebyshev.psi_le (show (1 : ℝ) ≤ n by exact_mod_cast hn')
   linarith
+
+theorem eventually_lcmUpto_le_six_pow :
+    ∀ᶠ n : ℕ in atTop, (Nat.lcmUpto n : ℝ) ≤ 6 ^ n :=
+  eventually_lcmUpto_le_pow (by norm_num)
 
 theorem logThreeHalvesPade_scaled_tendsto :
     Tendsto (fun n : ℕ => (Nat.lcmUpto n : ℝ) * logThreeHalvesPadeIntegral n) atTop (𝓝 0) := by
