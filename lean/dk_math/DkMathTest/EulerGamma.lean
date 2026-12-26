@@ -205,6 +205,7 @@ run_cmd do
     `DkMath.EulerGamma.LayerGenerating,
     `DkMath.EulerGamma.MomentAsymptotic, `DkMath.EulerGamma.TailReturn,
     `DkMath.EulerGamma.OddComponent,
+    `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
