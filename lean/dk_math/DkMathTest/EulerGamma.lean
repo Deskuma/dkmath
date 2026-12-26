@@ -155,6 +155,30 @@ example : ∃ p : ℕ, p.Prime ∧ padicValNat p (reducedScale 1) +
 example : Int.fract (reducedLog 3) ≠ reducedScaled 3 :=
   reduced_mismatch_of_small_multiplier (by decide) (by decide +kernel)
 
+-- 行列式が 1 でも n/(n+1) の整数化誤差は 1 のまま残る。
+private def linearChain : UnitDetChain where
+  A n := n
+  B n := n + 1
+  pos n := Nat.succ_pos n
+  mono := strictMono_nat_of_lt_succ fun n => by omega
+  det n := by push_cast; ring
+
+example (n : ℕ) : linearChain.step n = 1 ∧
+    (linearChain.B n : ℝ) * 1 - linearChain.A n = 1 := by
+  simp [UnitDetChain.step, linearChain]
+
+example : ¬ Summable (fun k : ℕ => layerDrop k * (-9) ^ k) := by
+  rw [summable_layerSeries_iff]
+  norm_num
+
+open DkMath.Analysis.DkReal in
+example : FareyState.run (fun n => if n < 24 then stagedObservation n else corrected2048)
+    31 = ⟨gammaFarey21427, 30⟩ := by decide +kernel
+
+example : ¬ IntegerMultiple 4468 Real.eulerMascheroniConstant := fun hm => by
+  have := gamma_denominator_lower_21427 (by decide : 0 < 4468) hm
+  omega
+
 open Lean Elab Command in
 run_cmd do
   let modules := #[`DkMath.Lib.NumberTheory.ObserverCoordinates, `DkMath.Lib.NumberTheory.RationalGrid, `DkMath.Analysis.DkReal.IntegerGrid,
@@ -180,6 +204,7 @@ run_cmd do
     `DkMath.EulerGamma.ZetaMoments,
     `DkMath.EulerGamma.LayerGenerating,
     `DkMath.EulerGamma.MomentAsymptotic, `DkMath.EulerGamma.TailReturn,
+    `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
     `DkMath.EulerGamma.Wallis,

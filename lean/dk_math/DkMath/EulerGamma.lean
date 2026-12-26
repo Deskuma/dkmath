@@ -32,6 +32,7 @@ import DkMath.EulerGamma.FareySeries
 import DkMath.EulerGamma.FareyMultiplier
 import DkMath.EulerGamma.FareyEscape
 import DkMath.EulerGamma.TailReturn
+import DkMath.EulerGamma.SecondCorrection
 #print "file: DkMath.EulerGamma"
 
 /-! # Euler–Mascheroni 定数と整数線形形式 -/
