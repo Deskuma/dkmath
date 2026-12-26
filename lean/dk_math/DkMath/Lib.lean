@@ -374,6 +374,7 @@ import DkMath.Lib.NumberTheory.NumberFieldInertiaGeneration
 import DkMath.Lib.NumberTheory.NumberFieldInertiaRepresentation
 import DkMath.Lib.NumberTheory.OddRootPairMoments
 import DkMath.Lib.NumberTheory.PadicValNat
+import DkMath.Lib.NumberTheory.RatDenominator
 import DkMath.Lib.NumberTheory.PhaseClassPacket
 import DkMath.Lib.NumberTheory.PhaseObstructionTransport
 import DkMath.Lib.NumberTheory.PolynomialHenselDigit

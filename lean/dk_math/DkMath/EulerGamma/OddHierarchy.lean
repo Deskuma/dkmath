@@ -34,6 +34,19 @@ theorem oddSecond_pascal (j : ℕ) :
   have hb : 0 < oddBase j - 1 := by linarith
   field_simp
 
+/-- 第二係数の分母は Pascal の第三列の六倍。 -/
+theorem oddSecond_choose_three (j : ℕ) :
+    1 / (oddBase j * (oddBase j ^ 2 - 1)) =
+      1 / (6 * (((oddIndex j + 1).choose 3 : ℕ) : ℝ)) := by
+  have h := Nat.choose_succ_right_eq (oddIndex j + 1) 2
+  rw [show oddIndex j + 1 - 2 = oddIndex j - 1 by omega] at h
+  have hc : (↑((oddIndex j + 1).choose 3) : ℝ) * 3 =
+      (↑((oddIndex j + 1).choose 2) : ℝ) * (↑(oddIndex j - 1) : ℝ) := by exact_mod_cast h
+  rw [Nat.cast_choose_two, Nat.cast_add, Nat.cast_one, Nat.cast_sub
+    (show 1 ≤ oddIndex j by unfold oddIndex; omega), Nat.cast_one, cast_oddIndex] at hc
+  congr 1
+  linear_combination -2 * hc
+
 /-- 先頭 j 個の奇数成分を全て部分和に移した値。 -/
 def peeledMoment (j m : ℕ) :=
   (∑ k ∈ Finset.range m, ((k : ℝ) + 1) * layerDrop k) +

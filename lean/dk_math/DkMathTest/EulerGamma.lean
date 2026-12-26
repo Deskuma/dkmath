@@ -191,6 +191,14 @@ example : oddLead 2 = 1 / 21 ∧
     1 / (oddBase 2 * (oddBase 2 ^ 2 - 1)) = 1 / 336 := by
   norm_num [oddLead, oddBase]
 
+example : 5 ^ 3 ∣ (-(34 / 375 : ℚ) + fiveWindow 0 0).den := by
+  rcases fiveWindow_shift_pair 0 (-(34 / 375 : ℚ)) with h | h
+  · simpa using h
+  · exfalso
+    have he : (-(34 / 375 : ℚ) + fiveWindow 0 1).den = 1 := by decide +kernel
+    rw [show 4 * (0 : ℕ) + 1 = 1 by decide, he] at h
+    norm_num at h
+
 example : fiveApprox 0 = 34 / 375 := by decide +kernel
 
 example : ¬ ((3 * 9 ^ 1 : ℚ) * fiveApprox 1).den ∣ reducedMultiplier 2036 := by
@@ -227,7 +235,7 @@ run_cmd do
     `DkMath.EulerGamma.MomentSign, `DkMath.EulerGamma.TernaryPhase,
     `DkMath.EulerGamma.TernaryCarries,
     `DkMath.EulerGamma.OddHierarchy, `DkMath.EulerGamma.RadixReturn,
-    `DkMath.EulerGamma.FiveWindow,
+    `DkMath.EulerGamma.FiveWindow, `DkMath.Lib.NumberTheory.RatDenominator,
     `DkMath.EulerGamma.SecondCorrection,
     `DkMath.EulerGamma.ReductionGrowth,
     `DkMath.EulerGamma.EffectiveScale,
