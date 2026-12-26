@@ -6,6 +6,7 @@ __*
 !__init__.py
 *.inserted
 
+**/.local_reference/
 *.bundle
 *.bundle.sha256
 
