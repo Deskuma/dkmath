@@ -133,67 +133,15 @@ lemma padicValNat_primitive_prime_factor_le_one_honest {a b d q : ℕ}
     squarefree_implies_padic_val_le_one_honest
       d a b q hd_prime hd_ge hab_lt hb hab hpnd hq_prime hq_div hq_ndiv hG_sq
 
-/--
-Research placeholder kept only for legacy callers that still lack the strengthened hypotheses.
-
-This statement is currently known to be too strong as written: there are counterexamples to
-the naive global implication "squarefree-like input implies `padicValNat ≤ 1`" in this level of
-generality.
-
-Current honest replacement:
-- `squarefree_implies_padic_val_le_one_honest`
-- `padicValNat_primitive_prime_factor_le_one_honest`
--/
-lemma squarefree_implies_padic_val_le_one_research (d a b q : ℕ)
-    (hd_prime : Nat.Prime d) (hb : 0 < b) (hab : Nat.Coprime a b)
-    (hq_prime : Nat.Prime q) (hq_div : q ∣ a ^ d - b ^ d) :
-    padicValNat q (a ^ d - b ^ d) ≤ 1 := by
-  have hd_two_le : 2 ≤ d := hd_prime.two_le
-  have hq_ne_one : q ≠ 1 := hq_prime.ne_one
-  have hq_pos : 0 < q := hq_prime.pos
-  have hq_dvd : q ∣ a ^ d - b ^ d := hq_div
-  clear hb hab hq_div
-  -- [TODO] この命題は現状の一般形では強すぎ、反例がある。
-  --        ここでやるべきことは「証明を埋める」ことではなく、必要な仮定を足すか、
-  --        primitive-prime valuation のより精密な定理へ置き換えて statement を修正すること。
-  sorry
-
-/--
-Research-only thin wrapper used by the remaining phase-15 bridge code.
-
-This delegates to `squarefree_implies_padic_val_le_one_research`, so any caller that still uses it
-is explicitly depending on the unrepaired statement rather than the honest route.
-
-For a true statement with an explicit additional hypothesis, see
-`padicValNat_primitive_prime_factor_le_one_honest`.
--/
-lemma padicValNat_primitive_prime_factor_le_one_research {a b d q : ℕ}
-    (hd_prime : Nat.Prime d) (hd_ge : 3 ≤ d)
-    (_hab_lt : b < a) (hb : 0 < b) (hab : Nat.Coprime a b)
-    (_hpnd : ¬ d ∣ a - b)
-    (hq_prime : Nat.Prime q)
-    (hq_div : q ∣ a ^ d - b ^ d) (_hq_ndiv : ¬ q ∣ a - b) :
-    padicValNat q (a ^ d - b ^ d) ≤ 1 := by
-  have _hd_pos : 0 < d := Nat.zero_lt_of_lt (by omega : 2 < d)
-  exact squarefree_implies_padic_val_le_one_research d a b q hd_prime hb hab hq_prime hq_div
-
-/--
-deprecated compatibility alias.
-
-Use `padicValNat_primitive_prime_factor_le_one_research` for the remaining legacy/research route,
-or migrate to `padicValNat_primitive_prime_factor_le_one_honest` when
-`Squarefree (GN d (a - b) b)` is available.
--/
-@[deprecated padicValNat_primitive_prime_factor_le_one_honest
-  (since := "2026-04-13")]
-lemma padicValNat_primitive_prime_factor_le_one {a b d q : ℕ}
-    (hd_prime : Nat.Prime d) (hd_ge : 3 ≤ d)
-    (hab_lt : b < a) (hb : 0 < b) (hab : Nat.Coprime a b)
-    (hpnd : ¬ d ∣ a - b)
-    (hq_prime : Nat.Prime q)
-    (hq_div : q ∣ a ^ d - b ^ d) (hq_ndiv : ¬ q ∣ a - b) :
-    padicValNat q (a ^ d - b ^ d) ≤ 1 :=
-  padicValNat_primitive_prime_factor_le_one_research
-    hd_prime hd_ge hab_lt hb hab hpnd hq_prime hq_div hq_ndiv
+/-- 7 は `18^3 - 1` を初めて指数 3 で割り、その付値は 1 を超える。 -/
+theorem primitive_prime_valuation_bound_counterexample :
+    Nat.Prime 3 ∧ 1 < 18 ∧ Nat.Coprime 18 1 ∧ ¬ 3 ∣ 18 - 1 ∧
+      Nat.Prime 7 ∧ 7 ∣ 18 ^ 3 - 1 ∧ ¬ 7 ∣ 18 - 1 ∧ ¬ 7 ∣ 18 ^ 2 - 1 ∧
+      1 < padicValNat 7 (18 ^ 3 - 1) := by
+  refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
+    by decide, by decide, ?_⟩
+  have hp : 7 ≠ 1 := by decide
+  exact (padicValNat_dvd_iff_le_of_ne_one hp (by decide : 18 ^ 3 - 1 ≠ 0)).mp
+    (by decide : 7 ^ 2 ∣ 18 ^ 3 - 1)
 
 end DkMath.NumberTheory.GcdNext

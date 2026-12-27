@@ -33,6 +33,7 @@ import DkMath.NumberTheory.PascalPrimeCoordinateDecoder
 import DkMath.NumberTheory.PascalPrebirthBoundary
 import DkMath.NumberTheory.PascalPrebirthBirth
 import DkMath.NumberTheory.Primitive
+import DkMath.Completion
 import DkMath.NumberTheory.PrimorialUniverse
 import DkMath.NumberTheory.Legendre
 import DkMath.NumberTheory.AKSBridge  -- NumberTheory.AKSBridge: AKS-facing binomial/Frobenius bridge
@@ -66,6 +67,9 @@ import DkMath.Sequence  -- Sequence generators and recurrence principles
 import DkMath.Kernel  -- Capacity-kernel normalization layer
 import DkMath.Analysis  -- Gap, correction-kernel, and real-analysis bridge layer
 -- RH: Riemann Hypothesis Module
+import DkMath.BSD  -- Elliptic curve L-series and equivalent rank criteria
+import DkMath.EulerGamma
+import DkMath.Schanuel  -- Exponential differentials and algebraic independence
 import DkMath.RH  -- RH: Riemann Hypothesis Module
 -- Unit Cycle Module
 import DkMath.UnitCycle  -- Unit Cycle Basics

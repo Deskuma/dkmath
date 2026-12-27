@@ -10,6 +10,9 @@ import DkMath.NumberTheory.Legendre.GnomonSuccessor
 import DkMath.NumberTheory.Legendre.GnomonSupportTurnover
 import DkMath.NumberTheory.Legendre.GnomonPetalTurnover
 import DkMath.NumberTheory.Legendre.CyclotomicPersistence
+import DkMath.NumberTheory.Legendre.FreyC4CentralSeat
+import DkMath.NumberTheory.Legendre.FreyJCentralSeat
+import DkMath.NumberTheory.Legendre.FreyJDepth
 import DkMath.NumberTheory.Legendre.CenteredPair
 import DkMath.NumberTheory.Legendre.CenteredPacketTriangle
 import DkMath.NumberTheory.Legendre.CenteredPacketDiamond
@@ -118,6 +121,7 @@ import DkMath.NumberTheory.Legendre.GnomonPooledThresholdAudit
 import DkMath.NumberTheory.Legendre.GnomonRepeatedCarryPhase
 import DkMath.NumberTheory.Legendre.GnomonRepeatedBaseAggregate
 import DkMath.NumberTheory.Legendre.GnomonQFloorPulse
+import DkMath.NumberTheory.Legendre.ShellDefect
 
 #print "file: DkMath.NumberTheory.Legendre"
 

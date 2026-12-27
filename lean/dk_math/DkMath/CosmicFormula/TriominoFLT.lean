@@ -1910,75 +1910,7 @@ lemma FLT_highExponent_core_pending_of_globalProvider {x y z n : ℕ}
     hpos h_eq
 
 /--
-高指数側（`n ≥ 4` かつ `¬ 3 ∣ n` かつ `¬ 4 ∣ n`）の未解決核。
-
-NOTE:
-- ここが phase-12 時点の単一 TODO。
-- `FLT_from_tromino_tiling` / `FLT_general_via_tromino` はこの核補題へ接続済み。
--/
-lemma FLT_highExponent_core_pending {x y z n : ℕ}
-    (hn_ge4 : 4 ≤ n)
-    (h3n_not : ¬ 3 ∣ n)
-    (h4n_not : ¬ 4 ∣ n)
-    (hpos : 0 < x ∧ 0 < y ∧ 0 < z)
-    (h_eq : x ^ n + y ^ n = z ^ n) : False := by
-  -- TODO:
-  -- `hprimeFLT`（`p ≠ 2,3` の素数指数に対する FLT 供給）を
-  -- Triomino/Cosmic 側の独立証明で構成する。
-  have hneed :
-      PrimeExponentFLTProvider n → False := by
-    intro hprimeFLT
-    exact FLT_highExponent_core_of_provider
-      hn_ge4 h3n_not h4n_not hprimeFLT hpos h_eq
-  clear hneed
-  -- [TODO] p ≥ 5 の素数指数に対する FLT の高指数ケースの隔離箇所。
-  --        現在は n=3（Triomino）についてはフェーズごとの証明が完了しているものの、
-  --        p ≥ 5 に対しては Cosmic Formula の次元拡張と p-adic 構造の複雑化を
-  --        自前で解決する（`PrimeExponentFLTProvider n` の構成）まで保留中の状態。
-  sorry
-
-/--
-トロミノ充填によるフェルマーの最終定理の背理法（スケルトン）
--/
-theorem FLT_from_tromino_tiling {x y z : ℕ} (n : ℕ)
-    (hpos : 0 < x ∧ 0 < y ∧ 0 < z)
-    (hn : 3 ≤ n)
-    (h_eq : x ^ n + y ^ n = z ^ n)
-    (IsLTromino : Finset (Cell n) → Prop)
-    (h_tromino_card : ∀ t, IsLTromino t → t.card = 3)
-    (h_color : ∀ t, IsLTromino t →
-      (t.filter fun c => color3 c = 0).card = 1 ∧
-      (t.filter fun c => color3 c = 1).card = 1 ∧
-      (t.filter fun c => color3 c = 2).card = 1) :
-    (R : Finset (Cell n)) → R.card = x ^ n → ¬ TileableByLTromino IsLTromino R := by
-  rcases hpos with ⟨hx, hy, hz⟩
-  have hcases : n = 3 ∨ 4 ≤ n := by omega
-  rcases hcases with h3 | hn4
-  · subst h3
-    intro R h_area h_tile
-    -- NOTE [Temporary Mathlib FLT3 bridge]:
-    -- 独立実装完成までの暫定接続。将来ここは Triomino/Cosmic 系証明へ置換する。
-    exact (DkMath.FLT.FLT3_core : FermatLastTheoremFor 3)
-      x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq
-  intro R h_area h_tile
-  by_cases h3n : 3 ∣ n
-  · have hflt : FermatLastTheoremFor n :=
-      FermatLastTheoremFor.mono h3n DkMath.FLT.FLT3_core
-    exact (hflt x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq).elim
-  by_cases h4n : 4 ∣ n
-  · have hflt : FermatLastTheoremFor n :=
-      FermatLastTheoremFor.mono h4n DkMath.FLT.FLT4_core
-    exact (hflt x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq).elim
-  have hn_ge4 : 4 ≤ n := hn4
-  have h3n_not : ¬ 3 ∣ n := h3n
-  have h4n_not : ¬ 4 ∣ n := h4n
-  -- NOTE:
-  -- 現段階では高指数核補題へ接続（最終的には tiling 側の局所補題で置換予定）。
-  exact (FLT_highExponent_core_pending hn_ge4 h3n_not h4n_not ⟨hx, hy, hz⟩ h_eq).elim
-
-/--
-`PrimeExponentFLTProvider n` を外部から受ける確定版。
-`FLT_from_tromino_tiling` の `so#rry` 部分を使わずに閉じる。
+高指数の場合に必要な素数指数の FLT を `PrimeExponentFLTProvider n` から受け取る。
 -/
 theorem FLT_from_tromino_tiling_of_primeProvider {x y z : ℕ} (n : ℕ)
     (hprimeFLT : PrimeExponentFLTProvider n)
@@ -2026,38 +1958,8 @@ theorem FLT_case_3_via_tromino {x y z : ℕ}
   exact (DkMath.FLT.FLT3_core : FermatLastTheoremFor 3)
     x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq
 
-/-- 一般版：n ≥ 3 の FLT -/
-theorem FLT_general_via_tromino {x y z : ℕ} (n : ℕ)
-    (hn : 3 ≤ n)
-    (hpos : 0 < x ∧ 0 < y ∧ 0 < z)
-    (h_eq : x ^ n + y ^ n = z ^ n) : False := by
-  have hcases : n = 3 ∨ 4 ≤ n := by omega
-  rcases hcases with h3 | hn4
-  · subst h3
-    simpa using FLT_case_3_via_tromino hpos h_eq
-  rcases hpos with ⟨hx, hy, hz⟩
-  by_cases h3n : 3 ∣ n
-  · have hflt : FermatLastTheoremFor n :=
-      FermatLastTheoremFor.mono h3n DkMath.FLT.FLT3_core
-    exact hflt x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq
-  by_cases h4n : 4 ∣ n
-  · have hflt : FermatLastTheoremFor n :=
-      FermatLastTheoremFor.mono h4n DkMath.FLT.FLT4_core
-    exact hflt x y z (Nat.ne_of_gt hx) (Nat.ne_of_gt hy) (Nat.ne_of_gt hz) h_eq
-  -- 戦略：
-  -- 1. z^n - y^n = x^n は宇宙式 Body(n, z-y, y) の面積。
-  -- 2. この Body は彩色不変量の計算により「アンバランス」であり、L型トロミノでは充填不可。
-  -- 3. 一方で x^n という値は、完全 n 次元立方体という「充填可能でバランスされた」領域の面積を
-  --    宇宙式の構造（3+1=4）により、Body と等しくなければならない（はずだが矛盾する）。
-  -- 4. この幾何学的形状の不整合が、FLT の解の非存在に繋がるのじゃ。
-  have hn_ge4 : 4 ≤ n := hn4
-  have h3n_not : ¬ 3 ∣ n := h3n
-  have h4n_not : ¬ 4 ∣ n := h4n
-  exact FLT_highExponent_core_pending hn_ge4 h3n_not h4n_not ⟨hx, hy, hz⟩ h_eq
-
 /--
-`PrimeExponentFLTProvider n` を外部から受ける確定版。
-`FLT_general_via_tromino` の `so#rry` 部分を使わずに閉じる。
+指数 `3`、`4` の既存証明と、`PrimeExponentFLTProvider n` の素数指数証明を使う。
 -/
 theorem FLT_general_via_tromino_of_primeProvider {x y z : ℕ} (n : ℕ)
     (hprimeFLT : PrimeExponentFLTProvider n)
