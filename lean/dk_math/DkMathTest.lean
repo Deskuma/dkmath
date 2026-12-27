@@ -6,9 +6,14 @@ Authors: D. and Wise Wolf.
 
 import DkMathTest.ABC
 import DkMathTest.Algebra.MetallicRatioCore
+import DkMathTest.BSD
+import DkMathTest.EulerGamma
 import DkMathTest.CFBRC
 import DkMathTest.CompletionFacadeAudit
 
+import DkMathTest.CosmicFormula.MultilinearAudit
+import DkMathTest.Lib.Cosmic.IntrinsicEAudit
+import DkMathTest.CosmicFormula.GapAccumulation
 import DkMathTest.CosmicFormula.GTailFactor
 import DkMathTest.CosmicFormula.GTailLibFacade
 import DkMathTest.CosmicFormula.GTailSelection
@@ -241,6 +246,7 @@ import DkMathTest.NumberTheory.QuadraticResidueType
 import DkMathTest.NumberTheory.CyclotomicQRProvenanceLift
 import DkMathTest.Algebra.MetallicRatioCore
 import DkMathTest.CosmicFormula.Rotation.CF2D.IntrinsicPiReview
+import DkMathTest.CosmicFormula.Rotation.CF2D.DyadicPhaseReview
 import DkMathTest.CosmicFormula.ThreeElement.Basic
 import DkMathTest.CosmicFormula.ThreeElement.MagicCore
 import DkMathTest.CosmicFormula.ThreeElement.Assimilation
@@ -485,5 +491,7 @@ import DkMathTest.FLT.FreyResidueFrobeniusGeneration
 import DkMathTest.FLT.Note032ResidueFrobeniusGenerationAudit
 import DkMathTest.FLT.FreyResidualFrobeniusBranches
 import DkMathTest.FLT.Note032ResidualFrobeniusBranchesAudit
+
+import DkMathTest.Schanuel
 
 #print "file: DkMathTest"

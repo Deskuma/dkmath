@@ -6,6 +6,9 @@ __*
 !__init__.py
 *.inserted
 
+**/.local_reference/
+*.bundle
+*.bundle.sha256
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
