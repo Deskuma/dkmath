@@ -1,0 +1,80 @@
+NOTE-013 / 2026-12-13 JST
+dev/ABC-GN-core-261211-v0
+09cde0f1da09da3f6de3cae64990baeb41d5cb13
+leanprover/lean4:v4.34.1
+d13f23b723b8a846827a245b89c10fc7d3f11612
+./lean-build.sh --agent --check DkMath.ABC.ArithmeticDefectHoles
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=12.23s ERRORS=0 WARNINGS=0
+Build completed successfully (8961 jobs).
+./lean-build.sh --agent --check DkMath.ABC.ArithmeticModularHoles
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=11.99s ERRORS=0 WARNINGS=0
+Build completed successfully (8962 jobs).
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticHolesAudit
+STATUS=SUCCESS
+EXIT_CODE=0
+ELAPSED=41.12s
+ERRORS=0
+WARNINGS=0
+DkMath.ABC.Arithmetic.defect_slots: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.rectangle_cover: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.weightCoeff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.sums: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.mem_sums: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.defect_image: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.slots: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.sums_slots: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.sum_endpoints: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.holeGap: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.short_of_sums: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.short_of_holes: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.hullCount: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.hull_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.modular_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.pivotCount: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.pivot_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.pivot_short: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.runLength: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.exact_pivot: [propext, Classical.choice, Quot.sound]
+PASS: NOTE-013 20 arithmetic roots
+Build completed successfully (8963 jobs).
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+STATUS=SUCCESS
+EXIT_CODE=0
+ELAPSED=37.29s
+ERRORS=0
+WARNINGS=0
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:128:0: PASS: 27 NOTE-003 declarations use only allowed axioms.
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: PASS: 25 polynomial declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialGNAudit.lean:124:0: PASS: 38 PolynomialGN declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialMultiplicityDerivativeAudit.lean:175:0: PASS: 25 NOTE-006 declarations use only allowed axioms.
+info: DkMathTest/ABC/IntegerPolynomialTransportAudit.lean:131:0: PASS: 30 NOTE-007 declarations use only allowed axioms.
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:143:0: PASS: 37 NOTE-008 declarations and reused endpoints use only allowed axioms.
+info: DkMathTest/ABC/GNUniformCalibrationAudit.lean:86:0: PASS: 24 NOTE-009 declarations and reused endpoints.
+info: DkMathTest/ABC/ABCResearchFrontierAudit.lean:158:0: PASS: NOTE-010 54 new declarations and 57 reused endpoints.
+info: DkMathTest/ABC/GapAudit.lean:42:0: PASS: 46 GAP-001 roots
+info: DkMathTest/ABC/ArithmeticWronskianAudit.lean:114:0: PASS: NOTE-011 86 arithmetic roots
+info: DkMathTest/ABC/ArithmeticHolesAudit.lean:84:0: PASS: NOTE-013 20 arithmetic roots
+info: DkMathTest/ABC/ArithmeticAddressAudit.lean:129:0: PASS: NOTE-012 57 arithmetic roots
+Build completed successfully (12574 jobs).
+
+python3 docs/dev/ABC-GN-core-261211-v0/evidence/check-note013.py
+(1, 80, 81) R 30 H 4 slots 285 V 125 B 25 residues 23 hull 121 S 121 outer 164 inner 0
+(1, 2400, 2401) R 210 H 20 slots 38221 V 6615 B 315 residues 311 hull 6551 S 6551 outer 31670 inner 0
+(5, 27, 32) R 30 H 3 slots 325 V 64 B 16 residues 7 hull 55 S 55 outer 270 inner 0
+(3, 125, 128) R 30 H 6 slots 3145 V 343 B 49 residues 19 hull 313 S 313 outer 2832 inner 0
+(1, 4095, 4096) R 2730 H 8 slots 75919 V 25515 B 2835 residues 2744 hull 24787 S 24787 outer 51132 inner 0
+(1, 4374, 4375) R 210 H 74 slots 445001 V 118125 B 1575 residues 1574 hull 118101 S 118101 outer 326900 inner 0
+(9, 6241, 6250) R 2370 H 41 slots 134850 V 74088 B 1764 residues 1756 hull 73768 S 73768 outer 61082 inner 0
+(1, 63, 64) R 42 H 5 slots 403 V 180 B 30 residues 14 hull 181 S 165 outer 222 inner 16
+family p 5 q 21 e 8 n 1044908 period 1562500
+family p 7 q 57 e 8 n 28890768 period 34588806
+family p 11 q 12 e 16 n 27553987284225180 period 459497298635721610
+family p 13 q 66 e 16 n 6957851675867823204 period 7984999310198158092
+family p 17 q 120 e 32 n 36681242747925076779442897408486594031696 period 37886585516167475933505700757135219957776
+
+86 + 57 prior arithmetic roots retained. 20 new roots matched recorded axiom results. 12 examples.
+Forbidden construct scan on Arithmetic modules and new tests (strings excluded): clean.
+Local Markdown links: 72 passed.
+git diff --check and untracked-file whitespace checks: clean.
+Independent complement counts and modular lift checks reproduced saved output.

@@ -69,11 +69,10 @@ theorem production_boundary_hypothesis_not_necessary :
 #print axioms DkMath.NumberTheory.PrimitiveBeam.exists_primitive_prime_factor_as_prop
 #print axioms DkMath.NumberTheory.PrimitiveBeam.primitive_prime_dvd_GN_body
 #print axioms DkMath.NumberTheory.GcdNext.cyclotomic_eval_divides
+#print axioms DkMath.NumberTheory.GcdNext.primitive_prime_valuation_bound_counterexample
 #print axioms DkMath.NumberTheory.GcdNext.cyclotomic_squarefree
 #print axioms DkMath.NumberTheory.GcdNext.noLift_GN_of_primitive_prime_factor_is_false
 #print axioms DkMath.NumberTheory.GcdNext.padicValNat_primitive_prime_factor_le_one_of_squarefree_G
-#print axioms DkMath.NumberTheory.GcdNext.squarefree_implies_padic_val_le_one_research
-#print axioms DkMath.NumberTheory.PrimitiveBeam.primitive_prime_obstructs_GN_perfect_power_research
 #print axioms DkMath.NumberTheory.Primitive.primitiveConservationKernel_dichotomy_of_le_fine_squareBody
 #print axioms DkMath.NumberTheory.StructuralArithmetic.freshPrimeDirection_GN_of_primitivePrimeFactor
 

@@ -1,0 +1,120 @@
+NOTE-011 / 2026-12-13 JST
+dev/ABC-GN-core-261211-v0
+250505ad0a7d5374f581738f1a579b3a905c1b45
+leanprover/lean4:v4.34.1
+mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticWronskianAudit
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=19.47s ERRORS=0 WARNINGS=0
+DkMath.ABC.Arithmetic.mass: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.S: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.pair: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.envelope: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.sigma: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.U: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.S_sum: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.S_mul: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.sigma_eq: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.abs_deriv_le: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.eval_bounds: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.W_le_U: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L_le_W: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.c_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.coeff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.channels: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Supported: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.height: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.defect: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.W: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_zero: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_one: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_one: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.coeff_mul_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_mul: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_pow: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.W_forms: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.tail_dvd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.coeff_factor: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.extra: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_factor: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_dvd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.tail_deriv: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_pos: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_image: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_lift: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.lift_W: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.lift_tail: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.joint_height: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.nu: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.level: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.lattice_steps: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.chain_le: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.chain: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.gaps: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.gaps_comp: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.forced: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.improved: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.log_gaps: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.log_calibration: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L_rad: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L_pos: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.relaxed_dvd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L_dvd_W: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.relaxed_image: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.gcd3: []
+DkMath.ABC.Arithmetic.minors: []
+DkMath.ABC.Arithmetic.delta: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.exact_image: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.delta_dvd_W: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.L_dvd_delta: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.delta_pos: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.extra_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.local_slope: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.S_log: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.c_log_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.residue: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.loss: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.residue_bound: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.prime_height: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.forbidden_strip: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.block_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.odd_cost: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.unbounded_separation: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Slope: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.step: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.J: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.common_slope: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.unit_slope: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.step_iff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.slopes: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.nondegenerate: [propext, Classical.choice, Quot.sound]
+PASS: NOTE-011 86 arithmetic roots
+Build completed successfully (8976 jobs).
+
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=24.36s ERRORS=0 WARNINGS=0
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: PASS: 25 polynomial declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialGNAudit.lean:124:0: PASS: 38 PolynomialGN declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialMultiplicityDerivativeAudit.lean:175:0: PASS: 25 NOTE-006 declarations use only allowed axioms.
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:128:0: PASS: 27 NOTE-003 declarations use only allowed axioms.
+info: DkMathTest/ABC/IntegerPolynomialTransportAudit.lean:131:0: PASS: 30 NOTE-007 declarations use only allowed axioms.
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:143:0: PASS: 37 NOTE-008 declarations and reused endpoints use only allowed axioms.
+info: DkMathTest/ABC/GNUniformCalibrationAudit.lean:86:0: PASS: 24 NOTE-009 declarations and reused endpoints.
+info: DkMathTest/ABC/GapAudit.lean:42:0: PASS: 46 GAP-001 roots
+info: DkMathTest/ABC/ArithmeticWronskianAudit.lean:114:0: PASS: NOTE-011 86 arithmetic roots
+info: DkMathTest/ABC/ABCResearchFrontierAudit.lean:158:0: PASS: NOTE-010 54 new declarations and 57 reused endpoints.
+Build completed successfully (12564 jobs).
+
+Independent integer enumeration by coefficient equations (one positive sign):
+1+108=109: coefficients [108, 108], [1], delta=108, min H=108, witness=(-107, 108, 108)
+1+80=81: coefficients [160, 16], [108], delta=432, min H=4, witness=(3, -3, 4)
+1+2400=2401: coefficients [6000, 800, 960], [1372], delta=27440, min H=20, witness=(-1, 19, 19, 20)
+
+Public roots = audit list = recorded axiom results (86/86).
+Forbidden declaration and proof token scan (new Lean files, strings excluded): clean.
+Local Markdown link checks: 52 passed.
+git diff --check and untracked-file whitespace checks: clean.

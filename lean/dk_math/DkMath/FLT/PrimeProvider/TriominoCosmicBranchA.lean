@@ -1032,8 +1032,7 @@ abbrev PrimeGe5BranchASmallerCounterexampleTarget : Prop :=
 /--
 Branch A の shape 値を refute する lower-layer 契約。
 
-ここを clean な descent/shrink kernel で埋めれば、
-`Basic.lean` 側は `primeGe5BranchARefuter_default` をそのまま呼び続けてよい。
+Branch A の refuter はこの契約を明示的な入力として受け取れる。
 -/
 abbrev PrimeGe5BranchAShapeValueToRefuterTarget : Prop :=
   ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
@@ -4167,203 +4166,6 @@ theorem primeGe5BranchANormalFormPowFactorizationNePSpine_of_supportKernel
         hpack hp_dvd_gap hgap hsGN hqP hqp hq_s)
 
 /--
-`q ≠ p` comparison の最終核。
-
-現状ここまで削ると、残っている数学は support separation だけである。
-
-付録:
-- 実装上はまだ `so#rry` を含むが、意味論的には
-  「`NeP` comparison route の active 情報が coprime まで縮んだ後の final checkpoint」
-  を表す。
-- したがってこの定理は、未完の穴というより
-  route 終了判定のための設計マーカーとして読むのが正しい。
-
-Refactor TODO:
-- minimality / descent / 別 arithmetic kernel の出口が固まったら、
-  この declaration はその新 route への adapter に置き換える。
-- もし comparison route を正式終了するなら、
-  名前も `...Checkpoint` 系へ寄せることを検討する。
--/
-theorem primeGe5BranchANormalFormNePCoprimeKernel_default :
-    PrimeGe5BranchANormalFormNePCoprimeKernelTarget := by
-  intro p x y z t s hpack hp_dvd_gap hgap hsGN hp_cop_ts
-  let _ := p
-  let _ := x
-  let _ := y
-  let _ := z
-  let _ := t
-  let _ := s
-  let _ := hpack
-  let _ := hp_dvd_gap
-  let _ := hgap
-  let _ := hsGN
-  let _ := hp_cop_ts
-  /-
-  TODO:
-  1. `q ≠ p` support separation は既に `Nat.Coprime t s` から出るので、
-     comparison-based refuter の active 情報はここで尽きている。
-  2. したがって Branch A の最終矛盾は、
-     `Nat.Coprime t s` 単独ではなく
-     minimality / descent / 別 arithmetic kernel
-     へ設計転換して取りに行く必要がある。
-  -/
-  sorry
-
-/--
-`q ≠ p` comparison の最終核。
-
-現状ここまで削ると、残っている数学は support separation だけである。
--/
-theorem primeGe5BranchANormalFormNePSupportKernel_default :
-    PrimeGe5BranchANormalFormNePSupportKernelTarget := by
-  exact primeGe5BranchANormalFormNePSupportKernel_of_coprimeKernel
-    primeGe5BranchANormalFormNePCoprimeKernel_default
-
-/--
-`q ≠ p` 側の spine kernel 実装入口。
--/
-theorem primeGe5BranchANormalFormPowFactorizationNePSpine_default :
-    PrimeGe5BranchANormalFormPowFactorizationNePSpineTarget := by
-  exact primeGe5BranchANormalFormPowFactorizationNePSpine_of_supportKernel
-    primeGe5BranchANormalFormNePSupportKernel_default
-
-/--
-factorization-part の `q ≠ p` 側実装入口。
-
-ここでは `q ≠ p` の指数比較だけを isolated に受ける。
--/
-theorem primeGe5BranchANormalFormPowFactorizationNeP_default :
-    PrimeGe5BranchANormalFormPowFactorizationNePTarget := by
-  exact primeGe5BranchANormalFormPowFactorizationNeP_of_spineKernel
-    primeGe5BranchANormalFormPowFactorizationNePSpine_default
-
-/--
-comparison kernel の factorization-part 実装入口。
-
-ここでは prime ごとの指数比較だけを残し、
-comparison の本当の算術 obstruction を 1 点へ集約する。
--/
-theorem primeGe5BranchANormalFormPowFactorizationPart_default :
-    PrimeGe5BranchANormalFormPowFactorizationPartTarget := by
-  exact primeGe5BranchANormalFormPowFactorizationPart_of_neP
-    primeGe5BranchANormalFormPowFactorizationNeP_default
-
-/--
-X-pow exact kernel の実装入口。
-
-ここでは `x^p = (t * (p * s))^p` と factorization exactness まで explicit に受け、
-最後の `x^p` 側衝突だけを残す。
--/
-theorem primeGe5BranchANormalFormPowComparisonKernel_default :
-    PrimeGe5BranchANormalFormPowComparisonKernelTarget := by
-  exact primeGe5BranchANormalFormPowComparisonKernel_of_parts
-    primeGe5BranchANormalFormPowEqualityPart_default
-    primeGe5BranchANormalFormPowFactorizationPart_default
-
-/--
-X-pow exact kernel の実装入口。
-
-ここでは `x^p` 側 exactness に加え、`gap * GN` 側 exactness も explicit に受け、
-最後の比較核だけを残す。
--/
-theorem primeGe5BranchANormalFormXPowExactKernel_default :
-    PrimeGe5BranchANormalFormXPowExactKernelTarget := by
-  exact primeGe5BranchANormalFormXPowExactKernel_of_powComparisonKernel
-    primeGe5BranchANormalFormPowComparisonKernel_default
-
-/--
-x-factor kernel の実装入口。
-
-ここでは `x = t * (p * s)` と `Nat.Coprime (t * (p * s)) y`
-まで explicit に受け、最後の `x` 側 exactness との衝突だけを残す。
--/
-theorem primeGe5BranchANormalFormXFactorKernel_default :
-    PrimeGe5BranchANormalFormXFactorKernelTarget := by
-  exact primeGe5BranchANormalFormXFactorKernel_of_xpowExactKernel
-    primeGe5BranchANormalFormXPowExactKernel_default
-
-/--
-GN linear-factor kernel の実装入口。
-
-ここでは `Nat.Coprime p (s ^ p)` と `Nat.Coprime (p * s) y`
-まで explicit に受け、最後の線形/冪因子の局所衝突だけを残す。
--/
-theorem primeGe5BranchANormalFormGNLinearFactorKernel_default :
-    PrimeGe5BranchANormalFormGNLinearFactorKernelTarget := by
-  exact primeGe5BranchANormalFormGNLinearFactorKernel_of_xFactorKernel
-    primeGe5BranchANormalFormXFactorKernel_default
-
-/--
-GN factor kernel の実装入口。
-
-ここでは `p * s^p ⟂ y` と `s^p ⟂ y` まで explicit に受け、
-最後の factor-level 局所衝突だけを残す。
--/
-theorem primeGe5BranchANormalFormGNFactorKernel_default :
-    PrimeGe5BranchANormalFormGNFactorKernelTarget := by
-  exact primeGe5BranchANormalFormGNFactorKernel_of_linearFactorKernel
-    primeGe5BranchANormalFormGNLinearFactorKernel_default
-
-/--
-GN-side local kernel の実装入口。
-
-ここでは `GN ⟂ y` まで explicit に受け取り、
-最後の `GN` 側局所衝突だけを残す。
--/
-theorem primeGe5BranchANormalFormGNRightKernel_default :
-    PrimeGe5BranchANormalFormGNRightKernelTarget := by
-  exact primeGe5BranchANormalFormGNRightKernel_of_factorKernel
-    primeGe5BranchANormalFormGNFactorKernel_default
-
-/--
-local coprime kernel の実装入口。
-
-ここでは `p ⟂ s` と `p ∤ y` まで explicit に並べた上で、
-最後の局所 gcd / valuation 衝突だけを扱う。
--/
-theorem primeGe5BranchANormalFormLocalCoprimeKernel_default :
-    PrimeGe5BranchANormalFormLocalCoprimeKernelTarget := by
-  exact primeGe5BranchANormalFormLocalCoprimeKernel_of_GNRightKernel
-    primeGe5BranchANormalFormGNRightKernel_default
-
-/--
-Branch A arithmetic kernel の実装入口。
-
-未完核を normal form そのものから切り離し、
-抽出済みの算術拘束だけへ局所化する。
--/
-theorem primeGe5BranchANormalFormArithmeticKernel_default :
-    PrimeGe5BranchANormalFormArithmeticKernelTarget := by
-  exact primeGe5BranchANormalFormArithmeticKernel_of_localCoprimeKernel
-    primeGe5BranchANormalFormLocalCoprimeKernel_default
-
-/--
-Branch A の normal-form refuter 実装入口。
-
-ここが clean な局所 gcd / valuation 衝突数学へ置換される最終穴。
--/
-theorem primeGe5BranchANormalFormRefuter_default :
-    PrimeGe5BranchANormalFormRefuterTarget := by
-  exact primeGe5BranchANormalFormRefuter_of_arithmetic_kernel
-    primeGe5BranchANormalFormArithmeticKernel_default
-
-/--
-Branch A の shape-witness kernel 実装入口。
-
-ここが clean descent / shrink 数学へ最終的に置換される本当の残穴。
--/
-theorem primeGe5BranchAShapeWitnessKernel_default :
-    PrimeGe5BranchAShapeWitnessKernelTarget := by
-  exact primeGe5BranchAShapeWitnessKernel_of_normalFormRefuter
-    primeGe5BranchANormalFormRefuter_default
-
-/-- Branch A の shape-value refuter 実装入口。 -/
-theorem primeGe5BranchAShapeValueToRefuter_default :
-    PrimeGe5BranchAShapeValueToRefuterTarget :=
-  primeGe5BranchAShapeValueToRefuter_of_witness_kernel
-    primeGe5BranchAShapeWitnessKernel_default
-
-/--
 shape-factorization と shape-value refuter 契約が揃えば、
 Branch A 専用 refuter が得られる。
 -/
@@ -4537,25 +4339,6 @@ Branch A witness route bundle の default 実装。
 theorem branchAWitnessRouteBundle_default :
     BranchAWitnessRouteBundleTarget :=
   primeGe5BranchAWieferichOnY_default
-
-/--
-Branch A contradiction route bundle の default 実装。
--/
-theorem branchAContradictionRouteBundle_default :
-    BranchAContradictionRouteBundleTarget :=
-  branchAContradictionRouteBundle_of_arithmeticKernel
-    primeGe5BranchANormalFormArithmeticKernel_default
-
-/--
-Phase B bundle 入口から直接読む Branch A refuter default。
--/
-theorem primeGe5BranchARefuter_of_routeBundles_default :
-    ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
-      p ∣ (z - y) →
-      False :=
-  primeGe5BranchARefuter_of_routeBundles
-    branchAWitnessRouteBundle_default
-    branchAContradictionRouteBundle_default
 
 /-- Branch A 条件付きで、`z` 最小の反例 pack を no-`so#rry` で選べる。 -/
 theorem minimalPrimeGe5CounterexampleSelectionA_impl :
@@ -5427,21 +5210,6 @@ theorem primeGe5BranchARefuter_of_primitiveMainline
       p ∣ (z - y) →
       False :=
   primeGe5BranchARefuter_of_errorLift_and_primitive hErr hLift hPrim
-
-/--
-`FLT_of_coprime` の residual branch から呼ぶ Branch A 専用 refuter 入口。
-
-将来は `PrimeGe5BranchAGapPowFactorizationTarget` と shape/descent kernel を
-ここで合成する。現段階では残差 `so#rry` を `Basic.lean` から切り離して
-この lower layer に局所化する。
--/
-theorem primeGe5BranchARefuter_default :
-    ∀ {p x y z : ℕ}, PrimeGe5CounterexamplePack p x y z →
-      p ∣ (z - y) →
-      False := by
-  exact primeGe5BranchARefuter_of_shape_pipeline
-    primeGe5BranchAShapeFactorization_default
-    primeGe5BranchAShapeValueToRefuter_default
 
 /-! ### §R. Restore structural lemmas
 

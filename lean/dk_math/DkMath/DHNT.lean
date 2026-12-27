@@ -5,5 +5,6 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.DHNT.DHNT_Base
+import DkMath.DHNT.Lattices
 import DkMath.DHNT.UnitNatLayers
 import DkMath.DHNT.DynamicArithmeticSequence

@@ -18,7 +18,3 @@ open DkMath.FLT.Seven
 #print axioms DkMath.FLT.cyclotomicUnitNormalization_of_firstCase_of_pack_thin_withoutProduct
 #print axioms DkMath.FLT.cyclotomicNormGNPower_of_firstCase_of_pack_thin
 #print axioms DkMath.FLT.triominoNoWieferichBridge_of_provider
-
-/- These are intentionally quarantined legacy/default surfaces. -/
-#print axioms DkMath.FLT.triominoCosmicNoPowOnGN_default
-#print axioms DkMath.FLT.cyclotomicNormDescentNonFirstCaseGNPowerReceiver_of_classGroupPTorsionFree

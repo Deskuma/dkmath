@@ -31,6 +31,5 @@ namespace DkMathTest.FLT
 #print axioms DkMath.gcd_three_case_contra_template  -- OK: no Research link 2026/03/17 00:35
 #print axioms DkMath.gcd_u_GN3  -- OK: no Research link 2026/03/17
 #print axioms DkMath.u_eq_one_of_coprime_gcd  -- OK: no Research link 2026/03/17 00:35
-#print axioms DkMath.FLT  -- NG: 2026/02/22 07:39 so#rryAx
 
 end DkMathTest.FLT
