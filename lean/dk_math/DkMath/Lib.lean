@@ -12,6 +12,8 @@ import DkMath.Lib.Gap.CosmicBridge
 import DkMath.Lib.Algebra.BinomTail
 import DkMath.Lib.Algebra.CoprimeFieldGeneration
 import DkMath.Lib.Algebra.DedekindValuationEquiv
+import DkMath.Lib.Algebra.DifferentialCriterion
+import DkMath.Lib.Algebra.DifferentialRank
 import DkMath.Lib.Algebra.DiscreteValuationRigidity
 import DkMath.Lib.Algebra.FiniteInversionHalf
 import DkMath.Lib.Algebra.FiniteInversionHalfTransport
@@ -77,6 +79,7 @@ import DkMath.Lib.Cosmic.CoreNested
 import DkMath.Lib.Cosmic.CoreNestedTransport
 import DkMath.Lib.Cosmic.CyclicDeterminant
 import DkMath.Lib.Cosmic.ExpAccumulation
+import DkMath.Lib.Cosmic.Gap
 import DkMath.Lib.Cosmic.IntrinsicE
 import DkMath.Lib.Cosmic.IntrinsicEBridge
 import DkMath.Lib.Cosmic.Tensor
@@ -350,6 +353,12 @@ import DkMath.Lib.NumberTheory.HomogeneousCyclotomicPrimeAddress
 import DkMath.Lib.NumberTheory.HomogeneousPowerQuotient
 import DkMath.Lib.NumberTheory.IdealGaloisTransport
 import DkMath.Lib.NumberTheory.IdealPowerObstruction
+import DkMath.Lib.NumberTheory.IntegerGap
+import DkMath.Lib.NumberTheory.UnitDetChain
+import DkMath.Lib.NumberTheory.IntegerWindow
+import DkMath.Lib.NumberTheory.SternBrocot
+import DkMath.Lib.NumberTheory.RationalGrid
+import DkMath.Lib.NumberTheory.ObserverCoordinates
 import DkMath.Lib.NumberTheory.IntegralClosureInertiaLift
 import DkMath.Lib.NumberTheory.KummerInertia
 import DkMath.Lib.NumberTheory.PrimeLogIndependence
@@ -365,6 +374,7 @@ import DkMath.Lib.NumberTheory.NumberFieldInertiaGeneration
 import DkMath.Lib.NumberTheory.NumberFieldInertiaRepresentation
 import DkMath.Lib.NumberTheory.OddRootPairMoments
 import DkMath.Lib.NumberTheory.PadicValNat
+import DkMath.Lib.NumberTheory.RatDenominator
 import DkMath.Lib.NumberTheory.PhaseClassPacket
 import DkMath.Lib.NumberTheory.PhaseObstructionTransport
 import DkMath.Lib.NumberTheory.PolynomialHenselDigit

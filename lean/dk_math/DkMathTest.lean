@@ -6,6 +6,8 @@ Authors: D. and Wise Wolf.
 
 import DkMathTest.ABC
 import DkMathTest.Algebra.MetallicRatioCore
+import DkMathTest.BSD
+import DkMathTest.EulerGamma
 import DkMathTest.CFBRC
 import DkMathTest.CompletionFacadeAudit
 
@@ -489,5 +491,7 @@ import DkMathTest.FLT.FreyResidueFrobeniusGeneration
 import DkMathTest.FLT.Note032ResidueFrobeniusGenerationAudit
 import DkMathTest.FLT.FreyResidualFrobeniusBranches
 import DkMathTest.FLT.Note032ResidualFrobeniusBranchesAudit
+
+import DkMathTest.Schanuel
 
 #print "file: DkMathTest"
