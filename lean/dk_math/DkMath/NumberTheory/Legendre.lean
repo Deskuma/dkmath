@@ -121,6 +121,7 @@ import DkMath.NumberTheory.Legendre.GnomonPooledThresholdAudit
 import DkMath.NumberTheory.Legendre.GnomonRepeatedCarryPhase
 import DkMath.NumberTheory.Legendre.GnomonRepeatedBaseAggregate
 import DkMath.NumberTheory.Legendre.GnomonQFloorPulse
+import DkMath.NumberTheory.Legendre.ShellDefect
 
 #print "file: DkMath.NumberTheory.Legendre"
 

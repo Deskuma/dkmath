@@ -1,0 +1,113 @@
+NOTE-012 / 2026-12-13 JST
+dev/ABC-GN-core-261211-v0
+225f88c4f8e4cbe5e007fa5a5683ab82baff779f
+
+leanprover/lean4:v4.34.1
+d13f23b723b8a846827a245b89c10fc7d3f11612
+./lean-build.sh --agent --check DkMathTest.ABC.ArithmeticAddressAudit
+STATUS=SUCCESS EXIT_CODE=0 ELAPSED=16.70s ERRORS=0 WARNINGS=0
+DkMath.ABC.Arithmetic.coefficient_bezout: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.reduced: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_reduced: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.reduced_address: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.reduced_dvd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.W_address: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address_forms: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.exponentAt: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.modulus: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.prime_address: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.channel_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address_dvd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address_abs: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address_gcd: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.forced_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.deriv_sub: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.defect_sub: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.W_sub: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.address_diff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Fibre: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.attainable: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.correction: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.fibre_iff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.cost: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.spanCost: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.stride: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.onePivot: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.pinned: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.separated: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Short: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.eval_cost: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.separated_zero: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.rectangle: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Apart: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.clip: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.remaining: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.totalMass: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.two_pivot_height: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.blind: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.multiplicities: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.budget: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.blind_mul: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.radical_height: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.cubic: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.target: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.fresh: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.freshBlock: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.inherited: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.residual: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.Extends: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.cubic_balance: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.inherited_prime: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.inherited_three: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.extension_iff: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.extension_scale: [propext, Classical.choice, Quot.sound]
+DkMath.ABC.Arithmetic.cubic_prime_cost: [propext, Classical.choice, Quot.sound]
+PASS: NOTE-012 57 arithmetic roots
+Build completed successfully (9064 jobs).
+
+./lean-build.sh --agent --check DkMath.ABC DkMath DkMath.FLT DkMath.Lib DkMathTest
+STATUS=SUCCESS
+EXIT_CODE=0
+ELAPSED=31.01s
+ERRORS=0
+WARNINGS=0
+info: DkMathTest/ABC/MasonStothersBridgeAudit.lean:139:0: PASS: 25 polynomial declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialGNAudit.lean:124:0: PASS: 38 PolynomialGN declarations use only allowed axioms.
+info: DkMathTest/ABC/PolynomialMultiplicityDerivativeAudit.lean:175:0: PASS: 25 NOTE-006 declarations use only allowed axioms.
+info: DkMathTest/ABC/ConjectureAudit.lean:16:0: PASS: selected ABC core and conditional API use only allowed axioms.
+info: DkMathTest/ABC/UniformEquivalenceAudit.lean:128:0: PASS: 27 NOTE-003 declarations use only allowed axioms.
+info: DkMathTest/ABC/IntegerPolynomialTransportAudit.lean:131:0: PASS: 30 NOTE-007 declarations use only allowed axioms.
+info: DkMathTest/ABC/GNKummerChannelsAudit.lean:143:0: PASS: 37 NOTE-008 declarations and reused endpoints use only allowed axioms.
+info: DkMathTest/ABC/GNUniformCalibrationAudit.lean:86:0: PASS: 24 NOTE-009 declarations and reused endpoints.
+info: DkMathTest/ABC/GapAudit.lean:42:0: PASS: 46 GAP-001 roots
+info: DkMathTest/ABC/ArithmeticAddressAudit.lean:129:0: PASS: NOTE-012 57 arithmetic roots
+info: DkMathTest/ABC/ABCResearchFrontierAudit.lean:158:0: PASS: NOTE-010 54 new declarations and 57 reused endpoints.
+info: DkMathTest/ABC/ArithmeticWronskianAudit.lean:114:0: PASS: NOTE-011 86 arithmetic roots
+Build completed successfully (12571 jobs).
+
+python3 docs/dev/ABC-GN-core-261211-v0/evidence/check-note012.py
+Search cap 200. None means no certificate within the search.
+(1, 8, 9) R 6 nu 1 J 0 pair 2 cube 2 rectangle 2 {2: 2, 3: 2}
+(1, 80, 81) R 30 nu 2 J 0 pair 27 cube 14 rectangle 12 {2: 12, 5: 4, 3: 12}
+(1, 2400, 2401) R 210 nu 1 J 0 pair 343 cube 154 rectangle 57 {2: 1, 3: 57, 5: 4, 7: 57}
+(5, 27, 32) R 30 nu 3 J 5 pair 27 cube 9 rectangle 9 {5: 9, 3: 9, 2: 9}
+(3, 125, 128) R 30 nu 1 J 21 pair 75 cube 22 rectangle 22 {3: 22, 5: 22, 2: 22}
+(9, 6241, 6250) R 2370 nu 10 J 2 pair 79 cube 69 rectangle 56 {3: 56, 79: 56, 2: 56, 5: 0}
+(1, 4095, 4096) R 2730 nu 4 J 0 pair 4096 cube 24 rectangle 19 {3: 19, 5: 4, 7: 6, 13: 12, 2: 19}
+(1, 4374, 4375) R 210 nu 1 J 0 pair 729 cube None rectangle 198 {2: 198, 3: 2, 5: 4, 7: 198}
+(2, 3, 5) R 30 nu 1 J 1 pair 1 cube 1 rectangle 1 {2: 1, 3: 1, 5: 1}
+(1, 108, 109) R 654 nu 6 J 0 pair 108 cube None rectangle 108 {2: 108, 3: 0, 109: 108}
+5+27 H 8 shifts [[-2, -1, 0, 1], [-18, -17, -16, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2], [-26, -21, -16, -11, -6, -1, 4, 9]] intersection []
+5+27 H 9 shifts [[-2, -1, 0, 1], [-19, -18, -17, -16, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1], [-31, -26, -21, -16, -11, -6, -1, 4, 9, 14]] intersection [-1]
+(2, 3, 5) R 30 G 49 {7: 2} fresh gcd 14 residual -11 index 14
+(3, 1, 4) R 6 G 21 {3: 1, 7: 1} fresh gcd 3 residual 8 index 3
+(1, 80, 81) R 30 G 19441 {19441: 1} fresh gcd 1 residual 208656 index 1
+(544, 81, 625) R 510 G 447811 {7: 2, 13: 1, 19: 1, 37: 1} fresh gcd 7 residual -679968 index 7
+(960, 1, 961) R 930 G 924483 {3: 1, 7: 2, 19: 1, 331: 1} fresh gcd 21 residual 11445696 index 7
+
+NOTE-011 roots retained: 86. New roots = audit list = axiom results (57, 27 definitions and 30 theorems).
+Forbidden declaration and proof token scan (Arithmetic modules and new tests, strings excluded): clean.
+Local Markdown links: 64 passed.
+git diff --check and untracked-file whitespace checks: clean.
+Independent enumeration reproduced saved output.

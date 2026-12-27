@@ -5,6 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.ABC.GNExceptionalExcessOddPrime
+import DkMath.ABC.ABCMainTheorem
 
 #print "file: DkMath.ABC.GNJointPressureOddPrime"
 
@@ -503,5 +504,10 @@ theorem abc_of_GNOddPrimeJointContract
       hsum := hab
       hcop := hcop }
   exact hpositive T (Nat.pos_of_ne_zero ha0) (Nat.pos_of_ne_zero hb0)
+
+/-- A uniform odd-prime joint-pressure contract supplies the normalized ABC bound. -/
+theorem abcBoundAt_of_GNOddPrimeJointContract {ε : ℝ}
+    (H : ABCGNOddPrimeJointContract ε) : ABCBoundAt ε :=
+  (abcBoundAt_iff_triple ε).mpr (abc_positive_of_GNOddPrimeJointContract H)
 
 end DkMath.ABC
