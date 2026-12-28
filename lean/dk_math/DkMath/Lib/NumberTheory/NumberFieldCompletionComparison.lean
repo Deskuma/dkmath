@@ -117,10 +117,10 @@ theorem exists_approximation_of_ef_eq_one
 /-- 任意の体元を、指定した非零の付値半径以内まで同じ底体から近似する。 -/
 theorem exists_valuation_sub_lt_of_ef_eq_one
     (he : v.asIdeal.ramificationIdx' w.asIdeal = 1)
-    (hf : w.asIdeal.inertiaDeg (𝓞 F) = 1) (x : M) (γ : ℤᵐ⁰ˣ) :
+    (hf : w.asIdeal.inertiaDeg (𝓞 F) = 1) (x : M) (γ : ℤᵐ⁰) (hγ : γ ≠ 0) :
     ∃ a : F, w.valuation M (x - algebraMap F M a) < γ := by
   by_cases hx : x = 0
-  · exact ⟨0, by simp [hx]⟩
+  · exact ⟨0, by simpa [hx] using (pos_iff_ne_zero.mpr hγ)⟩
   have hxval : w.valuation M x ≠ 0 := by simpa using hx
   obtain ⟨π, hπ⟩ := v.valuation_exists_uniformizer F
   have hπw : w.valuation M (algebraMap F M π) = exp (-1) := by
@@ -149,7 +149,7 @@ theorem exists_valuation_sub_lt_of_ef_eq_one
         mul_lt_mul_of_pos_right hk (pos_iff_ne_zero.mpr hxval)
       _ = 1 := inv_mul_cancel₀ hxval
   obtain ⟨n, hn⟩ := exists_exp_neg_natCast_lt
-    (mul_ne_zero (Units.ne_zero γ) (show exp (-(k : ℤ)) ≠ 0 from exp_ne_zero))
+    (mul_ne_zero hγ (show exp (-(k : ℤ)) ≠ 0 from exp_ne_zero))
   obtain ⟨a, ha⟩ := exists_approximation_of_ef_eq_one v w he hf n z hz
   refine ⟨a / d, ?_⟩
   have heq : x - algebraMap F M (a / d) = (z - algebraMap F M a) / algebraMap F M d := by
@@ -233,8 +233,27 @@ theorem denseRange_valuedMap_of_ef_eq_one
     (he : v.asIdeal.ramificationIdx' w.asIdeal = 1)
     (hf : w.asIdeal.inertiaDeg (𝓞 F) = 1) :
     DenseRange (algebraMap (WithVal (v.valuation F)) (WithVal (w.valuation M))) := by
-  -- Temporarily defer this expensive value-group lifting proof during the v4.35.0 migration.
-  sorry
+  apply dense_iff_inter_open.mpr
+  intro U hU hne
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨γ, hγ⟩ := Valued.mem_nhds.mp (hU.mem_nhds hx)
+  obtain ⟨a, ha⟩ := exists_valuation_sub_lt_of_ef_eq_one v w he hf x.ofVal
+    (ValueGroup₀.embedding γ.val) (by simp)
+  refine ⟨algebraMap (WithVal (v.valuation F)) (WithVal (w.valuation M))
+    (WithVal.toVal (v.valuation F) a), ?_⟩
+  constructor
+  · apply hγ
+    change Valued.v.restrict (algebraMap (WithVal (v.valuation F))
+      (WithVal (w.valuation M)) (WithVal.toVal (v.valuation F) a) - x) < γ.val
+    rw [Valuation.restrict_lt_iff_lt_embedding]
+    change w.valuation M (algebraMap F M a - x.ofVal) < ValueGroup₀.embedding γ.val
+    calc
+      w.valuation M (algebraMap F M a - x.ofVal) =
+          w.valuation M (-(x.ofVal - algebraMap F M a)) := by congr 2; ring
+      _ = w.valuation M (x.ofVal - algebraMap F M a) :=
+        Valuation.map_neg (w.valuation M) _
+      _ < ValueGroup₀.embedding γ.val := ha
+  · exact ⟨WithVal.toVal (v.valuation F) a, rfl⟩
 
 /-- e=f=1 のとき、自然な完備化写像の像は稠密である。 -/
 theorem completionMap_denseRange_of_ef_eq_one
