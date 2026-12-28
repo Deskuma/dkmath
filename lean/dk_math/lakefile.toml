@@ -4,6 +4,8 @@ keywords = ["math"]
 defaultTargets = ["DkMath"]
 testDriver = "DkMathTest"
 
+allowNonModules = true
+
 [leanOptions]
 pp.unicode.fun = true                 # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
