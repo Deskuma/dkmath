@@ -233,7 +233,7 @@ theorem eisensteinRoundedFst_skew_error_bound (x y : EisensteinInt) :
   have h := abs_sub_round (A + (B - n) / 2)
   dsimp [eisensteinRoundedFst, A, B, n] at h ⊢
   convert h using 1
-  all_goals first | rfl | ring_nf
+  all_goals ring_nf
 
 theorem eisenstein_remainder_size_lt
     (x : EisensteinInt) {y : EisensteinInt} (hy : y ≠ 0) :

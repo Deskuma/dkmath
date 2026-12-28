@@ -121,10 +121,13 @@ variable [(source a b).IsElliptic] (H : AddSubgroup (Points (source a b))) [Fint
 
 include hcard Q hQ0 in
 omit [CharZero K] [(source a b).IsElliptic] in
-set_option linter.unusedFintypeInType false in
+omit [Fintype H] in
+set_option linter.style.haveILetI false in
 /-- [DkMath.Lib] 点数3の同じ核は、任意の非零点 Q とその反対点、無限遠から尽きる。 -/
-theorem three_kernel_cover (R : H) : R.val = 0 ∨ R.val = Q.val ∨ R.val = -Q.val := by
+theorem three_kernel_cover [Finite H] (R : H) :
+    R.val = 0 ∨ R.val = Q.val ∨ R.val = -Q.val := by
   classical
+  letI := Fintype.ofFinite H
   have ho : Odd (Nat.card H) := hcard ▸ (by decide : Odd 3)
   have hQ : Q ≠ 0 := fun hh => hQ0 (congrArg Subtype.val hh)
   have hn : -Q ≠ Q := neg_ne_self_of_odd_kernel (source a b) H ho Q hQ

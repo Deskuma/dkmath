@@ -124,7 +124,7 @@ theorem exists_nonzero_rational_residual_kernel_image (hp2 : p ≠ 2)
       P ∉ L ∧ R ≠ 0 ∧
         baseChangePoint _ R = S.residualDescendedKernelPointMap hp2 L hline hL.isStable P.val := by
   have ht := ((proper_nonzero_iff_finrank_one (finrank_torsion_prime S.rationalCurve p) L).mpr hline).2
-  obtain ⟨P, _, hP⟩ := SetLike.exists_of_lt (lt_top_iff_ne_top.mpr ht)
+  obtain ⟨P, _, hP⟩ := IsConcreteLE.exists_of_lt (lt_top_iff_ne_top.mpr ht)
   obtain ⟨R, he, hz⟩ := S.exists_rational_residual_kernel_image hp2 L hline hL P
   exact ⟨P, R, hP, fun h => hP (hz.mp h), he⟩
 

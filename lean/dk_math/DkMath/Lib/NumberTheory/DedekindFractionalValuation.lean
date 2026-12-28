@@ -45,7 +45,8 @@ theorem count_spanSingleton (v : HeightOneSpectrum R) (f : F) (hf : f ≠ 0) :
   have ha0 : a ≠ 0 := by intro ha; exact hf (by rw [ha, map_zero, zero_div])
   have hI : FractionalIdeal.spanSingleton R⁰ ((algebraMap R F) a / (algebraMap R F) b) =
       FractionalIdeal.spanSingleton R⁰ ((algebraMap R F) b)⁻¹ * (Ideal.span {a} : Ideal R) := by
-    rw [FractionalIdeal.coeIdeal_span_singleton, FractionalIdeal.spanSingleton_mul_spanSingleton]
+    rw [FractionalIdeal.coeIdeal_span_singleton,
+      ← map_mul (FractionalIdeal.spanSingleton R⁰)]
     congr 1
     rw [div_eq_mul_inv, mul_comm]
   rw [FractionalIdeal.count_well_defined F v

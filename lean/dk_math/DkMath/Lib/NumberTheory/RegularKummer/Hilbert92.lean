@@ -530,6 +530,7 @@ local instance : Module.Finite ℤ G := Module.Finite.of_surjective
   (M := Additive (relativeUnitsWithGenerator p hp hKL σ hσ))
   (QuotientAddGroup.mk' _).toIntLinearMap (QuotientAddGroup.mk'_surjective _)
 
+set_option linter.style.haveILetI false in
 local instance : Module.IsTorsionFree ℤ G := by
   let e := Additive (relativeUnitsWithGenerator p hp hKL σ hσ)
   let S : Submodule ℤ e := Submodule.torsion ℤ e

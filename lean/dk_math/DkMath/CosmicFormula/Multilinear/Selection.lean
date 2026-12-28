@@ -184,7 +184,7 @@ theorem wedge_columns {d : ℕ} (A : Matrix (Fin d) (Fin d) R) :
 
 theorem body_zero_iff {K : Type*} [Field K] (A : Matrix ι ι K) :
     body A = 0 ↔ ¬ LinearIndependent K A.col := by
-  rw [body_eq_det, linearIndependent_cols_iff_isUnit, isUnit_iff_isUnit_det, isUnit_iff_ne_zero,
+  rw [body_eq_det, linearIndependent_col_iff_isUnit, isUnit_iff_isUnit_det, isUnit_iff_ne_zero,
     not_ne_iff]
 
 theorem cyclic_entries (n : ℕ) (z u : R) :

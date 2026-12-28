@@ -543,7 +543,7 @@ private theorem canonicalCommonFactor_scalar_ideal_map
   apply congrArg Ideal.span
   have hcast : (algebraMap ℤ O) (t.powerSplit.gapSplit.a : ℤ) =
       modelEquivRingOfIntegers (t.powerSplit.gapSplit.a : SevenRealCubicInt) := by
-    simp [modelEquivRingOfIntegers, modelToRingOfIntegers_ofInt]
+    simp [modelEquivRingOfIntegers]
   ext n
   simp only [Set.mem_singleton_iff]
   rw [← hcast]
