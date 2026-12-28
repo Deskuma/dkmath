@@ -55,16 +55,8 @@ private theorem fractional_map_ideal (e : R ≃+* S) (I : Ideal R) :
 /-- Mathlib の類群同型は、非零イデアルの実際の像の類を与える。 -/
 theorem classGroup_map_mk0 (e : R ≃+* S) (I : (Ideal R)⁰) :
     ClassGroup.mulEquiv e (ClassGroup.mk0 I) = ClassGroup.mk0 (mapNonzeroIdeal e I) := by
-  apply (ClassGroup.equiv (FractionRing S)).injective
-  simp only [ClassGroup.mulEquiv, MulEquiv.trans_apply, ClassGroup.equiv_mk0,
-    MulEquiv.apply_symm_apply]
-  change QuotientGroup.mk' _
-      (Units.mapEquiv (FractionalIdeal.ringEquivOfRingEquiv
-        (FractionRing R) (FractionRing S) e).toMulEquiv
-        (FractionalIdeal.mk0 (FractionRing R) I)) = _
-  congr 1
-  apply Units.ext
-  exact fractional_map_ideal e I
+  rw [ClassGroup.mulEquiv_mk0]
+  rfl
 
 /-- 恒等環同型は類群の全ての類を固定する。 -/
 theorem classGroup_map_refl (w : ClassGroup R) :

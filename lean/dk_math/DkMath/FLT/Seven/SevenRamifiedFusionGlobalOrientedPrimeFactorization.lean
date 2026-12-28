@@ -52,8 +52,8 @@ def rotateHom : Ring →+* Ring where
     (x : SevenRealCubicInt) :
     rotateHom (ofReal x) = ofReal (rotateEquiv x) := by
   apply QuadraticAlgebra.ext <;>
-    simp [rotateHom, ofReal,
-      QuadraticAlgebra.algebraMap_eq]
+    simp [rotateHom, ofReal, QuadraticAlgebra.algebraMap_re,
+      QuadraticAlgebra.algebraMap_im]
 
 @[simp] theorem rotateHom_zeta :
     rotateHom zeta = zeta ^ 2 := by
@@ -65,8 +65,8 @@ theorem rotateHom_three (x : Ring) :
     rotateHom (rotateHom (rotateHom x)) = x := by
   rw [show x = ofReal x.re + zeta * ofReal x.im by
     apply QuadraticAlgebra.ext <;>
-      simp [ofReal, zeta,
-        QuadraticAlgebra.algebraMap_eq]]
+      simp [ofReal, zeta, QuadraticAlgebra.algebraMap_re,
+        QuadraticAlgebra.algebraMap_im]]
   simp only [map_add, map_mul, rotateHom_ofReal,
     rotateHom_zeta, map_pow, rotateEquiv_three]
   rw [← pow_mul, ← pow_mul]

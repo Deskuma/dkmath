@@ -189,7 +189,7 @@ theorem finiteDimensional_finrank_poleSpace (R : Subalgebra k F) (v : Valuation 
     by_cases he : poleSpace R v hc (n + 1) ≤ poleSpace R v hc n
     · let := Submodule.finiteDimensional_of_le he
       exact ⟨inferInstance, (Submodule.finrank_mono he).trans (by omega)⟩
-    · obtain ⟨g, hg, hgn⟩ := SetLike.not_le_iff_exists.mp he
+    · obtain ⟨g, hg, hgn⟩ := IsConcreteLE.not_le_iff_exists.mp he
       have hg0 : g ≠ 0 := by rintro rfl; exact hgn (Submodule.zero_mem _)
       have hgval : v g = exp ((n + 1 : ℕ) : ℤ) := by
         apply le_antisymm hg.2

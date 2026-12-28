@@ -51,7 +51,7 @@ structure TangentDirections {L : Type*} [Field L] {A : ValuationSubring L}
 theorem exists_tangentDirections {L : Type*} [Field L] [CharZero L] [IsAlgClosed L]
     (A : ValuationSubring L) (W : WeierstrassCurve L) (C : CriticalCentre A W)
     (ha₁ : W.a₁ ∈ A) (h2 : A.valuation (2 : L) = 1) : Nonempty (TangentDirections C) := by
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_eq_mul_self (W.b₂ + 12 * C.x)
+  obtain ⟨r, hr⟩ := IsAlgClosed.isSquare (W.b₂ + 12 * C.x)
   have hvr : A.valuation r = 1 := by
     apply (pow_eq_one_iff_left two_ne_zero).mp
     rw [sq, ← map_mul, ← hr, C.node_unit]

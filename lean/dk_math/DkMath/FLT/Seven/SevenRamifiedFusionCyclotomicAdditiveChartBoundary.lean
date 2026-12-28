@@ -200,7 +200,7 @@ theorem quadraticNorm_cyclotomicDegreeSixCarrier
       p.realPairCarrier 0 := by
   simp [QuadraticAlgebra.norm_def,
     cyclotomicDegreeSixCarrier, ofReal, zeta,
-    QuadraticAlgebra.algebraMap_eq, realPairCarrier,
+    QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im, realPairCarrier,
     cyclicAlpha]
   ring
 
@@ -240,7 +240,8 @@ theorem cyclotomicDegreeSixCarrier_coordinates
       coordinates p.cyclotomicDegreeSixCarrier 4 = 0 ∧
       coordinates p.cyclotomicDegreeSixCarrier 5 = 0 := by
   simp [coordinates, cyclotomicDegreeSixCarrier,
-    ofReal, zeta, QuadraticAlgebra.algebraMap_eq]
+    ofReal, zeta, QuadraticAlgebra.algebraMap_re,
+    QuadraticAlgebra.algebraMap_im]
 
 /-- Any proposed element-level factorization of the oriented carrier must
 land in the same two-coordinate slice; four integral coordinates of its

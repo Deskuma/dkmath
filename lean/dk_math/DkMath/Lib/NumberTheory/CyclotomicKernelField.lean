@@ -106,7 +106,7 @@ theorem kernelEquiv_mem_inertia_iff {ζ : AlgebraicClosure ℚ} (hζ : IsPrimiti
 
 /-- 円分指標の核は Krull 位相で実際に開く。 -/
 theorem kernel_isOpen : IsOpen ((cyclotomicCharacter (K := ℚ) p).ker : Set (Field.absoluteGaloisGroup ℚ)) := by
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) p
   let : FiniteDimensional ℚ (rootField ζ) :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral ζ)
   have hs := IntermediateField.fixingSubgroup_isOpen (rootField ζ)

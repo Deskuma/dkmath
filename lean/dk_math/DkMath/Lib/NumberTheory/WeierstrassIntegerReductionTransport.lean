@@ -65,7 +65,7 @@ theorem exists_integral_clearingChange (W : WeierstrassCurve ℚ)
     congr 1
     apply Units.ext
     have he := congrArg A.subtype hu
-    simpa only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe,
+    simpa only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass,
       Units.val_mk0, map_natCast] using he
   all_goals simp only [VariableChange.map, clearingChange, map_zero]
 

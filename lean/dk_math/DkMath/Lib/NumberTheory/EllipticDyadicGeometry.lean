@@ -100,7 +100,7 @@ theorem inertia_fixed (E : WeierstrassCurve ℚ)
 theorem exists_tangentDirections [CharZero K] [IsAlgClosed K]
     (A : ValuationSubring K) (W : WeierstrassCurve K) (C : CriticalCentre A W)
     (ha₁ : W.a₁ ∈ A) (ha₂ : W.a₂ ∈ A) : Nonempty (TangentDirections C) := by
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_eq_mul_self (W.b₂ + 12 * C.x)
+  obtain ⟨r, hr⟩ := IsAlgClosed.isSquare (W.b₂ + 12 * C.x)
   have hvr : A.valuation r = 1 := by
     apply (pow_eq_one_iff_left two_ne_zero).mp
     rw [sq, ← map_mul, ← hr, C.node_unit]

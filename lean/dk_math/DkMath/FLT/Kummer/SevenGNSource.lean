@@ -56,7 +56,8 @@ theorem star_realGNSource (x u : SevenRealCubicInt) (i : ℕ) :
     star (realGNSource x u i) = realGNSource x u (6 * i) := by
   have hr (a : SevenRealCubicInt) : star (SevenCyclotomicDegreeSixInt.ofReal a) =
       SevenCyclotomicDegreeSixInt.ofReal a := by
-    ext <;> simp [SevenCyclotomicDegreeSixInt.ofReal, QuadraticAlgebra.algebraMap_eq]
+    ext <;> simp [SevenCyclotomicDegreeSixInt.ofReal,
+      QuadraticAlgebra.re_star, QuadraticAlgebra.im_star]
   have hz : star SevenCyclotomicDegreeSixInt.zeta = SevenCyclotomicDegreeSixInt.zeta ^ 6 := by
     rw [← SevenCyclotomicDegreeSixInt.zetaInv_eq_pow_six]
     ext <;> simp [SevenCyclotomicDegreeSixInt.zeta, SevenCyclotomicDegreeSixInt.zetaInv]
@@ -107,7 +108,8 @@ theorem real_phase_endpoints_unique (a b c d : SevenRealCubicInt) {i : ℕ}
   constructor
   · intro he
     have him := congrArg QuadraticAlgebra.im he
-    simp only [SevenCyclotomicDegreeSixInt.ofReal, QuadraticAlgebra.algebraMap_eq,
+    simp only [SevenCyclotomicDegreeSixInt.ofReal,
+      QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im,
       QuadraticAlgebra.im_sub, QuadraticAlgebra.im_mul,
       mul_zero, add_zero, zero_add, zero_sub] at him
     have hb : b = d := mul_left_cancel₀ (zeta_pow_im_ne_zero hi) (neg_inj.mp him)

@@ -50,7 +50,7 @@ theorem exists_inertia_cyclotomic_eq
     ∃ σ ∈ inertiaSubgroupIn A ℚ, cyclotomicCharacter p σ = a := by
   have hp : p.Prime := Fact.out
   let : NeZero p := ⟨hp.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) p
   let L : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {ζ}
   let : FiniteDimensional ℚ L :=
     IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral ζ)

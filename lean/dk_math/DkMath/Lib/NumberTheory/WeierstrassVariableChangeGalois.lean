@@ -101,7 +101,7 @@ theorem geometricChangeEquiv_equivariant (W : WeierstrassCurve K) (C : VariableC
     rw [Point.map_some]
     have hfix (c : K) : σ.toAlgHom (algebraMap K (AlgebraicClosure K) c) =
         algebraMap K (AlgebraicClosure K) c := σ.toAlgHom.commutes c
-    congr 1 <;> simp only [vcX, vcY, VariableChange.map, Units.coe_map, MonoidHom.coe_coe,
+    congr 1 <;> simp only [vcX, vcY, VariableChange.map, Units.coe_map, MonoidHom.coe_ofClass,
       map_add, map_mul, map_pow] <;> simp only [hfix]
 
 /-- [DkMath.Lib] 逆方向の幾何学的変数変換も、同じ絶対Galois作用と可換。 -/
@@ -126,7 +126,7 @@ theorem geometricChangeEquiv_baseChange (W : WeierstrassCurve K) (C : VariableCh
     change geometricChangeEquiv W C (Point.some _ _ _) = _
     rw [he]
     change Point.some _ _ _ = Point.some _ _ _
-    congr 1 <;> simp only [vcX, vcY, VariableChange.map, Units.coe_map, MonoidHom.coe_coe,
+    congr 1 <;> simp only [vcX, vcY, VariableChange.map, Units.coe_map, MonoidHom.coe_ofClass,
       map_add, map_mul, map_pow] <;> rfl
 
 end DkMath.Lib.NumberTheory.WeierstrassVariableChange

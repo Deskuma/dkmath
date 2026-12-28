@@ -29,7 +29,9 @@ def RealPrimary (u : Cˣ) (b : R) : Prop :=
 /-- 実係数は二次共役で固定される。 -/
 theorem star_ofReal (b : R) :
     star (SevenCyclotomicDegreeSixInt.ofReal b) = SevenCyclotomicDegreeSixInt.ofReal b := by
-  apply QuadraticAlgebra.ext <;> simp [SevenCyclotomicDegreeSixInt.ofReal, QuadraticAlgebra.algebraMap_eq]
+  apply QuadraticAlgebra.ext <;>
+    simp [SevenCyclotomicDegreeSixInt.ofReal, QuadraticAlgebra.re_star,
+      QuadraticAlgebra.im_star]
 
 /-- 具体的六次環に運んだ ±ζ^i の mod 7 識別。任意の元を七乗と仮定しない。 -/
 theorem signed_root_eq_one_of_congruent (r : Cˣ)
@@ -101,7 +103,8 @@ theorem relativeNorm_congruent_real {x : C} {b : R}
   refine ⟨b * (2 * w.re + (SevenRealCubicInt.alpha - 1) * w.im) + 7 * relativeNorm w, ?_⟩
   rw [hx]
   simp only [relativeNorm, QuadraticAlgebra.norm_def, SevenCyclotomicDegreeSixInt.ofReal,
-    QuadraticAlgebra.algebraMap_eq, QuadraticAlgebra.re_add, QuadraticAlgebra.im_add,
+    QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im,
+    QuadraticAlgebra.re_add, QuadraticAlgebra.im_add,
     QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul, QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]
   ring
 

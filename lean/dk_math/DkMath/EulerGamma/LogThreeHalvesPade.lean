@@ -34,19 +34,27 @@ private theorem padeKernel_cont : ContinuousOn padeKernel (Set.Icc 2 3) := by
   unfold padeKernel
   apply ContinuousOn.div (by fun_prop) continuousOn_id
   intro t ht
-  have := ht.1
-  positivity
+  change t ≠ 0
+  linarith [ht.1]
 
 theorem logThreeHalvesPade_pos (n : ℕ) : 0 < logThreeHalvesPadeIntegral n := by
   apply intervalIntegral.integral_pos (by norm_num)
-    ((padeKernel_cont.pow n).div continuousOn_id (fun t ht => by have := ht.1; positivity))
+    ((padeKernel_cont.pow n).div continuousOn_id
+      (fun t ht => by change t ≠ 0; linarith [ht.1]))
   · intro t ht
     change 0 ≤ padeKernel t ^ n / t
-    exact div_nonneg (pow_nonneg (div_nonneg (mul_nonneg (by linarith [ht.1])
-      (by linarith [ht.2])) (by linarith [ht.1])) _) (by linarith [ht.1])
+    by_cases hn : Even n
+    · exact div_nonneg (hn.pow_nonneg _) (by linarith [ht.1])
+    · have hnodd : Odd n := Nat.not_even_iff_odd.mp hn
+      have hk : 0 ≤ padeKernel t := by
+        unfold padeKernel
+        exact div_nonneg (mul_nonneg (by linarith [ht.1]) (by linarith [ht.2]))
+          (by linarith [ht.1])
+      exact div_nonneg (pow_nonneg hk _) (by linarith [ht.1])
   · refine ⟨5 / 2, by constructor <;> norm_num, ?_⟩
     change 0 < padeKernel (5 / 2) ^ n / (5 / 2)
-    norm_num [padeKernel]
+    have hp : 0 < padeKernel (5 / 2) := by norm_num [padeKernel]
+    exact div_pos (pow_pos hp _) (by norm_num)
 
 theorem padeKernel_le_sharp {t : ℝ} (ht : t ∈ Set.Icc (2 : ℝ) 3) :
     padeKernel t ≤ 5 - 2 * Real.sqrt 6 := by
@@ -60,10 +68,11 @@ theorem logThreeHalvesPade_bound (n : ℕ) :
     logThreeHalvesPadeIntegral n ≤ Real.log (3 / 2) * (5 - 2 * Real.sqrt 6) ^ n := by
   let q : ℝ := 5 - 2 * Real.sqrt 6
   have hi : ContinuousOn (fun t : ℝ => padeKernel t ^ n / t) (Set.Icc 2 3) :=
-    (padeKernel_cont.pow n).div continuousOn_id (fun t ht => by have := ht.1; positivity)
+    (padeKernel_cont.pow n).div continuousOn_id
+      (fun t ht => by change t ≠ 0; linarith [ht.1])
   have hj : ContinuousOn (fun t : ℝ => q ^ n * (1 / t)) (Set.Icc 2 3) :=
     continuousOn_const.mul (continuousOn_const.div continuousOn_id
-      (fun t ht => by have := ht.1; positivity))
+      (fun t ht => by change t ≠ 0; linarith [ht.1]))
   have hb := integral_mono_on (μ := MeasureTheory.volume) (by norm_num : (2 : ℝ) ≤ 3)
     (hi.intervalIntegrable_of_Icc (by norm_num)) (hj.intervalIntegrable_of_Icc (by norm_num))
     (fun t ht => ?_)
@@ -84,7 +93,7 @@ private noncomputable def padeMoment (n k : ℕ) : ℝ :=
 private theorem padeMoment_cont (n k : ℕ) :
     ContinuousOn (fun t : ℝ => padeKernel t ^ n * padeSym k t / t) (Set.Icc 2 3) := by
   unfold padeSym
-  have hn : ∀ t ∈ Set.Icc (2 : ℝ) 3, t ≠ 0 := fun t ht => by have := ht.1; positivity
+  have hn : ∀ t ∈ Set.Icc (2 : ℝ) 3, t ≠ 0 := fun t ht => by linarith [ht.1]
   exact ((padeKernel_cont.pow n).mul ((continuousOn_id.pow k).add
     ((continuousOn_const.div continuousOn_id hn).pow k))).div continuousOn_id hn
 
@@ -95,7 +104,8 @@ private theorem padeMoment_int (n k : ℕ) :
 
 private theorem padeI_int (n : ℕ) :
     IntervalIntegrable (fun t : ℝ => padeKernel t ^ n / t) MeasureTheory.volume 2 3 :=
-  ((padeKernel_cont.pow n).div continuousOn_id (fun t ht => by have := ht.1; positivity))
+  ((padeKernel_cont.pow n).div continuousOn_id
+    (fun t ht => by change t ≠ 0; linarith [ht.1]))
     |>.intervalIntegrable_of_Icc (by norm_num)
 
 private theorem padeKernel_eq {t : ℝ} (ht : t ≠ 0) : padeKernel t = 5 - (t + 6 / t) := by

@@ -53,7 +53,7 @@ theorem finiteEval_of_mem (P : W.toAffine.Point) (hP : P ≠ 0) :
   intro b hb
   rw [← RingHom.mem_ker]
   revert hb b
-  rw [← SetLike.le_def]
+  rw [← IsConcreteLE.le_iff]
   change CoordinateRing.XYIdeal W.toAffine P.xc (C P.yc) ≤ _
   rw [CoordinateRing.XYIdeal, Ideal.span_le]
   rintro b (rfl | rfl)

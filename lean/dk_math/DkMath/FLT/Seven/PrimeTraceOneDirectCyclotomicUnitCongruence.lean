@@ -284,7 +284,7 @@ theorem DirectCyclotomicChosenQuotientPowerPacket.unit_congruentToRationalModSev
       ofReal (r.summit.endpointRight : SevenRealCubicInt) =
         (r.summit.endpointRight : SevenCyclotomicDegreeSixInt.Ring) := by
     ext <;> simp [ofReal, SevenRealCubicInt.ofInt,
-      QuadraticAlgebra.algebraMap_eq]
+      QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im]
   simpa only [hof, mul_comm] using hun
 
 /-- The direct chosen-quotient ideal identity gives the honest element packet. -/

@@ -157,7 +157,7 @@ noncomputable def pointHom (Q : (W⁄(W⁄K).FunctionField).Point) (hQ : Q ≠ 0
   { AdjoinRoot.lift (aeval (R := K) Q.xc).toRingHom Q.yc (eval₂_polynomial_of_point Q hQ) with
     commutes' := fun c => by
       simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe,
-        MonoidHom.coe_coe]
+        MonoidHom.coe_ofClass]
       rw [IsScalarTower.algebraMap_apply K (Polynomial K) (W⁄K).CoordinateRing,
         AdjoinRoot.algebraMap_eq, AdjoinRoot.lift_of, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
         Polynomial.algebraMap_apply, aeval_C, Algebra.algebraMap_self, RingHom.id_apply] }
@@ -187,7 +187,7 @@ theorem coordinateRing_algHom_ext {A : Type*} [Semiring A] [Algebra K A]
     {f g : (W⁄K).CoordinateRing →ₐ[K] A}
     (hX : f (CoordinateRing.mk (W⁄K) (C X)) = g (CoordinateRing.mk (W⁄K) (C X)))
     (hY : f (CoordinateRing.mk (W⁄K) Y) = g (CoordinateRing.mk (W⁄K) Y)) : f = g := by
-  apply AlgHom.coe_ringHom_injective
+  apply AlgHom.toRingHom_injective
   apply Ideal.Quotient.ringHom_ext
   apply Polynomial.ringHom_ext
   · intro q
@@ -316,7 +316,7 @@ theorem functionField_algHom_ext {φ ψ : (W⁄K).FunctionField →ₐ[K] (W⁄K
         (algebraMap (W⁄K).CoordinateRing (W⁄K).FunctionField) =
       (ψ : (W⁄K).FunctionField →+* (W⁄K).FunctionField).comp
         (algebraMap (W⁄K).CoordinateRing (W⁄K).FunctionField)) : φ = ψ :=
-  AlgHom.coe_ringHom_injective
+  AlgHom.toRingHom_injective
     (IsLocalization.ringHom_ext (nonZeroDivisors (W⁄K).CoordinateRing) h)
 end PointHom
 

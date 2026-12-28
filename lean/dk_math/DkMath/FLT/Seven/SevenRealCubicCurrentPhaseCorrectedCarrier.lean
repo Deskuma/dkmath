@@ -108,7 +108,7 @@ private theorem current_star_zeta :
 
 private theorem current_star_ofReal (u : SevenRealCubicInt) :
     star (ofReal u) = ofReal u := by
-  ext <;> simp [ofReal, QuadraticAlgebra.algebraMap_eq]
+  ext <;> simp [ofReal, QuadraticAlgebra.re_star, QuadraticAlgebra.im_star]
 
 theorem CurrentCommonPrimeCyclotomicPacket.currentPhaseZeta_pow_star
     (c : CurrentCommonPrimeCyclotomicPacket h q) :

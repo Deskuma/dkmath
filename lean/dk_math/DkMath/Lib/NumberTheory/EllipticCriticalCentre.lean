@@ -183,7 +183,7 @@ end Core
 omit [CharZero L] in
 private theorem exists_sign [IsAlgClosed L] :
     ∃ s : L, s * s = W.c₄ ∧ v (equationDefect W (centreX W s) (centreY W s)) ≤ v (equationDefect W (centreX W (-s)) (centreY W (-s))) := by
-  obtain ⟨s₀, hs₀⟩ := IsAlgClosed.exists_eq_mul_self W.c₄
+  obtain ⟨s₀, hs₀⟩ := IsAlgClosed.isSquare W.c₄
   rcases le_total (v (equationDefect W (centreX W s₀) (centreY W s₀))) (v (equationDefect W (centreX W (-s₀)) (centreY W (-s₀)))) with h | h
   · exact ⟨s₀, hs₀.symm, h⟩
   · exact ⟨-s₀, by rw [neg_mul_neg, hs₀], by rw [neg_neg]; exact h⟩

@@ -32,8 +32,9 @@ theorem ResidualCyclicStage.kernelDecomposition_stabilizer_isOpen (k : T.fixedH1
     ext σ
     exact T.kernel_fixed_iff_generator_evaluation A hp5 hq hqp haddr hA σ k
   rw [he]
-  exact (isOpen_discrete {T.fixedKernelEvaluation A
-    (InertiaRadical.generator (Fact.out : p.Prime) hq hqp.symm A hA) k}).preimage
+  exact (isOpen_discrete
+    (Set.singleton (T.fixedKernelEvaluation A
+      (InertiaRadical.generator (Fact.out : p.Prime) hq hqp.symm A hA) k))).preimage
     (T.kernelDecomposition_orbit_evaluation_continuous A hp5 hq hqp haddr hA k
       (InertiaRadical.generator (Fact.out : p.Prime) hq hqp.symm A hA))
 

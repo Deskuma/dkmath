@@ -118,7 +118,8 @@ def ramifiedEval : Ring →+* ZMod 7 where
 @[simp] theorem ramifiedEval_ofReal
     (x : SevenRealCubicInt) :
     ramifiedEval (ofReal x) = thetaResidue x := by
-  simp [ramifiedEval, ofReal, QuadraticAlgebra.algebraMap_eq]
+  simp [ramifiedEval, ofReal, QuadraticAlgebra.algebraMap_re,
+    QuadraticAlgebra.algebraMap_im]
 
 @[simp] theorem ramifiedEval_zeta :
     ramifiedEval zeta = 1 := by
