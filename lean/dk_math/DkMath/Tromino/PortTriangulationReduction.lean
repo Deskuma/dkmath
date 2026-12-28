@@ -1345,8 +1345,8 @@ with the other two darts obtained by one and two face steps. -/
 def faceStarTriangle {P : PortNetwork} (M : PortCombinatorialMap P)
     (I : PortFaceStarIndexing M) (p : PortNetworkPort P) :
     Finset (PortNetworkPort (faceStarNetwork M I)) :=
-  {faceStarOldEdgePort I p, faceStarRadialOldPort I
-      (portFaceStep M.localRotation M.crossing p),
+  {faceStarOldEdgePort I p,
+    faceStarRadialOldPort I (portFaceStep M.localRotation M.crossing p),
     faceStarRadialCenterPort I p}
 
 /-- Each generated face-star triangle has exactly three distinct darts. -/
