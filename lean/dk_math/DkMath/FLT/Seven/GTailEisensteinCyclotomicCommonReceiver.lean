@@ -84,7 +84,7 @@ def eval43 : Carrier →+* ZMod 43 where
 theorem eval43_comp_cyclotomic : eval43.comp fromCyclotomic =
     evalCyclotomicFromSeventhRoot (11 : ZMod 43) (by decide) (by decide) (by decide) := by
   ext x
-  simp [eval43, fromCyclotomic, QuadraticAlgebra.algebraMap_eq, residueR43]
+  simp [eval43, fromCyclotomic, residueR43]
 
 /-- The other restriction is the original Eisenstein residue RingHom. -/
 theorem eval43_comp_eisenstein : eval43.comp fromEisenstein =

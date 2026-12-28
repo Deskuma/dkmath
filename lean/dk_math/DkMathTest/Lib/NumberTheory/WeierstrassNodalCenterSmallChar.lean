@@ -55,7 +55,7 @@ theorem characteristic_two_three_kernel :
         letI := Fintype.ofFinite (sampleKernel hu)
         X = -(∑ Q : sampleKernel hu, Q.val.xc) := by
   have : NeZero (3 : ZMod 2) := ⟨by decide⟩
-  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 3
+  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 3
   have h6 : (6 : AlgebraicClosure (ZMod 2)) = 0 := by
     simpa only [map_ofNat, map_zero] using congrArg (algebraMap (ZMod 2) (AlgebraicClosure (ZMod 2)))
       (by decide : (6 : ZMod 2) = 0)
@@ -71,7 +71,7 @@ theorem characteristic_three_five_kernel :
         letI := Fintype.ofFinite (sampleKernel hu)
         X = -(∑ Q : sampleKernel hu, Q.val.xc) := by
   have : NeZero (5 : ZMod 3) := ⟨by decide⟩
-  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 3)) 5
+  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 3)) 5
   have h6 : (6 : AlgebraicClosure (ZMod 3)) = 0 := by
     simpa only [map_ofNat, map_zero] using congrArg (algebraMap (ZMod 3) (AlgebraicClosure (ZMod 3)))
       (by decide : (6 : ZMod 3) = 0)

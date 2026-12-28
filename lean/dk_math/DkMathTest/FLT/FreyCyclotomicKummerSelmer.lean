@@ -91,7 +91,7 @@ example : FractionalIdeal.count ℚ twoPlace
       (FractionalIdeal.spanSingleton ℤ⁰ (fractionalConstant : ℚ)) := by
   have hb : (fractionalConstant : ℚ) = (two : ℚ)⁻¹ ^ 2 := by norm_num [fractionalConstant, two]
   constructor
-  · rw [hb, ← FractionalIdeal.spanSingleton_pow, FractionalIdeal.count_pow,
+  · rw [hb, map_pow, FractionalIdeal.count_pow,
       ← FractionalIdeal.spanSingleton_inv, FractionalIdeal.count_inv, count_two]
     norm_num
   · exact count_dvd_of_ramification_eq_one (F := ℚ) (M := ℚ) twoPlace twoPlace

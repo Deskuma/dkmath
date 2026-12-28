@@ -85,7 +85,7 @@ def evalCyclotomicFromSeventhRoot {q : ℕ} [Fact (Nat.Prime q)] (r : ZMod q)
     (x : SevenRealCubicInt) :
     evalCyclotomicFromSeventhRoot r hr0 hr7 hr1 (ofReal x) =
       evalRealFromSeventhRoot r hr0 hr7 hr1 x := by
-  simp [evalCyclotomicFromSeventhRoot, ofReal, QuadraticAlgebra.algebraMap_eq]
+  simp [evalCyclotomicFromSeventhRoot, ofReal]
 
 @[simp] theorem evalCyclotomicFromSeventhRoot_alpha {q : ℕ} [Fact (Nat.Prime q)]
     (r : ZMod q) (hr0 : r ≠ 0) (hr7 : r ^ 7 = 1) (hr1 : r ≠ 1) :

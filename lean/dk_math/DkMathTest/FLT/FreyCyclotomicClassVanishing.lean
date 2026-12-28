@@ -72,9 +72,9 @@ example : liftedWeightedSum trivialAction character (1 : ZMod 9) = 3 := by
   decide +kernel
 
 private def ζ₃ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 3).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 3).choose
 private theorem hζ₃ : IsPrimitiveRoot ζ₃ 3 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 3).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 3).choose_spec
 local instance : NumberField (rootField ζ₃) := rootField_numberField ζ₃
 
 -- The actual root-field Galois order and its invertibility are supplied internally.
@@ -87,8 +87,14 @@ example : Finite (ClassModP (rootField ζ₃) 3) := inferInstance
 -- The quotient action is the descent of the same actual class-group action, on the same class.
 example (γ : (rootField ζ₃) ≃ₐ[ℚ] (rootField ζ₃))
     (c : ClassGroup (NumberField.RingOfIntegers (rootField ζ₃))) :
-    classModPAction 3 γ (Additive.ofMul c : ClassModP (rootField ζ₃) 3) =
-      (Additive.ofMul (classGroupAction γ c) : ClassModP (rootField ζ₃) 3) := rfl
+    classModPAction 3 γ ((Additive.ofMul c : Additive _) : ClassModP (rootField ζ₃) 3) =
+      ((Additive.ofMul (classGroupAction γ c) : Additive _) : ClassModP (rootField ζ₃) 3) := by
+  let cA : Additive (ClassGroup (NumberField.RingOfIntegers (rootField ζ₃))) := Additive.ofMul c
+  let gA : Additive (ClassGroup (NumberField.RingOfIntegers (rootField ζ₃))) :=
+    Additive.ofMul (classGroupAction γ c)
+  change classModPAction 3 γ (cA : ClassModP (rootField ζ₃) 3) =
+    (gA : ClassModP (rootField ζ₃) 3)
+  rfl
 
 #print axioms torsion_kernel_eq_zero
 #print axioms weightedSum_eigen

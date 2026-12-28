@@ -106,8 +106,8 @@ example : fromCyclotomic F0 ∈ M43 := by
 example : fromEisenstein α43 ≠ fromCyclotomic F0 := by
   intro h
   have hh : ((1857 : ℤ) : R) = 0 := by
-    simpa [fromEisenstein, fromCyclotomic, QuadraticAlgebra.algebraMap_eq,
-      gtailSevenNormCoord_eq] using congrArg (fun x : Carrier => x.im) h
+    simpa [fromEisenstein, fromCyclotomic, gtailSevenNormCoord_eq] using
+      congrArg (fun x : Carrier => x.im) h
   have he := congrArg (evalCyclotomicFromSeventhRoot (11 : ZMod 43)
     (by decide) (by decide) (by decide)) hh
   exact (by decide : ((1857 : ℤ) : ZMod 43) ≠ 0)

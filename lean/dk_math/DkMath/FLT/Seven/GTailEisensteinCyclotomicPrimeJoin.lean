@@ -40,7 +40,8 @@ theorem coordinate_decomposition (e : Fin 2) (x : Carrier) :
     rw [map_sub, map_natCast, fromEisenstein_tau]
   rw [hd]
   apply QuadraticAlgebra.ext <;>
-    simp only [rowRemainder, fromCyclotomic, QuadraticAlgebra.algebraMap_eq,
+    simp only [rowRemainder, fromCyclotomic, QuadraticAlgebra.algebraMap_re,
+      QuadraticAlgebra.algebraMap_im,
       QuadraticAlgebra.re_add, QuadraticAlgebra.im_add, QuadraticAlgebra.re_mul,
       QuadraticAlgebra.im_mul, QuadraticAlgebra.re_sub, QuadraticAlgebra.im_sub,
       QuadraticAlgebra.re_omega, QuadraticAlgebra.im_omega,

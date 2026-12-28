@@ -30,8 +30,13 @@ example : ¬ Function.Injective relativeNorm := by
 example (n : ℤ) : ¬ (7 : R) ∣ SevenCyclotomicDegreeSixInt.zeta - (n : R) := by
   rintro ⟨w, hw⟩
   have hi : (1 : SevenRealCubicInt) = 7 * w.im := by
-    simpa [SevenCyclotomicDegreeSixInt.zeta, show (7 : R) = ⟨7, 0⟩ from rfl]
-      using congrArg QuadraticAlgebra.im hw
+    have hi' := congrArg QuadraticAlgebra.im hw
+    have h7 : (7 : R) = ⟨7, 0⟩ := rfl
+    rw [h7] at hi'
+    rw [QuadraticAlgebra.im_sub, QuadraticAlgebra.im_mul,
+      SevenCyclotomicDegreeSixInt.zeta] at hi'
+    norm_num [QuadraticAlgebra.re, QuadraticAlgebra.im] at hi'
+    simpa using hi'
   have hf : (1 : ℤ) = 7 * w.im.fst := by
     simpa [show (7 : SevenRealCubicInt) = ⟨7, 0, 0⟩ from rfl]
       using congrArg SevenRealCubicInt.fst hi

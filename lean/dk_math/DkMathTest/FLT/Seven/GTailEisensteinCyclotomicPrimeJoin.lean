@@ -66,7 +66,7 @@ example (e : Fin 2) (j : Fin 6) : fromCyclotomic F0 ∈ M e j ↔ j = 0 := facto
 example : fromEisenstein α ≠ fromCyclotomic F0 := by
   intro h
   have hh : ((1857 : ℤ) : R) = 0 := by
-    simpa [fromEisenstein, fromCyclotomic, QuadraticAlgebra.algebraMap_eq, gtailSevenNormCoord_eq]
+    simpa [fromEisenstein, fromCyclotomic, gtailSevenNormCoord_eq]
       using congrArg (fun x : Carrier => x.im) h
   have he := congrArg (evR43 0) hh
   exact (by decide : ((1857 : ℤ) : ZMod 43) ≠ 0)
