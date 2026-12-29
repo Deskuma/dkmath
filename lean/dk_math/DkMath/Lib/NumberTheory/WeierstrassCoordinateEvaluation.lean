@@ -14,6 +14,8 @@ injectivity from actual transcendence and quadratic nonmembership.
 import DkMath.Lib.NumberTheory.EllipticFunctionFieldGenerators
 import DkMath.Lib.NumberTheory.EllipticFunctionField
 
+set_option maxHeartbeats 1000000
+
 #print "file: DkMath.Lib.NumberTheory.WeierstrassCoordinateEvaluation"
 
 /-!

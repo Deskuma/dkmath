@@ -37,7 +37,12 @@ theorem gcd_eq_of_padicValNat_eq_on_support
   by_cases hq : q.Prime
   · rw [Nat.factorization_gcd ha hc, Nat.factorization_gcd hb hc, Finsupp.inf_apply, Finsupp.inf_apply]
     by_cases hqc : q ∣ c
-    · rw [Nat.factorization_def a hq, Nat.factorization_def b hq, hv q hq hqc]
+    · have hv' : multiplicity q a = multiplicity q b := by
+        simpa only [Nat.padicValNat_def] using hv q hq hqc
+      have hvfac : a.factorization q = b.factorization q := by
+        rw [Nat.factorization_def a hq, Nat.factorization_def b hq]
+        exact hv'
+      exact congrArg (fun t => min t (c.factorization q)) hvfac
     · simp [Nat.factorization_eq_zero_of_not_dvd hqc]
   · rw [Nat.factorization_eq_zero_of_not_prime _ hq, Nat.factorization_eq_zero_of_not_prime _ hq]
 

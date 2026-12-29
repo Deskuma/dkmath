@@ -39,6 +39,7 @@ theorem exists_pow_eq_of_dvd_padicValNat {n k : ℕ} (hn : n ≠ 0)
       have hp := Nat.prime_of_mem_primeFactors hq
       have hd : k ∣ n.factorization q := by
         rw [Nat.factorization_def n hp]
+        rw [← Nat.padicValNat_def]
         exact h q hp (Nat.dvd_of_mem_primeFactors hq)
       rw [← pow_mul, Nat.div_mul_cancel hd]
     _ = n := (Nat.prod_primeFactors_pow_factorization hn).symm
@@ -50,7 +51,7 @@ theorem exists_pow_eq_iff_dvd_padicValNat {n k : ℕ} (hn : n ≠ 0) :
   constructor
   · rintro ⟨a, rfl⟩ q hq _
     let : Fact q.Prime := ⟨hq⟩
-    rw [padicValNat.pow]
+    rw [DkMath.Lib.NumberTheory.padicValNat_pow' hq k hn]
     exact dvd_mul_right k _
   · exact exists_pow_eq_of_dvd_padicValNat hn
 
@@ -102,7 +103,11 @@ theorem not_pow_pow_sub_one {x k : ℕ} (hx : 1 < x) (hk : 2 ≤ k) :
 
 /-! ## 次数0と非零条件の境界 -/
 example : ∃ a : ℕ, a ^ 0 = 1 := ⟨1, by decide⟩
-example : (∀ q : ℕ, 0 ∣ padicValNat q 0) ∧ ¬ ∃ a : ℕ, a ^ 0 = 0 := by simp
+example : (∀ q : ℕ, 0 ∣ padicValNat q 0) ∧ ¬ ∃ a : ℕ, a ^ 0 = 0 := by
+  constructor
+  · intro q
+    simp [Nat.padicValNat_def]
+  · simp
 example : ¬ ∃ a : ℕ, a ^ 3 = 7 :=
   not_pow_of_between_consecutive_powers (a := 1) (by decide) (by decide)
 

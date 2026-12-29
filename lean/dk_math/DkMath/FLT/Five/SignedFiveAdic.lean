@@ -215,12 +215,14 @@ theorem padicValNat_five_eq_one_of_dvd_not_sq
     apply h25
     simp [hn0]
   have hge : 1 ≤ padicValNat 5 n :=
-    (@padicValNat_dvd_iff_le 5 (Fact.mk (by decide)) n 1 hnz).mp (by simpa using h5)
+    (by simpa only [Nat.padicValNat_def] using
+      (@multiplicity_dvd_iff_le 5 (Fact.mk (by decide)) n 1 hnz).mp (by simpa using h5))
   have hle : padicValNat 5 n ≤ 1 := by
     by_contra hnot
     have htwo : 2 ≤ padicValNat 5 n := by omega
     have hsq : 5 ^ 2 ∣ n :=
-      (@padicValNat_dvd_iff_le 5 (Fact.mk (by decide)) n 2 hnz).mpr htwo
+      (@multiplicity_dvd_iff_le 5 (Fact.mk (by decide)) n 2 hnz).mpr
+        (by simpa only [Nat.padicValNat_def] using htwo)
     exact h25 (by simpa using hsq)
   exact le_antisymm hle hge
 
@@ -233,11 +235,12 @@ theorem padicValNat_carrier_shape_of_mul_eq_fifth
     ∃ m : ℕ, padicValNat 5 carrier = 4 + 5 * m := by
   let : Fact (Nat.Prime 5) := ⟨by decide⟩
   have hpow :
-      padicValNat 5 (distinguished ^ 5) = 5 * padicValNat 5 distinguished := by simp
+      padicValNat 5 (distinguished ^ 5) = 5 * padicValNat 5 distinguished := by
+    rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_pow]
   have hmul :
       padicValNat 5 (carrier * residual) =
         padicValNat 5 carrier + padicValNat 5 residual := by
-    simpa using (padicValNat.mul (p := 5) hc0 hr0)
+    simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul (p := 5) hc0 hr0)
   have hvalEq :
       5 * padicValNat 5 distinguished = padicValNat 5 carrier + 1 := by
     calc

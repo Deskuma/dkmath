@@ -84,8 +84,11 @@ theorem isWildAt_iff {σ : L ≃ₐ[K] L} : IsWildAt A σ ↔
 
 /-- 全非零元の野生合同で定義する実際の自己同型部分群。 -/
 def wildSubgroup : Subgroup (L ≃ₐ[K] L) where
-  carrier := IsWildAt A
-  one_mem' := by intro z hz; simpa using (zero_lt_iff.mpr ((map_ne_zero A.valuation).mpr hz))
+  carrier := {σ | IsWildAt A σ}
+  one_mem' := by
+    change IsWildAt A 1
+    intro z hz
+    simpa using (zero_lt_iff.mpr ((map_ne_zero A.valuation).mpr hz))
   mul_mem' hσ hτ := IsWildAt.mul A hσ hτ
   inv_mem' hσ := IsWildAt.inv A hσ
 

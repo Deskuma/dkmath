@@ -67,19 +67,11 @@ theorem orderOf_two_zmodSeven :
 /-- The residue degree of three in the seventh cyclotomic field is six. -/
 theorem orderOf_three_zmodSeven :
     orderOf (3 : ZMod 7) = 6 := by
-  apply orderOf_eq_of_pow_and_pow_div_prime
-  · norm_num
+  rw [orderOf_eq_iff (by norm_num : 0 < 6)]
+  constructor
   · decide
-  · intro q hq hqd
-    have hq_cases : q = 2 ∨ q = 3 := by
-      have hmul : q ∣ 2 * 3 := by
-        simpa using hqd
-      rcases hq.dvd_mul.mp hmul with htwo | hthree
-      · exact Or.inl
-          ((Nat.dvd_prime_two_le Nat.prime_two hq.two_le).mp htwo)
-      · exact Or.inr
-          ((Nat.dvd_prime_two_le Nat.prime_three hq.two_le).mp hthree)
-    rcases hq_cases with rfl | rfl <;> decide
+  · intro m hm hmpos
+    interval_cases m <;> decide
 
 /-- The ring of integers of every seventh cyclotomic number field is a
 principal ideal ring.

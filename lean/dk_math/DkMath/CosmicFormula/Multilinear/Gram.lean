@@ -58,7 +58,8 @@ noncomputable def gap (A : Matrix ι ι ℝ) := (∏ i, mass A i) - A.det^2
 
 omit [DecidableEq ι] in
 theorem mass_eq (A : Matrix ι ι ℝ) (i : ι) : mass A i = ∑ j, A j i ^ 2 := by
-  simp [mass, mul_apply, sq]
+  rw [mass, Matrix.mul_apply]
+  simp [sq, Matrix.transpose_apply]
 
 omit [DecidableEq ι] in
 theorem mass_pos (A : Matrix ι ι ℝ) (i : ι) (h : Aᵀ i ≠ 0) : 0 < mass A i := by

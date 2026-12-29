@@ -20,6 +20,7 @@ theorem den_prime_pow_dvd_or_of_sub (p n : ℕ) (hp : p.Prime) (x y : ℚ)
     (Nat.lcm_ne_zero x.den_ne_zero y.den_ne_zero) n
   have h' := hl.mpr (h.trans ((Rat.sub_den_dvd_lcm y x).trans
     (by rw [Nat.lcm_comm])))
+  rw [Nat.padicValNat_def] at h' hx hy
   rw [← Nat.factorization_def _ hp, Nat.factorization_lcm x.den_ne_zero y.den_ne_zero,
     Finsupp.sup_apply, Nat.factorization_def _ hp, Nat.factorization_def _ hp] at h'
   exact (le_max_iff.mp h').imp hx.mp hy.mp

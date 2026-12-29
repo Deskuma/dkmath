@@ -114,12 +114,13 @@ example (n : ℕ) : 3 ∣ powerDifferenceCofactor n (4 : ℕ) 1 ↔ 3 ∣ n := b
   exact nat_dvd_powerDifferenceCofactor_iff_dvd_index_of_order_one 4 1 n (by decide) hr
 
 example : padicValNat 2 (3 ^ 2 - 1) = 3 := by
-  change padicValNat 2 (2 ^ 3) = 3
-  exact padicValNat_base_pow (by decide) 3
+  rw [show 3 ^ 2 - 1 = (2 : ℕ) ^ 3 by norm_num, Nat.padicValNat_def]
+  exact multiplicity_base_pow (by decide : 1 < 2) 3
 
 example : padicValNat 7 (powerDifferenceCofactor 3 (18 : ℕ) 1) = 3 := by
   rw [show powerDifferenceCofactor 3 (18 : ℕ) 1 = 7 ^ 3 from by decide]
-  exact padicValNat_base_pow (by decide) 3
+  rw [Nat.padicValNat_def]
+  exact multiplicity_base_pow (by decide : 1 < 7) 3
 
 example (k : ℕ) : padicValNat 7 (18 ^ (3 * 7 ^ k) - 1 ^ (3 * 7 ^ k)) =
     padicValNat 7 (18 ^ 3 - 1 ^ 3) + k := by

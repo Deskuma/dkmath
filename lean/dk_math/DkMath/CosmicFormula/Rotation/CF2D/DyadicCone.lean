@@ -77,7 +77,7 @@ noncomputable def orbitPair (n : ℕ) (j : Fin (4 * 2 ^ n)) : ℝ × ℝ :=
   ((directVertex n j).core, (directVertex n j).beam)
 
 /-- 第 j 頂点とその巡回後継が張る非負錐。 -/
-def DyadicCone (n : ℕ) (j : Fin (4 * 2 ^ n)) : Set (ℝ × ℝ) :=
+noncomputable def DyadicCone (n : ℕ) (j : Fin (4 * 2 ^ n)) : Set (ℝ × ℝ) :=
   nonnegativeCone (orbitPair n j) (orbitPair n (directVertexNext n j))
 
 /-- 二分核の正規化中点公式により、各錐は二つの子錐の和集合になる。 -/

@@ -313,7 +313,7 @@ theorem goldenUnitFifthClass_of_unit (x : GoldenInt) (hx : GoldenUnit x) :
     GoldenUnitFifthClass x := by
   generalize hm : goldenUnitMeasure x = n
   induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
       have hpos : 0 < n := by rw [← hm]; exact goldenUnitMeasure_pos hx
       rcases eq_or_lt_of_le (show 1 ≤ n by omega) with hn | hn
       · have hm1 : goldenUnitMeasure x = 1 := by omega

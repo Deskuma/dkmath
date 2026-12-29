@@ -291,15 +291,16 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
   rw [← ofMul_prod, ← QuotientGroup.mk_prod, ofMul_eq_zero, QuotientGroup.eq_one_iff]
   use Units.map (RingOfIntegers.norm k) x
   ext
-  simp only [Units.coe_map, MonoidHom.coe_ofClass, RingOfIntegers.coe_algebraMap_norm,
-    Units.coe_prod, Algebra.norm_eq_prod_automorphisms]
+  simp only [Units.coe_map, MonoidHom.coe_ofClass,
+    NumberField.RingOfIntegers.coe_algebraMap_norm, Units.coe_prod,
+    Algebra.norm_eq_prod_automorphisms]
   rw [← hKL, ← IsGalois.card_aut_eq_finrank,
     ← orderOf_eq_card_of_forall_mem_zpowers hσ, ← Fin.prod_univ_eq_prod_range,
     ← (finEquivZPowers <| isOfFinOrder_of_finite _).symm.prod_comp]
   simp only [RingOfIntegers.coe_eq_algebraMap, pow_finEquivZPowers_symm_apply, map_prod,
     algebraMap_galRestrictHom_apply, AlgEquiv.coe_toAlgHom]
   rw [prod_subtype]
-  simp [mem_univ, hσ]
+  rfl
 
 /-- Relative units bundled with the generator data used in Hilbert 92. -/
 @[nolint unusedArguments]
@@ -686,10 +687,17 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
     intro i
     induction i using Fin.lastCases with
     | last =>
-      simp only [Fin.snoc_last, toMul_ofMul, Units.coe_map, RingOfIntegers.coe_norm, NE, η, H2]
+      simp only [Fin.snoc_last, toMul_ofMul, Units.coe_map,
+        NE, η, H2]
+      change (algebraMap (𝓞 k) k) (RingOfIntegers.norm k (E : 𝓞 K)) =
+        Algebra.norm k (algebraMap (𝓞 K) K (E : 𝓞 K))
+      exact NumberField.RingOfIntegers.coe_algebraMap_norm k (E : 𝓞 K)
     | cast i =>
-      simp only [Fin.snoc_castSucc, toMul_ofMul, Units.coe_map, RingOfIntegers.coe_norm, NE,
-        η, H2, N, H]
+      simp only [Fin.snoc_castSucc, toMul_ofMul, η, H2, N, H]
+      change (algebraMap (𝓞 k) k) (RingOfIntegers.norm k ((Additive.toMul (H i) : (𝓞 K)ˣ) : 𝓞 K)) =
+        Algebra.norm k (algebraMap (𝓞 K) K ((Additive.toMul (H i) : (𝓞 K)ˣ) : 𝓞 K))
+      exact NumberField.RingOfIntegers.coe_algebraMap_norm k
+        ((Additive.toMul (H i) : (𝓞 K)ˣ) : 𝓞 K)
   · intro ε hε
     refine hS.corollary p hp _ _ (finrank_G p hp hKL σ hσ) _ (ι ∘ Fin.castSucc) ?_ (mkG ε) ?_
     · by_contra hε'

@@ -37,16 +37,16 @@ local notation "v₂" => padicValRat 2
 variable {W : Affine ℚ}
 
 /-- e(k)=v₂(x(kQ))。k=0では既存xcの便宜値を使うが、区間条件は非自明な倍点だけに課す。 -/
-def xValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ (k • Q).xc
+noncomputable def xValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ (k • Q).xc
 
 /-- A(k)=v₂(x(kQ)x(Q)−a₄)。数値的なmin則を使う前に中身の非零性を証明する。 -/
-def productGapValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ ((k • Q).xc * Q.xc - W.a₄)
+noncomputable def productGapValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ ((k • Q).xc * Q.xc - W.a₄)
 
 /-- B(k)=v₂(x(kQ)−x(Q))。内部添字でx座標差が非零であることを別途供給する。 -/
-def differenceValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ ((k • Q).xc - Q.xc)
+noncomputable def differenceValuation (Q : W.Point) (k : ℕ) : ℤ := v₂ ((k • Q).xc - Q.xc)
 
 /-- A₁=v₂(x(Q)²−a₄)。倍点恒等式から非零性を得る同じ分子を使う。 -/
-def squareGapValuation (Q : W.Point) : ℤ := v₂ (Q.xc ^ 2 - W.a₄)
+noncomputable def squareGapValuation (Q : W.Point) : ℤ := v₂ (Q.xc ^ 2 - W.a₄)
 
 /-- 実際のQから定義した四つの値に対する、整数核と同じ七条件。
 この命題をproviderとして仮定するのではなく、下のorbit_conditionsで全て証明する。 -/

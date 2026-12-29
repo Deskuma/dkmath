@@ -8,6 +8,8 @@ import DkMath.Analysis.MellinCompactSupportHolomorphic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
+set_option maxHeartbeats 1000000
+
 /-!
 # Centered Mellin dilation and symmetric second differences
 

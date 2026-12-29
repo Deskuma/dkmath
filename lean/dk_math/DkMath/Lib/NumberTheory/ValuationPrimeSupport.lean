@@ -73,14 +73,18 @@ theorem valuation_intCast_eq_pow_padicValInt (A : ValuationSubring K) {q : ℕ}
   have : Fact q.Prime := ⟨hq⟩
   set v : ℕ := padicValNat q z.natAbs with hv
   have hn0 : z.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hz
-  have hdvd : q ^ v ∣ z.natAbs := pow_padicValNat_dvd
+  have hdvd : q ^ v ∣ z.natAbs := by
+    rw [hv, Nat.padicValNat_def]
+    exact pow_multiplicity_dvd q z.natAbs
   obtain ⟨c, hc⟩ := hdvd
   have hqc : ¬ (q : ℤ) ∣ (c : ℤ) := by
     intro h
     have h' : q ∣ c := Int.natCast_dvd_natCast.mp h
     obtain ⟨d, rfl⟩ := h'
     have : q ^ (v + 1) ∣ z.natAbs := ⟨d, by rw [hc]; ring⟩
-    exact pow_succ_padicValNat_not_dvd hn0 this
+    have hnot : ¬q ^ (v + 1) ∣ z.natAbs := by
+      simpa [hv, Nat.padicValNat_def] using (pow_succ_multiplicity_not_dvd hn0)
+    exact hnot this
   have hcval : A.valuation ((c : ℤ) : K) = 1 :=
     valuation_intCast_eq_one_of_not_dvd A hq hA hqc
   have habs : A.valuation (z : K) = A.valuation ((z.natAbs : ℤ) : K) := by
@@ -88,7 +92,11 @@ theorem valuation_intCast_eq_pow_padicValInt (A : ValuationSubring K) {q : ℕ}
     · rw [← h]
     · conv_lhs => rw [h]
       rw [Int.cast_neg, Valuation.map_neg]
-  have hpv : padicValInt q z = v := rfl
+  have hpv : padicValInt q z = v := by
+    calc
+      padicValInt q z = multiplicity q z.natAbs := rfl
+      _ = padicValNat q z.natAbs := Nat.padicValNat_def.symm
+      _ = v := hv.symm
   rw [habs, hpv, Int.cast_natCast, hc, Nat.cast_mul, Nat.cast_pow, map_mul, map_pow,
     show ((c : ℕ) : K) = ((c : ℤ) : K) by norm_cast, hcval, mul_one]
 

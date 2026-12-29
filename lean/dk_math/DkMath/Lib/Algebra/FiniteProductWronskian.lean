@@ -6,6 +6,8 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.FieldSimp
 
+set_option maxHeartbeats 1000000
+
 #print "file: DkMath.Lib.Algebra.FiniteProductWronskian"
 
 /-!

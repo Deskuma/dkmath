@@ -288,7 +288,7 @@ theorem below_prime_uniformBeamHeight_zero
   have hfac : (Nat.choose d k).factorization p = 0 :=
     Nat.factorization_choose_eq_zero_of_lt hdp
   rw [Nat.factorization_def (Nat.choose d k) hp] at hfac
-  exact hfac
+  simpa only [Nat.padicValNat_def] using hfac
 
 /--
 No row below `p` contains `p` in an inner binomial coefficient.

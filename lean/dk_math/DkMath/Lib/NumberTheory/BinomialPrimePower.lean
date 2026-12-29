@@ -44,7 +44,7 @@ theorem padicValNat_choose_prime_pow
   have hfac := Nat.factorization_choose_prime_pow hp hkn hk0
   rw [Nat.factorization_def (Nat.choose (p ^ n) k) hp,
     Nat.factorization_def k hp] at hfac
-  exact hfac
+  simpa only [← Nat.padicValNat_def] using hfac
 
 /--
 [DkMath.Lib] Additive conservation of valuation in a prime-power row.
@@ -62,7 +62,7 @@ theorem padicValNat_choose_prime_pow_add_index
   have hfac := Nat.factorization_choose_prime_pow_add_factorization hp hkn hk0
   rw [Nat.factorization_def (Nat.choose (p ^ n) k) hp,
     Nat.factorization_def k hp] at hfac
-  exact hfac
+  simpa only [← Nat.padicValNat_def] using hfac
 
 /--
 [DkMath.Lib] Extract a requested prime-power divisor from a Pascal coefficient.
@@ -112,7 +112,7 @@ thus prime-power support must not be confused with uniform depth.
 example {p n : ℕ} (hp : p.Prime) :
     padicValNat p (Nat.choose (p ^ n) (p ^ n)) = 0 := by
   rw [padicValNat_choose_prime_pow hp le_rfl (pow_ne_zero _ hp.ne_zero),
-    padicValNat_base_pow hp.one_lt n, Nat.sub_self]
+    Nat.padicValNat_def, multiplicity_base_pow hp.one_lt n, Nat.sub_self]
 
 example {p : ℕ} (hp : p.Prime) :
     padicValNat p (Nat.choose (p ^ 0) 1) = 0 := by
@@ -121,22 +121,22 @@ example {p : ℕ} (hp : p.Prime) :
 
 example : padicValNat 2 (Nat.choose (2 ^ 2) 1) = 2 := by
   rw [padicValNat_choose_prime_pow (by decide) (by decide) (by decide)]
-  simp
+  simp [Nat.padicValNat_def]
 
 example : padicValNat 2 (Nat.choose (2 ^ 2) 2) = 1 := by
-  rw [padicValNat_choose_prime_pow (by decide) (by decide) (by decide),
-    padicValNat_base (by decide : 1 < 2)]
+  rw [padicValNat_choose_prime_pow (by decide) (by decide) (by decide)]
+  norm_num [Nat.padicValNat_def, multiplicity_base_pow (by decide : 1 < 2)]
 
 example : padicValNat 3 (Nat.choose (3 ^ 2) 3) + padicValNat 3 3 = 2 := by
   exact padicValNat_choose_prime_pow_add_index (by decide) (by decide) (by decide)
 
 example : padicValNat 37 (Nat.choose (37 ^ 1) 1) = 1 := by
   rw [padicValNat_choose_prime_pow (by decide) (by decide) (by decide)]
-  simp
+  simp [Nat.padicValNat_def]
 
 /-- The omitted zero index really breaks the formula even in the first prime row. -/
 example : padicValNat 2 (Nat.choose (2 ^ 1) 0) ≠ 1 - padicValNat 2 0 := by
-  simp
+  simp [Nat.padicValNat_def]
 
 example : 3 ^ 2 ∣ Nat.choose (3 ^ 2) 2 := by
   exact prime_power_dvd_choose_of_not_dvd_index (by decide) (by decide)
