@@ -305,7 +305,7 @@ theorem padicValNat_sub_pow_eq_padicValNat_GN_of_not_dvd_gap
     DkMath.NumberTheory.GcdNext.padicValNat_factorization
       hp_pos hyz hqP hfactor hGN_ne
   have hzero : padicValNat q (z - y) = 0 := by
-    exact padicValNat.eq_zero_of_not_dvd hq_not_dvd_gap
+    exact multiplicity_eq_zero_of_not_dvd hq_not_dvd_gap
   simpa [hzero] using hpadic
 
 /-- Squarefree な非零自然数は、任意の素数 `q` に対して 2 段 lift を持たない。 -/
@@ -316,7 +316,7 @@ theorem not_sq_dvd_of_squarefree {q X : ℕ}
   have hVal : padicValNat q X ≤ 1 :=
     DkMath.NumberTheory.GcdNext.padicValNat_le_one_of_squarefree hqP hX_ne hSq
   have h2_le : 2 ≤ padicValNat q X := by
-    exact (@padicValNat_dvd_iff_le q (Fact.mk hqP) X 2 hX_ne).1 hq2_dvd
+    exact (@multiplicity_dvd_iff_le q (Fact.mk hqP) X 2 hX_ne).1 hq2_dvd
   exact (not_le_of_gt h2_le) hVal
 
 /-- `d = 3` では `gcd(x, GN 3 x u)` は `gcd(x, 3)` に等しい。 -/

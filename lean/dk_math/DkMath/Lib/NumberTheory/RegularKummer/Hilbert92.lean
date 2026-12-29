@@ -289,7 +289,7 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
       AddMonoidHom.coe_toIntLinearMap, MulEquiv.monoidEnd_apply_apply, toMul_ofMul,
       relativeUnitsMap_mk]
   rw [← ofMul_prod, ← QuotientGroup.mk_prod, ofMul_eq_zero, QuotientGroup.eq_one_iff]
-  use Units.map (RingOfIntegers.norm k) x
+  use Units.map (NumberField.RingOfIntegers.norm k) x
   ext
   simp only [Units.coe_map, MonoidHom.coe_ofClass, Units.coe_prod]
   change (algebraMap (𝓞 K) K
@@ -663,7 +663,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
   · exact Hilbert92_aux0 p hKL σ h ν hν H
   simp only [ne_eq, not_forall, not_not] at H
   obtain ⟨E, hE⟩ := H
-  let NE := Units.map (RingOfIntegers.norm k) E
+  let NE := Units.map (NumberField.RingOfIntegers.norm k) E
   obtain ⟨S, hS⟩ := Hilbert91 p (K := K) (k := k) hp hKL σ hσ
   have NE_p_pow : (Units.map (algebraMap (𝓞 k) (𝓞 K)).toMonoidHom NE) = E ^ p := by
     ext
@@ -677,7 +677,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
       Nat.succ_sub_succ_eq_sub, tsub_zero, dvd_refl]
   let H := unitlifts p hp hKL σ hσ S
   let N : Fin (r + 1) → Additive (𝓞 k)ˣ :=
-    fun e ↦ Additive.ofMul (Units.map (RingOfIntegers.norm k) (Additive.toMul (H e)))
+    fun e ↦ Additive.ofMul (Units.map (NumberField.RingOfIntegers.norm k) (Additive.toMul (H e)))
   let η : Fin (r + 2) → Additive (𝓞 k)ˣ := Fin.snoc N (Additive.ofMul NE)
   obtain ⟨a, ι, i, ha, ha', ha''⟩ := lh_pow_free p hp ν (k := k) hν' η
   let H2 : Fin (r + 2) → Additive (𝓞 K)ˣ := Fin.snoc H (Additive.ofMul E)

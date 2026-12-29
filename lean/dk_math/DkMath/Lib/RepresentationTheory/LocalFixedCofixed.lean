@@ -38,7 +38,7 @@ def fixedSubgroup (ρ : Representation R G V) (N : Submodule R V) : Subgroup G w
   one_mem' := by intro x _; simp
   mul_mem' := by
     intro a b ha hb x hx
-    rw [map_mul, Module.End.mul_apply, hb x hx, ha x hx]
+    rw [map_mul, mul_apply_eq_comp, hb x hx, ha x hx]
   inv_mem' := by
     intro g hg x hx
     have hh := congrArg (ρ g⁻¹) (hg x hx)
@@ -53,7 +53,7 @@ def cofixedSubgroup (ρ : Representation R G V) (N : Submodule R V) : Subgroup G
   mul_mem' := by
     intro a b ha hb x
     have hh := N.add_mem (ha (ρ b x)) (hb x)
-    rw [map_mul, Module.End.mul_apply]
+    rw [map_mul, mul_apply_eq_comp]
     simpa only [sub_add_sub_cancel] using hh
   inv_mem' := by
     intro g hg x

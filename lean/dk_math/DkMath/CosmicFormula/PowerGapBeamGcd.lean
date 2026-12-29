@@ -125,13 +125,13 @@ theorem padicValNat_natAbs_mul_eq_right_of_not_dvd_left
       intro hzero
       exact hgap (by simp [hzero])
     have hgap_val : padicValNat p gap.natAbs = 0 := by
-      simpa only [Nat.padicValNat_def] using (padicValNat.eq_zero_of_not_dvd hgap)
+      simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hgap)
     calc
       padicValNat p (gap * beam).natAbs
           = padicValNat p (gap.natAbs * beam.natAbs) := by
               rw [Int.natAbs_mul]
       _ = padicValNat p gap.natAbs + padicValNat p beam.natAbs := by
-              simpa only [Nat.padicValNat_def] using (padicValNat.mul hgap_ne hbeam)
+              simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul hgap_ne hbeam)
       _ = padicValNat p beam.natAbs := by
               simp [hgap_val]
 
@@ -199,7 +199,7 @@ theorem flt_padicValNat_beam_eq_d_mul_y_of_beam_prime
     _ = padicValNat p (y ^ d).natAbs := by rw [← hprod]
     _ = padicValNat p (y.natAbs ^ d) := by rw [Int.natAbs_pow]
     _ = d * padicValNat p y.natAbs := by
-          simpa only [Nat.padicValNat_def] using (padicValNat.pow y.natAbs d)
+          simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow y.natAbs d)
 
 /-- Symmetric version of `flt_padicValNat_beam_eq_d_mul_y_of_beam_prime`. -/
 theorem flt_padicValNat_beam_eq_d_mul_x_of_beam_prime_symm
@@ -227,7 +227,7 @@ theorem flt_padicValNat_beam_eq_d_mul_x_of_beam_prime_symm
     _ = padicValNat p (x ^ d).natAbs := by rw [← hprod]
     _ = padicValNat p (x.natAbs ^ d) := by rw [Int.natAbs_pow]
     _ = d * padicValNat p x.natAbs := by
-          simpa only [Nat.padicValNat_def] using (padicValNat.pow x.natAbs d)
+          simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow x.natAbs d)
 
 /-! ## Valuation Contradiction Bridge -/
 
@@ -265,7 +265,7 @@ theorem one_le_padicValNat_of_prime_dvd
   have hp_pow : p ^ 1 ∣ n := by
     simpa using hdvd
   simpa only [Nat.padicValNat_def] using
-    ((@padicValNat_dvd_iff_le p (Fact.mk hp) n 1 hn).mp hp_pow)
+    ((@multiplicity_dvd_iff_le p (Fact.mk hp) n 1 hn).mp hp_pow)
 
 /-- A Beam prime with valuation at most one contradicts the FLT power valuation
     constraint when `2 ≤ d`. -/

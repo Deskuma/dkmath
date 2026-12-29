@@ -110,7 +110,7 @@ lemma padicValNat_d3_boundary_counterexample :
     decide
   have h2_le : 2 ≤ padicValNat 3 (4 ^ 3 - 1 ^ 3) := by
     exact
-      (@padicValNat_dvd_iff_le 3 (Fact.mk (by decide : Nat.Prime 3))
+      (@multiplicity_dvd_iff_le 3 (Fact.mk (by decide : Nat.Prime 3))
           (4 ^ 3 - 1 ^ 3) 2 hdiff_ne).1 hq2_dvd
   intro hle
   have : (2 : ℕ) ≤ 1 := le_trans h2_le hle
@@ -199,9 +199,9 @@ lemma padicValNat_d3_boundary_eq_boundary_of_ne_three :
         padicValNat q (a - b) + padicValNat q (DkMath.FLT.PetalDetect.S0_nat a b) := by
     let : Fact (Nat.Prime q) := ⟨hq⟩
     exact congrArg (padicValNat q) hfact ▸
-      padicValNat.mul hboundary_ne (Nat.ne_of_gt hS0_pos)
+      Nat.multiplicity_mul hboundary_ne (Nat.ne_of_gt hS0_pos)
   have hzero : padicValNat q (DkMath.FLT.PetalDetect.S0_nat a b) = 0 :=
-    padicValNat.eq_zero_of_not_dvd hS0_not_dvd
+    multiplicity_eq_zero_of_not_dvd hS0_not_dvd
   simpa [hzero] using hmul
 
 /-- 境界 `a - b` を割る奇素数の付値は、境界の付値と指数の付値の和になる。 -/
@@ -216,7 +216,7 @@ theorem padicValNat_pow_sub_pow_of_odd_boundary_prime {a b d q : ℕ}
       simpa only [Nat.sub_sub_self hab_lt.le] using Nat.dvd_sub hqa hgap
     have hone : q ∣ 1 := by simpa only [hab.gcd_eq_one] using Nat.dvd_gcd hqa hqb
     exact hq.ne_one (Nat.dvd_one.mp hone)
-  exact padicValNat.pow_sub_pow (hq.odd_of_ne_two hq2) hab_lt hgap ha hd
+  exact Nat.multiplicity_pow_sub_pow (hq.odd_of_ne_two hq2) hab_lt hgap ha hd
 
 /--
 On the `q = 3` boundary branch, the cubic difference picks up exactly one extra factor of `3`
@@ -537,7 +537,7 @@ lemma padicValNat_d3_upper_bound_of_boundaryReceiver_research
           padicValNat_d3_primitive_upper_bound
             hq hab_lt hab_coprime h_Ag h_phi hq_not_sq hq_div hq_ndiv
     · -- q ∤ a^3 - b^3 の場合
-      have hzero : padicValNat q (a ^ 3 - b ^ 3) = 0 := padicValNat.eq_zero_of_not_dvd hq_div
+      have hzero : padicValNat q (a ^ 3 - b ^ 3) = 0 := multiplicity_eq_zero_of_not_dvd hq_div
       rw [hzero]
       norm_num
 
@@ -610,7 +610,7 @@ theorem layer_b_valuation_bound_counterexample :
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, ?_⟩
   have hp : 3 ≠ 1 := by decide
-  exact (padicValNat_dvd_iff_le_of_ne_one hp (by decide : 11 ^ 5 - 2 ^ 5 ≠ 0)).mp
+  exact (Nat.pow_dvd_iff_le_multiplicity hp (by decide : 11 ^ 5 - 2 ^ 5 ≠ 0)).mp
     (by decide : 3 ^ 2 ∣ 11 ^ 5 - 2 ^ 5)
 
 end DkMath.NumberTheory.GcdNext

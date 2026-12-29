@@ -92,9 +92,9 @@ example : padicValNat 43 Q = 1 ∧ padicValNat 43 (Δ).natAbs = 2 := ⟨vQ, vD�
 private theorem vT : padicValNat 43 T = 2 := value_two _ _ (by decide) (by decide) (by decide) (by decide)
 example : (43 : ℕ) ^ 2 ∣ T ∧ ¬ (43 : ℕ) ∣ 1165 := by decide
 example : padicValNat 43 1165 = 0 ∧ padicValNat 43 T = 2 :=
-  ⟨padicValNat.eq_zero_of_not_dvd (by decide), vT⟩
+  ⟨multiplicity_eq_zero_of_not_dvd (by decide), vT⟩
 example : padicValNat 43 1165 + padicValNat 43 T = 2 * padicValNat 43 Q := by
-  rw [padicValNat.eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 1165), vT, vQ]
+  rw [multiplicity_eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 1165), vT, vQ]
 local notation "J" => nativeKernel 1166 1857 1858 1165 (by decide : (43 : ℕ) ∣ Q)
   (by decide) (by decide) (by decide) (by decide)
 example : (J).IsMaximal := nativeKernel_isMaximal _ _ _ _ _ _ _ _ _
@@ -142,9 +142,9 @@ example : (13 : ℕ) ^ 2 ∣ 169 ∧ ¬ (13 : ℕ) ∣ T := by decide
 example : gtailSevenTailRatio 13 238 169 = 1 := gap_ratio_eq_one (by decide) (by decide)
 example : ¬ (gtailSevenTailRatio 13 238 169 ≠ 1) := gap_nonidentity_guard_unavailable (by decide) (by decide)
 example : padicValNat 13 169 = 2 ∧ padicValNat 13 T = 0 :=
-  ⟨vg, padicValNat.eq_zero_of_not_dvd (by decide)⟩
+  ⟨vg, multiplicity_eq_zero_of_not_dvd (by decide)⟩
 example : padicValNat 13 169 + padicValNat 13 T = 2 * padicValNat 13 Q := by
-  rw [vg, padicValNat.eq_zero_of_not_dvd (by decide : ¬ (13 : ℕ) ∣ T), vQ]
+  rw [vg, multiplicity_eq_zero_of_not_dvd (by decide : ¬ (13 : ℕ) ∣ T), vQ]
 
 end Gap13
 

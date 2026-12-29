@@ -23,7 +23,7 @@ lemma padicValNat_mul_eq_left
   have hb0 : padicValNat p b = 0 := by
     rw [Nat.padicValNat_def]
     exact multiplicity_eq_zero_of_not_dvd hpb
-  -- padicValNat.mul : v_p(a*b) = v_p(a) + v_p(b)
+  -- Nat.multiplicity_mul : v_p(a*b) = v_p(a) + v_p(b)
   calc
     padicValNat p (a * b)
         = padicValNat p a + padicValNat p b := by

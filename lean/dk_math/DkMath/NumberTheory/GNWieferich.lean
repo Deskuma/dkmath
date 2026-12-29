@@ -61,19 +61,19 @@ theorem primePow_dvd_GN_iff_primePow_dvd_diff
   constructor
   · intro h
     apply
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         ((a + b) ^ p - b ^ p) k hdiff0).2
     rw [hdiff]
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         (GN p a b) k hGN0).1 h
   · intro h
     apply
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         (GN p a b) k hGN0).2
     rw [← hdiff]
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         ((a + b) ^ p - b ^ p) k hdiff0).1 h
 
 /--

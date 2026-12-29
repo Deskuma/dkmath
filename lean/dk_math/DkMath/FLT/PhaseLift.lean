@@ -691,7 +691,7 @@ lemma padicValNat_lower_bound_of_dvd_d3 {c q : ℕ}
       exact this hq_dvd_c
     omega
   have h_val_pow : padicValNat q (c ^ 3) = 3 * padicValNat q c :=
-    padicValNat.pow c 3
+    Nat.multiplicity_pow c 3
   rw [h_val_pow]
   omega
 
@@ -722,10 +722,10 @@ lemma padicValNat_upper_bound_d3 {a b q : ℕ}
     omega
   let : Fact (Nat.Prime q) := ⟨hq⟩
   have h_val_diff_zero : padicValNat q (a - b) = 0 :=
-    padicValNat.eq_zero_of_not_dvd hq_ndiv_diff
+    multiplicity_eq_zero_of_not_dvd hq_ndiv_diff
   have h_val_mult : padicValNat q (a ^ 3 - b ^ 3) =
       padicValNat q (a - b) + padicValNat q (S0_nat a b) :=
-    congrArg (padicValNat q) h_fact ▸ padicValNat.mul ha_minus_b_ne_zero hS0_ne_zero
+    congrArg (padicValNat q) h_fact ▸ Nat.multiplicity_mul ha_minus_b_ne_zero hS0_ne_zero
   calc padicValNat q (a ^ 3 - b ^ 3)
       = padicValNat q (a - b) + padicValNat q (S0_nat a b) := h_val_mult
     _ = padicValNat q (S0_nat a b) := by simp [h_val_diff_zero]

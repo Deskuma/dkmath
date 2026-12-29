@@ -657,7 +657,7 @@ theorem realKernelPower_dvd_span_realPairCore
   have hnat :
       s.1 ^ v ∣
         Int.natAbs p.signedDepth.quotientRoot := by
-    exact pow_padicValNat_dvd
+    exact pow_multiplicity_dvd
   have hint :
       (s.1 ^ v : ℤ) ∣ p.signedDepth.quotientRoot :=
     Int.natCast_dvd.mpr hnat
@@ -747,7 +747,7 @@ theorem realPairCore_mem_realKernelPower_iff
       simpa only [map_pow, s.absNorm_realKernel,
         absNorm_span_realPairCore_zero] using hnorm
     exact
-      (padicValNat_dvd_iff_le
+      (multiplicity_dvd_iff_le
         quotientRoot_natAbs_ne_zero).mp hpow
   · intro hle
     have hdiv := s.realKernelPower_dvd_span_realPairCore

@@ -189,7 +189,7 @@ theorem dials_checked :
   let : Fact (Nat.Prime 3) := ⟨by norm_num⟩
   let : Fact (Nat.Prime 5) := ⟨by norm_num⟩
   have h4 : padicValNat 2 4 = 2 := by
-    simpa using (padicValNat.prime_pow (p := 2) 2)
+    simpa using (Nat.multiplicity_prime_pow (p := 2) 2)
   have h81 := pascalPrimeDialHeight_prime_pow (p := 2) (n := 3) (k := 1)
     (by norm_num) (by norm_num) (by norm_num)
   have h82 := pascalPrimeDialHeight_prime_pow (p := 2) (n := 3) (k := 2)
@@ -202,7 +202,7 @@ theorem dials_checked :
     (by norm_num) (by norm_num) (by norm_num)
   have h273 := pascalPrimeDialHeight_prime_pow (p := 3) (n := 3) (k := 3)
     (by norm_num) (by norm_num) (by norm_num)
-  norm_num [padicValNat_self, h4] at h81 h82 h84 h93 h255 h273
+  norm_num [Nat.Prime.multiplicity_self, h4] at h81 h82 h84 h93 h255 h273
   exact ⟨h81, h82, h84, h93, h255, h273⟩
 
 /-- Higher powers are synchronized coordinates, not new base-coordinate births. -/

@@ -293,7 +293,7 @@ private theorem evalKernel_pow_padicValNat_dvd_span_addressedCell
     simpa only [Ideal.span_singleton_pow] using hPpow
   have hnat :
       q ^ v ∣ a.family.cell p := by
-    exact pow_padicValNat_dvd
+    exact pow_multiplicity_dvd
   have hcast :
       (q : SevenRealCubicInt) ^ v ∣
         (a.family.cell p : SevenRealCubicInt) := by

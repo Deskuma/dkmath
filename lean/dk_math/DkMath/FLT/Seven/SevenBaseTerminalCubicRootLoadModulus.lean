@@ -53,14 +53,14 @@ theorem exponent_eq_padicValNat_cubicRootLoad
       have hvDepth :
           padicValNat depth.q r.cubic.rootTriple.vPart = depth.exponent := by
         rw [hcolumn, rootRoutingFactorNat,
-          padicValNat.mul (by norm_num : 7 ≠ 0) hv0,
-          padicValNat.eq_zero_of_not_dvd hq7] at hroot
+          Nat.multiplicity_mul (by norm_num : 7 ≠ 0) hv0,
+          multiplicity_eq_zero_of_not_dvd hq7] at hroot
         omega
       rw [awaySevenBaseTerminalCubicRootLoad,
-        padicValNat.mul (mul_ne_zero hv0 hl0) hr0,
-        padicValNat.mul hv0 hl0,
-        padicValNat.eq_zero_of_not_dvd hql,
-        padicValNat.eq_zero_of_not_dvd hqr, ← hvDepth]
+        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
+        Nat.multiplicity_mul hv0 hl0,
+        multiplicity_eq_zero_of_not_dvd hql,
+        multiplicity_eq_zero_of_not_dvd hqr, ← hvDepth]
       omega
   | leftCubic =>
       have hql : depth.q ∣ r.cubic.rootTriple.leftPart := by
@@ -79,10 +79,10 @@ theorem exponent_eq_padicValNat_cubicRootLoad
           padicValNat depth.q r.cubic.rootTriple.leftPart = depth.exponent := by
         simpa [hcolumn, rootRoutingFactorNat] using hroot
       rw [awaySevenBaseTerminalCubicRootLoad,
-        padicValNat.mul (mul_ne_zero hv0 hl0) hr0,
-        padicValNat.mul hv0 hl0,
-        padicValNat.eq_zero_of_not_dvd hqv,
-        padicValNat.eq_zero_of_not_dvd hqr, ← hlDepth]
+        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
+        Nat.multiplicity_mul hv0 hl0,
+        multiplicity_eq_zero_of_not_dvd hqv,
+        multiplicity_eq_zero_of_not_dvd hqr, ← hlDepth]
       omega
   | rightCubic =>
       have hqr : depth.q ∣ r.cubic.rootTriple.rightPart := by
@@ -101,10 +101,10 @@ theorem exponent_eq_padicValNat_cubicRootLoad
           padicValNat depth.q r.cubic.rootTriple.rightPart = depth.exponent := by
         simpa [hcolumn, rootRoutingFactorNat] using hroot
       rw [awaySevenBaseTerminalCubicRootLoad,
-        padicValNat.mul (mul_ne_zero hv0 hl0) hr0,
-        padicValNat.mul hv0 hl0,
-        padicValNat.eq_zero_of_not_dvd hqv,
-        padicValNat.eq_zero_of_not_dvd hql, ← hrDepth]
+        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
+        Nat.multiplicity_mul hv0 hl0,
+        multiplicity_eq_zero_of_not_dvd hqv,
+        multiplicity_eq_zero_of_not_dvd hql, ← hrDepth]
       omega
 
 end AwayNonSevenPrimeDepthPacket

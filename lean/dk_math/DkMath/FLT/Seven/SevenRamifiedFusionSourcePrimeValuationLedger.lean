@@ -52,8 +52,8 @@ theorem internalDepthFour_source_prime_valuation_balance
   have hC := (mul_ne_zero_iff.mp hVC).2
   refine ⟨N, hN, hcop, hproduct, hnot, ?_⟩
   have he := congrArg (padicValNat ℓ) hproduct
-  rw [padicValNat.mul hM.ne' hN.ne', padicValNat.mul hV hC,
-    padicValNat.eq_zero_of_not_dvd hnot, add_zero] at he
+  rw [Nat.multiplicity_mul hM.ne' hN.ne', Nat.multiplicity_mul hV hC,
+    multiplicity_eq_zero_of_not_dvd hnot, add_zero] at he
   exact he
 
 /-- Source outer-root coprimality puts the entire core-prime valuation
@@ -82,10 +82,10 @@ theorem internalDepthFour_source_prime_exclusive_valuation
   rcases hs with hV | hC
   · have hnC : ¬ ℓ ∣ K.quadratic.compensationRoot :=
       hℓ.coprime_iff_not_dvd.mp (hcop.of_dvd_left hV)
-    exact .inl ⟨hV, hnC, by simpa only [padicValNat.eq_zero_of_not_dvd hnC, add_zero] using hval⟩
+    exact .inl ⟨hV, hnC, by simpa only [multiplicity_eq_zero_of_not_dvd hnC, add_zero] using hval⟩
   · have hnV : ¬ ℓ ∣ K.quadratic.canonical.verticalGapRoot :=
       hℓ.coprime_iff_not_dvd.mp (hcop.symm.of_dvd_left hC)
-    exact .inr ⟨hC, hnV, by simpa only [padicValNat.eq_zero_of_not_dvd hnV, zero_add] using hval⟩
+    exact .inr ⟨hC, hnV, by simpa only [multiplicity_eq_zero_of_not_dvd hnV, zero_add] using hval⟩
 
 end RamifiedSignedRootRoutingPacket.QuotientPrimeSupport
 end DkMath.FLT.Seven

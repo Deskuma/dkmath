@@ -218,7 +218,7 @@ private theorem first_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
   have hc := prime_not_dvd_second_of_coprime hq hac ha
   simp only [Nat.padicValNat_def]
   rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
-    padicValNat.eq_zero_of_not_dvd hb, padicValNat.eq_zero_of_not_dvd hc]
+    multiplicity_eq_zero_of_not_dvd hb, multiplicity_eq_zero_of_not_dvd hc]
   omega
 
 private theorem middle_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
@@ -230,7 +230,7 @@ private theorem middle_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
   have hc := prime_not_dvd_second_of_coprime hq hbc hb
   simp only [Nat.padicValNat_def]
   rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
-    padicValNat.eq_zero_of_not_dvd ha, padicValNat.eq_zero_of_not_dvd hc]
+    multiplicity_eq_zero_of_not_dvd ha, multiplicity_eq_zero_of_not_dvd hc]
   omega
 
 private theorem last_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
@@ -242,7 +242,7 @@ private theorem last_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
   have hb := prime_not_dvd_second_of_coprime hq hbc.symm hc
   simp only [Nat.padicValNat_def]
   rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
-    padicValNat.eq_zero_of_not_dvd ha, padicValNat.eq_zero_of_not_dvd hb]
+    multiplicity_eq_zero_of_not_dvd ha, multiplicity_eq_zero_of_not_dvd hb]
   omega
 
 private theorem first_depth_eq_factor {q d a b c : ℕ} (hq : Nat.Prime q)
@@ -395,7 +395,7 @@ def AwayRoutingPrimeAddress.toDepthPacket {x y z : ℕ}
   exponent_pos := by
     letI : Fact (Nat.Prime a.q) := ⟨a.q_prime⟩
     rw [Nat.padicValNat_def]
-    have hv := one_le_padicValNat_of_dvd
+    have hv := one_le_multiplicity_of_dvd
       (routingCell_ne_zero a.row a.column) a.q_dvd_cell
     exact lt_of_lt_of_le (by decide : 0 < 1) hv
   endpoint_depth_eq := a.cell_depth_eq_endpoint_depth.symm

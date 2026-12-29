@@ -86,7 +86,7 @@ theorem ringOfIntegers_isPrincipalIdealRing :
   let : IsGalois ℚ K :=
     IsCyclotomicExtension.isGalois {7} ℚ K
   apply
-    RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc
+    NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc
   intro p hp_mem hp
   have hp_le : p ≤ 4 :=
     le_trans (Finset.mem_Icc.mp hp_mem).2

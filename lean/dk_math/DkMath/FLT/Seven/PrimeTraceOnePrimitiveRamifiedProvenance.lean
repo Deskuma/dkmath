@@ -259,12 +259,12 @@ theorem terminalizable_iff_endpoint_depth_eq_one {x y z : ℕ}
   constructor
   · intro hgap
     have hval : padicValNat 7 r.summit.gapRoot = 0 :=
-      padicValNat.eq_zero_of_not_dvd hgap
+      multiplicity_eq_zero_of_not_dvd hgap
     have hdepth := r.distinguished_padicValNat
     omega
   · intro hdepth hgap
     have hpositive : 1 ≤ padicValNat 7 r.summit.gapRoot :=
-      (@padicValNat_dvd_iff_le 7 inferInstance r.summit.gapRoot 1
+      (@multiplicity_dvd_iff_le 7 inferInstance r.summit.gapRoot 1
         r.summit.gapRoot_pos.ne').mp hgap
     have hval := r.distinguished_padicValNat
     omega
@@ -285,7 +285,7 @@ theorem endpoint_depth_eq_one_or_two_le {x y z : ℕ}
     | yCase _ _ _ _ _ _ => exact source.hy
     | zCase _ _ _ _ _ _ => exact source.hz
   have hpositive : 1 ≤ padicValNat 7 r.distinguishedEndpoint :=
-    (@padicValNat_dvd_iff_le 7 inferInstance r.distinguishedEndpoint 1
+    (@multiplicity_dvd_iff_le 7 inferInstance r.distinguishedEndpoint 1
       hpos.ne').mp hdiv
   omega
 
@@ -296,7 +296,7 @@ theorem seven_dvd_gapRoot_of_two_le_endpoint_depth {x y z : ℕ}
     7 ∣ r.summit.gapRoot := by
   have hval := r.distinguished_padicValNat
   have hpositive : 1 ≤ padicValNat 7 r.summit.gapRoot := by omega
-  exact (@padicValNat_dvd_iff_le 7 inferInstance r.summit.gapRoot 1
+  exact (@multiplicity_dvd_iff_le 7 inferInstance r.summit.gapRoot 1
     r.summit.gapRoot_pos.ne').mpr hpositive
 
 theorem not_terminalizable_of_two_le_endpoint_depth {x y z : ℕ}

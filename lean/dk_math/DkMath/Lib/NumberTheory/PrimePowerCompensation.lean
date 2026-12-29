@@ -218,9 +218,9 @@ theorem small_prime_product_valuation {p B q : ℕ} (hp : p.Prime)
   rw [Nat.padicValNat_def, Nat.multiplicity_mul hp.ne_zero (Nat.ne_of_gt (primeProduct_pos p B))]
   by_cases hqp : q = p
   · subst q
-    rw [padicValNat_self, padicValNat.eq_zero_of_not_dvd (prime_not_dvd_primeProduct hp), add_zero]
+    rw [Nat.Prime.multiplicity_self, multiplicity_eq_zero_of_not_dvd (prime_not_dvd_primeProduct hp), add_zero]
   · have hnotp : ¬ q ∣ p := fun h => hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp h)
-    rw [padicValNat.eq_zero_of_not_dvd hnotp, zero_add]
+    rw [multiplicity_eq_zero_of_not_dvd hnotp, zero_add]
     let S := (Finset.range (B + 1)).filter (fun r => r.Prime ∧ r ≠ p)
     have hmem : q ∈ S := Finset.mem_filter.mpr
       ⟨Finset.mem_range.mpr (by omega), hq, hqp⟩

@@ -11,7 +11,7 @@ Modified: standalone Dedekind-domain theorem, actual field-valued local root,
 DkMath namespace and textbook boundary. No upstream theorem is imported.
 -/
 
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 import Mathlib.Algebra.CharP.Lemmas
 
 #print "file: DkMath.Lib.NumberTheory.KummerLocalPrimaryUnit"

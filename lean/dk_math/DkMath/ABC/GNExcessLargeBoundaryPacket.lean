@@ -705,7 +705,7 @@ theorem GNExcessActiveProfileMass_target_eq_log_sqTail
             hqQ⟩)
     have hvzero :
         padicValNat q (GN p a b) = 0 :=
-      padicValNat.eq_zero_of_not_dvd hqnotGN
+      multiplicity_eq_zero_of_not_dvd hqnotGN
     unfold F
     rw [hvzero]
     norm_num

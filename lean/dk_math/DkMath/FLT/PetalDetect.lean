@@ -450,7 +450,7 @@ lemma padicValNat_le_one_of_not_sq_dvd (a b q : ℕ)
   by_contra h
   push Not at h
   have : q^2 ∣ S0_nat a b := by
-    rw [padicValNat_dvd_iff 2 (S0_nat a b)]
+    rw [multiplicity_dvd_iff 2 (S0_nat a b)]
     right
     have hval : 2 ≤ padicValNat q (S0_nat a b) := by omega
     simpa only [Nat.padicValNat_def] using hval

@@ -86,7 +86,7 @@ theorem padicValNat_pow_sub_pow_mul_prime_pow
     intro h
     exact hqar (hq.dvd_of_dvd_pow h)
   simpa only [Nat.padicValNat_def, ← pow_mul, Nat.multiplicity_prime_pow] using
-    padicValNat.pow_sub_pow hqodd (Nat.pow_lt_pow_left hab hr) hqdiff hqar'
+    Nat.multiplicity_pow_sub_pow hqodd (Nat.pow_lt_pow_left hab hr) hqdiff hqar'
       (pow_ne_zero k hq.ne_zero)
 
 /-- [DkMath.Lib] GN-LIB-006a: promoted from
@@ -100,10 +100,10 @@ theorem padicValNat_pow_sub_pow_mul_two_pow_succ
     padicValNat 2 (a ^ (r * 2 ^ (k + 1)) - b ^ (r * 2 ^ (k + 1))) =
       padicValNat 2 (a ^ r + b ^ r) + padicValNat 2 (a ^ r - b ^ r) + k := by
   have hpa : ¬ 2 ∣ a ^ r := fun h => haodd (Nat.prime_two.dvd_of_dvd_pow h)
-  have h := padicValNat.pow_two_sub_pow (Nat.pow_lt_pow_left hab hr) hdiff hpa
+  have h := Nat.multiplicity_pow_two_sub_pow (Nat.pow_lt_pow_left hab hr) hdiff hpa
     (pow_ne_zero (k + 1) (by decide : (2 : ℕ) ≠ 0))
     (even_two.pow_of_ne_zero (by omega : k + 1 ≠ 0))
-  simp only [← pow_mul, padicValNat.prime_pow] at h
+  simp only [← pow_mul, Nat.multiplicity_prime_pow] at h
   have h' : multiplicity 2 (a ^ (r * 2 ^ (k + 1)) - b ^ (r * 2 ^ (k + 1))) + 1 =
       multiplicity 2 (a ^ r + b ^ r) + multiplicity 2 (a ^ r - b ^ r) + (k + 1) := by
     simpa only [← pow_mul, Nat.multiplicity_prime_pow] using h
@@ -168,11 +168,11 @@ theorem padicValNat_cyclotomicEval_prime_pow_eq_one
     exact hhigh hfactor.symm
   have hvals := congrArg (multiplicity q) hfactor
   rw [Nat.multiplicity_mul heval hlow] at hvals
-  have hlo := padicValNat.pow_sub_pow hqodd ha hqdiff hqa
+  have hlo := Nat.multiplicity_pow_sub_pow hqodd ha hqdiff hqa
     (pow_ne_zero k hq.ne_zero)
-  have hhi := padicValNat.pow_sub_pow hqodd ha hqdiff hqa
+  have hhi := Nat.multiplicity_pow_sub_pow hqodd ha hqdiff hqa
     (pow_ne_zero (k + 1) hq.ne_zero)
-  simp only [one_pow, padicValNat.prime_pow] at hlo hhi
+  simp only [one_pow, Nat.multiplicity_prime_pow] at hlo hhi
   rw [hlo, hhi] at hvals
   rw [Nat.padicValNat_def]
   omega
@@ -210,13 +210,13 @@ theorem padicValNat_cyclotomicEval_two_pow_succ_eq_one
   have hvals := congrArg (multiplicity 2) hfactor
   rw [Nat.multiplicity_mul heval hlow] at hvals
   simp only [Nat.add_assoc, Nat.reduceAdd] at hvals
-  have hlo := padicValNat.pow_two_sub_pow ha hdiff haodd
+  have hlo := Nat.multiplicity_pow_two_sub_pow ha hdiff haodd
     (by positivity : 2 ^ (k + 1) ≠ 0)
     (even_two.pow_of_ne_zero (by omega : k + 1 ≠ 0))
-  have hhi := padicValNat.pow_two_sub_pow ha hdiff haodd
+  have hhi := Nat.multiplicity_pow_two_sub_pow ha hdiff haodd
     (by positivity : 2 ^ (k + 2) ≠ 0)
     (even_two.pow_of_ne_zero (by omega : k + 2 ≠ 0))
-  simp only [one_pow, padicValNat.prime_pow] at hlo hhi
+  simp only [one_pow, Nat.multiplicity_prime_pow] at hlo hhi
   rw [Nat.padicValNat_def]
   omega
 

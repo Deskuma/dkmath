@@ -37,7 +37,7 @@ def lowerModulus {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
 
 private theorem seven_dvd_of_padicValNat_pos {n : ℕ}
     (h : 0 < padicValNat 7 n) : 7 ∣ n := by
-  exact (dvd_pow_self 7 h.ne').trans pow_padicValNat_dvd
+  exact (dvd_pow_self 7 h.ne').trans pow_multiplicity_dvd
 
 theorem nonempty_awaySevenPivotDepthPacket {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) :
@@ -93,7 +93,7 @@ theorem nonempty_awaySevenPivotDepthPacket {x y z : ℕ}
 theorem upperModulus_dvd_pivot {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwaySevenPivotDepthPacket r) : p.upperModulus ∣ p.pivot := by
   simpa [upperModulus, p.exponent_eq_pivot] using
-    (pow_padicValNat_dvd : 7 ^ padicValNat 7 p.pivot ∣ p.pivot)
+    (pow_multiplicity_dvd : 7 ^ padicValNat 7 p.pivot ∣ p.pivot)
 
 theorem next_upper_power_not_dvd_pivot {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
@@ -101,26 +101,26 @@ theorem next_upper_power_not_dvd_pivot {x y z : ℕ}
   let : Fact (Nat.Prime 7) := ⟨by norm_num⟩
   rw [p.pivot_eq]
   simpa [p.exponent_eq_pivot, p.pivot_eq, Nat.add_comm] using
-    (pow_succ_padicValNat_not_dvd (p := 7)
+    (pow_succ_multiplicity_not_dvd (p := 7)
       (routingCell_ne_zero (r := r) p.row .sevenV))
 
 theorem upperModulus_dvd_carrier {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
     p.upperModulus ∣ r.cubic.transfer.carrier := by
   simpa [upperModulus, ← p.carrier_depth_eq] using
-    (pow_padicValNat_dvd : 7 ^ padicValNat 7 r.cubic.transfer.carrier ∣ _)
+    (pow_multiplicity_dvd : 7 ^ padicValNat 7 r.cubic.transfer.carrier ∣ _)
 
 theorem lowerModulus_dvd_vPart {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
     p.lowerModulus ∣ r.cubic.rootTriple.vPart := by
   simpa [lowerModulus, lowerExponent, ← p.root_depth_eq] using
-    (pow_padicValNat_dvd : 7 ^ padicValNat 7 r.cubic.rootTriple.vPart ∣ _)
+    (pow_multiplicity_dvd : 7 ^ padicValNat 7 r.cubic.rootTriple.vPart ∣ _)
 
 theorem upperModulus_not_dvd_vPart {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
     ¬ p.upperModulus ∣ r.cubic.rootTriple.vPart := by
   let : Fact (Nat.Prime 7) := ⟨by norm_num⟩
-  have hn := pow_succ_padicValNat_not_dvd (p := 7)
+  have hn := pow_succ_multiplicity_not_dvd (p := 7)
     r.cubic.rootTriple.vPart_pos.ne'
   simpa [upperModulus, ← p.depth_eq, Nat.add_comm] using hn
 

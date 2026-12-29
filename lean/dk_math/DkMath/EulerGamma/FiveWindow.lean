@@ -48,8 +48,8 @@ theorem fiveAtomQ_val (m : ℕ) : padicValRat 5 (fiveAtomQ (5 * m)) = -(10 * (m 
     exact_mod_cast padicValRat.self (by decide : 1 < (5 : ℕ))
   rw [fiveAtomQ, padicValRat.div (by positivity) (by positivity),
     padicValRat.mul (by positivity) (by positivity), padicValRat.pow, h5,
-    padicValRat.of_nat, padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd h₁,
-    padicValNat.eq_zero_of_not_dvd h₂]
+    padicValRat.of_nat, padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd h₁,
+    multiplicity_eq_zero_of_not_dvd h₂]
   push_cast
   ring
 
@@ -78,7 +78,7 @@ private theorem ternaryMultiplier_val (m : ℕ) (x : ℚ) :
   by_cases h : x = 0
   · simp [h]
   have hz (n : ℕ) (hn : ¬ 5 ∣ n) : padicValRat 5 n = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hn, Int.natCast_zero]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hn, Int.natCast_zero]
   have h3 : padicValRat 5 3 = 0 := by simpa using hz 3 (by decide)
   have h9 : padicValRat 5 9 = 0 := by simpa using hz 9 (by decide)
   rw [padicValRat.mul (by positivity) h, padicValRat.mul (by positivity) (by positivity),

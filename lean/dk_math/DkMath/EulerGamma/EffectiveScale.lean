@@ -51,7 +51,7 @@ theorem primeExponent_zero {n p : ℕ} (hp : 2 * n < p) :
     omega
   have h : (n + k).factorization p = 0 := by
     by_cases hprime : p.Prime
-    · rw [factorization_def _ hprime, padicValNat.eq_zero_of_not_dvd hnd]
+    · rw [factorization_def _ hprime, multiplicity_eq_zero_of_not_dvd hnd]
     · exact factorization_eq_zero_of_not_prime _ hprime
   simp [h]
 

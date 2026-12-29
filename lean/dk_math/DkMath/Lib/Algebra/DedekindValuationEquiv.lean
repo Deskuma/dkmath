@@ -10,7 +10,7 @@ Upstream blob: 98fe0128d5c2a913dd127b273fb542d7d5102761
 Modified for DkMath: isolate actual Dedekind valuation transport from elliptic geometry.
 -/
 
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 import Mathlib.RingTheory.DedekindDomain.Ideal.Lemmas
 
 #print "file: DkMath.Lib.Algebra.DedekindValuationEquiv"

@@ -396,7 +396,7 @@ theorem innerSndRoot_not_seven_dvd
       7 ^ 5 ∣ Int.natAbs p.quadratic.innerRoot.snd := by
     simpa using (Int.natAbs_dvd_natAbs.mpr h5int)
   have hle :=
-    (@padicValNat_dvd_iff_le 7
+    (@multiplicity_dvd_iff_le 7
       ⟨by norm_num⟩
       (Int.natAbs p.quadratic.innerRoot.snd) 5 hn0).mp h5nat
   rw [p.quadratic.innerRootSnd_depth_eq_four] at hle

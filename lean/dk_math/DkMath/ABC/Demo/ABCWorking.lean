@@ -302,16 +302,16 @@ lemma odd_of_form_three_n_plus_one (n : ℕ) : odd (3 * n + 1) ↔ even n := by
 ここで `padicValNat p n` は、`n` の `p` 進指数（`p` で割り切れる最大のべき指数）を表します。
 つまり、`n` が `p^k` で割り切れることと、`n` の `p` 進指数が `k` 以上であることは同値です。
 
-証明では、`mathlib4` の `padicValNat_dvd_iff_le` を型クラスインスタンス `[Fact p.Prime]` を明示的に与えて利用しています。
+証明では、`mathlib4` の `multiplicity_dvd_iff_le` を型クラスインスタンス `[Fact p.Prime]` を明示的に与えて利用しています。
 -/
 lemma padicValNat_le_iff_dvd {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) (k : ℕ) :
   k ≤ padicValNat p n ↔ p ^ k ∣ n := by
-  -- mathlib4 の padicValNat_dvd_iff_le は [Fact p.Prime] instance を typeclass で要求する
-  exact Iff.symm (@padicValNat_dvd_iff_le p (Fact.mk hp) n k hn)
-  -- padicValNat_dvd_iff_le : p ^ k ∣ n ↔ k ≤ padicValNat p n
+  -- mathlib4 の multiplicity_dvd_iff_le は [Fact p.Prime] instance を typeclass で要求する
+  exact Iff.symm (@multiplicity_dvd_iff_le p (Fact.mk hp) n k hn)
+  -- multiplicity_dvd_iff_le : p ^ k ∣ n ↔ k ≤ padicValNat p n
   -- Iff.symm で向きを変える(k ≤ padicValNat p n ↔ p ^ k ∣ n)
   -- Fact.mk hp で Fact p.Prime のインスタンスを明示的に与える（※ここが Mathlib の仮定と異なるところ）
-  -- padicValNat_dvd_iff_le は n ≠ 0 の仮定も必要なので hn も与える
+  -- multiplicity_dvd_iff_le は n ≠ 0 の仮定も必要なので hn も与える
 
 
 /--

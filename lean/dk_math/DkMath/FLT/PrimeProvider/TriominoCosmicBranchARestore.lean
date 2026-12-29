@@ -1978,7 +1978,7 @@ theorem branchA_padicValNat_GN_decomp
   have hp_ne : p ≠ 0 := hBundle.padic.pack.hp.ne_zero
   have hs_ne : s ≠ 0 := Nat.pos_iff_ne_zero.mp hs_pos
   have hsp_ne : s ^ p ≠ 0 := pow_ne_zero p hs_ne
-  rw [hsGN, padicValNat.mul hp_ne hsp_ne, padicValNat.pow s p]
+  rw [hsGN, Nat.multiplicity_mul hp_ne hsp_ne, Nat.multiplicity_pow s p]
 
 /--
 **Kummer valuation 第 2.5 段**: `v_q(p) = 0` (q ≠ p のとき)。
@@ -1989,7 +1989,7 @@ theorem branchA_padicValNat_p_eq_zero
     {p x y z t s q : ℕ}
     (hBundle : BranchAInterferenceFringeBundle p x y z t s q) :
     padicValNat q p = 0 := by
-  apply padicValNat.eq_zero_of_not_dvd
+  apply multiplicity_eq_zero_of_not_dvd
   intro hqp
   exact hBundle.witness.hq_ne_p
     ((Nat.dvd_prime hBundle.padic.pack.hp).mp hqp |>.resolve_left hBundle.witness.hqprime.ne_one)
@@ -2017,7 +2017,7 @@ theorem branchA_padicValNat_s_ge_one
     1 ≤ padicValNat q s := by
   have : Fact (Nat.Prime q) := ⟨hBundle.witness.hqprime⟩
   have hs_ne : s ≠ 0 := Nat.pos_iff_ne_zero.mp (branchA_s_pos hBundle.padic.pack hBundle.padic.hsx)
-  exact one_le_padicValNat_of_dvd hs_ne hBundle.witness.hqs
+  exact one_le_multiplicity_of_dvd hs_ne hBundle.witness.hqs
 
 /--
 **Kummer valuation 下界**: `v_q(z^p - y^p) ≥ p`。
@@ -2048,7 +2048,7 @@ theorem branchA_descent_padicValNat_s
   have hs'_ne : s' ≠ 0 := Nat.pos_iff_ne_zero.mp
     (branchA_descent_s_prime_pos (branchA_s_pos hBundle.padic.pack hBundle.padic.hsx) hs_eq)
   have hq_ne : q ≠ 0 := hBundle.witness.hqprime.ne_zero
-  rw [hs_eq, padicValNat.mul hq_ne hs'_ne, padicValNat_self]
+  rw [hs_eq, Nat.multiplicity_mul hq_ne hs'_ne, Nat.Prime.multiplicity_self]
 
 /-!
 ### Hensel Lifting — ω の高次 q-adic 世界への接続
@@ -2435,7 +2435,7 @@ structure BranchACyclotomicValuationData
   → `(cast δ : ZMod q) = 0`         [castHom_apply]
   → `(δ.val : ZMod q) = 0`          [cast_eq_val]
   → `q ∣ δ.val`                     [natCast_eq_zero_iff]
-  → `padicValNat q δ.val ≥ 1`       [one_le_padicValNat_of_dvd]
+  → `padicValNat q δ.val ≥ 1`       [one_le_multiplicity_of_dvd]
 
 逆に non-distinguished factor:
   `castHom(δ') ≠ 0`
@@ -2488,7 +2488,7 @@ theorem branchA_non_distinguished_padicValNat_eq_zero
     let δ_i := (z : ZMod (q ^ k)) - hLift.ω_k ^ i * (y : ZMod (q ^ k))
     padicValNat q δ_i.val = 0 := by
   intro _inst δ_i
-  apply padicValNat.eq_zero_of_not_dvd
+  apply multiplicity_eq_zero_of_not_dvd
   exact branchA_castHom_ne_zero_implies_not_dvd_val hBundle.witness.hqprime hk δ_i
     (branchA_hensel_non_distinguished_proj_ne_zero hBundle hk hLift hi)
 
@@ -2533,7 +2533,7 @@ theorem branchA_distinguished_padicValNat_ge_one
   · left; exact hval
   · right
     have : Fact (Nat.Prime q) := _inst
-    exact one_le_padicValNat_of_dvd hval
+    exact one_le_multiplicity_of_dvd hval
       (branchA_distinguished_dvd_val hBundle hk hLift)
 
 /-!
@@ -2559,7 +2559,7 @@ v_q(ZMod.val(z - ω_k * y))            [ℕ]  = p * v_q(s)
 /--
 **`v_q(N % q^k) = v_q(N)` for `v_q(N) < k`** (so#rry-free 補題).
 
-`padicValNat_dvd_iff_le` を使って両方向 `q^i ∣ N ↔ q^i ∣ N % q^k` を示す。
+`multiplicity_dvd_iff_le` を使って両方向 `q^i ∣ N ↔ q^i ∣ N % q^k` を示す。
 -/
 theorem branchA_padicValNat_mod_pow_eq
     {q k N : ℕ} (hq : Nat.Prime q) (hN : N ≠ 0) (hk : padicValNat q N < k) :
@@ -2567,7 +2567,7 @@ theorem branchA_padicValNat_mod_pow_eq
   have : Fact (Nat.Prime q) := ⟨hq⟩
   have hqk_dvd_N_false : ¬ q ^ k ∣ N := by
     intro hqk_dvd_N
-    exact (not_le_of_gt hk) ((padicValNat_dvd_iff_le (p := q) (a := N) (n := k) hN).1 hqk_dvd_N)
+    exact (not_le_of_gt hk) ((multiplicity_dvd_iff_le (p := q) (a := N) (n := k) hN).1 hqk_dvd_N)
   have hmod_ne : N % q ^ k ≠ 0 := by
     intro hmod
     exact hqk_dvd_N_false (Nat.dvd_of_mod_eq_zero hmod)
@@ -2576,12 +2576,12 @@ theorem branchA_padicValNat_mod_pow_eq
   have hmod_val_lt : padicValNat q (N % q ^ k) < k := by
     by_contra hge
     have hqk_dvd_mod : q ^ k ∣ N % q ^ k :=
-      (padicValNat_dvd_iff_le (p := q) (a := N % q ^ k) (n := k) hmod_ne).2
+      (multiplicity_dvd_iff_le (p := q) (a := N % q ^ k) (n := k) hmod_ne).2
         (not_lt.mp hge)
     have hle : q ^ k ≤ N % q ^ k := Nat.le_of_dvd (Nat.pos_iff_ne_zero.mpr hmod_ne) hqk_dvd_mod
     exact (not_le_of_gt hmod_lt) hle
   apply le_antisymm
-  · have hpow_dvd_mod : q ^ padicValNat q (N % q ^ k) ∣ N % q ^ k := pow_padicValNat_dvd
+  · have hpow_dvd_mod : q ^ padicValNat q (N % q ^ k) ∣ N % q ^ k := pow_multiplicity_dvd
     have hpow_dvd_qk : q ^ padicValNat q (N % q ^ k) ∣ q ^ k := by
       exact pow_dvd_pow q (Nat.le_of_lt hmod_val_lt)
     have hpow_dvd_Ndiv : q ^ padicValNat q (N % q ^ k) ∣ q ^ k * (N / q ^ k) :=
@@ -2590,9 +2590,9 @@ theorem branchA_padicValNat_mod_pow_eq
       have hsum : q ^ padicValNat q (N % q ^ k) ∣ N % q ^ k + q ^ k * (N / q ^ k) :=
         Nat.dvd_add hpow_dvd_mod hpow_dvd_Ndiv
       simpa [Nat.mod_add_div] using hsum
-    exact (padicValNat_dvd_iff_le (p := q) (a := N) (n := padicValNat q (N % q ^ k)) hN).1
+    exact (multiplicity_dvd_iff_le (p := q) (a := N) (n := padicValNat q (N % q ^ k)) hN).1
       hpow_dvd_N
-  · have hpow_dvd_N : q ^ padicValNat q N ∣ N := pow_padicValNat_dvd
+  · have hpow_dvd_N : q ^ padicValNat q N ∣ N := pow_multiplicity_dvd
     have hpow_dvd_qk : q ^ padicValNat q N ∣ q ^ k := by
       exact pow_dvd_pow q (Nat.le_of_lt hk)
     have hpow_dvd_Ndiv : q ^ padicValNat q N ∣ q ^ k * (N / q ^ k) :=
@@ -2601,7 +2601,7 @@ theorem branchA_padicValNat_mod_pow_eq
       have hpow_dvd_sub : q ^ padicValNat q N ∣ N - q ^ k * (N / q ^ k) :=
         Nat.dvd_sub hpow_dvd_N hpow_dvd_Ndiv
       simpa [Nat.mod_eq_sub_mul_div] using hpow_dvd_sub
-    exact (padicValNat_dvd_iff_le (p := q) (a := N % q ^ k) (n := padicValNat q N) hmod_ne).1
+    exact (multiplicity_dvd_iff_le (p := q) (a := N % q ^ k) (n := padicValNat q N) hmod_ne).1
       hpow_dvd_mod
 
 /-- `GN` の ZMod (q^k) への cast の val = GN % q^k (so#rry-free). -/
@@ -2929,17 +2929,17 @@ theorem branchA_distinguished_factor_valuation_eq_kummer
   have hu_not_dvd : ¬ q ∣ (u : R).val := by
     exact (Nat.Prime.coprime_iff_not_dvd hBundle.witness.hqprime).1 hu_coprime_q.symm
   have hu_padic_zero : padicValNat q (u : R).val = 0 := by
-    exact padicValNat.eq_zero_of_not_dvd hu_not_dvd
+    exact multiplicity_eq_zero_of_not_dvd hu_not_dvd
   have hδ_val_lt_k : padicValNat q δ.val < k := by
     by_contra hge
     have hqk_dvd : q ^ k ∣ δ.val := by
-      exact (padicValNat_dvd_iff_le (p := q) (a := δ.val) (n := k) hδ_val_ne).2 (not_lt.mp hge)
+      exact (multiplicity_dvd_iff_le (p := q) (a := δ.val) (n := k) hδ_val_ne).2 (not_lt.mp hge)
     have hqk_le : q ^ k ≤ δ.val := by
       exact Nat.le_of_dvd (Nat.pos_iff_ne_zero.mpr hδ_val_ne) hqk_dvd
     exact (not_le_of_gt (ZMod.val_lt δ)) hqk_le
   have hprod_ne : δ.val * (u : R).val ≠ 0 := Nat.mul_ne_zero hδ_val_ne hu_val_ne
   have hprod_lt_k : padicValNat q (δ.val * (u : R).val) < k := by
-    rw [padicValNat.mul hδ_val_ne hu_val_ne, hu_padic_zero, Nat.add_zero]
+    rw [Nat.multiplicity_mul hδ_val_ne hu_val_ne, hu_padic_zero, Nat.add_zero]
     exact hδ_val_lt_k
   have hprod_mod :
       padicValNat q ((δ.val * (u : R).val) % q ^ k) = padicValNat q (δ.val * (u : R).val) := by
@@ -2956,7 +2956,7 @@ theorem branchA_distinguished_factor_valuation_eq_kummer
       rw [hu_padic_zero, Nat.add_zero]
     _ = padicValNat q (δ.val * (u : R).val) := by
       symm
-      exact padicValNat.mul hδ_val_ne hu_val_ne
+      exact Nat.multiplicity_mul hδ_val_ne hu_val_ne
     _ = p * padicValNat q s := hprod_padic
 
 /-!

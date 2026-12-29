@@ -93,7 +93,7 @@ theorem AwaySevenBaseTerminalQuotientCorePacket.seven_not_dvd_cubic_root_load
     have hvne : r.cubic.rootTriple.vPart ≠ 0 :=
       Nat.ne_of_gt r.cubic.rootTriple.vPart_pos
     have hle : 1 ≤ padicValNat 7 r.cubic.rootTriple.vPart :=
-      one_le_padicValNat_of_dvd hvne hv
+      one_le_multiplicity_of_dvd hvne hv
     omega
   have hLRNot :
       ¬ 7 ∣ r.cubic.rootTriple.leftPart * r.cubic.rootTriple.rightPart := by

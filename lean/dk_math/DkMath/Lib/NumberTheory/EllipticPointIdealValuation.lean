@@ -11,7 +11,7 @@ Modified for DkMath: arbitrary point-ideal generators; reuse proved point ideals
 -/
 
 import DkMath.Lib.NumberTheory.EllipticPrincipalPointIdeal
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 #print "file: DkMath.Lib.NumberTheory.EllipticPointIdealValuation"
 

@@ -59,7 +59,7 @@ theorem eq_id_on_line_of_conj_eq_sq {F V : Type*} [Field F] [AddCommGroup V]
       have : Module.finrank F W = 0 := Module.finrank_zero_of_subsingleton
       omega
     have hgen : ∀ w : W, ∃ c : F, c • w₀ = w := fun w =>
-      (finrank_eq_one_iff_of_nonzero' w₀ hw₀).mp hW w
+      (finrank_eq_one_iff_of_ne_zero' w₀ hw₀).mp hW w
     obtain ⟨c, hc⟩ := hgen (t w₀)
     obtain ⟨a, ha⟩ := hgen (m w₀)
     obtain ⟨a', ha'⟩ := hgen (m' w₀)

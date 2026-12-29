@@ -44,7 +44,7 @@ theorem distinct_depth_sum : Exact 0 ((2 : ℚ) + 3) := by
 theorem equal_depth_cancellation : Exact 0 (3 : ℚ) ∧ Exact 0 (5 : ℚ) ∧ Exact 3 ((3 : ℚ) + 5) := by
   refine ⟨exact_three, ⟨by norm_num, ?_⟩, ⟨by norm_num, ?_⟩⟩
   · rw [show (5 : ℚ) = ((5 : ℕ) : ℚ) by norm_num, padicValRat.of_nat,
-      padicValNat.eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
+      multiplicity_eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
     rfl
   · rw [show (3 : ℚ) + 5 = 2 ^ 3 by norm_num, padicValRat.pow, valuation_two]
     norm_num

@@ -92,7 +92,7 @@ theorem mem_GNExcessActivePrimeSet_target_iff_GNWieferichLift
     refine ⟨hqQ, ?_⟩
     have hv :
         2 ≤ padicValNat q (GN p a b) :=
-      (@padicValNat_dvd_iff_le q (Fact.mk hqprime)
+      (@multiplicity_dvd_iff_le q (Fact.mk hqprime)
         (GN p a b) 2 hGN0).1 hq2
     have hvalue :
         GNExcessProfileValue Q

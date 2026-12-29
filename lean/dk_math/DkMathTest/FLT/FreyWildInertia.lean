@@ -40,7 +40,7 @@ private def rho : Representation R (Multiplicative R) (R × R) where
 private theorem prod_zero (t u : Multiplicative R) : (rho t - 1) * (rho u - 1) = 0 := by
   apply LinearMap.ext
   intro x
-  apply Prod.ext <;> simp [rho, shear, Module.End.mul_apply]
+  apply Prod.ext <;> simp [rho, shear, mul_apply_eq_comp]
 
 -- The exact power formula retains the SAME point and SAME acting element.
 example : rho ((Multiplicative.ofAdd (1 : R)) ^ 5) (0, 1) - (0, 1) = (5, 0) := by

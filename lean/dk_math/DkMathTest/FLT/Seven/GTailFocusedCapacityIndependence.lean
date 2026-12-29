@@ -211,13 +211,13 @@ example : padicValNat 43 (13 ^ 2 + 13 * 35 + 35 ^ 2) = 2 :=
 example : padicValNat 43 (GTail 7 1 2 46) = 2 :=
   value_two _ _ (by norm_num) (by decide) (by decide) (by decide)
 
-example : padicValNat 43 2 = 0 := padicValNat.eq_zero_of_not_dvd (by decide)
+example : padicValNat 43 2 = 0 := multiplicity_eq_zero_of_not_dvd (by decide)
 
 example : padicValNat 43 2 + padicValNat 43 (GTail 7 1 2 46) ≠
     2 * padicValNat 43 (13 ^ 2 + 13 * 35 + 35 ^ 2) := by
   rw [value_two 43 (GTail 7 1 2 46) (by norm_num) (by decide) (by decide) (by decide),
     value_two 43 (13 ^ 2 + 13 * 35 + 35 ^ 2) (by norm_num) (by decide) (by decide) (by decide),
-    padicValNat.eq_zero_of_not_dvd (by decide : ¬ 43 ∣ 2)]
+    multiplicity_eq_zero_of_not_dvd (by decide : ¬ 43 ∣ 2)]
   decide
 
 #check DkMath.FLT.Seven.GTailFocusedCapacityIndependence.exists_full_support_without_size

@@ -86,7 +86,7 @@ lemma bad_set_density_bound_param
     have hv_ge1 : 1 ≤ padicValNat p (2 * n + 1) := by
       linarith [Nat.succ_le_iff.mpr hv_pos]
     have hp_dvd : p ∣ 2 * n + 1 := by
-      exact dvd_of_one_le_padicValNat (p := p) hv_ge1
+      exact dvd_of_one_le_multiplicity (p := p) hv_ge1
     have hp_mem := prime_mem_primesUpTo_of_dvd_odd hnIcc hpPrime hpge3 hp_dvd
     exact ⟨p, ⟨hp_mem, ⟨hnIcc, hExcess⟩⟩⟩
 

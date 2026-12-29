@@ -28,7 +28,7 @@ theorem equal_depth_nonzero_difference :
   have h5 : Exact 0 (5 : ℚ) := by
     refine ⟨by norm_num, ?_⟩
     change padicValRat 2 ((5 : ℕ) : ℚ) = 0
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
     rfl
   exact ⟨(exact_three.sub_valuation_spec h5 (by norm_num)).2 rfl,
     by convert exact_two.neg using 1; norm_num⟩

@@ -95,6 +95,6 @@ theorem padicValInt_gap_add_one_eq_prime_mul
   have hval := congrArg (padicValInt p) heq
   rw [padicValInt.mul (mul_ne_zero_iff.mp hn).1 (mul_ne_zero_iff.mp hn).2,
     padicValInt_GN_eq_one_of_dvd_gap hp3 hx hu] at hval
-  simpa only [padicValInt, Int.natAbs_pow, padicValNat.pow] using hval
+  simpa only [padicValInt, Int.natAbs_pow, Nat.multiplicity_pow] using hval
 
 end DkMath.Lib.NumberTheory

@@ -25,7 +25,7 @@ theorem fixedOn_conjugate (ρ : Representation k G V) (N : Submodule k V)
     FixedOn ρ N (I.map (MulAut.conj g).toMonoidHom) := by
   rintro _ ⟨τ, hτ, rfl⟩ x hx
   change ρ (g * τ * g⁻¹) x = x
-  rw [map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply]
+  rw [map_mul, map_mul, mul_apply_eq_comp, mul_apply_eq_comp]
   rw [h τ hτ (ρ g⁻¹ x) (hN g⁻¹ x hx), ρ.self_inv_apply]
 
 /-- 全群で安定な同じNへの変化量の吸収は、局所群の共役後にも保たれる。 -/
@@ -35,7 +35,7 @@ theorem cofixedOn_conjugate (ρ : Representation k G V) (N : Submodule k V)
   rintro _ ⟨τ, hτ, rfl⟩ x
   have hm := hN g _ (h τ hτ (ρ g⁻¹ x))
   change ρ (g * τ * g⁻¹) x - x ∈ N
-  simpa only [map_sub, ρ.self_inv_apply, map_mul, Module.End.mul_apply] using hm
+  simpa only [map_sub, ρ.self_inv_apply, map_mul, mul_apply_eq_comp] using hm
 
 /-- 一つの局所群で選んだ同じ側を、その全ての共役群へ同時に輸送する。 -/
 theorem common_side_on_conjugates (ρ : Representation k G V) (N : Submodule k V)

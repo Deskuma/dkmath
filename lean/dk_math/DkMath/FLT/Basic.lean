@@ -377,7 +377,7 @@ private lemma padicValNat_le_one_of_noLift
   have h2_le : 2 ≤ padicValNat q N := by
     omega
   have hq2_dvd : q ^ 2 ∣ N := by
-    exact (@padicValNat_dvd_iff_le q (Fact.mk hq_prime) N 2 hN_ne).2 h2_le
+    exact (@multiplicity_dvd_iff_le q (Fact.mk hq_prime) N 2 hN_ne).2 h2_le
   exact hNoLift hq2_dvd
 
 /-- 補題: b³ = GN(3, a³, y), a ≥ 2 のとき NoLift provider があれば矛盾
@@ -433,7 +433,7 @@ lemma GN3_cube_not_cube_of_gt_one_of_provider_core
       (a := A) (b := B) (d := 3) (q := q) (N := N)
       (by norm_num) hAB_lt hq_prime hfactor hN_ne
   have hpadic_eqN : padicValNat q (A ^ 3 - B ^ 3) = padicValNat q N := by
-    have hzero : padicValNat q (A - B) = 0 := padicValNat.eq_zero_of_not_dvd hq_ndiv
+    have hzero : padicValNat q (A - B) = 0 := multiplicity_eq_zero_of_not_dvd hq_ndiv
     rw [hzero, zero_add] at hpadic_factor
     exact hpadic_factor
   have hq_not_dvd_a3 : ¬ q ∣ a ^ 3 := by
@@ -461,7 +461,7 @@ lemma GN3_cube_not_cube_of_gt_one_of_provider_core
     have : N = 0 := by simp [hN_eq_cube, hb0]
     exact hN_ne this
   have hpow : padicValNat q (b ^ 3) = 3 * padicValNat q b := by
-    exact padicValNat.pow (p := q) (a := b) 3
+    exact Nat.multiplicity_pow (p := q) (a := b) 3
   have hval_mul3 : 3 * padicValNat q b = 1 := by
     calc
       3 * padicValNat q b = padicValNat q (b ^ 3) := by simp [hpow]
@@ -487,7 +487,7 @@ lemma GN3_cube_not_cube_of_gt_one_of_squarefree
     intro hq2_dvd_GN
     have h2_le : 2 ≤ padicValNat q (GN 3 (a ^ 3) y) := by
       exact
-        (@padicValNat_dvd_iff_le q (Fact.mk hq_prime) (GN 3 (a ^ 3) y) 2 hGN_ne).1
+        (@multiplicity_dvd_iff_le q (Fact.mk hq_prime) (GN 3 (a ^ 3) y) 2 hGN_ne).1
           hq2_dvd_GN
     exact (not_le_of_gt h2_le) hval_GN_le_sq
   exact GN3_cube_not_cube_of_gt_one_of_provider_core a y ha hy hcop h3a hProvSq

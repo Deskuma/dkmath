@@ -18,7 +18,7 @@ noncomputable section
 private def quadPoly : ℚ[X] := X ^ 2 - C (-1)
 
 private instance : Fact (Irreducible quadPoly) := ⟨by
-  apply (X_pow_sub_C_irreducible_iff_of_prime (by decide : Nat.Prime 2)).mpr
+  apply (irreducible_X_pow_sub_C_iff_of_prime (by decide : Nat.Prime 2)).mpr
   intro z
   nlinarith [sq_nonneg z]⟩
 

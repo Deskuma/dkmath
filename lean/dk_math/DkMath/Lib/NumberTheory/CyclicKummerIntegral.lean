@@ -34,7 +34,7 @@ def rescale (c : F) (hc : c ≠ 0) : Presentation p F M where
   adjoin_eq_top := by
     rw [mul_comm, IntermediateField.adjoin_simple_mul_algebraMap P.radical c hc, P.adjoin_eq_top]
   irreducible := by
-    apply (X_pow_sub_C_irreducible_iff_of_prime (Fact.out : p.Prime)).mpr
+    apply (irreducible_X_pow_sub_C_iff_of_prime (Fact.out : p.Prime)).mpr
     intro z hz
     apply P.constant_not_pow (Fact.out : p.Prime).ne_one (z / c)
     rw [div_pow, hz]

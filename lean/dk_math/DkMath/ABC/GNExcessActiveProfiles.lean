@@ -179,7 +179,7 @@ theorem GNExactExcessProfileEvent_subset_joint
     omega
   simpa [GNExcessProfileExtension,
     GNExcessProfileValue, hqQ, hepos, ← hv] using
-      (pow_padicValNat_dvd :
+      (pow_multiplicity_dvd :
         q ^ padicValNat q (GN p a b) ∣ GN p a b)
 
 /-- The exact excess-profile fiber pays CRT root-address cost only for its

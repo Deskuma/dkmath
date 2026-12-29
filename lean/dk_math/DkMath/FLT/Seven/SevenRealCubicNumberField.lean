@@ -268,7 +268,7 @@ theorem minkowskiClassBound_lt_two :
 theorem ringOfIntegers_isPrincipalIdealRing :
     IsPrincipalIdealRing (𝓞 Field) := by
   apply
-    RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt
+    NumberField.RingOfIntegers.isPrincipalIdealRing_of_abs_discr_lt
   rw [field_discr, nrComplexPlaces_eq_zero, finrank_eq_three]
   norm_num
 

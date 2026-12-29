@@ -715,7 +715,7 @@ theorem thirteen_pid : IsPrincipalIdealRing (𝓞 K) := by
       push_cast
       linear_combination (58 + 33 * θ ^ 2 + 4 * θ ^ 3) * hΦ
   have hM := minkowski_bound K
-  refine RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc
+  refine NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_lt_or_isPrincipal_of_mem_primesOver_of_mem_Icc
     (fun p hp hpp ↦ ?_)
   have : Fact p.Prime := ⟨hpp⟩
   have hp306 : p ≤ 306 := by have := (Finset.mem_Icc.mp hp).2; omega

@@ -207,7 +207,7 @@ lemma lower_one_sub_one_of_unit {q : ℚ} (hq : Exact 0 q) : Lower 1 (q - 1) := 
     have hn_odd : Odd q.num := Int.not_even_iff_odd.mp (fun h => hn2 (even_iff_two_dvd.mp h))
     have hd_odd : Odd (q.den : ℤ) := by
       have : Odd q.den := Nat.odd_iff.mpr (Nat.two_dvd_ne_zero.mp hd2)
-      exact (Int.odd_coe_nat _).mpr this
+      exact (Int.odd_natCast _).mpr this
     exact even_iff_two_dvd.mp (Odd.sub_odd hn_odd hd_odd)
   have hnd0 : ((q.num - q.den : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hnd
   rw [Nat.padicValNat_def] at hvd
@@ -276,7 +276,7 @@ lemma exact_valuation {q : ℚ} (hq : q ≠ 0) : Exact (v q) q := ⟨hq, rfl⟩
 lemma exact_three : Exact 0 (3 : ℚ) := by
   refine ⟨by norm_num, ?_⟩
   rw [show (3 : ℚ) = ((3 : ℕ) : ℚ) by norm_num, padicValRat.of_nat]
-  simp [padicValNat.eq_zero_of_not_dvd (show ¬ 2 ∣ 3 by omega)]
+  simp [multiplicity_eq_zero_of_not_dvd (show ¬ 2 ∣ 3 by omega)]
 
 /-- 2の正確な付値と非零性。 -/
 lemma exact_two : Exact 1 (2 : ℚ) := ⟨by norm_num, valuation_two⟩

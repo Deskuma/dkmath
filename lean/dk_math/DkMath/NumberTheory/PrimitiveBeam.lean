@@ -98,7 +98,7 @@ lemma primitive_prime_padic_eq_GN
       padicValNat_factorization
         (a := a) (b := b) (d := d) (q := q) (N := GN d (a - b) b)
         hd hab_lt hq.1 hfactor hGN_ne
-  have hzero : padicValNat q (a - b) = 0 := padicValNat.eq_zero_of_not_dvd hq_ndiv
+  have hzero : padicValNat q (a - b) = 0 := multiplicity_eq_zero_of_not_dvd hq_ndiv
   simpa [hzero] using hpadic
 
 /--
@@ -147,7 +147,7 @@ lemma primitive_prime_padic_bound_diff_of_noLift_GN
     simpa [hpadic_eq_GN] using htwo_le_diff
   have hq2_dvd_GN : q ^ 2 ∣ GN d (a - b) b := by
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq.1)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq.1)
         (GN d (a - b) b) 2 hGN_ne).2 htwo_le_GN
   exact hNoLift hq2_dvd_GN
 
@@ -174,7 +174,7 @@ lemma primitive_prime_padic_bound_diff_of_squarefree_GN_local
         hq.1 hGN_ne hG_sq
     have h2_le : 2 ≤ padicValNat q (GN d (a - b) b) := by
       exact
-        (@padicValNat_dvd_iff_le q (Fact.mk hq.1)
+        (@multiplicity_dvd_iff_le q (Fact.mk hq.1)
           (GN d (a - b) b) 2 hGN_ne).1 hq2_dvd
     exact (not_le_of_gt h2_le) hVal
   exact primitive_prime_padic_bound_diff_of_noLift_GN hq hd hd1 hab_lt hNoLift
@@ -289,7 +289,7 @@ theorem primitive_prime_factor_forbids_perfect_pow_diff_of_squarefree_GN
       hq.1 hGN_ne hG_sq
   have h2_le : 2 ≤ padicValNat q (GN d (a - b) b) := by
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq.1)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq.1)
         (GN d (a - b) b) 2 hGN_ne).1 hq2_dvd
   exact (not_le_of_gt h2_le) hVal
 
@@ -378,7 +378,7 @@ theorem primitive_prime_obstructs_GN_perfect_power_of_squarefree_GN
       hq.1 hGN_ne hG_sq
   have h2_le : 2 ≤ padicValNat q (GN d (a - b) b) := by
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq.1)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq.1)
         (GN d (a - b) b) 2 hGN_ne).1 hq2_dvd
   exact (not_le_of_gt h2_le) hVal
 

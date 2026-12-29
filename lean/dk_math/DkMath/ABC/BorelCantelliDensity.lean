@@ -140,7 +140,7 @@ theorem borel_cantelli_one
             exact h_toReal_zero.resolve_right h_ne_top
           -- よって ∑' = 0 であるべきだが、h_eq_top で ⊤ と仮定
           have : ∑' k, μ (E (N + k)) = 0 := by
-            rw [ENNReal.tsum_eq_zero]
+            rw [tsum_eq_zero_iff]
             exact this
           exact absurd this (ne_of_eq_of_ne h_eq_top (by simp))
         obtain ⟨k, hk⟩ := h_exists_top

@@ -181,8 +181,8 @@ theorem fixed_prime_deficit :
   have hd : ¬ 4073 ∣ reducedMultiplier k := fun h => by
     have := reducedMultiplier_prime_bound hp h
     omega
-  rw [hn, ← reducedMultiplier_valuation k _ hp, padicValNat.eq_zero_of_not_dvd hd,
-    padicValNat.self hp.one_lt]
+  rw [hn, ← reducedMultiplier_valuation k _ hp, multiplicity_eq_zero_of_not_dvd hd,
+    Nat.multiplicity_self hp.one_lt]
   exact ⟨(show 4073 < Nat.centralBinom 8 by decide +kernel).trans_le
     ((Nat.centralBinom_strictMono.monotone hk).trans (Nat.le_mul_of_pos_left _ (reducedScale_pos k))),
     zero_lt_one⟩

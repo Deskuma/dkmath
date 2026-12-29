@@ -703,14 +703,14 @@ theorem sum_pow_padicValNat_le_geom_half {p : ℕ} [hp : Fact p.Prime] (hp3 : p 
                 -- padicValNat ≥ k+1 implies p^(k+1) | a
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                  apply (padicValNat_dvd_iff_le h_odd).mpr
+                  apply (multiplicity_dvd_iff_le h_odd).mpr
                   exact hv
                 exact ⟨hn_mem, this⟩
               · intro ⟨hn_mem, hdiv⟩
                 -- p^(k+1) | a implies padicValNat ≥ k+1
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                  apply (padicValNat_dvd_iff_le h_odd).mp
+                  apply (multiplicity_dvd_iff_le h_odd).mp
                   exact hdiv
                 exact ⟨hn_mem, this⟩
             rw [h_equiv]
@@ -1218,13 +1218,13 @@ lemma sum_pow_padicValNat_le_geom_two_for_large_X {p : ℕ} [hp : Fact p.Prime]
             · intro ⟨hn_mem, hv⟩
               have h_odd : 2 * n + 1 ≠ 0 := by omega
               have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                apply (padicValNat_dvd_iff_le h_odd).mpr
+                apply (multiplicity_dvd_iff_le h_odd).mpr
                 exact hv
               exact ⟨hn_mem, this⟩
             · intro ⟨hn_mem, hdiv⟩
               have h_odd : 2 * n + 1 ≠ 0 := by omega
               have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                apply (padicValNat_dvd_iff_le h_odd).mp
+                apply (multiplicity_dvd_iff_le h_odd).mp
                 exact hdiv
               exact ⟨hn_mem, this⟩
           rw [h_equiv]
@@ -1871,14 +1871,14 @@ theorem sum_pow_padicValNat_le_geom_log2_div_log3
                 -- padicValNat ≥ k+1 implies p^(k+1) | a
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                  apply (padicValNat_dvd_iff_le h_odd).mpr
+                  apply (multiplicity_dvd_iff_le h_odd).mpr
                   exact hv
                 exact ⟨hn_mem, this⟩
               · intro ⟨hn_mem, hdiv⟩
                 -- p^(k+1) | a implies padicValNat ≥ k+1
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                  apply (padicValNat_dvd_iff_le h_odd).mp
+                  apply (multiplicity_dvd_iff_le h_odd).mp
                   exact hdiv
                 exact ⟨hn_mem, this⟩
             rw [h_equiv]

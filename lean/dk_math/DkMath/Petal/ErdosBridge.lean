@@ -1369,10 +1369,10 @@ theorem petalNoLiftPrimeChannel_padicValNat_GN_eq_one
   have hGN0 : GN d x u ≠ 0 := petalNoLiftPrimeChannel_GN_ne_zero h
   have hq_dvd : q ∣ GN d x u := anchoredGNCarrier_dvd_GN h.1
   have hle_one : 1 ≤ padicValNat q (GN d x u) :=
-    one_le_padicValNat_of_dvd hGN0 hq_dvd
+    one_le_multiplicity_of_dvd hGN0 hq_dvd
   have hnot_two : ¬ 2 ≤ padicValNat q (GN d x u) := by
     intro htwo
-    exact h.2 ((padicValNat_dvd_iff_le hGN0).mpr htwo)
+    exact h.2 ((multiplicity_dvd_iff_le hGN0).mpr htwo)
   omega
 
 /--

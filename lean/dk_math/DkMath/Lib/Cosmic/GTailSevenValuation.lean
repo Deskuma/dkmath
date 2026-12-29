@@ -42,6 +42,6 @@ theorem padicValNat_gap_mul_gtail_seven {g c : ℕ}
   have htail : GTail 7 1 g c ≠ 0 := by
     intro hzero
     exact (gtail_seven_exact_seven_layer hgap hend).2 (hzero ▸ dvd_zero _)
-  rw [padicValNat.mul hg htail, padicValNat_gtail_seven_eq_one hgap hend]
+  rw [Nat.multiplicity_mul hg htail, padicValNat_gtail_seven_eq_one hgap hend]
 
 end DkMath.CosmicFormula

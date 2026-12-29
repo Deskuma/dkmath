@@ -69,7 +69,7 @@ theorem productOnly_nonexclusive_countermodel :
 example : padicValNat 2 (2 * 0) = 0 ∧ padicValNat 2 2 = 1 := by
   norm_num
 
-#check padicValNat.mul
+#check Nat.multiplicity_mul
 #check Nat.factorization_mul
 #check internalDepthFourAllocation_prime_support
 #check RamifiedSecondCoordinateCanonicalSplit.vertical_coprime_compensation_residual

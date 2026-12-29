@@ -62,7 +62,7 @@ theorem dyadicKernel_wellDefined {n m : ℕ} {j k : ℤ} (h : phaseAt n j = phas
   have he := ha.trans (h.trans hb.symm)
   unfold phaseAt at he
   have hab : a = b := by
-    exact_mod_cast (div_left_inj' (phaseCount_pos _).ne').mp he
+    exact_mod_cast (div_left_inj₀ (phaseCount_pos _).ne').mp he
   rw [← hga, ← hgb, hab]
 
 /-- 実数の部分群として通常の距離と加法を継承する。 -/

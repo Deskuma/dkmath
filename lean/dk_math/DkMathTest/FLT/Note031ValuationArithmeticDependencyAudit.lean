@@ -126,7 +126,7 @@ run_cmd do
   checkRoot ``DkMath.Lib.Algebra.ValuationPolynomial.valuation_root_le_one #[``DkMath.Lib.Algebra.ValuationPolynomial.valuation_eval_of_pole,
     ``Valuation.map_sum_lt] true false
   checkRoot ``DkMath.Lib.NumberTheory.ValuationPrimeSupport.valuation_intCast_eq_pow_padicValInt #[``DkMath.Lib.NumberTheory.ValuationPrimeSupport.valuation_intCast_eq_one_of_not_dvd,
-    ``pow_succ_padicValNat_not_dvd] true false
+    ``pow_succ_multiplicity_not_dvd] true false
   checkRoot ``DkMath.Lib.NumberTheory.ValuationPrimeSupport.charP_residueField #[``CharP.charP_iff_prime_eq_zero] true false
   checkRoot ``DkMath.Lib.NumberTheory.ValuationPrimeSupport.inertia_apply_sub_mem_nonunits #[``DkMath.Lib.NumberTheory.ValuationInertia.inertiaSubgroupIn,
     ``ValuationSubring.inertiaSubgroup] true false

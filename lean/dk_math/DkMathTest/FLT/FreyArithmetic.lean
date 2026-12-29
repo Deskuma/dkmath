@@ -98,7 +98,7 @@ example : padicValRat 2 (normalized (3 : ℚ) 16).Δ = 0 := by
     rw [Nat.padicValNat_def]
     exact multiplicity_eq_of_dvd_of_not_dvd (by decide : 2 ^ 4 ∣ 912)
       (by decide : ¬ 2 ^ (4 + 1) ∣ 912)
-  rw [hv, show padicValNat 2 2 = 1 from padicValNat.self (by decide)] at h
+  rw [hv, show padicValNat 2 2 = 1 from Nat.multiplicity_self (by decide)] at h
   norm_num [sample] at h
   exact h
 example : padicValRat 2 ((3 * 16 * 19 : ℤ) : ℚ) = 4 := by

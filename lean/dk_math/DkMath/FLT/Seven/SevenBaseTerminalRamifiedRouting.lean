@@ -95,7 +95,7 @@ theorem PrimitiveRamifiedSummitPacket.seven_dvd_root_snd
     rw [p.rootSnd_padicValNat]
     omega
   have habs : 7 ∣ Int.natAbs p.root.snd :=
-    (@padicValNat_dvd_iff_le 7 inferInstance _ 1 hv0).mpr hdepth
+    (@multiplicity_dvd_iff_le 7 inferInstance _ 1 hv0).mpr hdepth
   exact Int.natCast_dvd.mpr habs
 
 theorem PrimitiveRamifiedSummitPacket.ramifiedLinear_not_seven_dvd
@@ -422,13 +422,13 @@ theorem PrimitiveRamifiedSummitPacket.cubicGap_padicValNat
     rw [p.root_norm_eq]
     exact_mod_cast p.residualRoot_pos.ne'
   rw [Int.natAbs_mul, Int.natAbs_mul,
-    padicValNat.mul
+    Nat.multiplicity_mul
       (mul_ne_zero (by norm_num)
         (Int.natAbs_ne_zero.mpr hv0))
       (Int.natAbs_ne_zero.mpr hn0),
-    padicValNat.mul (by norm_num) (Int.natAbs_ne_zero.mpr hv0)]
+    Nat.multiplicity_mul (by norm_num) (Int.natAbs_ne_zero.mpr hv0)]
   have h7abs : Int.natAbs (7 : ℤ) = 7 := rfl
-  rw [h7abs, padicValNat.self (by norm_num)]
+  rw [h7abs, Nat.multiplicity_self (by norm_num)]
   have hnorm : padicValNat 7 (Int.natAbs (norm p.root)) = 0 :=
     padicValInt_norm_root_eq_zero p
   rw [hnorm, p.rootSnd_padicValNat]
@@ -443,11 +443,11 @@ theorem PrimitiveRamifiedSummitPacket.endpointGap_padicValNat
   have hAabs :
       Int.natAbs ((p.gapRoot : ℤ) ^ 7) = p.gapRoot ^ 7 := by simp
   rw [h7abs, hAabs]
-  rw [padicValNat.mul
+  rw [Nat.multiplicity_mul
       (by positivity : 7 ^ 6 ≠ 0)
       (pow_ne_zero 7 p.gapRoot_pos.ne'),
-    padicValNat.prime_pow 6,
-    padicValNat.pow p.gapRoot 7]
+    Nat.multiplicity_prime_pow 6,
+    Nat.multiplicity_pow p.gapRoot 7]
 
 /-- RAMIFIED-002 exact self-similarity: the endpoint gap and the root-cubic
 gap have the same complete seven-adic depth. -/

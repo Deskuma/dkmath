@@ -96,7 +96,7 @@ theorem canonicalBlockStartState_add_one_eq_pow_mul_oddCore
   rw [canonicalBlockLength_eq_v2_startState_add_one]
   exact (Nat.mul_div_cancel' (by
     simpa [v2] using
-      (pow_padicValNat_dvd
+      (pow_multiplicity_dvd
         (p := 2) (n := canonicalBlockStartState n k + 1)))).symm
 
 /-- Removing the maximal two-power from a positive natural leaves an odd word. -/
@@ -104,7 +104,7 @@ private theorem div_pow_v2_mod_two_eq_one {a : ℕ} (ha : 0 < a) :
     (a / 2 ^ v2 a) % 2 = 1 := by
   let u := a / 2 ^ v2 a
   have hdvd : 2 ^ v2 a ∣ a := by
-    simpa [v2] using (pow_padicValNat_dvd (p := 2) (n := a))
+    simpa [v2] using (pow_multiplicity_dvd (p := 2) (n := a))
   have haeq : a = 2 ^ v2 a * u := by
     simpa [u] using (Nat.mul_div_cancel' hdvd).symm
   rcases Nat.mod_two_eq_zero_or_one u with hu | hu
@@ -117,7 +117,7 @@ private theorem div_pow_v2_mod_two_eq_one {a : ℕ} (ha : 0 < a) :
         _ = 2 ^ v2 a * (2 * w) := by rw [huw]
         _ = 2 ^ (v2 a + 1) * w := by rw [pow_succ]; ring
     have hnot : ¬ 2 ^ (v2 a + 1) ∣ a := by
-      simpa [v2] using (pow_succ_padicValNat_not_dvd ha.ne')
+      simpa [v2] using (pow_succ_multiplicity_not_dvd ha.ne')
     exact (hnot hsucc).elim
   · exact hu
 

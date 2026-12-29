@@ -56,7 +56,7 @@ theorem GNDepthMassAt_eq_support_add_excess
   let : Fact (Nat.Prime q) := ⟨hQprime q hq⟩
   by_cases hqdvd : q ∣ GN p a b
   · have hvone : 1 ≤ padicValNat q (GN p a b) :=
-      one_le_padicValNat_of_dvd hGN hqdvd
+      one_le_multiplicity_of_dvd hGN hqdvd
     rw [ite_eq_left hqdvd]
     have hvsplit :
         (padicValNat q (GN p a b) : ℝ) =
@@ -70,7 +70,7 @@ theorem GNDepthMassAt_eq_support_add_excess
     ring
   · have hvzero :
       padicValNat q (GN p a b) = 0 :=
-      padicValNat.eq_zero_of_not_dvd hqdvd
+      multiplicity_eq_zero_of_not_dvd hqdvd
     rw [ite_eq_right hqdvd, hvzero]
     norm_num
 
@@ -123,7 +123,7 @@ theorem GNDepthMassAt_intervalFamily_eq_log_nonExceptionalPart
           GNNonExceptionalIntervalPrimeFamily_not_dvd_exponent hqQ⟩)
     have hvzero :
         padicValNat q (GN p a b) = 0 :=
-      padicValNat.eq_zero_of_not_dvd hqnotGN
+      multiplicity_eq_zero_of_not_dvd hqnotGN
     simp only [F, hvzero, Nat.cast_zero, zero_mul]
   calc
     GNDepthMassAt Q p b a = ∑ q ∈ Q, F q := by
@@ -453,7 +453,7 @@ theorem GNExactDepthProfileEvent_subset_joint
       padicValNat q (GN p a b) = depth q hq :=
     congr_fun (congr_fun ha'.2 q) hq
   simpa [GNDepthProfileExtension, hq, ← hqdepth] using
-    (pow_padicValNat_dvd :
+    (pow_multiplicity_dvd :
       q ^ padicValNat q (GN p a b) ∣ GN p a b)
 
 /-- Finite CRT-profile exponential-moment bound.  Each exact valuation fiber

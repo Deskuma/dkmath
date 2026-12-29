@@ -1518,10 +1518,10 @@ lemma bad_set_density_bound_pv
       have h_vpn_nat_gt2 : 2 < Vp p n := by exact_mod_cast h_vpn_gt2
       -- hence Vp p n ≥ 3
       have h_vpn_ge3 : Vp p n ≥ 3 := Nat.succ_le_of_lt h_vpn_nat_gt2
-      -- hence padicValNat p (2 * n + 1) ≥ 1, so p^1 ∣ 2 * n + 1 (use padicValNat_dvd_iff_le)
+      -- hence padicValNat p (2 * n + 1) ≥ 1, so p^1 ∣ 2 * n + 1 (use multiplicity_dvd_iff_le)
       have h_nonzero : 2 * n + 1 ≠ 0 := by linarith
       have hvp_nat1 : 1 ≤ padicValNat p (2 * n + 1) := by linarith [h_vpn_ge3]
-      have hpow : p ^ 1 ∣ 2 * n + 1 := (padicValNat_dvd_iff_le (p := p) (hp := ⟨hpPr⟩) h_nonzero).mpr hvp_nat1
+      have hpow : p ^ 1 ∣ 2 * n + 1 := (multiplicity_dvd_iff_le (p := p) (hp := ⟨hpPr⟩) h_nonzero).mpr hvp_nat1
       -- from p^1 ∣ m we get p ∣ m (since p^1 = p)
       have h_dvd : p ∣ 2 * n + 1 := by simpa [pow_one] using hpow
       -- therefore p ≤ 2 * n + 1 and p ≤ 2 * X + 1
@@ -1729,8 +1729,8 @@ namespace Nat
 
 -- padicValNat p n = 0 ↔ ¬ p ∣ n という補題は mathlib4 に存在する
 lemma padicValNat_eq_zero_iff {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) : padicValNat p n = 0 ↔ ¬ p ∣ n := by
-  -- mathlib4 の padicValNat.eq_zero_iff は p = 1 ∨ n = 0 ∨ ¬ p ∣ n なので、p.Prime より p ≠ 1
-  rw [padicValNat.eq_zero_iff]
+  -- mathlib4 の Nat.multiplicity_eq_zero_iff は p = 1 ∨ n = 0 ∨ ¬ p ∣ n なので、p.Prime より p ≠ 1
+  rw [Nat.multiplicity_eq_zero_iff]
   -- p ≠ 1 なので p = 1 は false
   simp only [hp.ne_one, false_or]
   -- n ≠ 0 なので n = 0 は false

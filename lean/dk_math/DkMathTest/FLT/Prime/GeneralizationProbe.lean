@@ -235,7 +235,7 @@ theorem padicValNat_carrier_shape_of_mul_eq_prime
   have hmul : padicValNat p (carrier * residual) =
       padicValNat p carrier + padicValNat p residual := by
     let : Fact (Nat.Prime p) := ⟨hp⟩
-    simpa using (padicValNat.mul (p := p) hc0 hr0)
+    simpa using (Nat.multiplicity_mul (p := p) hc0 hr0)
   have hvalEq : p * padicValNat p distinguished =
       padicValNat p carrier + 1 := by
     calc

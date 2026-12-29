@@ -389,14 +389,14 @@ theorem CanonicalSaturatedBorderBlock.pow_length_sub_one_dvd_terminalCarrier
     2 ^ (canonicalBlockLength n k - 1) ∣ canonicalBlockTerminalCarrier n k := by
   rw [← h.terminalValuation_eq_length_sub_one]
   simpa [canonicalBlockTerminalValuation, v2] using
-    (pow_padicValNat_dvd (p := 2) (n := canonicalBlockTerminalCarrier n k))
+    (pow_multiplicity_dvd (p := 2) (n := canonicalBlockTerminalCarrier n k))
 
 /-- Saturation is exact: the next power of two does not divide the carrier. -/
 theorem CanonicalSaturatedBorderBlock.not_pow_length_dvd_terminalCarrier
     {n : OddNat} {k : ℕ} (h : CanonicalSaturatedBorderBlock n k) :
     ¬ 2 ^ canonicalBlockLength n k ∣ canonicalBlockTerminalCarrier n k := by
   have hL := one_le_canonicalBlockLength n k
-  have hnot := pow_succ_padicValNat_not_dvd
+  have hnot := pow_succ_multiplicity_not_dvd
     (p := 2) (n := canonicalBlockTerminalCarrier n k)
   have hnot' := hnot (canonicalBlockTerminalCarrier_pos n k).ne'
   have hval : padicValNat 2 (canonicalBlockTerminalCarrier n k) =

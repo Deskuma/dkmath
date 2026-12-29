@@ -42,9 +42,9 @@ noncomputable def ofSummit (p : PrimitiveRamifiedSummitPacket) :
     rw [hu0, mul_zero] at hku
     exact p.gapRoot_pos.ne' hku
   have hval : padicValNat 7 p.gapRoot = k := by
-    rw [hku, padicValNat.mul (pow_ne_zero _ (by norm_num)) hu0,
-      padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd hu, add_zero]
+    rw [hku, Nat.multiplicity_mul (pow_ne_zero _ (by norm_num)) hu0,
+      Nat.multiplicity_prime_pow,
+      multiplicity_eq_zero_of_not_dvd hu, add_zero]
   have hu_pos : 0 < u := by
     have : 0 < 7 ^ k * u := by simpa [hku] using p.gapRoot_pos
     omega
@@ -62,11 +62,11 @@ theorem depth_eq_zero_iff
   constructor
   · intro hd hdiv
     have hle : 1 ≤ padicValNat 7 p.gapRoot :=
-      (padicValNat_dvd_iff_le p.gapRoot_pos.ne').mp hdiv
+      (multiplicity_dvd_iff_le p.gapRoot_pos.ne').mp hdiv
     rw [← d.depth_eq, hd] at hle
     omega
   · intro hnd
-    rw [d.depth_eq, padicValNat.eq_zero_of_not_dvd hnd]
+    rw [d.depth_eq, multiplicity_eq_zero_of_not_dvd hnd]
 
 theorem unitRoot_eq_gapRoot_of_depth_eq_zero
     (d : RamifiedGapRootPrimaryDecomposition p) (hd : d.depth = 0) :
@@ -345,7 +345,7 @@ theorem higher_depth_implies_seven_dvd_gapRoot
     (r : RamifiedPrimarySecondCoordinateRoutingPacket p)
     (hhigher : 2 ≤ r.primary.depth) :
     7 ∣ p.gapRoot := by
-  apply dvd_of_one_le_padicValNat
+  apply dvd_of_one_le_multiplicity
   rw [← r.primary.depth_eq]
   omega
 

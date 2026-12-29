@@ -58,7 +58,7 @@ theorem idealUnits_pow_injective {p : ℕ} (hp : 0 < p) :
 
 theorem principal_class_eq_one (x : Fˣ) : ClassGroup.mk F (toPrincipalIdeal R F x) = 1 := by
   apply ClassGroup.mk_eq_one_iff.mpr
-  exact ⟨⟨(x : F), by rw [coe_toPrincipalIdeal, FractionalIdeal.coe_spanSingleton]⟩⟩
+  exact ⟨⟨(x : F), by rw [coe_toPrincipalIdeal, FractionalIdeal.coeToSubmodule_spanSingleton]⟩⟩
 
 /-- 同じ Kummer 類の代表元を変えると、冪根は実際の主イデアル倍だけ変わる。 -/
 theorem rootIdeal_change_representative {p : ℕ} (hp : 0 < p) (x y c : Fˣ)

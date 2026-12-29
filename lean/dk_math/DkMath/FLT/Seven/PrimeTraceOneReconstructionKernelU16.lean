@@ -40,7 +40,7 @@ theorem internalDepthFourCarrier_admissible
     rw [hdepth]
     norm_num
   have hdvd : 7 ∣ internalDepthFourCarrier p := by
-    exact (@padicValNat_dvd_iff_le 7 inferInstance
+    exact (@multiplicity_dvd_iff_le 7 inferInstance
       (internalDepthFourCarrier p) 1 hpos.ne').mpr hone
   exact ⟨hpos, hone, hdvd⟩
 

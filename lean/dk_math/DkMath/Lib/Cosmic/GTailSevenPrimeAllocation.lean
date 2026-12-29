@@ -45,11 +45,11 @@ theorem padicValNat_prime_square_product {q g T A B C Q : ℕ}
   have h7AB : 7 * A * B ≠ 0 := mul_ne_zero h7A hB
   have h7ABC : 7 * A * B * C ≠ 0 := mul_ne_zero h7AB hC
   have hv := congrArg (padicValNat q) hprod
-  rw [padicValNat.mul hg hT, padicValNat.mul h7ABC (pow_ne_zero _ hQ),
-    padicValNat.mul h7AB hC, padicValNat.mul h7A hB,
-    padicValNat.mul (by decide : 7 ≠ 0) hA, padicValNat.pow,
-    padicValNat.eq_zero_of_not_dvd hu7, padicValNat.eq_zero_of_not_dvd huA,
-    padicValNat.eq_zero_of_not_dvd huB, padicValNat.eq_zero_of_not_dvd huC] at hv
+  rw [Nat.multiplicity_mul hg hT, Nat.multiplicity_mul h7ABC (pow_ne_zero _ hQ),
+    Nat.multiplicity_mul h7AB hC, Nat.multiplicity_mul h7A hB,
+    Nat.multiplicity_mul (by decide : 7 ≠ 0) hA, Nat.multiplicity_pow,
+    multiplicity_eq_zero_of_not_dvd hu7, multiplicity_eq_zero_of_not_dvd huA,
+    multiplicity_eq_zero_of_not_dvd huB, multiplicity_eq_zero_of_not_dvd huC] at hv
   simpa using hv
 
 /-- The square budget allocates to one factor only after mixed support is excluded. -/
@@ -61,10 +61,10 @@ theorem prime_square_allocation_of_budget {q g T Q : ℕ}
   have hge := (DkMath.Lib.NumberTheory.Vp_ge_one_iff hq hQ).mpr hqQ
   by_cases hqg : q ∣ g
   · have hnT := hexclude hqg
-    have hvT := padicValNat.eq_zero_of_not_dvd hnT
+    have hvT := multiplicity_eq_zero_of_not_dvd hnT
     have htwo : 2 ≤ padicValNat q g := by omega
     exact Or.inl ⟨(DkMath.Lib.NumberTheory.padicValNat_le_iff_dvd hq hg 2).mp htwo, hnT⟩
-  · have hvg := padicValNat.eq_zero_of_not_dvd hqg
+  · have hvg := multiplicity_eq_zero_of_not_dvd hqg
     have htwo : 2 ≤ padicValNat q T := by omega
     exact Or.inr ⟨(DkMath.Lib.NumberTheory.padicValNat_le_iff_dvd hq hT 2).mp htwo, hqg⟩
 

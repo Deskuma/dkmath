@@ -54,7 +54,7 @@ private theorem two_not_square (a : ℚ) : a ^ 2 ≠ 2 := by
 
 private abbrev quadPoly : ℚ[X] := X ^ 2 - C 2
 private instance : Fact (Irreducible (X ^ 2 - C (2 : ℚ))) := ⟨by
-  exact (X_pow_sub_C_irreducible_iff_of_prime (by decide : Nat.Prime 2)).mpr two_not_square⟩
+  exact (irreducible_X_pow_sub_C_iff_of_prime (by decide : Nat.Prime 2)).mpr two_not_square⟩
 private abbrev M := AdjoinRoot quadPoly
 
 private def presentation : Presentation 2 ℚ M where

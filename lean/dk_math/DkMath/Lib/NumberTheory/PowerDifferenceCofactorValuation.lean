@@ -77,7 +77,7 @@ theorem padicValNat_powerDifferenceCofactor_of_odd_prime
     padicValNat q (powerDifferenceCofactor n a b) = padicValNat q n := by
   let : Fact q.Prime := ⟨hq⟩
   have hr := padicValNat_powerDifferenceCofactor_add_gap (q := q) hab hn
-  have hl := padicValNat.pow_sub_pow hodd hab hgap ha hn
+  have hl := Nat.multiplicity_pow_sub_pow hodd hab hgap ha hn
   rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def] at hr
   rw [Nat.padicValNat_def, Nat.padicValNat_def] at ⊢
   omega

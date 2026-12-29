@@ -155,7 +155,7 @@ theorem isPrincipal_of_liesOver_twentythree (P : Ideal (𝓞 K)) [hP : P.IsPrime
 
 variable (K) in
 theorem eleven_pid : IsPrincipalIdealRing (𝓞 K) := by
-  refine RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc
+  refine NumberField.RingOfIntegers.isPrincipalIdealRing_of_isPrincipal_of_pow_le_of_mem_primesOver_of_mem_Icc
     (fun p hple hp P hPmem hle ↦ ?_)
   rw [minkowski_bound] at hple hle
   have : Fact p.Prime := ⟨hp⟩

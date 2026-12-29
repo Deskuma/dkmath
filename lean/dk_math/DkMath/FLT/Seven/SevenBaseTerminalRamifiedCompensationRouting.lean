@@ -43,7 +43,7 @@ theorem rootSnd_depth_eq_five
     (p : TerminalPrimitiveRamifiedSummitPacket) :
     padicValNat 7 (Int.natAbs p.summit.root.snd) = 5 := by
   rw [p.summit.rootSnd_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+    multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
 
 theorem endpointGap_depth_eq_six
     (p : TerminalPrimitiveRamifiedSummitPacket) :
@@ -51,7 +51,7 @@ theorem endpointGap_depth_eq_six
       (Int.natAbs
         (p.summit.endpointLeft - p.summit.endpointRight)) = 6 := by
   rw [p.summit.endpointGap_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+    multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
 
 theorem cubicGap_depth_eq_six
     (p : TerminalPrimitiveRamifiedSummitPacket) :
@@ -60,7 +60,7 @@ theorem cubicGap_depth_eq_six
         (ramifiedRightCubic p.summit.root.fst p.summit.root.snd -
           ramifiedLeftCubic p.summit.root.fst p.summit.root.snd)) = 6 := by
   rw [p.summit.cubicGap_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+    multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
 
 /-- Cancel the visible factor seven in the RAMIFIED-001 second-coordinate
 equation. -/

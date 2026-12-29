@@ -110,7 +110,7 @@ Completed: *Accelerated.lean を作成し、T と s を実装する* (2/3)
    * これにより、このファイルは `v2` に依存せず、他のファイルから安全に import できる基礎となった。
 2. **Accelerated.lean** (新規作成)：
    * `v2` を用いて、`T(n) = (3n+1) / 2^(v2(3n+1))` を厳密に実装。
-   * 「$T(n)$ は常に奇数である」という性質を、`pow_padicValNat_dvd`（最大性）を用いて証明し、`OddNat` 型の整合性を保った。
+   * 「$T(n)$ は常に奇数である」という性質を、`pow_multiplicity_dvd`（最大性）を用いて証明し、`OddNat` 型の整合性を保った。
 3. **[Collatz2K26.lean](lean/dk_math/DkMath/Collatz/Collatz2K26.lean)**：
    * `Accelerated.lean` を import に加え、プロジェクト全体の統合を再構築した。
 

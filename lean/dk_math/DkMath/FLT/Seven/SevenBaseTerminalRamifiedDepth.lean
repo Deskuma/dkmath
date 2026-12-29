@@ -131,25 +131,25 @@ theorem PrimitiveRamifiedSummitPacket.rootSnd_padicValNat
   have h7abs : Int.natAbs (7 : ℤ) = 7 := rfl
   rw [h7abs] at hval
   rw [
-    padicValNat.mul
+    Nat.multiplicity_mul
       (mul_ne_zero (by norm_num) (Int.natAbs_ne_zero.mpr hv0))
       (Int.natAbs_ne_zero.mpr hc0),
-    padicValNat.mul (by norm_num) (Int.natAbs_ne_zero.mpr hv0),
-    padicValNat.mul
+    Nat.multiplicity_mul (by norm_num) (Int.natAbs_ne_zero.mpr hv0),
+    Nat.multiplicity_mul
       (mul_ne_zero
         (by positivity : 7 ^ 6 ≠ 0)
         (by exact pow_ne_zero 7 p.gapRoot_pos.ne'))
       (Int.natAbs_ne_zero.mpr hQ0),
-    padicValNat.mul
+    Nat.multiplicity_mul
       (by positivity : 7 ^ 6 ≠ 0)
       (by exact pow_ne_zero 7 p.gapRoot_pos.ne'),
-    padicValNat.eq_zero_of_not_dvd
+    multiplicity_eq_zero_of_not_dvd
       (fun hd => hcore7 (Int.natCast_dvd.mpr hd)),
-    padicValNat.eq_zero_of_not_dvd
+    multiplicity_eq_zero_of_not_dvd
       (fun hd => hQ7 (Int.natCast_dvd.mpr hd))] at hval
-  rw [padicValNat.self (by norm_num),
-    padicValNat.prime_pow 6,
-    padicValNat.pow p.gapRoot 7] at hval
+  rw [Nat.multiplicity_self (by norm_num),
+    Nat.multiplicity_prime_pow 6,
+    Nat.multiplicity_pow p.gapRoot 7] at hval
   omega
 
 /-- The distinguished coordinate of every primitive ramified summit has one
@@ -163,10 +163,10 @@ theorem PrimitiveRamifiedSummitPacket.distinguished_padicValNat
   have hgap0 : p.gapRoot ≠ 0 := p.gapRoot_pos.ne'
   have hres0 : p.residualRoot ≠ 0 := p.residualRoot_pos.ne'
   change padicValNat 7 (7 * p.gapRoot * p.residualRoot) = _
-  rw [padicValNat.mul (mul_ne_zero (by norm_num) hgap0) hres0,
-    padicValNat.mul (by norm_num) hgap0,
-    padicValNat.self (by norm_num),
-    padicValNat.eq_zero_of_not_dvd p.residualRoot_not_seven_dvd]
+  rw [Nat.multiplicity_mul (mul_ne_zero (by norm_num) hgap0) hres0,
+    Nat.multiplicity_mul (by norm_num) hgap0,
+    Nat.multiplicity_self (by norm_num),
+    multiplicity_eq_zero_of_not_dvd p.residualRoot_not_seven_dvd]
   omega
 
 /-- Eliminating the gap-root depth between the two generic summit valuation
