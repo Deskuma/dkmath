@@ -34,16 +34,23 @@ theorem effective_clears_iff {r Q : ℕ} (hk : r + k ≤ d) :
 
 theorem effective_valuation (hp : p.Prime) (hk : k ≤ d) :
     padicValNat p (effective d k) = Nat.log p d - pascalCarries p d k := by
+  rw [Nat.padicValNat_def]
   rw [← factorization_def _ hp, effective, factorization_div (choose_dvd_lcmUpto hk),
-    Finsupp.tsub_apply, factorization_lcmUpto _ hp, factorization_def _ hp, pascalCarries_eq hp hk]
+    Finsupp.tsub_apply, factorization_lcmUpto _ hp, factorization_def _ hp]
+  have hcarry : pascalCarries p d k = multiplicity p (d.choose k) := by
+    simpa [Nat.padicValNat_def] using pascalCarries_eq hp hk
+  rw [hcarry]
 
 /-- Sondow 型の整数係数では D と中央二項係数を掛ける。 -/
 theorem central_multiplier_valuation (hp : p.Prime) (n : ℕ) :
     padicValNat p (lcmUpto (2 * n) * n.centralBinom) =
       Nat.log p (2 * n) + pascalCarries p (2 * n) n := by
   let : Fact p.Prime := ⟨hp⟩
-  rw [padicValNat.mul (lcmUpto_ne_zero _) (centralBinom_pos n).ne',
-    ← factorization_def (lcmUpto _) hp, factorization_lcmUpto _ hp, pascalCarries_eq hp (by omega)]
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul (lcmUpto_ne_zero _) (centralBinom_pos n).ne',
+    ← factorization_def (lcmUpto _) hp, factorization_lcmUpto _ hp]
+  have hcarry : pascalCarries p (2 * n) n = multiplicity p (Nat.choose (2 * n) n) := by
+    simpa [Nat.padicValNat_def] using pascalCarries_eq hp (by omega)
+  rw [hcarry]
   rfl
 
 /-- k と d-k の両方が p^j より小さく、その和が p^j に達すれば必ず一回繰り上がる。 -/
@@ -64,7 +71,8 @@ theorem lcm_split (hk : k ≤ d - k) (hk' : k ≤ d) :
   rw [← factorization_prime_le_iff_dvd (lcmUpto_ne_zero _) (mul_ne_zero ha hb)]
   intro p hp
   rw [factorization_mul ha hb, Finsupp.add_apply, factorization_lcmUpto _ hp,
-    factorization_lcmUpto _ hp, factorization_def _ hp, ← pascalCarries_eq hp hk']
+    factorization_lcmUpto _ hp, factorization_def _ hp, ← Nat.padicValNat_def,
+    ← pascalCarries_eq hp hk']
   by_cases he : Nat.log p d ≤ Nat.log p (d - k)
   · omega
   have hj : 0 < Nat.log p d := by omega
@@ -84,7 +92,7 @@ theorem lcm_split (hk : k ≤ d - k) (hk' : k ≤ d) :
 
 theorem lcm_le_four_pow (d : ℕ) : lcmUpto d ≤ 4 ^ d := by
   induction d using Nat.strong_induction_on with
-  | h d ih =>
+  | ind d ih =>
     by_cases hd : d ≤ 1
     · interval_cases d <;> norm_num [lcmUpto]
     let k := d / 2
