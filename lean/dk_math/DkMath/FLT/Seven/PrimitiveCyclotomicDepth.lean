@@ -180,7 +180,8 @@ theorem padicValNat_GN_seven_sub_eq_if
       rw [seven_dvd_GN_seven_sub_iff a b hab]
       exact hgap
     rw [ite_eq_right hgap]
-    exact padicValNat.eq_zero_of_not_dvd hnot
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hnot
 
 /-- Primitive `GN 7` valuation is always at most one. -/
 theorem padicValNat_GN_seven_sub_le_one

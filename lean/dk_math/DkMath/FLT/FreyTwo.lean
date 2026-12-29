@@ -53,7 +53,8 @@ theorem minimal_discriminant_valuation_two :
       padicValRat 2 S.rationalCurve.Δ =
         (2 * p : ℕ) * (padicValInt 2 (S.a * S.b * S.c) : ℤ) - 8 := by
   refine ⟨S.isMinimal_at_two, ?_⟩
-  simpa only [Source.rationalCurve, padicValNat.self (by decide : 1 < 2),
+  simpa only [Source.rationalCurve, Nat.padicValNat_def,
+    Nat.Prime.multiplicity_self,
     Int.natCast_one, mul_one] using
     valuation_of_solution (ℓ := 2) S.equation S.product_ne_zero
 

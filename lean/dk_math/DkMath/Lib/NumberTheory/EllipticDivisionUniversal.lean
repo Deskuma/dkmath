@@ -187,7 +187,7 @@ lemma ringEval_comp_mk : (ringEval eqn).comp (AdjoinRoot.mk _) = polyEval W x y 
   RingHom.ext (ringEval_mk eqn)
 
 lemma polyEval_comp_eq_specialize : (polyEval W x y).comp (algebraMap _ _) = (specialize W) := by
-  ext z <;> simp [polyEval, specialize, Polynomial.eval₂_C, Polynomial.eval₂_X]
+  ext <;> simp [polyEval, specialize, Polynomial.eval₂_C, Polynomial.eval₂_X]
 
 lemma ringEval_comp_eq_specialize : (ringEval eqn).comp (algebraMap _ _) = (specialize W) := by
   rw [algebraMap_ring_eq_comp, ← RingHom.comp_assoc, ringEval_comp_mk, polyEval_comp_eq_specialize]
