@@ -452,7 +452,8 @@ lemma padicValNat_le_one_of_not_sq_dvd (a b q : ℕ)
   have : q^2 ∣ S0_nat a b := by
     rw [padicValNat_dvd_iff 2 (S0_nat a b)]
     right
-    exact h
+    have hval : 2 ≤ padicValNat q (S0_nat a b) := by omega
+    simpa only [Nat.padicValNat_def] using hval
   exact hq_not_sq this
 
 /-- Zsigmondy統合補題：原始素因子と相対多角数の関係

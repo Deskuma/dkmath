@@ -43,14 +43,23 @@ theorem square_valuation (hn : 2 ≤ n) :
 
 theorem square_den_two (hn : 2 ≤ n) :
     padicValNat 2 (squareApprox n).den = Nat.log 2 (n ^ 2 - 1) := by
+  rw [Nat.padicValNat_def]
   have hv := square_valuation hn
   rw [padicValRat_def] at hv
-  rcases Rat.num_or_den_zero_padicVal (squareApprox n) Nat.prime_two with h | h <;> omega
+  rcases Rat.num_or_den_zero_padicVal (squareApprox n) Nat.prime_two with hnum | hden
+  · rw [hnum] at hv
+    omega
+  · have hsq : 4 ≤ n ^ 2 := by nlinarith
+    have hn2 : 2 ≤ n ^ 2 - 1 := by omega
+    have hlog : 0 < Nat.log 2 (n ^ 2 - 1) := Nat.log_pos (by decide) hn2
+    rw [hden] at hv
+    omega
 
 theorem square_den_lower (hn : 2 ≤ n) : n ^ 2 ≤ 2 * (squareApprox n).den := by
   have h : 2 ^ Nat.log 2 (n ^ 2 - 1) ∣ (squareApprox n).den := by
     rw [← square_den_two hn]
-    exact pow_padicValNat_dvd
+    simpa only [Nat.padicValNat_def] using
+      (pow_multiplicity_dvd 2 (squareApprox n).den)
   have hle := Nat.le_of_dvd (squareApprox n).den_pos h
   have ht := Nat.lt_pow_succ_log_self (by decide : 1 < 2) (n ^ 2 - 1)
   rw [pow_succ 2 (Nat.log 2 (n ^ 2 - 1))] at ht

@@ -78,7 +78,8 @@ theorem refinement_new_vertex_not_mem_old_region (n : ℕ) (j : Fin (dyadicSides
   intro hw
   let w := (intrinsicRegularPolygon (n+1)).vertices (oddIndex n j)
   have he : w ∈ (Metric.closedBall (0 : EuclideanPlane) 1).extremePoints ℝ :=
-    StrictConvexSpace.sphere_subset_extremePoints_closedBall 0 (by norm_num) (intrinsicRegularPolygon_vertex_mem_sphere (n+1) (oddIndex n j))
+    StrictConvexSpace.sphere_subset_extremePoints_closedBall
+      (0 : EuclideanPlane) (1 : ℝ) (intrinsicRegularPolygon_vertex_mem_sphere (n+1) (oddIndex n j))
   have hex : w ∈ (intrinsicPolygonRegion n).extremePoints ℝ :=
     inter_extremePoints_subset_extremePoints_of_subset (intrinsicPolygonRegion_subset_closedBall n) ⟨hw, he⟩
   have hr : w ∈ Set.range (intrinsicRegularPolygon n).vertices :=

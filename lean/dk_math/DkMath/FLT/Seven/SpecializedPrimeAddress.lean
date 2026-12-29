@@ -213,10 +213,11 @@ private theorem first_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
     (ha : q ∣ a) (hab : Nat.Coprime a b) (hac : Nat.Coprime a c)
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) (hc0 : c ≠ 0) :
     padicValNat q a = padicValNat q (a * b * c) := by
-  let : Fact (Nat.Prime q) := ⟨hq⟩
+  letI : Fact (Nat.Prime q) := ⟨hq⟩
   have hb := prime_not_dvd_second_of_coprime hq hab ha
   have hc := prime_not_dvd_second_of_coprime hq hac ha
-  rw [padicValNat.mul (mul_ne_zero ha0 hb0) hc0, padicValNat.mul ha0 hb0,
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
     padicValNat.eq_zero_of_not_dvd hb, padicValNat.eq_zero_of_not_dvd hc]
   omega
 
@@ -224,10 +225,11 @@ private theorem middle_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
     (hb : q ∣ b) (hab : Nat.Coprime a b) (hbc : Nat.Coprime b c)
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) (hc0 : c ≠ 0) :
     padicValNat q b = padicValNat q (a * b * c) := by
-  let : Fact (Nat.Prime q) := ⟨hq⟩
+  letI : Fact (Nat.Prime q) := ⟨hq⟩
   have ha := prime_not_dvd_second_of_coprime hq hab.symm hb
   have hc := prime_not_dvd_second_of_coprime hq hbc hb
-  rw [padicValNat.mul (mul_ne_zero ha0 hb0) hc0, padicValNat.mul ha0 hb0,
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
     padicValNat.eq_zero_of_not_dvd ha, padicValNat.eq_zero_of_not_dvd hc]
   omega
 
@@ -235,10 +237,11 @@ private theorem last_depth_eq_product {q a b c : ℕ} (hq : Nat.Prime q)
     (hc : q ∣ c) (hac : Nat.Coprime a c) (hbc : Nat.Coprime b c)
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) (hc0 : c ≠ 0) :
     padicValNat q c = padicValNat q (a * b * c) := by
-  let : Fact (Nat.Prime q) := ⟨hq⟩
+  letI : Fact (Nat.Prime q) := ⟨hq⟩
   have ha := prime_not_dvd_second_of_coprime hq hac.symm hc
   have hb := prime_not_dvd_second_of_coprime hq hbc.symm hc
-  rw [padicValNat.mul (mul_ne_zero ha0 hb0) hc0, padicValNat.mul ha0 hb0,
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0, Nat.multiplicity_mul ha0 hb0,
     padicValNat.eq_zero_of_not_dvd ha, padicValNat.eq_zero_of_not_dvd hb]
   omega
 
@@ -390,8 +393,11 @@ def AwayRoutingPrimeAddress.toDepthPacket {x y z : ℕ}
   exponent := padicValNat a.q (routingCell r.routing a.row a.column)
   exponent_eq_cell := rfl
   exponent_pos := by
-    let : Fact (Nat.Prime a.q) := ⟨a.q_prime⟩
-    exact one_le_padicValNat_of_dvd (routingCell_ne_zero a.row a.column) a.q_dvd_cell
+    letI : Fact (Nat.Prime a.q) := ⟨a.q_prime⟩
+    rw [Nat.padicValNat_def]
+    have hv := one_le_padicValNat_of_dvd
+      (routingCell_ne_zero a.row a.column) a.q_dvd_cell
+    exact lt_of_lt_of_le (by decide : 0 < 1) hv
   endpoint_depth_eq := a.cell_depth_eq_endpoint_depth.symm
   root_depth_eq := a.cell_depth_eq_root_depth.symm
 

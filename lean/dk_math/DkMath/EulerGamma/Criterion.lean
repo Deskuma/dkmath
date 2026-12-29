@@ -152,7 +152,11 @@ theorem fract_eq_iff_carries {n : ℕ} (hn : 256 ≤ n) (h : SondowIdentity n)
     intro p
     apply forall_congr'
     intro hp
-    rw [factorization_def _ hp, factorization_def _ hp, multiplier, central_multiplier_valuation hp]
+    rw [factorization_def _ hp, factorization_def _ hp, multiplier]
+    have hval := central_multiplier_valuation hp n
+    rw [Nat.padicValNat_def] at hval
+    rw [hval]
+    simp only [Nat.padicValNat_def]
   rw [← hd]
   refine ⟨fun he => ?_, fun hdiv => fract_eq_of_rational h hr hdiv (scaled_mem hn)⟩
   obtain ⟨z, hz⟩ := scaled_form h

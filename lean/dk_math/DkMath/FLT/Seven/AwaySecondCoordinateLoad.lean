@@ -99,8 +99,8 @@ theorem padicValNat_unique_factor_of_triple {a b c : ℕ}
     (ha0 : a ≠ 0) (hb0 : b ≠ 0) (hc0 : c ≠ 0)
     (hb : ¬ 7 ∣ b) (hc : ¬ 7 ∣ c) :
     padicValNat 7 (a * b * c) = padicValNat 7 a := by
-  rw [padicValNat.mul (mul_ne_zero ha0 hb0) hc0,
-    padicValNat.mul ha0 hb0,
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul (mul_ne_zero ha0 hb0) hc0,
+    Nat.padicValNat_def, Nat.multiplicity_mul ha0 hb0,
     padicValNat.eq_zero_of_not_dvd hb,
     padicValNat.eq_zero_of_not_dvd hc]
   omega
@@ -108,8 +108,8 @@ theorem padicValNat_unique_factor_of_triple {a b c : ℕ}
 theorem padicValNat_seven_mul_of_core_not_dvd {v core : ℕ}
     (hv0 : v ≠ 0) (hc0 : core ≠ 0) (hc : ¬ 7 ∣ core) :
     padicValNat 7 (7 * v * core) = 1 + padicValNat 7 v := by
-  rw [padicValNat.mul (mul_ne_zero (by norm_num) hv0) hc0,
-    padicValNat.mul (by norm_num) hv0,
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul (mul_ne_zero (by norm_num) hv0) hc0,
+    Nat.padicValNat_def, Nat.multiplicity_mul (by norm_num) hv0,
     padicValNat.self (by norm_num), padicValNat.eq_zero_of_not_dvd hc]
   omega
 
