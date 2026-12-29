@@ -43,10 +43,19 @@ noncomputable def T (n : OddNat) : OddNat := by
     omega
   have hk_dvd : pow2 k ∣ a := by
     -- padicValNat 2 a is the highest power of 2 dividing a
-    simpa [v2, pow2] using (pow_padicValNat_dvd (p := 2) (n := a))
+    have hpow : (2 : ℕ) ^ multiplicity 2 a ∣ a := pow_multiplicity_dvd 2 a
+    change (2 : ℕ) ^ k ∣ a
+    have hk : k = multiplicity 2 a := by simp [k, v2, Nat.padicValNat_def]
+    rw [hk]
+    exact hpow
   have hk1_not_dvd : ¬ pow2 (k+1) ∣ a := by
     -- 2^(v2 a + 1) does not divide a
-    simpa [v2, pow2] using (pow_succ_padicValNat_not_dvd ha_pos.ne')
+    have hpow : ¬(2 : ℕ) ^ (multiplicity 2 a + 1) ∣ a :=
+      pow_succ_multiplicity_not_dvd (p := 2) ha_pos.ne'
+    change ¬(2 : ℕ) ^ (k + 1) ∣ a
+    have hk : k = multiplicity 2 a := by simp [k, v2, Nat.padicValNat_def]
+    rw [hk]
+    exact hpow
   have ha_eq : a = pow2 k * t := by
     simpa [t] using (Nat.mul_div_cancel' hk_dvd).symm
   have ht_odd : t % 2 = 1 := by

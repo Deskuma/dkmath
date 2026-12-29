@@ -209,8 +209,9 @@ theorem rawGnomonRemainderAtDepth_eq_zero_of_le_height
   unfold RawGnomonRemainderAtDepth
   have htop : 2 ^ RawGnomonHeight n ∣ RawGnomonStep n := by
     unfold RawGnomonHeight
-    simpa [v2] using
-      (pow_padicValNat_dvd (p := 2) (n := RawGnomonStep n))
+    rw [v2, Nat.padicValNat_def]
+    change (2 : ℕ) ^ multiplicity 2 (RawGnomonStep n) ∣ RawGnomonStep n
+    exact pow_multiplicity_dvd 2 (RawGnomonStep n)
   have hdiv : 2 ^ j ∣ RawGnomonStep n :=
     dvd_trans (pow_dvd_pow 2 hj) htop
   exact Nat.dvd_iff_mod_eq_zero.mp hdiv
@@ -263,8 +264,9 @@ theorem rawGnomonStep_eq_pow_height_mul_residualShape
   unfold RawGnomonResidualShape
   have hdiv : 2 ^ RawGnomonHeight n.1 ∣ RawGnomonStep n.1 := by
     unfold RawGnomonHeight
-    simpa [v2] using
-      (pow_padicValNat_dvd (p := 2) (n := RawGnomonStep n.1))
+    rw [v2, Nat.padicValNat_def]
+    change (2 : ℕ) ^ multiplicity 2 (RawGnomonStep n.1) ∣ RawGnomonStep n.1
+    exact pow_multiplicity_dvd 2 (RawGnomonStep n.1)
   exact (Nat.mul_div_cancel' hdiv).symm
 
 /--
@@ -279,8 +281,9 @@ theorem two_pow_succ_rawGnomonHeight_not_dvd
     rw [rawGnomonStep_eq_three_mul_add_one]
     omega
   unfold RawGnomonHeight
-  simpa [v2] using
-    (pow_succ_padicValNat_not_dvd hpos)
+  rw [v2, Nat.padicValNat_def]
+  change ¬(2 : ℕ) ^ (multiplicity 2 (RawGnomonStep n.1) + 1) ∣ RawGnomonStep n.1
+  exact pow_succ_multiplicity_not_dvd (p := 2) hpos
 
 /--
 At the first failed depth, the raw gnomon remainder is nonzero.

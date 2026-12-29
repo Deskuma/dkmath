@@ -155,7 +155,10 @@ theorem tail_order_prime_pow (hp : p.Prime) (n : ℕ) (hs : 0 < s)
     rootMultiplicity 0 (GTail (p ^ n) r X (C u)) =
       nextMultiple (p ^ (n + 1 - s)) r - r := by
   let : Fact p.Prime := ⟨hp⟩
-  simpa only [spacing, padicValNat.prime_pow] using
-    tail_order_initial hp (pow_pos hp.pos n) hs hr (by rwa [padicValNat.prime_pow]) hu
+  have hval : padicValNat p (p ^ n) = n := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_base_pow hp.one_lt n
+  simpa only [spacing, hval] using
+    tail_order_initial hp (pow_pos hp.pos n) hs hr (by simpa [hval] using hrd) hu
 
 end DkMath.Lib.Cosmic.Gap

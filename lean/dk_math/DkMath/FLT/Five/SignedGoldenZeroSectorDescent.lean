@@ -548,7 +548,7 @@ theorem goldenZeroSectorDescentPacket_false
       goldenZeroSectorDescentMeasure q = n → False := by
     intro n
     induction n using Nat.strong_induction_on with
-  | ind n ih =>
+    | ind n ih =>
         intro q hq
         obtain ⟨step⟩ := q.strictDescent
         exact ih (goldenZeroSectorDescentMeasure step.next)

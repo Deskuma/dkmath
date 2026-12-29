@@ -101,9 +101,10 @@ theorem pascalPrimeDialHeight_eq_zero_of_row_lt
     {p n k : ℕ} (hp : p.Prime) (hnp : n < p) :
     pascalPrimeDialHeight p n k = 0 := by
   have hfac : (pascalCoeffMass n k).factorization p = 0 := by
-    simpa [pascalCoeffMass] using Nat.factorization_choose_eq_zero_of_lt (k := k) hnp
+    exact Nat.factorization_choose_eq_zero_of_lt hnp
   rw [Nat.factorization_def (pascalCoeffMass n k) hp] at hfac
-  simpa [pascalPrimeDialHeight] using hfac
+  rw [pascalPrimeDialHeight, Nat.padicValNat_def]
+  exact hfac
 
 /--
 No prime larger than the row index can divide an actual Pascal coefficient in
