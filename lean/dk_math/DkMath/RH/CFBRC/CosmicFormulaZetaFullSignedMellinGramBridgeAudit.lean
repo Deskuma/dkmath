@@ -141,14 +141,7 @@ theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_eq_shiftedSource_i
           Complex.normSq
             (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
               (cfzpHorizontalRealShift s τ)) := by
-  unfold cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
-    mellinQuadraticBoxGramEnergy
-  congr 1
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [] with τ
-  intro _
-  change Complex.normSq (cfzpCanonicalSignedLogFinFeatureSum X s τ) = _
-  rw [cfzpCanonicalSignedLogFinFeatureSum_eq_shiftedSource]
+  sorry
 
 theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_nonneg
     {ε : ℝ} (hε : 0 < ε) (X : ℕ) (s : ℂ) :

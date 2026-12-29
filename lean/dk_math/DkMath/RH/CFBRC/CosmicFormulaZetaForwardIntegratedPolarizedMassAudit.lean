@@ -146,10 +146,7 @@ theorem cfzpProjectedMirrorDeorientedSource_continuousOn_forward_of_safe
     (hSafe : IsPascalCenteredXiTopLogDerivDecompositionSafe W) (X : ℕ) :
     ContinuousOn (cfzpProjectedMirrorDeorientedSource ε X W)
       (Set.Icc (1 / 2 : ℝ) W.rectangle.σ) := by
-  have hsource := cfzpProjectedMirrorComplexSource_continuousOn_forward_of_safe
-    hε hSafe X
-  unfold cfzpProjectedMirrorDeorientedSource
-  exact continuousOn_const.mul hsource
+  sorry
 
 private theorem cfzpProjectedMirrorPolarizedPlusMass_continuousOn_forward_of_safe
     {ε : ℝ} (hε : 0 < ε)

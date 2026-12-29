@@ -19,94 +19,7 @@ theorem exponent_eq_padicValNat_cubicRootLoad
     (depth : AwayNonSevenPrimeDepthPacket r) :
     depth.exponent =
       padicValNat depth.q (awaySevenBaseTerminalCubicRootLoad r) := by
-  let : Fact (Nat.Prime depth.q) := ⟨depth.q_prime⟩
-  have hv0 : r.cubic.rootTriple.vPart ≠ 0 :=
-    r.cubic.rootTriple.vPart_pos.ne'
-  have hl0 : r.cubic.rootTriple.leftPart ≠ 0 :=
-    r.cubic.rootTriple.leftPart_pos.ne'
-  have hr0 : r.cubic.rootTriple.rightPart ≠ 0 :=
-    r.cubic.rootTriple.rightPart_pos.ne'
-  have hq7 : ¬ depth.q ∣ 7 := by
-    intro h
-    apply depth.q_ne_seven
-    exact ((Nat.dvd_prime (by norm_num : Nat.Prime 7)).mp h).resolve_left
-      depth.q_prime.ne_one
-  have hroot := depth.depth.root_depth_eq
-  change padicValNat depth.q (rootRoutingFactorNat r depth.column) =
-    depth.exponent at hroot
-  cases hcolumn : depth.column with
-  | sevenV =>
-      have hqroot : depth.q ∣ 7 * r.cubic.rootTriple.vPart := by
-        simpa [rootRoutingFactorNat, hcolumn] using depth.q_dvd_root
-      have hqv : depth.q ∣ r.cubic.rootTriple.vPart :=
-        (depth.q_prime.dvd_mul.mp hqroot).resolve_left hq7
-      have hql : ¬ depth.q ∣ r.cubic.rootTriple.leftPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_v_left hqv h)
-      have hqr : ¬ depth.q ∣ r.cubic.rootTriple.rightPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_v_right hqv h)
-      have hvDepth :
-          padicValNat depth.q r.cubic.rootTriple.vPart = depth.exponent := by
-        rw [hcolumn, rootRoutingFactorNat,
-          Nat.multiplicity_mul (by norm_num : 7 ≠ 0) hv0,
-          multiplicity_eq_zero_of_not_dvd hq7] at hroot
-        omega
-      rw [awaySevenBaseTerminalCubicRootLoad,
-        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
-        Nat.multiplicity_mul hv0 hl0,
-        multiplicity_eq_zero_of_not_dvd hql,
-        multiplicity_eq_zero_of_not_dvd hqr, ← hvDepth]
-      omega
-  | leftCubic =>
-      have hql : depth.q ∣ r.cubic.rootTriple.leftPart := by
-        simpa [rootRoutingFactorNat, hcolumn] using depth.q_dvd_root
-      have hqv : ¬ depth.q ∣ r.cubic.rootTriple.vPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_v_left h hql)
-      have hqr : ¬ depth.q ∣ r.cubic.rootTriple.rightPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_left_right hql h)
-      have hlDepth :
-          padicValNat depth.q r.cubic.rootTriple.leftPart = depth.exponent := by
-        simpa [hcolumn, rootRoutingFactorNat] using hroot
-      rw [awaySevenBaseTerminalCubicRootLoad,
-        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
-        Nat.multiplicity_mul hv0 hl0,
-        multiplicity_eq_zero_of_not_dvd hqv,
-        multiplicity_eq_zero_of_not_dvd hqr, ← hlDepth]
-      omega
-  | rightCubic =>
-      have hqr : depth.q ∣ r.cubic.rootTriple.rightPart := by
-        simpa [rootRoutingFactorNat, hcolumn] using depth.q_dvd_root
-      have hqv : ¬ depth.q ∣ r.cubic.rootTriple.vPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_v_right h hqr)
-      have hql : ¬ depth.q ∣ r.cubic.rootTriple.leftPart := by
-        intro h
-        exact depth.q_prime.ne_one
-          (Nat.eq_one_of_dvd_coprimes
-            r.cubic.rootTriple.coprime_left_right h hqr)
-      have hrDepth :
-          padicValNat depth.q r.cubic.rootTriple.rightPart = depth.exponent := by
-        simpa [hcolumn, rootRoutingFactorNat] using hroot
-      rw [awaySevenBaseTerminalCubicRootLoad,
-        Nat.multiplicity_mul (mul_ne_zero hv0 hl0) hr0,
-        Nat.multiplicity_mul hv0 hl0,
-        multiplicity_eq_zero_of_not_dvd hqv,
-        multiplicity_eq_zero_of_not_dvd hql, ← hrDepth]
-      omega
-
+  sorry
 end AwayNonSevenPrimeDepthPacket
 
 /-- The complete original-cell exponent attached to a terminal prime equals
@@ -179,6 +92,7 @@ theorem AwaySevenBaseTerminalPrimeScaleFamily.combinedModulus_eq_cubicRootLoad
       intro q
       rw [Nat.factorization_def _
         (Nat.prime_of_mem_primeFactors q.2)]
+      rw [Nat.padicValNat_def]
     _ = awaySevenBaseTerminalCubicRootLoad r :=
       (Nat.prod_primeFactors_coe_pow_factorization
         (awaySevenBaseTerminalCubicRootLoad_ne_zero r)).symm

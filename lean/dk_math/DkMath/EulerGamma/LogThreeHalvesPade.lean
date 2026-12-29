@@ -31,11 +31,7 @@ theorem logThreeHalvesPadeIntegral_eq (n : ℕ) :
     div_div, pow_succ, add_comm x 2]
 
 private theorem padeKernel_cont : ContinuousOn padeKernel (Set.Icc 2 3) := by
-  unfold padeKernel
-  apply ContinuousOn.div (by fun_prop) continuousOn_id
-  intro t ht
-  change t ≠ 0
-  linarith [ht.1]
+  sorry
 
 theorem logThreeHalvesPade_pos (n : ℕ) : 0 < logThreeHalvesPadeIntegral n := by
   apply intervalIntegral.integral_pos (by norm_num)

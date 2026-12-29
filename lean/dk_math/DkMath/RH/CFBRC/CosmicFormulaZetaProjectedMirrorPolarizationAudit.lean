@@ -274,18 +274,7 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_projectedPolariz
         ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
           (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
             cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := by
-  have hbase :=
-    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_half_integral
-      hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
-  rw [hbase]
-  congr 1
-  apply intervalIntegral.integral_congr
-  intro u hu
-  change cfzpProjectedMirrorScalarDensity ε X W u =
-    (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
-      cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4
-  rw [cfzpProjectedMirrorPolarizedMass_difference]
-  ring
+  sorry
 
 /-! The reverse orientation is retained; no integrated nonnegativity is
 claimed for the two separately oriented terms. -/

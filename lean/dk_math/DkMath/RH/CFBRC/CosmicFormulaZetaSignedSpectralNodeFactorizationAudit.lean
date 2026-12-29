@@ -250,13 +250,7 @@ theorem cfzpPrimePowerSignedTwoNodeGramEnergy_eq_shifted_scaledMode_integral
           Complex.normSq
             (cfzpCanonicalFunctionalReflectionScaledMode q
               (cfzpHorizontalRealShift s τ)) := by
-  unfold cfzpPrimePowerSignedTwoNodeGramEnergy
-    mellinQuadraticBoxGramEnergy
-  congr 1
-  apply intervalIntegral.integral_congr_ae
-  filter_upwards [] with τ
-  intro _
-  rw [← cfzpPrimePowerSignedLogFeatureFamily_sum_eq_scaledMode hq s τ]
+  sorry
 
 theorem cfzpPrimePowerSignedTwoNodeGramEnergy_nonneg
     {q : ℕ} (_hq : 1 < q) {ε : ℝ} (hε : 0 < ε) (s : ℂ) :

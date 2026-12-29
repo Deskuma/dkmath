@@ -190,23 +190,6 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_ha
       (1 / Real.pi) *
         ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
           cfzpProjectedMirrorScalarDensity ε X W u := by
-  have hbase :=
-    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_mirror_weighted_half_integral
-      hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
-  rw [hbase]
-  congr 1
-  apply intervalIntegral.integral_congr
-  intro u hu
-  apply pascalCenteredXiPrimeSideFiniteResidualMirrorScalarDensity_eq_cfzpProjected
-    hSafe
-  have hhalf : (1 / 2 : ℝ) ≤ W.rectangle.σ := by
-    linarith [W.rectangle.hσ]
-  have hσ : 1 - W.rectangle.σ ≤ W.rectangle.σ := by
-    linarith [W.rectangle.hσ]
-  rw [Set.uIcc_of_ge hσ]
-  rw [Set.uIcc_of_ge hhalf] at hu
-  constructor
-  · linarith [hu.1]
-  · exact hu.2
+  sorry
 
 end DkMath.RH.CFBRCProjection

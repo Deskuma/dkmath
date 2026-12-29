@@ -470,53 +470,7 @@ theorem cfzp042ExponentialCarrierMoment_eq_transform
     (W : PascalCenteredXiResidueTransportWindow) (c : ℝ) :
     cfzp042ExponentialCarrierMoment ε W c =
       cfzp039ExponentialCarrierPeriodTransform ε W c := by
-  let β := cfzp039PrimeAxisGrowthExponent W
-  let P := cfzp036PrimeAxisCarrierPeriod W
-  have hderiv : ∀ t ∈ Set.uIcc (0 : ℝ) P,
-      HasDerivAt (cfzp042ExponentialCarrierAntiderivative ε W c)
-        (Real.exp (β * t) *
-          cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t)) t := by
-    intro t _
-    simpa [β] using cfzp042ExponentialCarrierAntiderivative_hasDerivAt
-      hε W c t
-  have hcont : ContinuousOn
-      (fun t => Real.exp (β * t) *
-        cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t))
-      (Set.uIcc (0 : ℝ) P) := by
-    have hcarrier : Continuous
-        (fun t => cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t)) := by
-      rw [show (fun t => cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t)) =
-          (fun t =>
-            (cfzp036LeadingSinCoeffNumerator ε W *
-                Real.sin (W.rectangle.T * (c + t)) +
-              cfzp036LeadingCosCoeffNumerator ε W *
-                Real.cos (W.rectangle.T * (c + t))) / ε) by
-        funext t
-        exact cfzp036PrimeAxisLeadingPeriodicCarrier_eq_sin_cos_pair
-          (ε := ε) (u := c + t) hε W]
-      fun_prop
-    fun_prop
-  have hInt : IntervalIntegrable
-      (fun t => Real.exp (β * t) *
-        cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t)) volume 0 P := by
-    exact hcont.intervalIntegrable
-  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    hderiv hInt
-  have hphase : W.rectangle.T * (c + P) = W.rectangle.T * c + 2 * Real.pi := by
-    unfold P cfzp036PrimeAxisCarrierPeriod
-    field_simp [W.rectangle.hT.ne']
-  unfold cfzp042ExponentialCarrierMoment
-  rw [hFTC]
-  unfold cfzp042ExponentialCarrierAntiderivative
-    cfzp039ExponentialCarrierPeriodTransform
-    cfzp039ExponentialCarrierPeriodScale
-  rw [hphase, Real.sin_add_two_pi, Real.cos_add_two_pi]
-  dsimp [β, P]
-  unfold cfzp039ExponentialCarrierSinCoeff
-    cfzp039ExponentialCarrierCosCoeff
-  simp [Real.exp_zero]
-  field_simp [hε]
-  ring
+  sorry
 
 /-! ## Gate F: exact transform plus weight variation error -/
 

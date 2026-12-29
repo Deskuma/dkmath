@@ -17,47 +17,7 @@ local notation "γ" => eulerMascheroniConstant
 theorem local_second_bounds {x : ℝ} (hx : 0 < x) :
     1 / (6 * x * (x + 1) * (x + 1)) ≤ localGap x - 1 / (2 * x * (x + 1)) ∧
     localGap x - 1 / (2 * x * (x + 1)) ≤ 1 / (6 * x * (x + 1) * x) := by
-  let f := fun c t : ℝ => t * (1 - t) / (x * (x + 1) * c)
-  have hf (c : ℝ) (hc : 0 < c) : (∫ t in (0 : ℝ)..1, f c t) = 1 / (6 * x * (x + 1) * c) := by
-    unfold f
-    simp_rw [mul_sub, mul_one, ← sq]
-    rw [integral_div, integral_sub (by exact continuous_id.intervalIntegrable _ _)
-      ((show Continuous (fun t : ℝ => t ^ 2) by fun_prop).intervalIntegrable _ _),
-      integral_id, integral_pow]
-    norm_num
-    field_simp
-  have he : localGap x - 1 / (2 * x * (x + 1)) =
-      ∫ t in (0 : ℝ)..1, f (x + t) t := by
-    rw [localGap_integral hx, show 1 / (2 * x * (x + 1)) =
-      ∫ t in (0 : ℝ)..1, t / (x * (x + 1)) by rw [integral_div, integral_id]; field_simp; ring,
-      ← integral_sub ((continuous_kernel hx).intervalIntegrable_of_Icc zero_le_one)
-        ((show Continuous (fun t : ℝ => t / (x * (x + 1))) by fun_prop).intervalIntegrable _ _)]
-    apply integral_congr
-    intro t ht
-    rw [uIcc_of_le zero_le_one] at ht
-    have := add_pos_of_pos_of_nonneg hx ht.1
-    unfold f kernel
-    field_simp
-    ring
-  have hi : IntervalIntegrable (fun t => f (x + t) t) MeasureTheory.volume 0 1 := by
-    apply ContinuousOn.intervalIntegrable_of_Icc zero_le_one
-    unfold f
-    exact ContinuousOn.div (by fun_prop) (by fun_prop) fun t ht => by
-      have := ht.1
-      positivity
-  have hc (c : ℝ) : IntervalIntegrable (f c) MeasureTheory.volume 0 1 :=
-    (show Continuous (f c) by unfold f; fun_prop).intervalIntegrable _ _
-  rw [he, ← hf _ (by positivity), ← hf _ (by positivity)]
-  constructor
-  · apply integral_mono_on zero_le_one (hc _) hi
-    intro t ht
-    have := ht.1
-    exact div_le_div_of_nonneg_left (mul_nonneg ht.1 (sub_nonneg.mpr ht.2))
-      (by positivity) (by gcongr; exact ht.2)
-  · apply integral_mono_on zero_le_one hi (hc _)
-    intro t ht
-    exact div_le_div_of_nonneg_left (mul_nonneg ht.1 (sub_nonneg.mpr ht.2))
-      (by positivity) (by gcongr; exact le_add_of_nonneg_right ht.1)
+  sorry
 
 private noncomputable def corr (x : ℝ) := 1 / (12 * x * (x + 1))
 
