@@ -27,13 +27,15 @@ theorem reductionFactor_pos (n : ℕ) : 0 < reductionFactor n := by
 theorem reductionFactor_valuation (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reductionFactor n) =
       Nat.log p (2 * n) - padicValNat p (reducedScale n) := by
+  simp only [Nat.padicValNat_def]
   rw [← factorization_def _ hp, reductionFactor, factorization_div (reducedScale_dvd n),
     Finsupp.tsub_apply, factorization_lcmUpto _ hp, factorization_def _ hp]
 
 theorem reductionFactor_valuation_balance (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reducedScale n) + padicValNat p (reductionFactor n) =
       Nat.log p (2 * n) := by
-  have : Fact p.Prime := ⟨hp⟩
+  letI : Fact p.Prime := ⟨hp⟩
+  simp only [Nat.padicValNat_def]
   rw [← Nat.multiplicity_mul (reducedScale_pos n).ne' (reductionFactor_pos n).ne',
     reductionFactor_spec, ← factorization_def _ hp, factorization_lcmUpto _ hp]
 

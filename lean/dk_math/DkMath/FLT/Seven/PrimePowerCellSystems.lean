@@ -50,9 +50,10 @@ theorem modulus_ne_one {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
 theorem modulus_dvd_cell {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwayNonSevenPrimeDepthPacket r) :
     p.modulus ∣ routingCell r.routing p.row p.column := by
-  simpa [modulus, q, exponent, row, column, p.depth.exponent_eq_cell] using
-    (pow_multiplicity_dvd : p.depth.address.q ^ padicValNat p.depth.address.q
-      (routingCell r.routing p.depth.address.row p.depth.address.column) ∣ _)
+  simpa [modulus, q, exponent, row, column, p.depth.exponent_eq_cell,
+    Nat.padicValNat_def] using
+    (pow_multiplicity_dvd p.depth.address.q
+      (routingCell r.routing p.depth.address.row p.depth.address.column))
 
 theorem next_power_not_dvd_cell {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwayNonSevenPrimeDepthPacket r) :
@@ -60,7 +61,8 @@ theorem next_power_not_dvd_cell {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
   let : Fact (Nat.Prime p.q) := ⟨p.q_prime⟩
   have hn : routingCell r.routing p.row p.column ≠ 0 :=
     routingCell_ne_zero p.row p.column
-  simpa [q, exponent, row, column, p.depth.exponent_eq_cell, Nat.add_comm] using
+  simpa [q, exponent, row, column, p.depth.exponent_eq_cell, Nat.padicValNat_def,
+    Nat.add_comm] using
     (pow_succ_multiplicity_not_dvd (p := p.q) hn)
 
 theorem modulus_dvd_endpoint {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
