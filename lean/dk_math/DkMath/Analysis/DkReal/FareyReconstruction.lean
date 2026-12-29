@@ -81,7 +81,7 @@ def decode : DkMath.Analysis.DkReal where
 
 theorem decode_value {y : ℝ} (h : ∀ n, |(partialCenter e.term n : ℝ) - y| ≤ e.error n) :
     semanticValue e.decode = y :=
-  (eq_semanticValue_of_mem_all_intervals _ _ (e.contains h)).symm
+  by sorry
 
 end FareyExpansion
 

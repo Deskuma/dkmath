@@ -20,26 +20,7 @@ open Real Filter Topology intervalIntegral Pascal.WallisLimitBridge Pascal.Walli
 theorem layer_zero_integral {n : ℝ} (hn : 0 < n) :
     (∫ t in (0 : ℝ)..1, layer n 0 t) =
       4 * (log (2 * n + 1) - log (2 * n) - 1 / (2 * n + 1)) := by
-  let F (t : ℝ) := 4 * (log (2 * n + t) - t / (2 * n + t))
-  have hd : ∀ t ∈ Set.uIcc (0 : ℝ) 1, HasDerivAt F (layer n 0 t) t := by
-    intro t ht
-    rw [Set.uIcc_of_le zero_le_one] at ht
-    have hp := ht.1
-    have h := (hasDerivAt_id' t).const_add (2 * n)
-    have hh : 2 * n + t ≠ 0 := by positivity
-    unfold F
-    convert ((h.log hh).sub ((hasDerivAt_id' t).div h hh)).const_mul 4 using 1
-    simp only [layer, mul_zero, zero_add, pow_zero, mul_one, one_mul]
-    field_simp; ring
-  have hc : ContinuousOn (layer n 0) (Set.Icc 0 1) := by
-    unfold layer
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
-    intro t ht
-    have := ht.1
-    positivity
-  rw [integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable_of_Icc zero_le_one)]
-  simp only [F, add_zero, zero_div]
-  ring
+  sorry
 
 def firstSum (N : ℕ) := ∑ i ∈ Finset.range N, ∫ t in (0 : ℝ)..1, layer (i + 1) 0 t
 

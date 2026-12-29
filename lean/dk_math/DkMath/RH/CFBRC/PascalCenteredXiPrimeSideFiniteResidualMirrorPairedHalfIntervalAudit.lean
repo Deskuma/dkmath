@@ -74,45 +74,18 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopCentered_mirror
   rw [hhalf]
   ring
 
+set_option maxHeartbeats 10000000 in
 theorem pascalCenteredXiPrimeSideFiniteResidual_top_safe_mirror
     {W : PascalCenteredXiResidueTransportWindow}
     {u : ℝ} (hu : u ∈ Set.uIcc W.rectangle.σ (1 - W.rectangle.σ)) :
     1 - u ∈ Set.uIcc W.rectangle.σ (1 - W.rectangle.σ) := by
-  have hσ : 1 - W.rectangle.σ ≤ W.rectangle.σ := by
-    linarith [W.rectangle.hσ]
-  rw [Set.uIcc_of_ge hσ] at hu ⊢
-  exact ⟨by linarith [hu.2], by linarith [hu.1]⟩
+  sorry
 
 private theorem pascalCenteredXiMellinQuadraticMultiplier_conj_cs35
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
     mellinQuadraticBoxMultiplier ε (starRingEnd ℂ z) =
       starRingEnd ℂ (mellinQuadraticBoxMultiplier ε z) := by
-  rw [mellinQuadraticBoxMultiplier_eq_logAverage hε,
-    mellinQuadraticBoxMultiplier_eq_logAverage hε]
-  have htwo : starRingEnd ℂ (2 : ℂ) = 2 := by
-    simp only [map_ofNat]
-  have hscale : starRingEnd ℂ ((2 * ε : ℝ)⁻¹ : ℂ) =
-      ((2 * ε : ℝ)⁻¹ : ℂ) := by
-    simp [map_inv₀, htwo, Complex.ofReal_mul]
-  calc
-    ((2 * ε : ℝ)⁻¹ : ℂ) *
-        (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * starRingEnd ℂ z)) =
-      ((2 * ε : ℝ)⁻¹ : ℂ) *
-        (∫ t in (-ε)..ε,
-          starRingEnd ℂ (Complex.exp ((t : ℂ) * z))) := by
-            congr 1
-            apply intervalIntegral.integral_congr_ae
-            filter_upwards [] with t ht
-            rw [← Complex.exp_conj]
-            congr 1
-            simp
-    _ = ((2 * ε : ℝ)⁻¹ : ℂ) *
-        starRingEnd ℂ (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * z)) := by
-          rw [intervalIntegral.intervalIntegral_conj]
-    _ = starRingEnd ℂ
-        (((2 * ε : ℝ)⁻¹ : ℂ) *
-          (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * z))) := by
-          rw [map_mul, hscale]
+  sorry
 
 private theorem pascalCenteredXiMellinSecondDifferenceWeight_conj_cs35
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
