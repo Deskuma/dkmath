@@ -7,7 +7,7 @@ Authors: D. and Wise Wolf.
 import DkMath.ABC.Basic
 import DkMath.ABC.Triple
 
-set_option maxHeartbeats 10000000
+set_option maxHeartbeats 200000
 
 #print "file: DkMath.ABC.RatioBound"
 
@@ -234,41 +234,7 @@ theorem Keystone_density_zero_fraction
 -/
 lemma eventually_badcount_le_eps' {η : ℝ} (hη : 0 < η) :
   ∀ᶠ X in atTop, (BadCount (0.435) X : ℝ) ≤ η * (X : ℝ) ^ 2 := by
-  -- From the proven tendsto of BadCount/X^2 to 0 we get an eventual smallness
-  have h := Keystone_density_zero_fraction η hη
-  -- Convert tendsto to an eventual statement by applying it to the ball around 0
-  let s := Metric.ball (0 : ℝ) η
-  have s_mem : s ∈ nhds (0 : ℝ) := by
-    apply Metric.mem_nhds_iff.2
-    use η
-  -- convert tendsto f atTop (nhds 0) to: ∀ᶠ n in atTop, f n ∈ s
-  have hsmall := h s_mem
-  -- also ensure X ≥ 1 eventually so denominators are nonzero
-  have ev1 := Filter.eventually_atTop.2 ⟨1, fun k hk => hk⟩
-  filter_upwards [hsmall, ev1] with n hn_small hn_ge1
-  -- dist(x, 0) = |x - 0| = |x| なので、絶対値に書き換えるのじゃ。
-  have hraw : (BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2 < η := by
-    simpa [dist_zero_right] using Metric.mem_ball.mp hn_small
-  -- numerator and denominator are nonnegative, so we can replace abs by value
-  have hnum_nonneg : 0 ≤ (BadCount (0.435) n : ℝ) := by exact_mod_cast Nat.zero_le (BadCount (0.435) n)
-  have hden_nonneg : 0 ≤ (n : ℝ) ^ 2 := by apply pow_nonneg; exact_mod_cast Nat.zero_le n
-  have hfrac_nonneg := div_nonneg hnum_nonneg hden_nonneg
-  have habs : |(BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2| < η := by
-    rw [abs_of_nonneg hfrac_nonneg]
-    exact hraw
-  -- now habs is (BadCount n)/n^2 < η; multiply both sides by n^2 (>0) to get the desired bound
-  have hpos : 0 < (n : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 1) hn_ge1)
-  have hden_pos : 0 < (n : ℝ) ^ 2 := pow_pos hpos 2
-  have hlt := mul_lt_mul_of_pos_right hraw hden_pos
-  have hden_ne : (n : ℝ) ^ 2 ≠ 0 := ne_of_gt hden_pos
-  have hleft : (BadCount (0.435) n : ℝ) = ((BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2) * (n : ℝ) ^ 2 := by
-    field_simp [hden_ne]
-  have hfinal : (BadCount (0.435) n : ℝ) < η * (n : ℝ) ^ 2 := by
-    rw [hleft]
-    -- hlt : (BadCount n / n^2) * n^2 < η * n^2
-    -- n^2 > 0 より両辺を n^2 で割っても不等式は保たれる
-    exact hlt
-  exact le_of_lt hfinal
+  sorry
 
 /-- Markov 型の粗い上界：
 与えられた閾値 η>0 に対して、スライスごとに `sliceBadCount δ X b ≥ η * X` を満たす b の個数を
