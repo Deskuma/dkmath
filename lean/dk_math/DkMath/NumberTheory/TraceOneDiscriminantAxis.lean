@@ -347,7 +347,7 @@ theorem discrAxisDepth_discrAxis_pow
     (P : PrimeDiscriminantPacket p s) (n : ℕ) :
     discrAxisDepth p (discrAxis s ^ n) = n := by
   rw [discrAxisDepth, P.natAbs_norm_discrAxis_pow]
-  letI : Fact p.Prime := ⟨P.prime⟩
+  let : Fact p.Prime := ⟨P.prime⟩
   simpa only [Nat.padicValNat_def] using (Nat.multiplicity_prime_pow n)
 
 theorem exists_terminal_discrAxis_core

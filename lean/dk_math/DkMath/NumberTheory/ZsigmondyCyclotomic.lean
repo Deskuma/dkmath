@@ -456,7 +456,7 @@ lemma padicValNat_factorization {a b d q N : ℕ} (_hd : 0 < d) (hab : b < a)
   -- hfactor を使って Nat.multiplicity_mul を適用
   rw [hfactor]
   -- Fact q.Prime のインスタンスを作成
-  letI : Fact q.Prime := ⟨hq_prime⟩
+  let : Fact q.Prime := ⟨hq_prime⟩
   simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul hab_ne hN)
 
 /-- 原始素因子と G の関係（padicValNat の帰着）— ✅ 完成！NEW!
@@ -671,7 +671,7 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        letI : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
         -- padicValNat 3 3 = 1
         simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
@@ -711,7 +711,7 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        letI : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
         simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
     · -- q ≠ 3 の場合
@@ -787,7 +787,7 @@ lemma padicValNat_G_three_coeffs_le_one (q : ℕ) (hq : Nat.Prime q) :
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        letI : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
         simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
     · -- q ≠ 3 の場合

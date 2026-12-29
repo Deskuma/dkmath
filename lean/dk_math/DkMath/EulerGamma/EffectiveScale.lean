@@ -197,7 +197,7 @@ theorem reducedScale_valuation (n p : ℕ) (hp : p.Prime) :
 theorem reducedMultiplier_valuation (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reducedMultiplier n) =
       padicValNat p (reducedScale n) + Lib.Cosmic.Gap.pascalCarries p (2 * n) n := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   rw [Nat.padicValNat_def, reducedMultiplier,
     Nat.multiplicity_mul (reducedScale_pos n).ne' (centralBinom_pos n).ne',
     Lib.Cosmic.Gap.pascalCarries_eq hp (by omega)]
