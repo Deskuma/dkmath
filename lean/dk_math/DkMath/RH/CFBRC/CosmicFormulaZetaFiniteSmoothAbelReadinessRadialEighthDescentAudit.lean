@@ -187,7 +187,7 @@ private theorem cfzp053_smoothDensity_continuousOn_cell
   change ContinuousWithinAt
     (fun y => 1 / Real.log y - 1 / (Real.log y) ^ 2) _ x
   exact ((continuousAt_const.div hlog hlog0).sub
-    (continuousAt_const.div (hlog.pow 2) (pow_ne_zero _ hlog0))).continuousWithinAt
+    (continuousAt_const.div (hlog.pow 2) (pow_ne_zero 2 hlog0))).continuousWithinAt
 
 /-- The elementary smooth density is interval-integrable on a late cell. -/
 theorem cfzp053SmoothDensity_intervalIntegrable
@@ -223,7 +223,7 @@ private theorem cfzp053_carrierSmooth_continuousOn_cell
   have hdensity : ContinuousAt cfzp042PrimeCountingSmoothDensity x := by
     unfold cfzp042PrimeCountingSmoothDensity
     exact (continuousAt_const.div hlog hlog0).sub
-      (continuousAt_const.div (hlog.pow 2) (pow_ne_zero _ hlog0))
+      (continuousAt_const.div (hlog.pow 2) (pow_ne_zero 2 hlog0))
   exact (hcarrier.mul hdensity).continuousWithinAt
 
 private theorem cfzp053_remainderSmooth_continuousOn_cell
@@ -248,7 +248,7 @@ private theorem cfzp053_remainderSmooth_continuousOn_cell
   have hdensity : ContinuousAt cfzp042PrimeCountingSmoothDensity x := by
     unfold cfzp042PrimeCountingSmoothDensity
     exact (continuousAt_const.div hlog hlog0).sub
-      (continuousAt_const.div (hlog.pow 2) (pow_ne_zero _ hlog0))
+      (continuousAt_const.div (hlog.pow 2) (pow_ne_zero 2 hlog0))
   exact (hrem.mul hdensity).continuousWithinAt
 
 private theorem cfzp053_smoothModel_continuousOn_cell
@@ -608,10 +608,10 @@ theorem cfzp053RemainderSmoothLogIntegrand_intervalIntegrable
       Real.continuous_exp.continuousAt.comp harg
     have hinv2 : ContinuousAt (fun y : ℝ => 1 / y ^ 2) u := by
       exact continuousAt_const.div (continuousAt_id.pow 2)
-        (pow_ne_zero _ hne)
+        (pow_ne_zero 2 hne)
     have hinv3 : ContinuousAt (fun y : ℝ => 1 / y ^ 3) u := by
       exact continuousAt_const.div (continuousAt_id.pow 3)
-        (pow_ne_zero _ hne)
+        (pow_ne_zero 3 hne)
     exact (hexp.mul (hinv2.sub hinv3)).continuousWithinAt
   exact hcont.intervalIntegrable_of_Icc hLR
 

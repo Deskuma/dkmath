@@ -47,8 +47,8 @@ theorem threeNPlusOne_eq_pow_height_mul_T (n : OddNat) :
       (threeNPlusOne n.1 / pow2 (v2 (threeNPlusOne n.1)))
   exact (Nat.mul_div_cancel'
     (by
-      simpa [v2, pow2] using
-        (pow_multiplicity_dvd (p := 2) (n := threeNPlusOne n.1)))).symm
+      simpa [v2, pow2, Nat.padicValNat_def] using
+        (pow_multiplicity_dvd 2 (threeNPlusOne n.1)))).symm
 
 /-- Accelerated odd states are positive. -/
 theorem T_val_pos (n : OddNat) : 0 < (T n).1 := by

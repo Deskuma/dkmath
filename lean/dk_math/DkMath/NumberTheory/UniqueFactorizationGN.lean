@@ -22,6 +22,24 @@ namespace DkMath.NumberTheory
 
 open DkMath.CosmicFormulaBinom
 
+private theorem padicValNat_power_dvd_iff_le
+    {p a n : ℕ} [Fact (Nat.Prime p)] (ha : a ≠ 0) :
+    p ^ n ∣ a ↔ n ≤ padicValNat p a := by
+  simpa only [Nat.padicValNat_def] using
+    (_root_.multiplicity_dvd_iff_le (p := p) (a := a) (n := n) ha)
+
+private theorem padicValNat_eq_zero_of_not_dvd
+    {p a : ℕ} [Fact (Nat.Prime p)] (h : ¬ p ∣ a) :
+    padicValNat p a = 0 := by
+  simpa only [Nat.padicValNat_def] using
+    (multiplicity_eq_zero_of_not_dvd h)
+
+private theorem padicValNat_mul_eq_add
+    {p a b : ℕ} [Fact (Nat.Prime p)] (ha : a ≠ 0) (hb : b ≠ 0) :
+    padicValNat p (a * b) = padicValNat p a + padicValNat p b := by
+  simpa only [Nat.padicValNat_def] using
+    (Nat.multiplicity_mul (p := p) (a := a) (b := b) ha hb)
+
 @[simp] def boundaryRight (x _u : ℕ) : ℕ := x
 @[simp] def boundaryLeft (_x u : ℕ) : ℕ := u
 @[simp] def kernelRight (d x u : ℕ) : ℕ := GN d x u
@@ -205,11 +223,11 @@ theorem exceptionalBK_of_padicValNat_eq_boundaryProd_kernelRight
     simpa [boundaryProd, kernelRight] using hExcVal q hqP hq_dvd_d
   calc
     q ^ k ∣ boundaryProd x u ↔ k ≤ padicValNat q (boundaryProd x u) :=
-      (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
     _ ↔ k ≤ padicValNat q (kernelRight d x u) := by
       simp [boundaryProd, kernelRight, hval]
     _ ↔ q ^ k ∣ kernelRight d x u :=
-      (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
+      (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
 
 /--
 非例外素数層の `boundaryProd ↔ kernelRight` 比較を valuation 等式から自動供給する。
@@ -231,11 +249,11 @@ theorem nonExceptionalBK_of_padicValNat_eq_boundaryProd_kernelRight
     simpa [boundaryProd, kernelRight] using hNonExcVal q hqP hq_ndvd_d
   calc
     q ^ k ∣ boundaryProd x u ↔ k ≤ padicValNat q (boundaryProd x u) :=
-      (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
     _ ↔ k ≤ padicValNat q (kernelRight d x u) := by
       simp [boundaryProd, kernelRight, hval]
     _ ↔ q ^ k ∣ kernelRight d x u :=
-      (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
+      (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
 
 /--
 例外層の一般比較:
@@ -252,10 +270,10 @@ theorem exceptionalPowComparison_of_padicValNat_eq
   have hval : padicValNat q a = padicValNat q b := hExcVal q hqP hq_dvd_d
   calc
     q ^ k ∣ a ↔ k ≤ padicValNat q a :=
-      (multiplicity_dvd_iff_le (p := q) (a := a) (n := k) ha0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := a) (n := k) ha0)
     _ ↔ k ≤ padicValNat q b := by simp [hval]
     _ ↔ q ^ k ∣ b :=
-      (multiplicity_dvd_iff_le (p := q) (a := b) (n := k) hb0).symm
+      (padicValNat_power_dvd_iff_le (p := q) (a := b) (n := k) hb0).symm
 
 /--
 非例外層の一般比較:
@@ -272,10 +290,10 @@ theorem nonExceptionalPowComparison_of_padicValNat_eq
   have hval : padicValNat q a = padicValNat q b := hNonExcVal q hqP hq_ndvd_d
   calc
     q ^ k ∣ a ↔ k ≤ padicValNat q a :=
-      (multiplicity_dvd_iff_le (p := q) (a := a) (n := k) ha0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := a) (n := k) ha0)
     _ ↔ k ≤ padicValNat q b := by simp [hval]
     _ ↔ q ^ k ∣ b :=
-      (multiplicity_dvd_iff_le (p := q) (a := b) (n := k) hb0).symm
+      (padicValNat_power_dvd_iff_le (p := q) (a := b) (n := k) hb0).symm
 
 /--
 例外層 `hExcM` を `v_q(m)=v_q(boundaryProd)` から供給する。
@@ -358,10 +376,10 @@ theorem exceptionalBK_fwd_of_padicValNat_le_boundaryProd_kernelRight
     simpa [kernelRight] using
       (GN_ne_zero_nat_of_two_le (d := d) (x := x) (u := u) hd2 hx hu)
   have hk_le_boundary : k ≤ padicValNat q (boundaryProd x u) :=
-    (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).1 hqk_dvd_boundary
+    (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).1 hqk_dvd_boundary
   have hk_le_kernel : k ≤ padicValNat q (kernelRight d x u) :=
     le_trans hk_le_boundary (hExcLe q hqP hq_dvd_d)
-  exact (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).2 hk_le_kernel
+  exact (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).2 hk_le_kernel
 
 /--
 例外素数層の `kernelRight -> boundaryProd` 比較を valuation 不等式（`≤`）から供給する。
@@ -380,10 +398,10 @@ theorem exceptionalBK_rev_of_padicValNat_le_kernelRight_boundaryProd
     simpa [kernelRight] using
       (GN_ne_zero_nat_of_two_le (d := d) (x := x) (u := u) hd2 hx hu)
   have hk_le_kernel : k ≤ padicValNat q (kernelRight d x u) :=
-    (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).1 hqk_dvd_kernel
+    (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).1 hqk_dvd_kernel
   have hk_le_boundary : k ≤ padicValNat q (boundaryProd x u) :=
     le_trans hk_le_kernel (hExcLeRev q hqP hq_dvd_d)
-  exact (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).2 hk_le_boundary
+  exact (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).2 hk_le_boundary
 
 /--
 例外素数層の `boundaryProd ↔ kernelRight` 比較を valuation 不等式の両向きから供給する。
@@ -427,11 +445,11 @@ theorem nonExceptionalBK_of_padicValNat_eq_zero_boundaryProd_kernelRight
   rcases hNonExcZero q hqP hq_ndvd_d with ⟨hBz, hKz⟩
   calc
     q ^ k ∣ boundaryProd x u ↔ k ≤ padicValNat q (boundaryProd x u) :=
-      (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0)
     _ ↔ k ≤ padicValNat q (kernelRight d x u) := by
       rw [hBz, hKz]
     _ ↔ q ^ k ∣ kernelRight d x u :=
-      (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
+      (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := k) hK0).symm
 
 /--
 `boundaryProd/kernelRight` の具体比較補題群から、例外層 `hExc` を構成する。
@@ -786,13 +804,13 @@ theorem nonExceptionalLeRev_of_primePow_kernelRight_to_boundaryProd
   · have hKpos : 0 < padicValNat q (kernelRight d x u) := Nat.pos_iff_ne_zero.mpr hKz
     have hpow_dvd_kernel :
         q ^ padicValNat q (kernelRight d x u) ∣ kernelRight d x u :=
-      (multiplicity_dvd_iff_le
+      (padicValNat_power_dvd_iff_le
         (p := q) (a := kernelRight d x u) (n := padicValNat q (kernelRight d x u)) hK0).2 le_rfl
     have hpow_dvd_boundary :
         q ^ padicValNat q (kernelRight d x u) ∣ boundaryProd x u :=
       hNonExcPowRev q (padicValNat q (kernelRight d x u)) hqP hq_ndvd_d hKpos hpow_dvd_kernel
     exact
-      (multiplicity_dvd_iff_le
+      (padicValNat_power_dvd_iff_le
         (p := q) (a := boundaryProd x u) (n := padicValNat q (kernelRight d x u)) hB0).1
         hpow_dvd_boundary
 
@@ -842,8 +860,9 @@ theorem nonExceptionalNotDvd_kernelRight_of_padicValNat_le_boundaryProd_and_not_
       ∀ q : ℕ, Nat.Prime q → ¬ q ∣ d → ¬ q ∣ boundaryProd x u) :
     ∀ q : ℕ, Nat.Prime q → ¬ q ∣ d → ¬ q ∣ kernelRight d x u := by
   intro q hqP hq_ndvd_d hq_dvd_kernel
+  letI : Fact (Nat.Prime q) := ⟨hqP⟩
   have hBz : padicValNat q (boundaryProd x u) = 0 :=
-    multiplicity_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
+    padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
   have hK_le_zero : padicValNat q (kernelRight d x u) ≤ 0 := by
     calc
       padicValNat q (kernelRight d x u) ≤ padicValNat q (boundaryProd x u) :=
@@ -856,7 +875,7 @@ theorem nonExceptionalNotDvd_kernelRight_of_padicValNat_le_boundaryProd_and_not_
       (GN_ne_zero_nat_of_two_le (d := d) (x := x) (u := u) hd2 hx hu)
   have h1le : 1 ≤ padicValNat q (kernelRight d x u) := by
     exact
-      (multiplicity_dvd_iff_le (p := q) (a := kernelRight d x u) (n := 1) hK0).1
+      (padicValNat_power_dvd_iff_le (p := q) (a := kernelRight d x u) (n := 1) hK0).1
         (by simpa using hq_dvd_kernel)
   rw [hKz] at h1le
   exact Nat.not_succ_le_zero 0 h1le
@@ -877,13 +896,14 @@ theorem nonExceptionalZero_of_padicValNat_le_boundaryProd_and_not_dvd_boundaryPr
       padicValNat q (boundaryProd x u) = 0 ∧
       padicValNat q (kernelRight d x u) = 0 := by
   intro q hqP hq_ndvd_d
+  letI : Fact (Nat.Prime q) := ⟨hqP⟩
   have hBz : padicValNat q (boundaryProd x u) = 0 :=
-    multiplicity_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
+    padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
   have hKnot : ¬ q ∣ kernelRight d x u :=
     nonExceptionalNotDvd_kernelRight_of_padicValNat_le_boundaryProd_and_not_dvd_boundaryProd
       (d := d) (x := x) (u := u) hd2 hx hu hNonExcLeRev hNonExcNotDvdBoundaryProd
       q hqP hq_ndvd_d
-  exact ⟨hBz, multiplicity_eq_zero_of_not_dvd hKnot⟩
+  exact ⟨hBz, padicValNat_eq_zero_of_not_dvd hKnot⟩
 
 /--
 非例外層で `boundaryRight/Left` 側の `¬dvd` と
@@ -923,9 +943,10 @@ theorem nonExceptionalZero_of_not_dvd_boundaryProd_and_kernelRight
       padicValNat q (boundaryProd x u) = 0 ∧
       padicValNat q (kernelRight d x u) = 0 := by
   intro q hqP hq_ndvd_d
+  letI : Fact (Nat.Prime q) := ⟨hqP⟩
   exact ⟨
-    multiplicity_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d),
-    multiplicity_eq_zero_of_not_dvd (hNonExcNotDvdKernelRight q hqP hq_ndvd_d)
+    padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d),
+    padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdKernelRight q hqP hq_ndvd_d)
   ⟩
 
 /--
@@ -1674,7 +1695,8 @@ theorem padicValNat_gcd_left_GN_eq_zero_of_coprime_of_not_dvd_exp
     (hd1 : 1 ≤ d) (hx : 0 < x) (hcop : Nat.Coprime x u)
     (hqP : Nat.Prime q) (hq_ndvd_d : ¬ q ∣ d) :
     padicValNat q (Nat.gcd x (GN d x u)) = 0 := by
-  exact multiplicity_eq_zero_of_not_dvd
+  letI : Fact (Nat.Prime q) := ⟨hqP⟩
+  exact padicValNat_eq_zero_of_not_dvd
     (prime_not_dvd_gcd_left_GN_of_coprime_of_not_dvd_exp
       (d := d) (x := x) (u := u) (q := q) hd1 hx hcop hqP hq_ndvd_d)
 
@@ -1708,7 +1730,7 @@ theorem not_primePow_dvd_gcd_left_GN_of_coprime_of_not_dvd_exp
 /--
 `q ∤ d` かつ `Nat.Coprime x u` の右境界で、積 `x * GN d x u` の `q`-進付値は加法化できる。
 
-`v_q(gcd(x,GN))=0` を確保した上で、prototype では `Nat.multiplicity_mul` を直接利用する。
+`v_q(gcd(x,GN))=0` を確保した上で、prototype では `padicValNat_mul_eq_add` を直接利用する。
 -/
 theorem padicValNat_mul_boundaryRight_kernelRight_eq_add
     {d x u q : ℕ}
@@ -1725,7 +1747,7 @@ theorem padicValNat_mul_boundaryRight_kernelRight_eq_add
   have hx0 : x ≠ 0 := Nat.ne_of_gt hx
   have hGN0 : GN d x u ≠ 0 :=
     GN_ne_zero_nat_of_two_le (d := d) (x := x) (u := u) hd2 hx hu
-  simpa using (Nat.multiplicity_mul (p := q) (a := x) (b := GN d x u) hx0 hGN0)
+  simpa using (padicValNat_mul_eq_add (p := q) (a := x) (b := GN d x u) hx0 hGN0)
 
 /--
 三層圧縮の積 `x*u*GN d x u` 版の `q`-進付値加法（prototype）。
@@ -1746,9 +1768,9 @@ theorem padicValNat_mul_boundaryProd_kernelRight_eq_add
     padicValNat q (x * u * GN d x u)
         = padicValNat q (x * u) + padicValNat q (GN d x u) := by
             simpa [Nat.mul_assoc] using
-              (Nat.multiplicity_mul (p := q) (a := x * u) (b := GN d x u) hxu0 hGN0)
+              (padicValNat_mul_eq_add (p := q) (a := x * u) (b := GN d x u) hxu0 hGN0)
     _ = (padicValNat q x + padicValNat q u) + padicValNat q (GN d x u) := by
-          rw [Nat.multiplicity_mul (p := q) (a := x) (b := u) hx0 hu0]
+          rw [padicValNat_mul_eq_add (p := q) (a := x) (b := u) hx0 hu0]
     _ = padicValNat q x + padicValNat q u + padicValNat q (GN d x u) := by
           omega
 
@@ -1796,35 +1818,35 @@ theorem primePow_dvd_boundaryProd_iff_exists_split
   have hu0 : u ≠ 0 := Nat.ne_of_gt hu
   have hxu0 : x * u ≠ 0 := Nat.mul_ne_zero hx0 hu0
   have hmul : padicValNat q (x * u) = padicValNat q x + padicValNat q u :=
-    Nat.multiplicity_mul (p := q) (a := x) (b := u) hx0 hu0
+    padicValNat_mul_eq_add (p := q) (a := x) (b := u) hx0 hu0
   constructor
   · intro hqk
     have hk_le_mul : k ≤ padicValNat q (x * u) :=
-      (multiplicity_dvd_iff_le (p := q) (a := x * u) (n := k) hxu0).1
+      (padicValNat_power_dvd_iff_le (p := q) (a := x * u) (n := k) hxu0).1
         (by simpa [boundaryProd] using hqk)
     have hk_le_sum : k ≤ padicValNat q x + padicValNat q u := by simpa [hmul] using hk_le_mul
     by_cases hkx : k ≤ padicValNat q x
     · refine ⟨k, 0, by simp, ?_, ?_⟩
-      · exact (multiplicity_dvd_iff_le (p := q) (a := x) (n := k) hx0).2 hkx
+      · exact (padicValNat_power_dvd_iff_le (p := q) (a := x) (n := k) hx0).2 hkx
       · simp
     · have hlt : padicValNat q x < k := lt_of_not_ge hkx
       refine ⟨padicValNat q x, k - padicValNat q x, by omega, ?_, ?_⟩
       · exact
-          (multiplicity_dvd_iff_le (p := q) (a := x) (n := padicValNat q x) hx0).2 le_rfl
+          (padicValNat_power_dvd_iff_le (p := q) (a := x) (n := padicValNat q x) hx0).2 le_rfl
       · have hsub_le : k - padicValNat q x ≤ padicValNat q u :=
           (Nat.sub_le_iff_le_add'.2 hk_le_sum)
         exact
-          (multiplicity_dvd_iff_le (p := q) (a := u) (n := k - padicValNat q x) hu0).2 hsub_le
+          (padicValNat_power_dvd_iff_le (p := q) (a := u) (n := k - padicValNat q x) hu0).2 hsub_le
   · rintro ⟨i, j, hij, hqi, hqj⟩
     have hi_le : i ≤ padicValNat q x :=
-      (multiplicity_dvd_iff_le (p := q) (a := x) (n := i) hx0).1 hqi
+      (padicValNat_power_dvd_iff_le (p := q) (a := x) (n := i) hx0).1 hqi
     have hj_le : j ≤ padicValNat q u :=
-      (multiplicity_dvd_iff_le (p := q) (a := u) (n := j) hu0).1 hqj
+      (padicValNat_power_dvd_iff_le (p := q) (a := u) (n := j) hu0).1 hqj
     have hk_le_sum : k ≤ padicValNat q x + padicValNat q u := by
       have hsum_le : i + j ≤ padicValNat q x + padicValNat q u := Nat.add_le_add hi_le hj_le
       simpa [hij] using hsum_le
     have hk_le_mul : k ≤ padicValNat q (x * u) := by simpa [hmul] using hk_le_sum
-    exact (multiplicity_dvd_iff_le (p := q) (a := x * u) (n := k) hxu0).2 hk_le_mul
+    exact (padicValNat_power_dvd_iff_le (p := q) (a := x * u) (n := k) hxu0).2 hk_le_mul
 
 /--
 `q ∤ d` 層での prime-power 非重複（boundaryProd vs kernelRight, `k>0` の入口）。
@@ -2136,13 +2158,13 @@ theorem padicValNat_kernelRight_eq_zero_of_pos_le_padicVal_boundaryProd_of_copri
   have : Fact q.Prime := ⟨hqP⟩
   have hB0 : boundaryProd x u ≠ 0 := Nat.mul_ne_zero (Nat.ne_of_gt hx) (Nat.ne_of_gt hu)
   have hqk_dvd_boundary : q ^ k ∣ boundaryProd x u :=
-    (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).2 hk_le_boundary
+    (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hB0).2 hk_le_boundary
   have hq_not_dvd_kernel :
       ¬ q ∣ kernelRight d x u :=
     primePow_dvd_boundaryProd_not_dvd_kernelRight_of_coprime_of_not_dvd_exp
       (d := d) (x := x) (u := u) (q := q) (k := k)
       hd1 hx hu hcop hqP hq_ndvd_d hk hqk_dvd_boundary
-  exact multiplicity_eq_zero_of_not_dvd hq_not_dvd_kernel
+  exact padicValNat_eq_zero_of_not_dvd hq_not_dvd_kernel
 
 /--
 `k ≤ v_q(boundaryProd)`（`k>0`）なら、同じ `k` は `kernelRight` 側 valuation に載らない。
@@ -2205,7 +2227,7 @@ theorem padicValNat_boundaryProd_eq_add
   have : Fact q.Prime := ⟨hqP⟩
   have hx0 : x ≠ 0 := Nat.ne_of_gt hx
   have hu0 : u ≠ 0 := Nat.ne_of_gt hu
-  simpa [boundaryProd] using (Nat.multiplicity_mul (p := q) (a := x) (b := u) hx0 hu0)
+  simpa [boundaryProd] using (padicValNat_mul_eq_add (p := q) (a := x) (b := u) hx0 hu0)
 
 /--
 `boundaryProd = x*u` の prime-power 判定（不等式版 wrapper）。
@@ -2223,7 +2245,7 @@ theorem primePow_dvd_boundaryProd_iff_le_padicVal_sum
     exact Nat.mul_ne_zero (Nat.ne_of_gt hx) (Nat.ne_of_gt hu)
   calc
     q ^ k ∣ boundaryProd x u ↔ k ≤ padicValNat q (boundaryProd x u) :=
-      (multiplicity_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hA0)
+      (padicValNat_power_dvd_iff_le (p := q) (a := boundaryProd x u) (n := k) hA0)
     _ ↔ k ≤ padicValNat q x + padicValNat q u := by
       simp [boundaryProd, hmul]
 
@@ -2242,6 +2264,6 @@ theorem padicValNat_mul_boundaryProd_kernelRight_eq_add_wrapper
     simpa [kernelRight] using
       (GN_ne_zero_nat_of_two_le (d := d) (x := x) (u := u) hd2 hx hu)
   simpa [boundaryProd, kernelRight] using
-    (Nat.multiplicity_mul (p := q) (a := boundaryProd x u) (b := kernelRight d x u) hA0 hK0)
+    (padicValNat_mul_eq_add (p := q) (a := boundaryProd x u) (b := kernelRight d x u) hA0 hK0)
 
 end DkMath.NumberTheory

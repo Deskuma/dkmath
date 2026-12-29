@@ -171,7 +171,8 @@ theorem cfzp052_remainderDerivativeFormula_continuousOn_cell
   have hlogInv : ContinuousAt (fun y => 1 / Real.log y) x := by
     exact continuousAt_const.div hlog hlog0
   have hlogSqInv : ContinuousAt (fun y => 1 / (Real.log y)^2) x := by
-    exact continuousAt_const.div (hlog.pow 2) (pow_ne_zero _ hlog0)
+    have hlog2 : Real.log x ^ 2 ≠ 0 := pow_ne_zero 2 hlog0
+    exact continuousAt_const.div (hlog.pow 2) hlog2
   have hinner : ContinuousAt
       (fun y => W.rectangle.σ / Real.log y + 1 / (Real.log y)^2) x := by
     have hsigma : ContinuousAt (fun _ : ℝ => W.rectangle.σ) x :=

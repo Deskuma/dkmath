@@ -125,7 +125,7 @@ theorem padicValNat_GN_prime_eq_one_of_dvd
     exact WithTop.top_ne_one hEmultNat
   let : Fact p.Prime := ⟨hp⟩
   simp only [← Nat.cast_inj (R := ℕ∞)]
-  rw [padicValNat_eq_emultiplicity hGN0, hEmultNat]
+  rw [Nat.padicValNat_def, multiplicity_eq_emultiplicity hGN0, hEmultNat]
   simp
 
 /-- Factorization form of the odd-prime exact local GN valuation. -/
@@ -137,7 +137,8 @@ theorem factorization_GN_prime_eq_one_of_dvd
     (hpGN : p ∣ GN p a b) :
     (GN p a b).factorization p = 1 := by
   rw [Nat.factorization_def (GN p a b) hp]
-  exact padicValNat_GN_prime_eq_one_of_dvd hp hpOdd hcop hpGN
+  simpa only [Nat.padicValNat_def] using
+    (padicValNat_GN_prime_eq_one_of_dvd hp hpOdd hcop hpGN)
 
 /-- The canonical general `GN` polynomial specialized to exponent five. -/
 theorem GN_five_eq_explicit (a b : ℕ) :
@@ -245,6 +246,7 @@ theorem factorization_five_GN_five_eq_one_of_dvd
     (h5GN : 5 ∣ GN 5 a b) :
     (GN 5 a b).factorization 5 = 1 := by
   rw [Nat.factorization_def (GN 5 a b) Nat.prime_five]
-  exact padicValNat_five_GN_five_eq_one_of_dvd hcop h5GN
+  simpa only [Nat.padicValNat_def] using
+    (padicValNat_five_GN_five_eq_one_of_dvd hcop h5GN)
 
 end DkMath.ABC

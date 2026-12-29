@@ -79,7 +79,9 @@ theorem rat_ideal_norm_unique (n : ℕ) :
     Nat.card {I : Ideal (𝓞 ℚ) // I.absNorm = n} = 1 := by
   let e := Rat.ringOfIntegersEquiv
   have h (I : Ideal (𝓞 ℚ)) : I.absNorm = (I.map e).absNorm :=
-    Nat.card_congr (Ideal.quotientEquiv I _ e rfl).toEquiv
+    by
+      rw [Ideal.absNorm_eq_natCard, Ideal.absNorm_eq_natCard]
+      exact Nat.card_congr (Ideal.quotientEquiv I _ e rfl).toEquiv
   let J : Ideal (𝓞 ℚ) := Ideal.span {(n : 𝓞 ℚ)}
   have hj : J.absNorm = n := by
     rw [h, show J = Ideal.span {(n : 𝓞 ℚ)} from rfl, Ideal.map_span, Set.image_singleton,

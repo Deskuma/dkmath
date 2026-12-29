@@ -422,7 +422,7 @@ private lemma sevenDepth_v2_8 : v2 8 = 3 := by
   have h8 := (DkMath.ABC.padic_val_two_of_even 4).2 (by decide)
   have hv2 : v2 2 = 1 := by
     have h := (DkMath.ABC.padic_val_two_of_even 1).2 (by decide)
-    simp [v2]
+    norm_num [v2, Nat.padicValNat_def]
   have hv4 : v2 4 = 2 := by simpa [v2, hv2] using h4
   simpa [v2, hv4] using h8
 

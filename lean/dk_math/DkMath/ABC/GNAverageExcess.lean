@@ -177,7 +177,10 @@ theorem sum_padicValNat_pred_GN_le_of_simpleRoot_layers
       ∀ a ∈ Finset.Icc 0 X, V a ≤ K := by
     intro a ha
     dsimp [V, K]
-    exact (padicValNat_le_nat_log (GN p a b)).trans
+    have hlog : padicValNat q (GN p a b) ≤ Nat.log q (GN p a b) := by
+      rw [Nat.padicValNat_def]
+      exact multiplicity_le_nat_log (GN p a b)
+    exact hlog.trans
       (Nat.log_mono_right
         (GN_le_mul_interval_add_pow hb
           (Finset.mem_Icc.mp ha).2))

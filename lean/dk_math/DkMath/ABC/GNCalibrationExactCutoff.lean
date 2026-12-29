@@ -148,7 +148,9 @@ theorem exists_cubic_tail_gt (K : ℕ) (hK : 1 ≤ K) (B : ℝ) :
   refine ⟨T, ha, hb, ?_⟩
   rw [GNCalibrationDepthTail_eq_sum_truncated T 3 K hK]
   have hval : n ≤ (GN 3 T.a T.b).factorization 7 - K := by
-    rw [Nat.factorization_def _ (by decide : Nat.Prime 7)]
+    have hdepth' : K + n + 1 ≤ (GN 3 T.a T.b).factorization 7 := by
+      rw [Nat.factorization_def _ (by decide : Nat.Prime 7), ← Nat.padicValNat_def]
+      exact hdepth
     omega
   apply lt_of_lt_of_le _ (Finset.single_le_sum
     (fun _ hq => mul_nonneg (Nat.cast_nonneg _) (support_log_nonneg hq)) h7)

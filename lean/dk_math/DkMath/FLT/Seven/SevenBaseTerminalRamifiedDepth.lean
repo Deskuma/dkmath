@@ -150,6 +150,7 @@ theorem PrimitiveRamifiedSummitPacket.rootSnd_padicValNat
   rw [Nat.multiplicity_self (by norm_num),
     Nat.multiplicity_prime_pow 6,
     Nat.multiplicity_pow p.gapRoot 7] at hval
+  rw [← Nat.padicValNat_def, ← Nat.padicValNat_def] at hval
   omega
 
 /-- The distinguished coordinate of every primitive ramified summit has one
@@ -163,6 +164,7 @@ theorem PrimitiveRamifiedSummitPacket.distinguished_padicValNat
   have hgap0 : p.gapRoot ≠ 0 := p.gapRoot_pos.ne'
   have hres0 : p.residualRoot ≠ 0 := p.residualRoot_pos.ne'
   change padicValNat 7 (7 * p.gapRoot * p.residualRoot) = _
+  rw [Nat.padicValNat_def, Nat.padicValNat_def]
   rw [Nat.multiplicity_mul (mul_ne_zero (by norm_num) hgap0) hres0,
     Nat.multiplicity_mul (by norm_num) hgap0,
     Nat.multiplicity_self (by norm_num),

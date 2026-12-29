@@ -109,7 +109,7 @@ lemma padicValNat_d3_boundary_counterexample :
   have hq2_dvd : (3 : ℕ) ^ 2 ∣ (4 ^ 3 - 1 ^ 3) := by
     decide
   have h2_le : 2 ≤ padicValNat 3 (4 ^ 3 - 1 ^ 3) := by
-    exact
+    simpa only [Nat.padicValNat_def] using
       (@multiplicity_dvd_iff_le 3 (Fact.mk (by decide : Nat.Prime 3))
           (4 ^ 3 - 1 ^ 3) 2 hdiff_ne).1 hq2_dvd
   intro hle
@@ -198,10 +198,12 @@ lemma padicValNat_d3_boundary_eq_boundary_of_ne_three :
       padicValNat q (a ^ 3 - b ^ 3) =
         padicValNat q (a - b) + padicValNat q (DkMath.FLT.PetalDetect.S0_nat a b) := by
     let : Fact (Nat.Prime q) := ⟨hq⟩
-    exact congrArg (padicValNat q) hfact ▸
-      Nat.multiplicity_mul hboundary_ne (Nat.ne_of_gt hS0_pos)
+    simpa only [Nat.padicValNat_def] using
+      (congrArg (multiplicity q) hfact ▸
+        Nat.multiplicity_mul hboundary_ne (Nat.ne_of_gt hS0_pos))
   have hzero : padicValNat q (DkMath.FLT.PetalDetect.S0_nat a b) = 0 :=
-    multiplicity_eq_zero_of_not_dvd hS0_not_dvd
+    by simpa only [Nat.padicValNat_def] using
+      (multiplicity_eq_zero_of_not_dvd hS0_not_dvd)
   simpa [hzero] using hmul
 
 /-- 境界 `a - b` を割る奇素数の付値は、境界の付値と指数の付値の和になる。 -/
@@ -216,7 +218,8 @@ theorem padicValNat_pow_sub_pow_of_odd_boundary_prime {a b d q : ℕ}
       simpa only [Nat.sub_sub_self hab_lt.le] using Nat.dvd_sub hqa hgap
     have hone : q ∣ 1 := by simpa only [hab.gcd_eq_one] using Nat.dvd_gcd hqa hqb
     exact hq.ne_one (Nat.dvd_one.mp hone)
-  exact Nat.multiplicity_pow_sub_pow (hq.odd_of_ne_two hq2) hab_lt hgap ha hd
+  simpa only [Nat.padicValNat_def] using
+    (Nat.multiplicity_pow_sub_pow (hq.odd_of_ne_two hq2) hab_lt hgap ha hd)
 
 /--
 On the `q = 3` boundary branch, the cubic difference picks up exactly one extra factor of `3`
@@ -226,7 +229,9 @@ lemma padicValNat_d3_boundary_eq_boundary_succ_of_three :
     PadicValNatD3BoundaryThreeTarget := by
   intro a b hab_lt hab h3_sub
   rw [padicValNat_pow_sub_pow_of_odd_boundary_prime Nat.prime_three
-    (by decide) hab_lt hab (by decide) h3_sub, padicValNat_base (by decide : 1 < 3)]
+    (by decide) hab_lt hab (by decide) h3_sub]
+  have hval : padicValNat 3 3 = 1 := by norm_num [Nat.padicValNat_def]
+  rw [hval]
 
 /--
 Canonical dispatcher for the `d = 3` valuation story.
@@ -520,7 +525,7 @@ lemma padicValNat_d3_upper_bound_of_boundaryReceiver_research
     have ha1 : a = 1 := by
       simpa [Nat.coprime_zero_right] using hab_coprime
     subst ha1
-    simp
+    norm_num [Nat.padicValNat_def]
   · -- b > 0 の場合
     have hb_pos : 0 < b := Nat.pos_of_ne_zero hb0
     have ha_pos : 1 < a := by
@@ -537,7 +542,10 @@ lemma padicValNat_d3_upper_bound_of_boundaryReceiver_research
           padicValNat_d3_primitive_upper_bound
             hq hab_lt hab_coprime h_Ag h_phi hq_not_sq hq_div hq_ndiv
     · -- q ∤ a^3 - b^3 の場合
-      have hzero : padicValNat q (a ^ 3 - b ^ 3) = 0 := multiplicity_eq_zero_of_not_dvd hq_div
+      have hzero : padicValNat q (a ^ 3 - b ^ 3) = 0 := by
+        let : Fact (Nat.Prime q) := ⟨hq⟩
+        simpa only [Nat.padicValNat_def] using
+          (multiplicity_eq_zero_of_not_dvd hq_div)
       rw [hzero]
       norm_num
 
@@ -610,7 +618,11 @@ theorem layer_b_valuation_bound_counterexample :
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, ?_⟩
   have hp : 3 ≠ 1 := by decide
-  exact (Nat.pow_dvd_iff_le_multiplicity hp (by decide : 11 ^ 5 - 2 ^ 5 ≠ 0)).mp
-    (by decide : 3 ^ 2 ∣ 11 ^ 5 - 2 ^ 5)
+  have h2le : 2 ≤ padicValNat 3 (11 ^ 5 - 2 ^ 5) := by
+    simpa only [Nat.padicValNat_def] using
+    ((Nat.pow_dvd_iff_le_multiplicity hp
+      (by decide : 11 ^ 5 - 2 ^ 5 ≠ 0)).mp
+        (by decide : 3 ^ 2 ∣ 11 ^ 5 - 2 ^ 5))
+  omega
 
 end DkMath.NumberTheory.GcdNext

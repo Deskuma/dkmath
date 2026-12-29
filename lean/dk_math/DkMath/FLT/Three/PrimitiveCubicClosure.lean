@@ -26,7 +26,7 @@ theorem primitiveCubicPack_false
       PrimitiveCubicPack a b c → a * b * c = n → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro a b c p hp
         obtain ⟨x, y, z, next, hlt⟩ :=
           exists_smaller_primitiveCubicPack p

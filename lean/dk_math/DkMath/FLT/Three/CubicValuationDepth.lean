@@ -62,8 +62,9 @@ private lemma padicValNat_cubic_diff_eq_GN_of_packet
       (a := c) (b := b) (d := 3) (q := q)
       (N := DkMath.CosmicFormulaBinom.GN 3 (c - b) b)
       (by norm_num) hbc h.hq hfactor hGN_ne
-  have hzero : padicValNat q (c - b) = 0 :=
-    multiplicity_eq_zero_of_not_dvd h.hqBoundary
+  have hzero : padicValNat q (c - b) = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      (multiplicity_eq_zero_of_not_dvd h.hqBoundary)
   simpa [hzero] using hpadic
 
 /--
@@ -87,7 +88,7 @@ theorem padicValNat_GN_three_eq_three_mul_padicValNat_of_packet
         padicValNat q (c ^ 3 - b ^ 3) := htransport.symm
     _ = padicValNat q (a ^ 3) := by rw [hsub]
     _ = 3 * padicValNat q a := by
-      exact Nat.multiplicity_pow a 3
+      simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow a 3)
 
 /--
 The multiplier in the exact cubic depth is positive, with the packet lower
@@ -113,8 +114,7 @@ private lemma GN_three_ne_zero_of_packet
   intro hGN0
   have hcontra := h.hdepth
   rw [hGN0] at hcontra
-  rw [padicValNat_zero_right] at hcontra
-  omega
+  simp [Nat.padicValNat_def] at hcontra
 
 /--
 The packet's depth lower bound forces a cubic prime-power divisor on the GN
@@ -129,7 +129,8 @@ theorem cube_dvd_GN_of_primitiveCubicLiftPacket
   exact
     (@multiplicity_dvd_iff_le q (Fact.mk h.hq)
       (DkMath.CosmicFormulaBinom.GN 3 (c - b) b) 3
-      (GN_three_ne_zero_of_packet h)).2 h.hdepth
+      (GN_three_ne_zero_of_packet h)).2 (by
+        simpa only [Nat.padicValNat_def] using h.hdepth)
 
 /-- The forced cubic divisor also yields the square divisor used by later branches. -/
 theorem square_dvd_GN_of_primitiveCubicLiftPacket

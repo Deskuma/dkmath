@@ -292,10 +292,12 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
   use Units.map (NumberField.RingOfIntegers.norm k) x
   ext
   simp only [Units.coe_map, MonoidHom.coe_ofClass, Units.coe_prod]
-  change (algebraMap (𝓞 K) K
-      (algebraMap (𝓞 k) (𝓞 K)
-        (NumberField.RingOfIntegers.norm k (x : 𝓞 K))) : K) = _
-  rw [NumberField.RingOfIntegers.coe_algebraMap_norm,
+  change ((algebraMap (𝓞 k) (𝓞 K)
+      (NumberField.RingOfIntegers.norm k (x : 𝓞 K)) : 𝓞 K) : K) = _
+  rw [show ((algebraMap (𝓞 k) (𝓞 K)
+      (NumberField.RingOfIntegers.norm k (x : 𝓞 K)) : 𝓞 K) : K) =
+        algebraMap k K (Algebra.norm k (x : K)) from
+    NumberField.RingOfIntegers.coe_algebraMap_norm k (x : 𝓞 K),
     Algebra.norm_eq_prod_automorphisms]
   rw [← hKL, ← IsGalois.card_aut_eq_finrank,
     ← orderOf_eq_card_of_forall_mem_zpowers hσ, ← Fin.prod_univ_eq_prod_range,
@@ -303,7 +305,7 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
   simp only [RingOfIntegers.coe_eq_algebraMap, pow_finEquivZPowers_symm_apply, map_prod,
     algebraMap_galRestrictHom_apply, AlgEquiv.coe_toAlgHom]
   rw [prod_subtype]
-  rfl
+  simp [hσ]
 
 /-- Relative units bundled with the generator data used in Hilbert 92. -/
 @[nolint unusedArguments]

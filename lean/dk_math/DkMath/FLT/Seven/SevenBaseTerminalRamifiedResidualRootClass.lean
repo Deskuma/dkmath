@@ -27,7 +27,8 @@ theorem PrimitiveRamifiedSummitPacket.root_snd_cast_mod49_eq_zero
     omega
   have h49nat : 7 ^ 2 ∣ Int.natAbs p.root.snd :=
     (@multiplicity_dvd_iff_le 7 inferInstance
-      (Int.natAbs p.root.snd) 2 hv0).mpr hdepth
+      (Int.natAbs p.root.snd) 2 hv0).mpr
+        (by simpa only [Nat.padicValNat_def] using hdepth)
   have h49 : (49 : ℤ) ∣ p.root.snd := by
     norm_num at h49nat
     exact Int.natCast_dvd.mpr h49nat

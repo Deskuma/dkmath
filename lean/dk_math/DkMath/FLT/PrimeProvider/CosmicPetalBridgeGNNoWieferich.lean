@@ -51,7 +51,8 @@ theorem triominoNoWieferichBridge_of_padicValNat_le_one
     exact Nat.sub_ne_zero_of_lt hyz_pow_lt
   intro hq2_dvd_diff
   have h2_le : 2 ≤ padicValNat q (z ^ p - y ^ p) := by
-    exact (@multiplicity_dvd_iff_le q (Fact.mk hqP) (z ^ p - y ^ p) 2 hdiff_ne0).1 hq2_dvd_diff
+    have hm := (@multiplicity_dvd_iff_le q (Fact.mk hqP) (z ^ p - y ^ p) 2 hdiff_ne0).1 hq2_dvd_diff
+    simpa only [Nat.padicValNat_def] using hm
   exact (not_le_of_gt h2_le) <|
     hVal hpack hp_not_dvd_gap hqP hq_dvd_diff hq_not_dvd_gap
 
@@ -158,16 +159,18 @@ theorem triominoNoWieferichBridge_of_not_sq_GN
     triominoWieferichShrink_padicValNat_diff_eq_GN_core
       hpack hp_not_dvd_gap hqP hq_dvd_diff hq_not_dvd_gap
   have h2_le_diff : 2 ≤ padicValNat q (z ^ p - y ^ p) := by
-    exact (@multiplicity_dvd_iff_le q (Fact.mk hqP) (z ^ p - y ^ p) 2
+    have hm := (@multiplicity_dvd_iff_le q (Fact.mk hqP) (z ^ p - y ^ p) 2
       (by
         have hyz_pow_lt : y ^ p < z ^ p := by
           exact Nat.pow_lt_pow_left hpack.hyz_lt hpack.hp.ne_zero
         exact Nat.sub_ne_zero_of_lt hyz_pow_lt)).1 hq2_dvd_diff
+    simpa only [Nat.padicValNat_def] using hm
   have h2_le_GN : 2 ≤ padicValNat q (GN p (z - y) y) := by
     rw [← hEq]
     exact h2_le_diff
   have hq2_dvd_GN : q ^ 2 ∣ GN p (z - y) y := by
-    exact (@multiplicity_dvd_iff_le q (Fact.mk hqP) (GN p (z - y) y) 2 hGN_ne).2 h2_le_GN
+    exact (@multiplicity_dvd_iff_le q (Fact.mk hqP) (GN p (z - y) y) 2 hGN_ne).2
+      (by simpa only [Nat.padicValNat_def] using h2_le_GN)
   exact (hNoLift hpack hp_not_dvd_gap hqP hq_dvd_diff hq_not_dvd_gap) hq2_dvd_GN
 
 /--
