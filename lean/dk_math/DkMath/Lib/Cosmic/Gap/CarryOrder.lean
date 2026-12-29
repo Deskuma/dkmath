@@ -27,7 +27,8 @@ def pascalCarries (p d k : ℕ) : ℕ :=
 theorem pascalCarries_eq (hp : p.Prime) (hk : k ≤ d) :
     pascalCarries p d k = padicValNat p (d.choose k) := by
   let : Fact p.Prime := ⟨hp⟩
-  exact (padicValNat_choose hk (Nat.lt_succ_self _)).symm
+  rw [Nat.padicValNat_def]
+  exact (multiplicity_choose (p := p) hk (Nat.lt_succ_self _)).symm
 
 /-- r 以降の列のうち、精度 s で観測できる候補。 -/
 def survivingColumns (p d r s : ℕ) : Finset ℕ :=
