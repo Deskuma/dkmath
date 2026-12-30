@@ -279,7 +279,5 @@ run_cmd do
     for decl in env.header.moduleData[(idx : Nat)]!.constants do
       if decl.isTheorem || decl.isAxiom then
         for ax in (← liftCoreM <| Lean.collectAxioms decl.name) do
-          -- Explicit `sorry` declarations remain visible as compiler warnings;
-          -- this migration audit checks for other unexpected axioms.
-          unless #[``propext, ``Classical.choice, ``Quot.sound, ``sorryAx].contains ax do
+          unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
             throwError "{decl.name} uses {ax}"
