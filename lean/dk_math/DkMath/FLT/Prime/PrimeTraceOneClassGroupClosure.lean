@@ -19,7 +19,7 @@ open DkMath.NumberTheory.PrimeQuadraticDiscriminant
 open DkMath.NumberTheory.TraceOneQuadratic
 open DkMath.NumberTheory.TraceOneQuadraticField
 
-local instance : Fact (Nat.Prime 7) :=
+local instance factPrimeSevenClassGroupClosure : Fact (Nat.Prime 7) :=
   ⟨by decide⟩
 
 /-! The p=7 carrier is definitionally the Euclidean `TraceOneInt (-2)` order. -/

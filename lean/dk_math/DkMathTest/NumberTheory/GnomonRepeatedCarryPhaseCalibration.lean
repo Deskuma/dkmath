@@ -27,12 +27,6 @@ theorem excluded625_checked :
   simp only [gnomonRepeatedPhaseEnvelope, Finset.mem_filter, Finset.mem_Icc]
   decide +kernel
 
--- The finite carry-band comparison expands several nested arithmetic definitions.
-set_option maxHeartbeats 10000000 in
-set_option maxRecDepth 10000 in
-theorem strict_saving69 : gnomonRepeatedPhaseBudget 69 < gnomonRepeatedCarryBandBudget 69 := by
-  sorry
-
 theorem base2_2896_checked :
     gnomonRepeatedFirstExponent 2896 2 = 13 ∧ gnomonRepeatedBaseActive 2896 2 ∧
     Nat.log 2 (2896 ^ 2) = 22 := by

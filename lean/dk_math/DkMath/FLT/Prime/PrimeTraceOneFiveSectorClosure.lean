@@ -24,7 +24,7 @@ open DkMath.NumberTheory.TraceOneQuadraticField
 
 noncomputable section
 
-local instance : Fact (Nat.Prime 5) :=
+local instance factPrimeFiveSectorClosure : Fact (Nat.Prime 5) :=
   ⟨by decide⟩
 
 /-! ## Explicit golden fifth-power sectors -/

@@ -22,7 +22,7 @@ noncomputable section
 
 local notation "traceNorm" => DkMath.NumberTheory.TraceOneQuadratic.norm
 
-local instance : Fact (Nat.Prime 7) :=
+local instance factPrimeSevenCoordinateReceiver : Fact (Nat.Prime 7) :=
   ⟨by decide⟩
 
 /-! ## Generic imaginary residual coordinate receiver -/

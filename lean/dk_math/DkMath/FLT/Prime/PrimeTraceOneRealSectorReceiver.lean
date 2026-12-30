@@ -25,7 +25,7 @@ noncomputable section
 
 local notation "traceNorm" => DkMath.NumberTheory.TraceOneQuadratic.norm
 
-local instance : Fact (Nat.Prime 5) :=
+local instance factPrimeFiveRealSectorReceiver : Fact (Nat.Prime 5) :=
   ⟨by decide⟩
 
 /-! ## Small neutral landing helper -/
