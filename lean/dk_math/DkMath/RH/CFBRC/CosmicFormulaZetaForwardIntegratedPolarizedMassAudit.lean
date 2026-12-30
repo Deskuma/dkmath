@@ -140,13 +140,20 @@ theorem cfzpProjectedMirrorComplexSource_continuousOn_forward_of_safe
   exact (cfzpProjectedMirrorComplexSource_continuousOn_of_safe hε hSafe X).mono
     (fun u hu => cfzpForwardInterval_mem_safe_top_interval hu)
 
+attribute [local irreducible]
+  cfzpProjectedMirrorComplexSource
+  cfzpProjectedMirrorDeorientedSource
+
 theorem cfzpProjectedMirrorDeorientedSource_continuousOn_forward_of_safe
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow}
     (hSafe : IsPascalCenteredXiTopLogDerivDecompositionSafe W) (X : ℕ) :
     ContinuousOn (cfzpProjectedMirrorDeorientedSource ε X W)
       (Set.Icc (1 / 2 : ℝ) W.rectangle.σ) := by
-  sorry
+  have hsource := cfzpProjectedMirrorComplexSource_continuousOn_forward_of_safe
+    hε hSafe X
+  unfold cfzpProjectedMirrorDeorientedSource
+  exact continuousOn_const.mul hsource
 
 private theorem cfzpProjectedMirrorPolarizedPlusMass_continuousOn_forward_of_safe
     {ε : ℝ} (hε : 0 < ε)

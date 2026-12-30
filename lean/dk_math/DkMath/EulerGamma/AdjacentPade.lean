@@ -55,7 +55,8 @@ theorem adjacentLogPade_pos {a : ℝ} (ha : 0 < a) (n : ℕ) : 0 < adjacentLogPa
 theorem adjacentLogPade_bound {a : ℝ} (ha : 0 < a) (n : ℕ) :
     adjacentLogPade a n ≤ log ((a + 1) / a) * adjacentPadeRate a ^ n := by
   have hc : ContinuousOn (fun x : ℝ => 1 / (a + x)) (Icc 0 1) := by
-    sorry
+    exact continuousOn_const.div (continuousOn_const.add continuousOn_id)
+      (fun x hx => (add_pos_of_pos_of_nonneg ha hx.1).ne')
   have he : (∫ x in (0 : ℝ)..1, 1 / (a + x)) = log ((a + 1) / a) := by
     rw [integral_comp_add_left (fun t : ℝ => 1 / t), add_zero,
       integral_one_div_of_pos ha (by positivity)]
