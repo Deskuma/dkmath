@@ -6,7 +6,8 @@ open DkMath.FLT.Seven
 example : sevenAxisDepth (0 : TraceOneInt (-2)) = 0 := by simp
 
 example : sevenAxisDepth (⟨1, 0⟩ : TraceOneInt (-2)) = 0 := by
-  norm_num [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm]
+  norm_num [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm,
+    Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd (by norm_num : ¬ 7 ∣ (1 : ℕ))]
 
 example : sevenAxisDepth sevenAxis = 1 := by
   simpa using sevenAxisDepth_sevenAxis_pow 1

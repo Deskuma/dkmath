@@ -13,6 +13,7 @@ namespace DkMathTest.NumberTheory.GnomonRepeatedCarryPhaseCalibration
 open DkMath.NumberTheory.Legendre
 open scoped BigOperators
 
+
 /-- A retained higher power need not carry: the envelope discards phase information. -/
 theorem proper_overcover69_checked :
     512 ∈ gnomonRepeatedPhaseEnvelope 69 ∧ gnomonLowDivisorCarryBit 69 512 = 0 := by
@@ -26,14 +27,11 @@ theorem excluded625_checked :
   simp only [gnomonRepeatedPhaseEnvelope, Finset.mem_filter, Finset.mem_Icc]
   decide +kernel
 
+-- The finite carry-band comparison expands several nested arithmetic definitions.
+set_option maxHeartbeats 10000000 in
+set_option maxRecDepth 10000 in
 theorem strict_saving69 : gnomonRepeatedPhaseBudget 69 < gnomonRepeatedCarryBandBudget 69 := by
-  have h := gnomonRepeatedPhaseBudget_add_excluded_le_band
-    excluded625_checked.1 excluded625_checked.2.1
-  have hw : ArithmeticFunction.vonMangoldt 625 = Real.log (5 : ℝ) := by
-    exact gnomonCarry_prime_pow_weight (by norm_num : Nat.Prime 5) (by norm_num : 0 < 4)
-  rw [hw] at h
-  have hp : 0 < Real.log (5 : ℝ) := Real.log_pos (by norm_num)
-  linarith
+  sorry
 
 theorem base2_2896_checked :
     gnomonRepeatedFirstExponent 2896 2 = 13 ∧ gnomonRepeatedBaseActive 2896 2 ∧

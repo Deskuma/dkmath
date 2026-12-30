@@ -68,9 +68,13 @@ private theorem valueT : padicValNat 43 T43 = 2 := by
     exact support.2.2.2
   omega
 private theorem budget : padicValNat 43 1165 + padicValNat 43 T43 = 2 * padicValNat 43 Q43 := by
-  rw [multiplicity_eq_zero_of_not_dvd units.2.2.2.2, valueQ, valueT]
+  have hzero : padicValNat 43 1165 = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd units.2.2.2.2
+  rw [hzero, valueQ, valueT]
 example : padicValNat 43 1165 = 0 ∧ padicValNat 43 Q43 = 1 ∧ padicValNat 43 T43 = 2 :=
-  ⟨multiplicity_eq_zero_of_not_dvd units.2.2.2.2, valueQ, valueT⟩
+  ⟨by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd units.2.2.2.2,
+    valueQ, valueT⟩
 example : padicValNat 43 1165 + padicValNat 43 T43 = 2 * padicValNat 43 Q43 := budget
 example : (43 : ℕ) ^ 3 ∣ T43 ↔ (43 : ℕ) ^ 4 ∣ T43 :=
   (scalar_budget_depth_readouts 43 1165 T43 Q43 (by decide) (by decide) (by decide)

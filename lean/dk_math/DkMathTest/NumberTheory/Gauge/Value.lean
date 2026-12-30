@@ -40,7 +40,7 @@ example : ¬ ValueGaugePure 2 72 := by
         exact DkMath.NumberTheory.StructuralArithmetic.padicValNat_mul_pow
           (p := 2) (n := 9) (a := 2) (d := 3)
           (by norm_num) (by norm_num) (by norm_num)
-      _ = 3 := by norm_num [Nat.multiplicity_eq_zero_iff]
+      _ = 3 := by norm_num [Nat.padicValNat_def, Nat.multiplicity_eq_zero_iff]
   rw [valueGaugeResidue_eq_mod, hv] at hcoord
   norm_num at hcoord
 

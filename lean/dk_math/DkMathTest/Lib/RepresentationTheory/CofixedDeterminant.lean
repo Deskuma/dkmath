@@ -89,7 +89,8 @@ def unitShear : Representation ℚ ℚˣ (ℚ × ℚ) where
     apply LinearMap.ext
     intro x
     apply Prod.ext
-    · dsimp
+    · change (u * v : ℚ) * x.1 + ((u * v : ℚ) - 1) * x.2 =
+        (u : ℚ) * ((v : ℚ) * x.1 + ((v : ℚ) - 1) * x.2) + ((u : ℚ) - 1) * x.2
       ring
     · rfl
 

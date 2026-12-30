@@ -89,13 +89,15 @@ example : 2 ∣ ((0 + 0) ^ 3 : ℕ) ↔ 2 ∣ (0 + 0 : ℕ) :=
 example : padicValNat 2 ((6 + 4) ^ 3) = 3 := by
   rw [completion_padicValNat_big 3 6 4 (by decide) (by decide)]
   change 3 * padicValNat 2 (2 * 5) = 3
-  rw [padicValNat_base_mul (by decide) (by decide),
+  simp only [Nat.padicValNat_def]
+  rw [multiplicity_base_mul (by decide) (by decide),
     multiplicity_eq_zero_of_not_dvd (by decide)]
 
 example : padicValNat 7 ((90 + 1) ^ 2) = 2 := by
   rw [completion_padicValNat_big 2 90 1 (by decide) (by decide)]
   change 2 * padicValNat 7 (7 * 13) = 2
-  rw [padicValNat_base_mul (by decide) (by decide),
+  simp only [Nat.padicValNat_def]
+  rw [multiplicity_base_mul (by decide) (by decide),
     multiplicity_eq_zero_of_not_dvd (by decide)]
 
 example : padicValNat 13 ((90 + 1) ^ 0) = 0 := by

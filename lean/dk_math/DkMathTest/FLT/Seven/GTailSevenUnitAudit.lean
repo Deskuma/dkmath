@@ -56,8 +56,14 @@ example : padicValNat 7 7 ≠
     2 * padicValNat 7 ((8 : ℕ) ^ 2 + 8 * 9 + 9 ^ 2) := by
   let : Fact (Nat.Prime 7) := ⟨by decide⟩
   have hQ : (8 : ℕ) ^ 2 + 8 * 9 + 9 ^ 2 = 7 * 31 := by decide
-  rw [hQ, Nat.multiplicity_mul (by decide) (by decide)]
-  norm_num [multiplicity_eq_zero_of_not_dvd (by decide : ¬ 7 ∣ (31 : ℕ))]
+  rw [hQ]
+  have hleft : padicValNat 7 7 = 1 := by norm_num [Nat.padicValNat_def]
+  have hright : padicValNat 7 (7 * 31) = 1 := by
+    simp only [Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by decide) (by decide)]
+    norm_num [multiplicity_eq_zero_of_not_dvd (by decide : ¬ 7 ∣ (31 : ℕ))]
+  rw [hleft, hright]
+  norm_num
 
 #print axioms not_seven_dvd_sum_of_focused_equation
 #print axioms padicValNat_focused_gap_unit_balance

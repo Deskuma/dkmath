@@ -33,7 +33,8 @@ example : (3 : ℤ) ^ 2 ∣ GTail 3 1 (3 : ℤ) 3 := by decide
 
 -- Without c≠0, the desired balance becomes 0+1=3*0 under the valuation convention.
 example : (0 : ℤ) * GTail 3 1 (0 : ℤ) 1 = 0 ^ 3 ∧
-    padicValInt 3 (0 : ℤ) + 1 ≠ 3 * padicValInt 3 (0 : ℤ) := by decide
+    padicValInt 3 (0 : ℤ) + 1 ≠ 3 * padicValInt 3 (0 : ℤ) := by
+  norm_num [padicValInt]
 
 -- A genuine norm calculation with α=λ, ε=γ=1; no hypothetical FLT solution.
 example {K : Type*} [Field K] [NumberField K]

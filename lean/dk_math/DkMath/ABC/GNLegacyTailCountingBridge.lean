@@ -1152,9 +1152,9 @@ theorem sum_div_prime_pow_Icc_le
         (fun i hi₁ hi₂ => Nat.zero_le _)
     _ = padicValNat q N.factorial := by
       symm
-      simpa only [Nat.padicValNat_def] using padicValNat_factorial hlog
+      simpa only [Nat.padicValNat_def] using multiplicity_factorial hlog
     _ ≤ N := by
-      simpa only [Nat.padicValNat_def] using padicValNat_factorial_le q N
+      simpa only [Nat.padicValNat_def] using multiplicity_factorial_le q N
 
 /--
 Layer-explicit average GN valuation bound for one non-exceptional prime.
@@ -1188,7 +1188,7 @@ theorem sum_padicValNat_GN_le_of_simpleRoot_layers
     intro a ha
     dsimp [V, K]
     have hlog : padicValNat q (GN p a b) ≤ Nat.log q (GN p a b) := by
-      simpa only [Nat.padicValNat_def] using padicValNat_le_nat_log (GN p a b)
+      simpa only [Nat.padicValNat_def] using multiplicity_le_nat_log (GN p a b)
     exact hlog.trans
       (Nat.log_mono_right
         (GN_le_mul_interval_add_pow hb

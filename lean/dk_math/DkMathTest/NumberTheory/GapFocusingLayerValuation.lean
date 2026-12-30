@@ -26,7 +26,7 @@ theorem degree_two_six_equal_prime_load :
     padicValNat 3 (DkMath.Lib.NumberTheory.cyclotomicEval 2 (2 : ℤ)).natAbs = 1 ∧
       padicValNat 3 (DkMath.Lib.NumberTheory.cyclotomicEval 6 (2 : ℤ)).natAbs = 1 := by
   rw [degree_two_six_equal_values.1, degree_two_six_equal_values.2]
-  norm_num [Nat.Prime.multiplicity_self]
+  norm_num [Nat.padicValNat_def, Nat.Prime.multiplicity_self]
 
 /-- The generic first-address bridge recovers the full first-layer valuation. -/
 theorem first_order_address_retains_power_difference_load :
@@ -42,12 +42,13 @@ theorem first_order_address_retains_power_difference_load :
 /-- The first `2`-layer can carry multiplicity greater than one. -/
 theorem first_two_layer_load_two :
     padicValNat 2 (DkMath.Lib.NumberTheory.cyclotomicEval 2 (3 : ℤ)).natAbs = 2 := by
+  let : Fact (Nat.Prime 2) := ⟨by decide⟩
   calc
     _ = padicValNat 2 (3 + 1) := by
       simpa only [Nat.cast_ofNat] using padicValNat_cyclotomicEval_two 3
     _ = 2 := by
-      change padicValNat 2 (2 ^ 2) = 2
-      exact Nat.multiplicity_prime_pow 2
+      simpa only [show 3 + 1 = 2 ^ 2 by norm_num, Nat.padicValNat_def] using
+        (Nat.multiplicity_prime_pow (p := 2) 2)
 
 /-- Every later `2`-power layer at the same point has exactly first-order load. -/
 theorem later_two_layer_load_one (k : ℕ) :
@@ -84,8 +85,10 @@ theorem primitive_homogeneous_layer_load_two :
   let : Fact (Nat.Prime 7) := ⟨by decide⟩
   refine ⟨seven_primitive_degree_three_five_three, ?_⟩
   rw [homogeneous_degree_three_five_three_eq]
-  change padicValNat 7 (7 ^ 2) = 2
-  exact Nat.multiplicity_prime_pow 2
+  simpa only [show Int.natAbs (49 : ℤ) = 49 by norm_num,
+    show 49 = 7 ^ 2 by norm_num,
+    Nat.padicValNat_def] using
+    (Nat.multiplicity_prime_pow (p := 7) 2)
 
 #print axioms padicValNat_pow_sub_pow_mul_prime_pow
 #print axioms padicValInt_cyclotomicEval_eq_pow_sub_one_of_orderOf_eq

@@ -115,7 +115,7 @@ theorem GN_choose_padic_carry_count {q d i bound : ℕ} (hq : q.Prime)
     padicValNat q (Nat.choose d i) =
       ((Finset.Ico 1 bound).filter (fun j => q ^ j ≤ i % q ^ j + (d - i) % q ^ j)).card := by
   let : Fact q.Prime := ⟨hq⟩
-  simpa only [Nat.padicValNat_def] using (padicValNat_choose hi hbound)
+  simpa only [Nat.padicValNat_def] using (multiplicity_choose hi hbound)
 
 /-- An individual term combines its carry contribution with both input valuations. -/
 theorem padic_binomial_GN_term_carries {q d i bound a b : ℕ} (hq : q.Prime)

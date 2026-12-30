@@ -75,7 +75,8 @@ example : (integerAut conjugation).idealMap
   congr 1
   change conjugation (2 + AdjoinRoot.root quadPoly) = _
   rw [map_add, map_ofNat]
-  exact congrArg (fun x : F => 2 + x) conjugation_root
+  simpa only [sub_eq_add_neg] using
+    congrArg (fun x : F => 2 + x) conjugation_root
 
 private def c : Fˣ := Units.mk0 (2 + AdjoinRoot.root quadPoly) (by
   intro h

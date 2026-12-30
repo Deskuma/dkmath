@@ -67,7 +67,7 @@ set_option maxHeartbeats 0 in
 run_cmd do
   checkRoot ``DkMath.Lib.NumberTheory.FiniteFieldFrobeniusFixed.exists_preimage_of_pow_card_eq
     #[``Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero,
-      ``FiniteField.X_pow_card_sub_X_ne_zero]
+      ``Polynomial.X_pow_sub_X_ne_zero]
   checkRoot ``DkMath.Lib.NumberTheory.EllipticFrobeniusFixedReduction.exists_finite_point_of_fixed_torsion
     #[``DkMath.Lib.NumberTheory.FiniteFieldFrobeniusFixed.exists_preimage_of_pow_card_eq,
       ``DkMath.Lib.NumberTheory.EllipticTorsionValuationIntegrality.torsion_coordinates_mem,

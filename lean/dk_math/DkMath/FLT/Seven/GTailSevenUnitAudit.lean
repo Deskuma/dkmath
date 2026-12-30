@@ -33,10 +33,12 @@ theorem padicValNat_focused_gap_unit_balance {a b c g : ℕ}
     (hsum : a + b = c + g) (hua : ¬ 7 ∣ a) (hub : ¬ 7 ∣ b) (huc : ¬ 7 ∣ c) :
     padicValNat 7 g = 2 * padicValNat 7 (a ^ 2 + a * b + b ^ 2) := by
   have hbalance := padicValNat_focused_gap_balance ha hb hEq hsum huc
+  let : Fact (Nat.Prime 7) := ⟨by decide⟩
+  simp only [Nat.padicValNat_def] at hbalance
   rw [multiplicity_eq_zero_of_not_dvd hua, multiplicity_eq_zero_of_not_dvd hub,
     multiplicity_eq_zero_of_not_dvd (not_seven_dvd_sum_of_focused_equation hEq hsum huc)]
     at hbalance
-  simpa using hbalance
+  simpa only [← Nat.padicValNat_def, zero_add] using hbalance
 
 /-- The unit branch forces the quadratic onto its seven-divisibility channel. -/
 theorem seven_dvd_quadratic_of_focused_units {a b c g : ℕ}

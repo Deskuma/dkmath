@@ -25,7 +25,10 @@ theorem padicValNat_seven_unit_product {g T A B C Q : ℕ}
   have h7AB : 7 * A * B ≠ 0 := mul_ne_zero h7A hB
   have h7ABC : 7 * A * B * C ≠ 0 := mul_ne_zero h7AB hC
   have hv := congrArg (padicValNat 7) hprod
-  rw [Nat.multiplicity_mul hg hT, hval,
+  have hvalMult : multiplicity 7 T = 1 := by
+    simpa only [Nat.padicValNat_def] using hval
+  simp only [Nat.padicValNat_def] at hv ⊢
+  rw [Nat.multiplicity_mul hg hT, hvalMult,
     Nat.multiplicity_mul h7ABC (pow_ne_zero _ hQ), Nat.multiplicity_mul h7AB hC,
     Nat.multiplicity_mul h7A hB, Nat.multiplicity_mul (by decide : 7 ≠ 0) hA,
     Nat.multiplicity_pow, Nat.Prime.multiplicity_self,
