@@ -34,7 +34,7 @@ theorem reductionFactor_valuation (n p : ℕ) (hp : p.Prime) :
 theorem reductionFactor_valuation_balance (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reducedScale n) + padicValNat p (reductionFactor n) =
       Nat.log p (2 * n) := by
-  letI : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   simp only [Nat.padicValNat_def]
   rw [← Nat.multiplicity_mul (reducedScale_pos n).ne' (reductionFactor_pos n).ne',
     reductionFactor_spec, ← factorization_def _ hp, factorization_lcmUpto _ hp]

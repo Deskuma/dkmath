@@ -860,7 +860,7 @@ theorem nonExceptionalNotDvd_kernelRight_of_padicValNat_le_boundaryProd_and_not_
       ∀ q : ℕ, Nat.Prime q → ¬ q ∣ d → ¬ q ∣ boundaryProd x u) :
     ∀ q : ℕ, Nat.Prime q → ¬ q ∣ d → ¬ q ∣ kernelRight d x u := by
   intro q hqP hq_ndvd_d hq_dvd_kernel
-  letI : Fact (Nat.Prime q) := ⟨hqP⟩
+  let : Fact (Nat.Prime q) := ⟨hqP⟩
   have hBz : padicValNat q (boundaryProd x u) = 0 :=
     padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
   have hK_le_zero : padicValNat q (kernelRight d x u) ≤ 0 := by
@@ -896,7 +896,7 @@ theorem nonExceptionalZero_of_padicValNat_le_boundaryProd_and_not_dvd_boundaryPr
       padicValNat q (boundaryProd x u) = 0 ∧
       padicValNat q (kernelRight d x u) = 0 := by
   intro q hqP hq_ndvd_d
-  letI : Fact (Nat.Prime q) := ⟨hqP⟩
+  let : Fact (Nat.Prime q) := ⟨hqP⟩
   have hBz : padicValNat q (boundaryProd x u) = 0 :=
     padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d)
   have hKnot : ¬ q ∣ kernelRight d x u :=
@@ -943,7 +943,7 @@ theorem nonExceptionalZero_of_not_dvd_boundaryProd_and_kernelRight
       padicValNat q (boundaryProd x u) = 0 ∧
       padicValNat q (kernelRight d x u) = 0 := by
   intro q hqP hq_ndvd_d
-  letI : Fact (Nat.Prime q) := ⟨hqP⟩
+  let : Fact (Nat.Prime q) := ⟨hqP⟩
   exact ⟨
     padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdBoundaryProd q hqP hq_ndvd_d),
     padicValNat_eq_zero_of_not_dvd (hNonExcNotDvdKernelRight q hqP hq_ndvd_d)
@@ -1695,7 +1695,7 @@ theorem padicValNat_gcd_left_GN_eq_zero_of_coprime_of_not_dvd_exp
     (hd1 : 1 ≤ d) (hx : 0 < x) (hcop : Nat.Coprime x u)
     (hqP : Nat.Prime q) (hq_ndvd_d : ¬ q ∣ d) :
     padicValNat q (Nat.gcd x (GN d x u)) = 0 := by
-  letI : Fact (Nat.Prime q) := ⟨hqP⟩
+  let : Fact (Nat.Prime q) := ⟨hqP⟩
   exact padicValNat_eq_zero_of_not_dvd
     (prime_not_dvd_gcd_left_GN_of_coprime_of_not_dvd_exp
       (d := d) (x := x) (u := u) (q := q) hd1 hx hcop hqP hq_ndvd_d)
