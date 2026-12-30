@@ -27,12 +27,6 @@ theorem excluded625_checked :
   simp only [gnomonRepeatedPhaseEnvelope, Finset.mem_filter, Finset.mem_Icc]
   decide +kernel
 
--- attribute 宣言
-
-attribute [local irreducible]
-  gnomonRepeatedPhaseBudget
-  gnomonRepeatedCarryBandBudget
-
 /-- Excluding a positive-weight label gives a strict budget saving. -/
 theorem gnomonRepeatedPhaseBudget_lt_band_of_excluded
     {n d : ℕ}
@@ -46,48 +40,13 @@ theorem gnomonRepeatedPhaseBudget_lt_band_of_excluded
     (lt_add_of_pos_right _ hp)
     (gnomonRepeatedPhaseBudget_add_excluded_le_band hd hz)
 
-theorem strict_saving69_0 :
-    gnomonRepeatedPhaseBudget 69 <
-      gnomonRepeatedCarryBandBudget 69 := by
-  have hw : ArithmeticFunction.vonMangoldt 625 =
-      Real.log (5 : ℝ) :=
-    gnomonCarry_prime_pow_weight
-      (by norm_num : Nat.Prime 5)
-      (by norm_num : 0 < 4)
-  have hp : 0 < ArithmeticFunction.vonMangoldt 625 := by
-    rw [hw]
-    exact Real.log_pos (by norm_num)
-  exact gnomonRepeatedPhaseBudget_lt_band_of_excluded
-    (n := 69) (d := 625)
-    excluded625_checked.1 excluded625_checked.2.1 hp
+-- attribute 宣言
+attribute [local irreducible]
+  gnomonRepeatedPhaseBudget
+  gnomonRepeatedCarryBandBudget
 
-theorem strict_saving69_1 :
-    gnomonRepeatedPhaseBudget 69 <
-      gnomonRepeatedCarryBandBudget 69 := by
-  apply gnomonRepeatedPhaseBudget_lt_band_of_excluded
-    (n := 69) (d := 625)
-    excluded625_checked.1 excluded625_checked.2.1
-  rw [show ArithmeticFunction.vonMangoldt 625 =
-      Real.log (5 : ℝ) from
-    gnomonCarry_prime_pow_weight
-      (by norm_num : Nat.Prime 5)
-      (by norm_num : 0 < 4)]
-  exact Real.log_pos (by norm_num)
-
-theorem strict_saving69 :
-    gnomonRepeatedPhaseBudget 69 <
-      gnomonRepeatedCarryBandBudget 69 := by
-  have h := gnomonRepeatedPhaseBudget_add_excluded_le_band
-    excluded625_checked.1 excluded625_checked.2.1
-  have hw : ArithmeticFunction.vonMangoldt 625 = Real.log (5 : ℝ) := by
-    exact gnomonCarry_prime_pow_weight
-      (by norm_num : Nat.Prime 5) (by norm_num : 0 < 4)
-  rw [hw] at h
-  have hp : 0 < Real.log (5 : ℝ) := Real.log_pos (by norm_num)
-  exact lt_of_lt_of_le (lt_add_of_pos_right _ hp) h
-
--- original code v4.35.0 pass / v4.36.0 no-attribute is error
-theorem strict_saving69' : gnomonRepeatedPhaseBudget 69 < gnomonRepeatedCarryBandBudget 69 := by
+-- v4.36.0: attribute 宣言を行う必要がある。
+theorem strict_saving69 : gnomonRepeatedPhaseBudget 69 < gnomonRepeatedCarryBandBudget 69 := by
   have h := gnomonRepeatedPhaseBudget_add_excluded_le_band
     excluded625_checked.1 excluded625_checked.2.1
   have hw : ArithmeticFunction.vonMangoldt 625 = Real.log (5 : ℝ) := by
