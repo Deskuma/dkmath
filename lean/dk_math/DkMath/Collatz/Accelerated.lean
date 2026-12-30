@@ -45,7 +45,7 @@ noncomputable def T (n : OddNat) : OddNat := by
     -- padicValNat 2 a is the highest power of 2 dividing a
     have hpow : (2 : ℕ) ^ multiplicity 2 a ∣ a := pow_multiplicity_dvd 2 a
     change (2 : ℕ) ^ k ∣ a
-    have hk : k = multiplicity 2 a := by simp [k, v2, Nat.padicValNat_def]
+    have hk : k = multiplicity 2 a := by simp [k, Nat.padicValNat_def]
     rw [hk]
     exact hpow
   have hk1_not_dvd : ¬ pow2 (k+1) ∣ a := by
@@ -53,7 +53,7 @@ noncomputable def T (n : OddNat) : OddNat := by
     have hpow : ¬(2 : ℕ) ^ (multiplicity 2 a + 1) ∣ a :=
       pow_succ_multiplicity_not_dvd (p := 2) ha_pos.ne'
     change ¬(2 : ℕ) ^ (k + 1) ∣ a
-    have hk : k = multiplicity 2 a := by simp [k, v2, Nat.padicValNat_def]
+    have hk : k = multiplicity 2 a := by simp [k, Nat.padicValNat_def]
     rw [hk]
     exact hpow
   have ha_eq : a = pow2 k * t := by

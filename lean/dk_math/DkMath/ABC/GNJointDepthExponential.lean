@@ -457,7 +457,7 @@ theorem GNExactDepthProfileEvent_subset_joint
     congr_fun (congr_fun ha'.2 q) hq
   have hdiv : q ^ multiplicity q (GN p a b) ∣ GN p a b :=
     pow_multiplicity_dvd q (GN p a b)
-  simp [GNDepthProfileExtension, hq, ← hqdepth, Nat.padicValNat_def, hdiv]
+  simp [GNDepthProfileExtension, hq, ← hqdepth, Nat.padicValNat_def]
 
 /-- Finite CRT-profile exponential-moment bound.  Each exact valuation fiber
 is assigned its unique finite profile and then bounded by the simultaneous

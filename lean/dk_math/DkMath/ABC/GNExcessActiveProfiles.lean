@@ -180,8 +180,7 @@ theorem GNExactExcessProfileEvent_subset_joint
     omega
   have hdiv : q ^ multiplicity q (GN p a b) ∣ GN p a b :=
     pow_multiplicity_dvd q (GN p a b)
-  simpa [GNExcessProfileExtension, GNExcessProfileValue, hqQ, hepos, ← hv,
-    Nat.padicValNat_def] using hdiv
+  simp [GNExcessProfileExtension, GNExcessProfileValue, hqQ, hepos, ← hv, Nat.padicValNat_def]
 
 /-- The exact excess-profile fiber pays CRT root-address cost only for its
 active primes. -/

@@ -302,8 +302,8 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
   rw [← hKL, ← IsGalois.card_aut_eq_finrank,
     ← orderOf_eq_card_of_forall_mem_zpowers hσ, ← Fin.prod_univ_eq_prod_range,
     ← (finEquivZPowers <| isOfFinOrder_of_finite _).symm.prod_comp]
-  simp only [RingOfIntegers.coe_eq_algebraMap, pow_finEquivZPowers_symm_apply, map_prod,
-    algebraMap_galRestrictHom_apply, AlgEquiv.coe_toAlgHom]
+  simp only [pow_finEquivZPowers_symm_apply, map_prod, algebraMap_galRestrictHom_apply,
+    AlgEquiv.coe_toAlgHom]
   rw [prod_subtype]
   simp [hσ]
 

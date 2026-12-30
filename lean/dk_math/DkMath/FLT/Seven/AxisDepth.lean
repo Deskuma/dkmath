@@ -22,8 +22,7 @@ def sevenAxisDepth (x : TraceOneInt (-2)) : ℕ :=
 
 /-- Zero is absence of a core and is assigned depth zero. -/
 @[simp] theorem sevenAxisDepth_zero : sevenAxisDepth 0 = 0 := by
-  simp [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm,
-    Nat.padicValNat_def, multiplicity_zero_right]
+  simp [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm, Nat.padicValNat_def]
 
 /-- A nonzero discriminant `-7` core has strictly positive norm. -/
 theorem norm_pos_of_ne_zero {x : TraceOneInt (-2)} (hx : x ≠ 0) :

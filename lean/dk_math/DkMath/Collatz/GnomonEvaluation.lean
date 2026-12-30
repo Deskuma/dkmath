@@ -210,7 +210,6 @@ theorem rawGnomonRemainderAtDepth_eq_zero_of_le_height
   have htop : 2 ^ RawGnomonHeight n ∣ RawGnomonStep n := by
     unfold RawGnomonHeight
     rw [v2, Nat.padicValNat_def]
-    change (2 : ℕ) ^ multiplicity 2 (RawGnomonStep n) ∣ RawGnomonStep n
     exact pow_multiplicity_dvd 2 (RawGnomonStep n)
   have hdiv : 2 ^ j ∣ RawGnomonStep n :=
     dvd_trans (pow_dvd_pow 2 hj) htop
@@ -265,7 +264,6 @@ theorem rawGnomonStep_eq_pow_height_mul_residualShape
   have hdiv : 2 ^ RawGnomonHeight n.1 ∣ RawGnomonStep n.1 := by
     unfold RawGnomonHeight
     rw [v2, Nat.padicValNat_def]
-    change (2 : ℕ) ^ multiplicity 2 (RawGnomonStep n.1) ∣ RawGnomonStep n.1
     exact pow_multiplicity_dvd 2 (RawGnomonStep n.1)
   exact (Nat.mul_div_cancel' hdiv).symm
 

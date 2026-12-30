@@ -55,7 +55,7 @@ def rho : Representation k (Multiplicative k) (k × k) where
       · dsimp; ring
       · rfl }
   map_one' := by ext <;> simp
-  map_mul' := by intro a b; ext <;> simp [mul_apply_eq_comp, add_mul, add_comm]
+  map_mul' := by intro a b; ext <;> simp [add_mul, add_comm]
 
 /-- 商は第二座標なので全群で固定される。 -/
 theorem rho_cofixed : IsCofixedOn (rho k) (axis k) := by
