@@ -244,14 +244,16 @@ theorem realPrimeFiberIdeal_le_conjugateProduct :
   have hright : a.realPrimeFiberIdeal ≤ a.conjugate.currentKernel := by
     rw [realPrimeFiberIdeal, Ideal.map_le_iff_le_comap,
       a.currentKernel_conjugate_comap_ofReal]
-  rw [Ideal.mul_eq_inf_of_coprime a.currentKernel_sup_conjugateKernel]
+  rw [Ideal.mul_eq_inf_of_isCoprime
+    (Ideal.isCoprime_iff_sup_eq.mpr a.currentKernel_sup_conjugateKernel)]
   exact le_inf hleft hright
 
 theorem conjugatePrimeProduct_le_realPrimeFiberIdeal :
     a.currentKernel * a.conjugate.currentKernel ≤
       a.realPrimeFiberIdeal := by
   letI : Fact (Nat.Prime q) := ⟨a.prime⟩
-  rw [Ideal.mul_eq_inf_of_coprime a.currentKernel_sup_conjugateKernel]
+  rw [Ideal.mul_eq_inf_of_isCoprime
+    (Ideal.isCoprime_iff_sup_eq.mpr a.currentKernel_sup_conjugateKernel)]
   intro u hu
   have hcurrent : a.currentLocalEval u = 0 :=
     (RingHom.mem_ker.mp hu.1)

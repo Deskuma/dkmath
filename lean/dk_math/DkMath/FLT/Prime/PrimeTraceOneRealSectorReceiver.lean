@@ -25,6 +25,9 @@ noncomputable section
 
 local notation "traceNorm" => DkMath.NumberTheory.TraceOneQuadratic.norm
 
+local instance : Fact (Nat.Prime 5) :=
+  ⟨by decide⟩
+
 /-! ## Small neutral landing helper -/
 
 /-- A unit in a TraceOne carrier has nonzero quadratic norm. -/
@@ -224,7 +227,7 @@ theorem exists_realSector_mul_pow_with_baseNorm_not_dvd
 /-- The p=5 residual transported to the explicit Golden `s = 1` carrier. -/
 noncomputable def traceOneFiveResidualToGolden
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 5)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {5} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 5}
     (P0 : PrimeAdicFactorPacket 5 g u x)
@@ -237,7 +240,7 @@ noncomputable def traceOneFiveResidualToGolden
 /-- The p=5 Golden endpoint in the same explicit TraceOne coordinates. -/
 theorem exists_goldenSector_powCoords_of_primeTraceOneStrippedIdealPacket_five
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 5)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {5} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 5}
     (P0 : PrimeAdicFactorPacket 5 g u x)

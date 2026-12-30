@@ -35,7 +35,7 @@ theorem classGroupPTorsionFreeAt_traceOneNegOne_three :
 /-- The generic p=3 packet endpoint in the existing Eisenstein unit sectors. -/
 theorem exists_eisensteinSector_mul_cube_of_primeTraceOneStrippedIdealPacket_three
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 3)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {3} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 3}
     (P0 : PrimeAdicFactorPacket 3 g u x)

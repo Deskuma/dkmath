@@ -230,8 +230,8 @@ theorem realPrimeFiberIdeal_le_conjugateProduct
       a.realPrimeFiberIdeal ≤ a.conjugateEvalKernel := by
     rw [realPrimeFiberIdeal, Ideal.map_le_iff_le_comap,
       a.conjugateEvalKernel_comap_ofReal]
-  rw [Ideal.mul_eq_inf_of_coprime
-    a.evalKernel_sup_conjugateEvalKernel]
+  rw [Ideal.mul_eq_inf_of_isCoprime
+    (Ideal.isCoprime_iff_sup_eq.mpr a.evalKernel_sup_conjugateEvalKernel)]
   exact le_inf hleft hright
 
 /-- The canonical seventh-root ratio is distinct from its inverse.  Otherwise
@@ -283,8 +283,8 @@ theorem conjugatePrimeProduct_le_realPrimeFiberIdeal
     a.evalKernel * a.conjugateEvalKernel ≤
       a.realPrimeFiberIdeal := by
   let : Fact (Nat.Prime q) := ⟨a.quotientAddress.prime⟩
-  rw [Ideal.mul_eq_inf_of_coprime
-    a.evalKernel_sup_conjugateEvalKernel]
+  rw [Ideal.mul_eq_inf_of_isCoprime
+    (Ideal.isCoprime_iff_sup_eq.mpr a.evalKernel_sup_conjugateEvalKernel)]
   intro x hx
   have horiented : x ∈ a.evalKernel := hx.1
   have hconjugate : x ∈ a.conjugateEvalKernel := hx.2

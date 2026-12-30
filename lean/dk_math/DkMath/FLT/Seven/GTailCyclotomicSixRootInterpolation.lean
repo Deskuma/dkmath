@@ -46,7 +46,7 @@ theorem sixPowerPolynomial_coeff (q : ℕ) (z : SevenCyclotomicDegreeSixInt.Ring
     (sixPowerPolynomial q z).coeff j.val = ((sixPowerCoefficients (coordinates z) j : ℤ) : ZMod q) := by
   classical
   simp only [sixPowerPolynomial, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial,
-    Finsupp.single_apply, Fin.val_inj, Finset.sum_ite_eq', Finset.mem_univ, if_true]
+    Finsupp.single_apply, Fin.val_inj, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
 
 theorem sixPowerPolynomial_natDegree_le (q : ℕ) (z : SevenCyclotomicDegreeSixInt.Ring) :
     (sixPowerPolynomial q z).natDegree ≤ 5 := by

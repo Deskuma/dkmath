@@ -18,7 +18,7 @@ private theorem intCast_zero_of_dvd {M : ℕ} {a : ℤ} (h : (M : ℤ) ∣ a) :
 
 private theorem intCast_isUnit_of_not_dvd_natAbs {q e : ℕ} (hq : Nat.Prime q)
     (_he : 0 < e) {a : ℤ} (ha : ¬ q ∣ a.natAbs) : IsUnit (a : ZMod (q ^ e)) := by
-  rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
   exact (hq.coprime_iff_not_dvd.mpr ha).pow_left e
 
 private theorem prime_not_dvd_second {q a b : ℕ} (hq : Nat.Prime q)

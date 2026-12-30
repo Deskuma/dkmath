@@ -193,8 +193,7 @@ lemma padicValNat_gap_shape_of_mul_eq_pow
     ∃ m : ℕ, padicValNat p u = (p - 1) + p * m := by
   let : Fact (Nat.Prime p) := ⟨hp⟩
   have hpow : padicValNat p (x ^ p) = p * padicValNat p x := by
-    simpa only [Nat.padicValNat_def, Nat.multiplicity_pow,
-      Nat.Prime.multiplicity_self, mul_one]
+    simp only [Nat.padicValNat_def, Nat.multiplicity_pow]
   have hmul : padicValNat p (u * N) = padicValNat p u + padicValNat p N := by
     simpa only [Nat.padicValNat_def] using
       (Nat.multiplicity_mul (p := p) hu0 hN0)

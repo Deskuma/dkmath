@@ -95,15 +95,14 @@ theorem canonicalBlockStartState_add_one_eq_pow_mul_oddCore
   unfold canonicalBlockOddCore
   rw [canonicalBlockLength_eq_v2_startState_add_one]
   exact (Nat.mul_div_cancel' (by
-    simpa [v2, Nat.padicValNat_def] using
-      (pow_multiplicity_dvd 2 (canonicalBlockStartState n k + 1)))).symm
+    simp [v2, Nat.padicValNat_def])).symm
 
 /-- Removing the maximal two-power from a positive natural leaves an odd word. -/
 private theorem div_pow_v2_mod_two_eq_one {a : ℕ} (ha : 0 < a) :
     (a / 2 ^ v2 a) % 2 = 1 := by
   let u := a / 2 ^ v2 a
   have hdvd : 2 ^ v2 a ∣ a := by
-    simpa [v2, Nat.padicValNat_def] using (pow_multiplicity_dvd 2 a)
+    simp [v2, Nat.padicValNat_def]
   have haeq : a = 2 ^ v2 a * u := by
     simpa [u] using (Nat.mul_div_cancel' hdvd).symm
   rcases Nat.mod_two_eq_zero_or_one u with hu | hu

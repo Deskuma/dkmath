@@ -35,7 +35,7 @@ theorem exp_nat_sum_ne_int (s : Finset ℕ) (w : ℕ → ℤ)
 
 theorem transcendental_cexp_one : Transcendental ℚ (Complex.exp 1) := by
   intro ha
-  obtain ⟨p, hp, he⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mpr ha).exists_nonzero_coeff_and_aeval_eq_zero
+  obtain ⟨p, hp, he⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ ℂ).mpr ha).exists_coeff_ne_zero_and_aeval_eq_zero
     (mem_nonZeroDivisors_iff_ne_zero.mpr (Complex.exp_ne_zero _))
   let s := Finset.range (p.natDegree + 1)
   have h0 : 0 ∈ s := mem_range.mpr (Nat.succ_pos _)

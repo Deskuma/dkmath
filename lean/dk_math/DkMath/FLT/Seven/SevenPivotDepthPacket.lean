@@ -94,8 +94,7 @@ theorem nonempty_awaySevenPivotDepthPacket {x y z : ℕ}
 
 theorem upperModulus_dvd_pivot {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwaySevenPivotDepthPacket r) : p.upperModulus ∣ p.pivot := by
-  simpa [upperModulus, p.exponent_eq_pivot, Nat.padicValNat_def] using
-    (pow_multiplicity_dvd 7 p.pivot)
+  simp [upperModulus, p.exponent_eq_pivot, Nat.padicValNat_def]
 
 theorem next_upper_power_not_dvd_pivot {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
@@ -109,14 +108,12 @@ theorem next_upper_power_not_dvd_pivot {x y z : ℕ}
 theorem upperModulus_dvd_carrier {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
     p.upperModulus ∣ r.cubic.transfer.carrier := by
-  simpa [upperModulus, ← p.carrier_depth_eq, Nat.padicValNat_def] using
-    (pow_multiplicity_dvd 7 r.cubic.transfer.carrier)
+  simp [upperModulus, ← p.carrier_depth_eq, Nat.padicValNat_def]
 
 theorem lowerModulus_dvd_vPart {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :
     p.lowerModulus ∣ r.cubic.rootTriple.vPart := by
-  simpa [lowerModulus, lowerExponent, ← p.root_depth_eq, Nat.padicValNat_def] using
-    (pow_multiplicity_dvd 7 r.cubic.rootTriple.vPart)
+  simp [lowerModulus, lowerExponent, ← p.root_depth_eq, Nat.padicValNat_def]
 
 theorem upperModulus_not_dvd_vPart {x y z : ℕ}
     {r : AwayCubicRoutingPacket x y z} (p : AwaySevenPivotDepthPacket r) :

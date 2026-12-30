@@ -106,8 +106,48 @@ theorem eisensteinResidueIdeals_ne_of_root_ne_conjugate {q : ℕ}
   intro heq
   exact hnot (heq ▸ hm)
 
+/-- Separated root kernels at a prime are comaximal ideals. -/
+theorem eisensteinResidueIdeals_isCoprime {q : ℕ}
+    (hq : Nat.Prime q)
+    (t : ZMod q)
+    (ht : t ^ 2 - t + 1 = 0)
+    (htdiff : t ≠ 1 - t) :
+    IsCoprime
+      (eisensteinResidueIdeal t ht)
+      (eisensteinResidueIdeal (1 - t)
+        (eisensteinResidue_conjugate_root t ht)) := by
+  let : (eisensteinResidueIdeal t ht).IsMaximal :=
+    eisensteinResidueIdeal_isMaximal hq t ht
+  let : (eisensteinResidueIdeal (1 - t)
+      (eisensteinResidue_conjugate_root t ht)).IsMaximal :=
+    eisensteinResidueIdeal_isMaximal hq _ _
+  exact Ideal.isCoprime_of_isMaximal
+    (eisensteinResidueIdeals_ne_of_root_ne_conjugate
+      t ht htdiff)
+
 /-- Separated root kernels at a prime are distinct maximal, hence comaximal, ideals. -/
-theorem eisensteinResidueIdeals_sup_eq_top {q : ℕ} (hq : Nat.Prime q)
+theorem eisensteinResidueIdeals_sup_eq_top {q : ℕ}
+    (hq : Nat.Prime q)
+    (t : ZMod q)
+    (ht : t ^ 2 - t + 1 = 0)
+    (htdiff : t ≠ 1 - t) :
+    eisensteinResidueIdeal t ht ⊔
+      eisensteinResidueIdeal (1 - t)
+        (eisensteinResidue_conjugate_root t ht) = ⊤ :=
+  (eisensteinResidueIdeals_isCoprime hq t ht htdiff).sup_eq
+
+/-- Checked split-prime product in the degree-two integral ring. -/
+theorem eisensteinResidueIdeals_mul_eq_scalar {q : ℕ} (hq : Nat.Prime q)
+    (t : ZMod q) (ht : t ^ 2 - t + 1 = 0) (htdiff : t ≠ 1 - t) :
+    eisensteinResidueIdeal t ht *
+      eisensteinResidueIdeal (1 - t) (eisensteinResidue_conjugate_root t ht) =
+        eisensteinScalarIdeal q := by
+  exact (Ideal.mul_eq_inf_of_isCoprime
+    (eisensteinResidueIdeals_isCoprime hq t ht htdiff)).trans
+    (eisensteinResidueIdeals_inf_eq_scalar hq t ht htdiff)
+
+/-- Separated root kernels at a prime are distinct maximal, hence comaximal, ideals. (v4.35.0 to v4.36.0) -/
+theorem eisensteinResidueIdeals_sup_eq_top' {q : ℕ} (hq : Nat.Prime q)
     (t : ZMod q) (ht : t ^ 2 - t + 1 = 0) (htdiff : t ≠ 1 - t) :
     eisensteinResidueIdeal t ht ⊔
       eisensteinResidueIdeal (1 - t) (eisensteinResidue_conjugate_root t ht) = ⊤ := by
@@ -117,13 +157,15 @@ theorem eisensteinResidueIdeals_sup_eq_top {q : ℕ} (hq : Nat.Prime q)
   exact (Ideal.isCoprime_of_isMaximal
     (eisensteinResidueIdeals_ne_of_root_ne_conjugate t ht htdiff)).sup_eq
 
-/-- Checked split-prime product in the degree-two integral ring. -/
-theorem eisensteinResidueIdeals_mul_eq_scalar {q : ℕ} (hq : Nat.Prime q)
+/-- Checked split-prime product in the degree-two integral ring. (v4.35.0 to v4.36.0) -/
+theorem eisensteinResidueIdeals_mul_eq_scalar' {q : ℕ} (hq : Nat.Prime q)
     (t : ZMod q) (ht : t ^ 2 - t + 1 = 0) (htdiff : t ≠ 1 - t) :
     eisensteinResidueIdeal t ht *
       eisensteinResidueIdeal (1 - t) (eisensteinResidue_conjugate_root t ht) =
         eisensteinScalarIdeal q := by
-  exact (Ideal.mul_eq_inf_of_coprime (eisensteinResidueIdeals_sup_eq_top hq t ht htdiff)).trans
+  exact (Ideal.mul_eq_inf_of_isCoprime
+    (Ideal.isCoprime_iff_sup_eq.mpr
+      (eisensteinResidueIdeals_sup_eq_top' hq t ht htdiff))).trans
     (eisensteinResidueIdeals_inf_eq_scalar hq t ht htdiff)
 
 /-- The characteristic-three exception supplies root separation for the product receiver. -/

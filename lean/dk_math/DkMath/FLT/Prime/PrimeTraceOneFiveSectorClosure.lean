@@ -24,6 +24,9 @@ open DkMath.NumberTheory.TraceOneQuadraticField
 
 noncomputable section
 
+local instance : Fact (Nat.Prime 5) :=
+  ⟨by decide⟩
+
 /-! ## Explicit golden fifth-power sectors -/
 
 private noncomputable def goldenPhiPowUnit (i : Fin 5) : GoldenIntˣ :=
@@ -102,7 +105,7 @@ sectors and does not invoke the specialized FLT5 contradiction theorem.
 -/
 theorem exists_goldenSector_mul_fifth_of_primeTraceOneStrippedIdealPacket_five
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 5)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {5} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 5}
     (P0 : PrimeAdicFactorPacket 5 g u x)

@@ -50,10 +50,7 @@ theorem modulus_ne_one {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
 theorem modulus_dvd_cell {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwayNonSevenPrimeDepthPacket r) :
     p.modulus ∣ routingCell r.routing p.row p.column := by
-  simpa [modulus, q, exponent, row, column, p.depth.exponent_eq_cell,
-    Nat.padicValNat_def] using
-    (pow_multiplicity_dvd p.depth.address.q
-      (routingCell r.routing p.depth.address.row p.depth.address.column))
+  simp [modulus, q, exponent, row, column, p.depth.exponent_eq_cell, Nat.padicValNat_def]
 
 theorem next_power_not_dvd_cell {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwayNonSevenPrimeDepthPacket r) :

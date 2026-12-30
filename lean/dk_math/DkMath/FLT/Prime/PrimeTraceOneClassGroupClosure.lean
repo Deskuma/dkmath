@@ -19,6 +19,9 @@ open DkMath.NumberTheory.PrimeQuadraticDiscriminant
 open DkMath.NumberTheory.TraceOneQuadratic
 open DkMath.NumberTheory.TraceOneQuadraticField
 
+local instance : Fact (Nat.Prime 7) :=
+  ⟨by decide⟩
+
 /-! The p=7 carrier is definitionally the Euclidean `TraceOneInt (-2)` order. -/
 theorem classGroupPTorsionFreeAt_traceOneNegTwo_seven :
     classGroupPTorsionFreeAt (TraceOneInt (-2)) 7 :=
@@ -28,7 +31,7 @@ theorem classGroupPTorsionFreeAt_traceOneNegTwo_seven :
 class-group discharge.  This is not the specialized FLT7 contradiction. -/
 theorem exists_eq_pow_of_primeTraceOneImaginaryStrippedIdealPacket_seven
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)

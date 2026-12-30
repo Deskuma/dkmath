@@ -38,7 +38,7 @@ theorem seven_not_dvd_int_of_modSeven_ne_zero {a : ℤ}
 
 theorem intCast_isUnit_zmod_sevenPower {k : ℕ} {a : ℤ}
     (ha : ¬ (7 : ℤ) ∣ a) : IsUnit (a : ZMod (7 ^ k)) := by
-  rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
   have haNat : ¬ 7 ∣ a.natAbs := by
     intro h
     exact ha (Int.natCast_dvd.mpr h)
