@@ -184,9 +184,11 @@ theorem nestedFactor_exact_depths {r : ℕ} (hr : ¬ 7 ∣ r) :
       padicValNat 7 (7 ^ 27 * r ^ 49) = 27 := by
   have hr0 : r ≠ 0 := by intro h; exact hr (h ▸ dvd_zero 7)
   constructor
-  · rw [Nat.multiplicity_mul (by norm_num) (pow_ne_zero 7 hr0),
+  · rw [Nat.padicValNat_def,
+      Nat.multiplicity_mul (by norm_num) (pow_ne_zero 7 hr0),
       Nat.multiplicity_prime_pow, Nat.multiplicity_pow, multiplicity_eq_zero_of_not_dvd hr]
-  · rw [Nat.multiplicity_mul (by norm_num) (pow_ne_zero 49 hr0),
+  · rw [Nat.padicValNat_def,
+      Nat.multiplicity_mul (by norm_num) (pow_ne_zero 49 hr0),
       Nat.multiplicity_prime_pow, Nat.multiplicity_pow, multiplicity_eq_zero_of_not_dvd hr]
 
 /-- Division-free comparison with the actual reconstructed away root. The

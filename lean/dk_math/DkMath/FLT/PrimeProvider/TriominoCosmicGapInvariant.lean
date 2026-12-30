@@ -172,8 +172,10 @@ lemma padicValNat_eq_one_of_dvd_not_sq
   have hle : padicValNat p n ≤ 1 := by
     by_contra hnot
     have h2 : 2 ≤ padicValNat p n := by omega
+    have h2mult : 2 ≤ multiplicity p n := by
+      simpa only [Nat.padicValNat_def] using h2
     have hsq : p ^ 2 ∣ n :=
-      (@multiplicity_dvd_iff_le p (Fact.mk hp) n 2 hnz).2 h2
+      (@multiplicity_dvd_iff_le p (Fact.mk hp) n 2 hnz).2 h2mult
     exact hpsq hsq
   exact le_antisymm hle hge
 
@@ -190,15 +192,18 @@ lemma padicValNat_gap_shape_of_mul_eq_pow
     (hNval : padicValNat p N = 1) :
     ∃ m : ℕ, padicValNat p u = (p - 1) + p * m := by
   let : Fact (Nat.Prime p) := ⟨hp⟩
-  have hpow : padicValNat p (x ^ p) = p * padicValNat p x := by simp
+  have hpow : padicValNat p (x ^ p) = p * padicValNat p x := by
+    simpa only [Nat.padicValNat_def, Nat.multiplicity_pow,
+      Nat.Prime.multiplicity_self, mul_one]
   have hmul : padicValNat p (u * N) = padicValNat p u + padicValNat p N := by
-    simpa using (Nat.multiplicity_mul (p := p) hu0 hN0)
+    simpa only [Nat.padicValNat_def] using
+      (Nat.multiplicity_mul (p := p) hu0 hN0)
   have hvalEq : p * padicValNat p x = padicValNat p u + 1 := by
     calc
       p * padicValNat p x = padicValNat p (x ^ p) := hpow.symm
-      _ = padicValNat p (u * N) := by simp [hEq]
+      _ = padicValNat p (u * N) := by rw [hEq]
       _ = padicValNat p u + padicValNat p N := hmul
-      _ = padicValNat p u + 1 := by simp [hNval]
+      _ = padicValNat p u + 1 := by rw [hNval]
   have hx_pos : 0 < padicValNat p x := by
     have : 0 < p * padicValNat p x := by
       rw [hvalEq]

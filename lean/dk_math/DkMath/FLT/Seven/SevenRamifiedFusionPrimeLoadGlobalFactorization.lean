@@ -173,7 +173,7 @@ theorem prod_primeSupport_primePow_eq_cell :
           s.1 ^ (family.cell p).factorization s.1 := by
       apply Finset.prod_congr rfl
       intro s hs
-      rw [Nat.factorization_def _
+      simp only [Nat.padicValNat_def, Nat.factorization_def _
         (Nat.prime_of_mem_primeFactors s.2)]
     _ = family.cell p := by
       simpa only [PrimeSupport] using

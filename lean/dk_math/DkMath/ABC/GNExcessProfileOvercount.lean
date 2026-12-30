@@ -126,7 +126,8 @@ theorem GNExcessTwoPrimeProfile_event_eq_empty {Q : Finset ℕ} {n : ℕ}
     rw [ite_eq_left hq'] at hv
     have hv' : padicValNat q (GN 3 a 1) = 2*n := by omega
     rw [← hv']
-    exact pow_multiplicity_dvd
+    simpa only [Nat.padicValNat_def] using
+      (pow_multiplicity_dvd q (GN 3 a 1))
   have hprod : (7:ℕ)^(2*n)*13^(2*n) ∣ GN 3 a 1 :=
     ((show Nat.Coprime 7 13 by norm_num).pow (2*n) (2*n)).mul_dvd_of_dvd_of_dvd
       (hd 7 (by simp)) (hd 13 (by simp))

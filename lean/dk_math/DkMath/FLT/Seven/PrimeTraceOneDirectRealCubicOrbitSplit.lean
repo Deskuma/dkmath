@@ -81,7 +81,7 @@ def directOrbitGapSplit
   exact {
     k := k
     a := a
-    gap_eq := by simp [A, a, k]
+    gap_eq := by simpa [A, a, k, mul_comm] using hfactor.symm
     a_pos := hpos
     a_not_seven_dvd := hnot }
 

@@ -211,7 +211,7 @@ theorem five_dvd_norm_of_nonzero_goldenUnitSector
     have h3F : (5 : ℤ) ∣
         3 * goldenFifthFstPoly gamma.fst gamma.snd := by
       convert dvd_sub hFive (dvd_mul_of_dvd_right hS 5) using 1
-      all_goals first | ring
+      first | ring
     rcases (show Prime (5 : ℤ) by norm_num).dvd_mul.mp h3F with h53 | hF
     · norm_num at h53
     · exact hF

@@ -304,7 +304,7 @@ theorem eventually_etaCriticalMirrorSignedVerticalProjection_baseRotation_mul_de
           etaCriticalMirrorContinuousWeightR s x := by
     have hm := mul_le_mul_of_nonneg_right hkSmall hweightPos.le
     convert hm using 1
-    all_goals ring_nf
+    ring_nf
   exact
     etaCriticalMirrorSignedVerticalProjection_baseRotation_mul_defectPairIntegralKernel_ge_right_quarter_margin
       s k hleft hright hkSpan.le

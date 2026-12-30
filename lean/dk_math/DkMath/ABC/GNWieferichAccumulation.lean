@@ -90,10 +90,11 @@ theorem mem_GNExcessActivePrimeSet_target_iff_GNWieferichLift
         ⟨a, haX, hqS, hqb⟩
     apply Finset.mem_filter.mpr
     refine ⟨hqQ, ?_⟩
-    have hv :
-        2 ≤ padicValNat q (GN p a b) :=
-      (@multiplicity_dvd_iff_le q (Fact.mk hqprime)
-        (GN p a b) 2 hGN0).1 hq2
+    have hv : 2 ≤ padicValNat q (GN p a b) := by
+      have hmul : 2 ≤ multiplicity q (GN p a b) :=
+        (@multiplicity_dvd_iff_le q (Fact.mk hqprime)
+          (GN p a b) 2 hGN0).1 hq2
+      simpa only [Nat.padicValNat_def] using hmul
     have hvalue :
         GNExcessProfileValue Q
             (GNExcessDepthProfileAt Q p b a) q =
@@ -195,7 +196,7 @@ theorem GNNonExceptionalRepeatedPart_eq_wieferichPrimePowerProduct
     (mem_support_factorization_iff.mp
       (Finset.mem_filter.mp hqS).1).2.1
   rw [GNNonExceptionalPart_factorization, ite_eq_left hqS,
-    Nat.factorization_def (GN p a b) hqprime]
+    Nat.factorization_def (GN p a b) hqprime, ← Nat.padicValNat_def]
 
 /--
 Large-boundary data enriched with its exact simultaneous GN-Wieferich

@@ -212,9 +212,10 @@ theorem evalKernelMultiplicity_le_padicValNat_addressedCell
     a.evalKernelMultiplicity ≤
       padicValNat q (a.family.cell p) := by
   let : Fact q.Prime := ⟨a.prime⟩
-  exact
+  have hmult :=
     (multiplicity_dvd_iff_le a.addressedCell_ne_zero).mp
       a.prime_pow_evalKernelMultiplicity_dvd_addressedCell
+  simpa only [Nat.padicValNat_def] using hmult
 
 /-- Exact obstruction to upgrading the ideal multiplicity bound to equality:
 the equality holds precisely when the next rational-prime power does not
@@ -229,13 +230,15 @@ theorem evalKernelMultiplicity_eq_padicValNat_addressedCell_iff
       ¬q ^ (a.evalKernelMultiplicity + 1) ∣
         a.family.cell p := by
   let : Fact q.Prime := ⟨a.prime⟩
-  rw [multiplicity_dvd_iff_le a.addressedCell_ne_zero]
+  rw [Nat.padicValNat_def, multiplicity_dvd_iff_le a.addressedCell_ne_zero]
   constructor
   · intro heq hsucc
     omega
   · intro hnext
-    have hle :=
-      a.evalKernelMultiplicity_le_padicValNat_addressedCell
+    have hle : a.evalKernelMultiplicity ≤
+        multiplicity q (a.family.cell p) := by
+      simpa only [Nat.padicValNat_def] using
+        a.evalKernelMultiplicity_le_padicValNat_addressedCell
     omega
 
 end RamifiedSignedRootRoutingPacket.QuotientPrimeGCDLoadAddress

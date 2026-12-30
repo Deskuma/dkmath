@@ -598,7 +598,7 @@ theorem pascalCenteredXiPrimeSideQuadraticizationTopNode_one_sub_eq_neg_conj
     simp [pascalCenteredXiPrimeSideQuadraticizationTopNode,
       pascalSymmetricRectangleTopEdge, pascalOrdinaryToCentered,
       criticalLineCenter]
-  all_goals ring
+  ring
 
 theorem continuous_pascalCenteredXiPrimeSideQuadraticizationBoxKernel_left
     (W : PascalCenteredXiResidueTransportWindow) (u : ℝ) :
@@ -1053,7 +1053,7 @@ theorem pascalCenteredXiPrimeSideQuadraticizationTopAggregatedBoxFeature_neg_eq_
               pascalCenteredXiPrimeSideQuadraticizationTopBoxFeature W x (-v))
             (d := 1)]
           congr 1
-          all_goals ring
+          ring
     _ = ∫ x in W.rectangle.σ..(1 - W.rectangle.σ),
         -starRingEnd ℂ
           (pascalCenteredXiPrimeSideQuadraticizationTopBoxFeature W x v) := by

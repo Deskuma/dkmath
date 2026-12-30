@@ -150,7 +150,6 @@ theorem residual_cofixed_implies_rational_two_p_torsion (hp2 : p ≠ 2)
       _ = 0 := hT'_two
   have hQ_order : addOrderOf Q = 2 * p := by
     apply addOrderOf_eq_of_nsmul_and_div_prime_nsmul (n := 2 * p)
-    · exact Nat.mul_pos (by decide) (Nat.Prime.pos (Fact.out : p.Prime))
     · exact h2pQ
     · intro q hq hqdiv
       rcases (Nat.Prime.dvd_mul hq).mp hqdiv with hq_two | hq_p

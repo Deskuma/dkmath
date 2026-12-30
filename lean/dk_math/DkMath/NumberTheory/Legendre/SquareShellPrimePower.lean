@@ -268,7 +268,7 @@ theorem gnomon_top_not_isPrimePow {n : ℕ} (hn : 3 ≤ n) :
     by_contra hlt
     have : b ≤ 1 := by omega
     interval_cases b <;> norm_num at eb
-    all_goals omega
+    omega
   have d4n : 4 ∣ n := by rw [ea]; exact pow_dvd_pow 2 ha2
   have d4n2 : 4 ∣ n + 2 := by rw [eb]; exact pow_dvd_pow 2 hb2
   have : 4 ∣ 2 := (Nat.dvd_add_iff_right d4n).mpr d4n2

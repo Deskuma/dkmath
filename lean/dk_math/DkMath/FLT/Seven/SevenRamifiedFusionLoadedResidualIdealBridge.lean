@@ -245,6 +245,7 @@ theorem padicValNat_quotientRoot_eq_loads_add_seven_mul_residual
   have hval :=
     congrArg (padicValNat q)
       p.quotientRoot_natAbs_eq_row2Loads_mul_residualNormRoot_pow
+  simp only [Nat.padicValNat_def] at hval ⊢
   rw [
     Nat.multiplicity_mul
       (mul_ne_zero p.row2Cell21_ne_zero p.row2Cell22_ne_zero)

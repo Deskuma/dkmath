@@ -66,7 +66,7 @@ theorem rotateEquiv_linearSource_sub
       eisensteinAxis * alpha * (b : SevenRealCubicInt) := by
   ext <;>
     simp [linearSource, rotateEquiv, rotateHom, eisensteinAxis, alpha]
-  all_goals ring
+  ring
 
 set_option maxHeartbeats 800000 in
 -- Expanding the three cyclic coordinate products exceeds the project default.

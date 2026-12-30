@@ -638,6 +638,7 @@ theorem realKernelPower_dvd_span_realPairCore
     s.realKernel 0 ^ s.quotientExponent ∣
       Ideal.span {p.signedDepth.realPairCore 0} := by
   let v := s.quotientExponent
+  let : Fact (Nat.Prime s.1) := ⟨s.prime⟩
   have hPq :
       s.realKernel 0 ∣
         Ideal.span
@@ -657,7 +658,9 @@ theorem realKernelPower_dvd_span_realPairCore
   have hnat :
       s.1 ^ v ∣
         Int.natAbs p.signedDepth.quotientRoot := by
-    exact pow_multiplicity_dvd
+    simpa only [v, quotientExponent, Nat.padicValNat_def] using
+      (pow_multiplicity_dvd s.1
+        (Int.natAbs p.signedDepth.quotientRoot))
   have hint :
       (s.1 ^ v : ℤ) ∣ p.signedDepth.quotientRoot :=
     Int.natCast_dvd.mpr hnat
@@ -746,9 +749,10 @@ theorem realPairCore_mem_realKernelPower_iff
           Int.natAbs p.signedDepth.quotientRoot := by
       simpa only [map_pow, s.absNorm_realKernel,
         absNorm_span_realPairCore_zero] using hnorm
-    exact
+    have hleMult :=
       (multiplicity_dvd_iff_le
         quotientRoot_natAbs_ne_zero).mp hpow
+    simpa only [quotientExponent, Nat.padicValNat_def] using hleMult
   · intro hle
     have hdiv := s.realKernelPower_dvd_span_realPairCore
     have hcontain :
@@ -1227,7 +1231,7 @@ theorem prod_quotientPrimeSupport_primePow_eq_natAbs :
             (Int.natAbs p.signedDepth.quotientRoot).factorization s.1 := by
       apply Finset.prod_congr rfl
       intro s hs
-      rw [quotientExponent,
+      rw [quotientExponent, Nat.padicValNat_def,
         Nat.factorization_def _ s.prime]
     _ = Int.natAbs p.signedDepth.quotientRoot := by
       simpa only [RamifiedSignedRootRoutingPacket.QuotientPrimeSupport] using

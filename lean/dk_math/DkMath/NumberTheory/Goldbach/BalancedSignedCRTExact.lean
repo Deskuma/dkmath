@@ -227,7 +227,7 @@ private theorem goldbach_card_supportUpperTriples_eq_choose (s : Finset ℕ) :
     rcases ha with rfl | rfl | rfl <;>
       rcases hb with rfl | rfl | rfl <;>
         rcases hc with rfl | rfl | rfl <;>
-          all_goals simp_all only [Prod.mk.injEq]
+          simp_all only [Prod.mk.injEq]
     all_goals omega
   have hex : ∀ u ∈ s.powersetCard 3, ∃ triple,
       triple ∈ goldbachSupportUpperTriples s ∧ f triple = u := by
