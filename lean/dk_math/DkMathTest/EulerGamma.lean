@@ -111,12 +111,15 @@ example : ¬ IntegerMultiple 3 Real.eulerMascheroniConstant :=
   (gamma_not_integerMultiple_iff_rational_window 3).mpr ⟨3, by decide +kernel⟩
 
 -- レビューの各窓の包含と行列式を最終窓から検証する。
-example :
-    ∀ t ∈ ([(1, 2, 2, 3), (1, 2, 3, 5), (4, 7, 3, 5), (4, 7, 7, 12),
-      (4, 7, 11, 19), (15, 26, 11, 19), (15, 26, 26, 45),
-      (15, 26, 41, 71)] : List (ℕ × ℕ × ℕ × ℕ)),
+-- migration: v4.36.0 にて example 記法にて VS Code エディタ上でのみエラーを出力するので private theorem にしてある。
+private theorem fareyTupleCalibration :
+    ∀ t ∈ ([(1, 2, 2, 3), (1, 2, 3, 5), (4, 7, 3, 5),
+      (4, 7, 7, 12), (4, 7, 11, 19), (15, 26, 11, 19),
+      (15, 26, 26, 45), (15, 26, 41, 71)] :
+        List (ℕ × ℕ × ℕ × ℕ)),
       let (a, b, c, d) := t
-      b * c = a * d + 1 ∧ (a : ℝ) / b < Real.eulerMascheroniConstant ∧
+      b * c = a * d + 1 ∧
+        (a : ℝ) / b < Real.eulerMascheroniConstant ∧
         Real.eulerMascheroniConstant < (c : ℝ) / d := by
   obtain ⟨hl, hu⟩ := gamma_farey_bounds
   intro t ht
