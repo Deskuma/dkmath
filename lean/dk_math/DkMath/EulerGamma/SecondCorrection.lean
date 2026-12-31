@@ -13,11 +13,69 @@ open Real Filter Topology Analysis Analysis.DkReal Lib.NumberTheory Lib.NumberTh
 open intervalIntegral Set
 local notation "γ" => eulerMascheroniConstant
 
+set_option maxHeartbeats 1000000 in
+-- The pointwise kernel comparison is integrated against two rational bounds.
 /-- 台形補正の後には t(1-t) が残る。積分値 1/6 が第二補正の係数を決める。 -/
 theorem local_second_bounds {x : ℝ} (hx : 0 < x) :
     1 / (6 * x * (x + 1) * (x + 1)) ≤ localGap x - 1 / (2 * x * (x + 1)) ∧
     localGap x - 1 / (2 * x * (x + 1)) ≤ 1 / (6 * x * (x + 1) * x) := by
-  sorry
+  let f := fun c t : ℝ => t * (1 - t) / (x * (x + 1) * c)
+  have hf (c : ℝ) (hc : 0 < c) :
+      (∫ t in (0 : ℝ)..1, f c t) = 1 / (6 * x * (x + 1) * c) := by
+    unfold f
+    simp_rw [mul_sub, mul_one, ← sq]
+    rw [integral_div, integral_sub
+      (by exact continuous_id.intervalIntegrable _ _)
+      ((show Continuous (fun t : ℝ => t ^ 2) by fun_prop).intervalIntegrable _ _),
+      integral_id, integral_pow]
+    norm_num
+    field_simp
+  have he : localGap x - 1 / (2 * x * (x + 1)) =
+      ∫ t in (0 : ℝ)..1, f (x + t) t := by
+    have hdivcont : Continuous (fun t : ℝ => t / (x * (x + 1))) := by
+      fun_prop
+    rw [localGap_integral hx,
+      show 1 / (2 * x * (x + 1)) =
+        ∫ t in (0 : ℝ)..1, t / (x * (x + 1)) by
+          rw [integral_div, integral_id]
+          field_simp
+          ring,
+      ← integral_sub ((continuous_kernel hx).intervalIntegrable_of_Icc zero_le_one)
+        (hdivcont.intervalIntegrable _ _)]
+    apply integral_congr
+    intro t ht
+    rw [uIcc_of_le zero_le_one] at ht
+    have hxt : 0 < x + t := add_pos_of_pos_of_nonneg hx ht.1
+    unfold f kernel
+    field_simp
+    ring
+  have hi : IntervalIntegrable (fun t => f (x + t) t) MeasureTheory.volume 0 1 := by
+    apply ContinuousOn.intervalIntegrable_of_Icc zero_le_one
+    unfold f
+    have hnum : ContinuousOn (fun t : ℝ => t * (1 - t)) (Icc 0 1) := by
+      exact continuousOn_id.mul (continuousOn_const.sub continuousOn_id)
+    have hden : ContinuousOn
+        (fun t : ℝ => x * (x + 1) * (x + t)) (Icc 0 1) := by
+      exact continuousOn_const.mul (continuousOn_const.add continuousOn_id)
+    exact hnum.div hden fun t ht => by
+      have hxt : 0 < x + t := add_pos_of_pos_of_nonneg hx ht.1
+      positivity
+  have hc (c : ℝ) : IntervalIntegrable (f c) MeasureTheory.volume 0 1 :=
+    (show Continuous (f c) by unfold f; fun_prop).intervalIntegrable _ _
+  rw [he, ← hf _ (by positivity), ← hf _ (by positivity)]
+  constructor
+  · apply integral_mono_on zero_le_one (hc _) hi
+    intro t ht
+    have hnum : 0 ≤ t * (1 - t) := mul_nonneg ht.1 (sub_nonneg.mpr ht.2)
+    have hden : 0 < x * (x + 1) * (x + t) :=
+      mul_pos (mul_pos hx (by linarith)) (add_pos_of_pos_of_nonneg hx ht.1)
+    exact div_le_div_of_nonneg_left hnum hden
+      (by gcongr; exact ht.2)
+  · apply integral_mono_on zero_le_one hi (hc _)
+    intro t ht
+    have hnum : 0 ≤ t * (1 - t) := mul_nonneg ht.1 (sub_nonneg.mpr ht.2)
+    exact div_le_div_of_nonneg_left hnum (by positivity)
+      (by gcongr; exact le_add_of_nonneg_right ht.1)
 
 private noncomputable def corr (x : ℝ) := 1 / (12 * x * (x + 1))
 
