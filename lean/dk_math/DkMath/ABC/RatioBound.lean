@@ -234,7 +234,22 @@ theorem Keystone_density_zero_fraction
 -/
 lemma eventually_badcount_le_eps' {η : ℝ} (hη : 0 < η) :
   ∀ᶠ X in atTop, (BadCount (0.435) X : ℝ) ≤ η * (X : ℝ) ^ 2 := by
-  sorry
+  have h0 := Keystone_density_zero_fraction (ε := η / 2) (by linarith)
+  have hlt := (tendsto_order.1 h0).2 _ hη
+  have ev1 : ∀ᶠ X in atTop, 1 ≤ X :=
+    Filter.eventually_atTop.2 ⟨1, fun _ hX => hX⟩
+  filter_upwards [hlt, ev1] with X hratio hX
+  have hXpos : 0 < (X : ℝ) := by
+    exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 1) hX)
+  have hX2 : 0 < (X : ℝ) ^ 2 := pow_pos hXpos 2
+  have hmul := mul_lt_mul_of_pos_right hratio hX2
+  have hleft :
+      ((BadCount (0.435) X : ℝ) / (X : ℝ) ^ 2) * (X : ℝ) ^ 2 =
+        (BadCount (0.435) X : ℝ) := by
+    field_simp [ne_of_gt hX2]
+  have hfinal : (BadCount (0.435) X : ℝ) < η * (X : ℝ) ^ 2 := by
+    simpa [hleft] using hmul
+  exact le_of_lt hfinal
 
 /-- Markov 型の粗い上界：
 与えられた閾値 η>0 に対して、スライスごとに `sliceBadCount δ X b ≥ η * X` を満たす b の個数を

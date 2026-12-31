@@ -6,8 +6,6 @@ Released under MIT license as described in the file LICENSE.
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Tactic.FieldSimp
 
-set_option maxHeartbeats 1000000
-
 #print "file: DkMath.Lib.Algebra.FiniteProductWronskian"
 
 /-!
@@ -58,6 +56,8 @@ theorem commonDenominator_eq_factor_mul_erasedProduct
 
 /-! ## Wronskian の有限分解 -/
 
+set_option maxHeartbeats 10000000 in
+-- Finite derivative sums and polynomial ring normalization create a large goal.
 /-- 共通分母表示の Wronskian は局所 Wronskian の二乗重み付き和へ分解する。
 
 `A = X D + Σᵢ Nᵢ Eᵢ`、`D = Dᵢ Eᵢ` とすると、
@@ -73,7 +73,32 @@ theorem commonNumerator_wronskian_eq
       (commonDenominator s D) ^ 2 +
         ∑ i ∈ s, (erasedProduct s D i) ^ 2 *
           ((N i).derivative * D i - N i * (D i).derivative) := by
-  sorry
+  classical
+  unfold commonNumerator
+  simp only [derivative_add, derivative_mul, derivative_X, one_mul,
+    derivative_sum]
+  ring_nf
+  rw [Finset.mul_sum, Finset.mul_sum]
+  ring_nf
+  calc
+    _ = commonDenominator s D ^ 2 +
+        ((∑ i ∈ s, (commonDenominator s D * derivative (N i) * erasedProduct s D i +
+            commonDenominator s D * N i * derivative (erasedProduct s D i))) -
+          ∑ i ∈ s, (derivative (commonDenominator s D) * N i * erasedProduct s D i)) := by
+      ring
+    _ = commonDenominator s D ^ 2 +
+        ∑ i ∈ s, (commonDenominator s D * derivative (N i) * erasedProduct s D i +
+          commonDenominator s D * N i * derivative (erasedProduct s D i) -
+          derivative (commonDenominator s D) * N i * erasedProduct s D i) := by
+      rw [Finset.sum_sub_distrib]
+    _ = _ := by
+      congr 1
+      apply Finset.sum_congr rfl
+      intro i hi
+      rw [commonDenominator_eq_factor_mul_erasedProduct s D hi]
+      simp only [erasedProduct]
+      simp only [derivative_mul]
+      ring
 
 /-- 局所 Wronskian の既知表示を共通分母恒等式へ代入する橋。
 

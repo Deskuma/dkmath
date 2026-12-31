@@ -350,6 +350,8 @@ lemma hasDerivAt_vertical_mul_log_p
     simpa [vertical] using hmul.const_add (σ : ℂ)
   simpa [mul_assoc] using hvertical.mul_const (Real.log (p : ℝ) : ℂ)
 
+set_option maxHeartbeats 1000000 in
+-- The exponential chain rule and complex derivative normalization exceed the default budget.
 /--
 `w_p(t) = exp((σ+it)log p) - 1` の `t` 微分。
 
@@ -362,7 +364,15 @@ lemma hasDerivAt_eulerZeta_exp_s_log_p_sub_one
       (fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u)
       (Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) *
         (Complex.I * (Real.log (p : ℝ) : ℂ))) t := by
-  sorry
+  unfold eulerZeta_exp_s_log_p_sub_one
+  have hinner :=
+    hasDerivAt_vertical_mul_log_p (p := p) (σ := σ) (t := t)
+  have h :=
+    (((Complex.hasDerivAt_exp
+      (vertical σ t * (Real.log (p : ℝ) : ℂ))).comp t hinner).sub_const (1 : ℂ))
+  change HasDerivAt
+    (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ)) - 1) _ t
+  simpa only [Function.comp_apply] using h
 
 /--
 `w_p` の導関数の `deriv` 版。
@@ -414,6 +424,8 @@ lemma driftFreeAt_eulerZeta_exp_s_log_p_sub_one_iff_phaseVel_eq_zero
 -- 12. HOPC-RH: 単一素数因子 `w_p` の 2 次情報（RH-C1）
 -- ============================================================================
 
+set_option maxHeartbeats 1000000 in
+-- The second derivative proof normalizes the first-derivative identity pointwise.
 /--
 `w_p` の 2 階導関数（`t` 方向）。
 
@@ -427,7 +439,23 @@ lemma hasDerivAt_deriv_eulerZeta_exp_s_log_p_sub_one
       (Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) *
         (Complex.I * (Real.log (p : ℝ) : ℂ)) *
         (Complex.I * (Real.log (p : ℝ) : ℂ))) t := by
-  sorry
+  let lp : ℂ := (Real.log (p : ℝ) : ℂ)
+  have h_deriv_fun :
+      (fun u : ℝ => deriv (fun v : ℝ => eulerZeta_exp_s_log_p_sub_one p σ v) u) =
+      (fun u : ℝ => Complex.exp (vertical σ u * lp) * (Complex.I * lp)) := by
+    funext u
+    simpa [lp] using deriv_eulerZeta_exp_s_log_p_sub_one (p := p) (σ := σ) (t := u)
+  rw [h_deriv_fun]
+  have hinner := hasDerivAt_vertical_mul_log_p (p := p) (σ := σ) (t := t)
+  have hexp :
+      HasDerivAt
+        (fun u : ℝ => Complex.exp (vertical σ u * lp))
+        (Complex.exp (vertical σ t * lp) * (Complex.I * lp)) t := by
+    have h := (Complex.hasDerivAt_exp (vertical σ t * lp)).comp t hinner
+    change HasDerivAt (fun u : ℝ => Complex.exp (vertical σ u * lp)) _ t
+    simpa [lp, Function.comp_def] using h
+  have hmul := hexp.mul_const (Complex.I * lp)
+  simpa [lp, mul_assoc] using hmul
 
 /--
 `w_p` の 2 階導関数の `deriv` 版。
@@ -678,21 +706,61 @@ lemma eulerZetaFactorVerticalExpFinite_ne_zero_of_ne
     exact eulerZetaFactorVerticalExp_ne_zero
       (p := p.1) (σ := σ) (t := t) (hS_ne p hp))
 
+set_option maxHeartbeats 1000000 in
+-- Complex division and phase-velocity normalization require extra elaboration fuel.
 /-- `exp((σ+it)log p)` の位相速度は `log p`。 -/
 lemma phaseVel_exp_vertical_mul_log_p_eq_log
     (p : ℕ) (σ t : ℝ) :
     DkMath.RH.phaseVel
       (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t
       = Real.log (p : ℝ) := by
-  sorry
+  have hderiv :
+      deriv (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t =
+        Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) *
+          (Complex.I * (Real.log (p : ℝ) : ℂ)) := by
+    let lp : ℂ := (Real.log (p : ℝ) : ℂ)
+    have hinner :
+        HasDerivAt (fun u : ℝ => vertical σ u * lp) (Complex.I * lp) t := by
+      simpa [lp] using hasDerivAt_vertical_mul_log_p (p := p) (σ := σ) (t := t)
+    have h := ((Complex.hasDerivAt_exp (vertical σ t * lp)).comp t hinner).deriv
+    change deriv (fun u : ℝ => Complex.exp (vertical σ u * lp)) t = _
+    simpa [lp, Function.comp_def] using h
+  unfold DkMath.RH.phaseVel
+  change
+    (((deriv (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t) /
+      Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ))).im) = Real.log (p : ℝ)
+  rw [hderiv]
+  have hexp_ne : Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) ≠ 0 := Complex.exp_ne_zero _
+  have hcancel :
+      (((Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) *
+          (Complex.I * (Real.log (p : ℝ) : ℂ))) /
+        Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ))).im) =
+      (Complex.I * (Real.log (p : ℝ) : ℂ)).im := by
+    field_simp [hexp_ne]
+  rw [hcancel]
+  simpa using (Complex.log_ofReal_re (p : ℝ))
 
+set_option maxHeartbeats 1000000 in
+-- The quotient differentiability proof combines two chain-rule derivations.
 /-- 分母非零の下で exp 形 Euler 因子は微分可能。 -/
 lemma differentiableAt_eulerZetaFactorVerticalExp_of_ne
     (p : ℕ) (σ t : ℝ)
     (hw_ne : eulerZeta_exp_s_log_p_sub_one p σ t ≠ 0) :
     DifferentiableAt ℝ (fun u : ℝ => eulerZetaFactorVerticalExp p σ u) t := by
-  sorry
+  unfold eulerZetaFactorVerticalExp
+  have hnum :
+      DifferentiableAt ℝ
+        (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t := by
+    have hinner := hasDerivAt_vertical_mul_log_p (p := p) (σ := σ) (t := t)
+    exact ((Complex.hasDerivAt_exp
+      (vertical σ t * (Real.log (p : ℝ) : ℂ))).comp t hinner).differentiableAt
+  have hden :
+      DifferentiableAt ℝ (fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u) t :=
+    (hasDerivAt_eulerZeta_exp_s_log_p_sub_one (p := p) (σ := σ) (t := t)).differentiableAt
+  exact hnum.div hden hw_ne
 
+set_option maxHeartbeats 1000000 in
+-- The quotient phase-velocity identity expands several complex derivative layers.
 /--
 exp 形 Euler 因子の局所位相速度は
 `log p - phaseVel(w_p)`。
@@ -702,7 +770,33 @@ lemma phaseVel_eulerZetaFactorVerticalExp_eq_log_sub_phaseVelLocal
     (hw_ne : eulerZeta_exp_s_log_p_sub_one p σ t ≠ 0) :
     eulerZetaFactorPhaseVelLocal p σ t =
       Real.log (p : ℝ) - eulerZetaPhaseVelLocal p σ t := by
-  sorry
+  unfold eulerZetaFactorPhaseVelLocal eulerZetaFactorVerticalExp eulerZetaPhaseVelLocal
+  have hnum :
+      DifferentiableAt ℝ
+        (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t := by
+    have hinner := hasDerivAt_vertical_mul_log_p (p := p) (σ := σ) (t := t)
+    exact ((Complex.hasDerivAt_exp
+      (vertical σ t * (Real.log (p : ℝ) : ℂ))).comp t hinner).differentiableAt
+  have hden :
+      DifferentiableAt ℝ (fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u) t :=
+    (hasDerivAt_eulerZeta_exp_s_log_p_sub_one (p := p) (σ := σ) (t := t)).differentiableAt
+  have hnum_ne :
+      Complex.exp (vertical σ t * (Real.log (p : ℝ) : ℂ)) ≠ 0 := Complex.exp_ne_zero _
+  calc
+    DkMath.RH.phaseVel
+        (fun u : ℝ =>
+          Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ)) /
+            eulerZeta_exp_s_log_p_sub_one p σ u) t
+        = DkMath.RH.phaseVel
+            (fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ))) t
+          - DkMath.RH.phaseVel (fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u) t := by
+              exact DkMath.RH.phaseVel_div
+                (f := fun u : ℝ => Complex.exp (vertical σ u * (Real.log (p : ℝ) : ℂ)))
+                (g := fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u)
+                (t := t) hnum hden hnum_ne hw_ne
+    _ = Real.log (p : ℝ) -
+          DkMath.RH.phaseVel (fun u : ℝ => eulerZeta_exp_s_log_p_sub_one p σ u) t := by
+          rw [phaseVel_exp_vertical_mul_log_p_eq_log (p := p) (σ := σ) (t := t)]
 
 /-- 分母非零条件の下で exp 形 Euler 因子有限積は微分可能。 -/
 lemma differentiableAt_eulerZetaFactorVerticalExpFinite_of_ne

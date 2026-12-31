@@ -109,12 +109,36 @@ theorem gamma_eventually_follow16 :
   rw [he]
   exact h.mpr hn
 
+set_option maxHeartbeats 1000000 in
+-- The generic follow_sound induction expands the rational interval certificate.
 /-- 第 17 手の永久保留を、前後の無限和の一つの等式に還元する。 -/
 theorem gamma_pending17_iff :
     (∀ n, follow (gammaInterval n) initial 17 = none) ↔
       553 * (∑' i : ℕ, localGap (i + 1)) =
         755 * (∑' i : ℕ, backwardGap ((i : ℝ) + 2)) := by
-  sorry
+  have hb := gamma_pending_iff_gap_balance gammaFarey1308
+  norm_num [gammaFarey1308] at hb
+  rw [← hb, gamma_pending_iff]
+  constructor
+  · intro h
+    by_contra hne
+    have he := eventually_step gammaDkReal gammaFarey1308 (by rwa [gammaDkReal_semantic])
+    obtain ⟨n, hn, hs⟩ := (gamma_eventually_follow16.and he).exists
+    specialize h n
+    rw [show 17 = 16 + 1 by rfl, follow, hn, Option.bind_some] at h
+    exact (Option.some_ne_none _ (hs.symm.trans h))
+  · intro he n
+    have hp := (gamma_pending_iff gammaFarey1308).mpr he n
+    rw [show 17 = 16 + 1 by rfl, follow]
+    cases hs : follow (gammaInterval n) initial 16 with
+    | none => rfl
+    | some v =>
+      have hy : γ ∈ Set.Icc ((gammaInterval n).lo : ℝ) ((gammaInterval n).hi : ℝ) := by
+        exact ⟨(gammaQ_contains n).1.le, (gammaQ_contains n).2.le⟩
+      have hv := (follow_sound hy hs).1
+      have hw := (follow_sound gamma_mem_observation512 observation512_path).1
+      rw [hv.trans hw.symm]
+      exact hp
 
 /-- 下端を保持して上端だけを細分する。 -/
 def observation1024 : GapInterval :=
