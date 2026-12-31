@@ -44,6 +44,8 @@ noncomputable def cfzpProjectedMirrorForwardPolarizedInteractionIntegral
     (cfzpProjectedMirrorPolarizedMinusMass ε X W u -
       cfzpProjectedMirrorPolarizedPlusMass ε X W u) / 4
 
+set_option maxHeartbeats 1000000 in
+-- The finite source norm expansion exceeds the default reduction budget.
 theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_forwardPolarizedInteraction_div_pi
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow} {X : ℕ}

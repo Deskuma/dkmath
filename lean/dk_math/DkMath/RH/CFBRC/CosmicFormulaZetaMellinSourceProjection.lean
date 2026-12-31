@@ -148,6 +148,12 @@ theorem pascalCenteredXiPrimeSideFiniteResidualMirrorScalarDensity_eq_cfzpProjec
 
 /-! ## Oriented half-interval source recovery -/
 
+attribute [local irreducible]
+  pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar
+  cfzpProjectedMirrorScalarDensity
+
+set_option maxHeartbeats 1000000 in
+-- Rewriting the weighted source integral requires reducing its finite channel definitions.
 theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_half_integral
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow} {X : ℕ}
@@ -190,6 +196,23 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_ha
       (1 / Real.pi) *
         ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
           cfzpProjectedMirrorScalarDensity ε X W u := by
-  sorry
+  have hbase :=
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_mirror_weighted_half_integral
+      hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
+  rw [hbase]
+  congr 1
+  apply intervalIntegral.integral_congr
+  intro u hu
+  apply pascalCenteredXiPrimeSideFiniteResidualMirrorScalarDensity_eq_cfzpProjected
+    hSafe
+  have hhalf : (1 / 2 : ℝ) ≤ W.rectangle.σ := by
+    linarith [W.rectangle.hσ]
+  have hσ : 1 - W.rectangle.σ ≤ W.rectangle.σ := by
+    linarith [W.rectangle.hσ]
+  rw [Set.uIcc_of_ge hσ]
+  rw [Set.uIcc_of_ge hhalf] at hu
+  constructor
+  · linarith [hu.1]
+  · exact hu.2
 
 end DkMath.RH.CFBRCProjection

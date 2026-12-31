@@ -231,6 +231,12 @@ inductive CfzpProjectedPolarizationBalanceToComplexSourceZeroGap : Prop
 
 /-! ## F. Existing TopMismatch recovery, rewritten by polarization -/
 
+attribute [local irreducible]
+  pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar
+  cfzpProjectedMirrorScalarDensity
+
+set_option maxHeartbeats 1000000 in
+-- Rewriting the finite projected channel identities exceeds the default reduction budget.
 theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_projectedPolarized_half_integral
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow} {X : ℕ}
@@ -274,7 +280,32 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_projectedPolariz
         ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
           (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
             cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := by
-  sorry
+  have hbase :=
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_half_integral
+      hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
+  have hInt :
+      (∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+        cfzpProjectedMirrorScalarDensity ε X W u) =
+      ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+        (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+          cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := by
+    apply intervalIntegral.integral_congr
+    intro u hu
+    change cfzpProjectedMirrorScalarDensity ε X W u =
+      (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+        cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4
+    rw [cfzpProjectedMirrorPolarizedMass_difference]
+    ring
+  calc
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar ε W X =
+        (1 / Real.pi) *
+          ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+            cfzpProjectedMirrorScalarDensity ε X W u := hbase
+    _ = (1 / Real.pi) *
+          ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+            (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+              cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := by
+        rw [hInt]
 
 /-! The reverse orientation is retained; no integrated nonnegativity is
 claimed for the two separately oriented terms. -/

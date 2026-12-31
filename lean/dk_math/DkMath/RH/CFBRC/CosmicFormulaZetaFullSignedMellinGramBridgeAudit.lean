@@ -133,6 +133,8 @@ noncomputable def cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
     (cfzpCanonicalSignedLogNodeFinFamily X)
     (cfzpCanonicalSignedLogCoefficientFinFamily X s)
 
+set_option maxHeartbeats 1000000 in
+-- Expanding the finite signed feature sum to its source norm needs more reduction fuel.
 theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_eq_shiftedSource_integral
     (ε : ℝ) (X : ℕ) (s : ℂ) :
     cfzpCanonicalFunctionalReflectionFullSignedGramEnergy ε X s =
@@ -141,7 +143,14 @@ theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_eq_shiftedSource_i
           Complex.normSq
             (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
               (cfzpHorizontalRealShift s τ)) := by
-  sorry
+  unfold cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
+    mellinQuadraticBoxGramEnergy
+  congr 1
+  apply intervalIntegral.integral_congr_ae
+  filter_upwards [] with τ
+  intro _
+  change Complex.normSq (cfzpCanonicalSignedLogFinFeatureSum X s τ) = _
+  rw [cfzpCanonicalSignedLogFinFeatureSum_eq_shiftedSource]
 
 theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_nonneg
     {ε : ℝ} (hε : 0 < ε) (X : ℕ) (s : ℂ) :

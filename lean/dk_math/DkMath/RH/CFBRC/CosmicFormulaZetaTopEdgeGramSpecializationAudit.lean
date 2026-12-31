@@ -82,6 +82,12 @@ noncomputable def cfzpTopEdgeFunctionalReflectionQuadraticEnergy
   cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
     (cfzpTopEdgeHalfWidth W) X (cfzpTopEdgeCenter W)
 
+attribute [local irreducible]
+  cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
+  cfzpCanonicalFunctionalReflectionLinearSourceUpTo
+
+set_option maxHeartbeats 5000000 in
+-- The top-edge substitution unfolds the finite source and Gram integral together.
 theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeNormSqIntegral
     (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
     cfzpTopEdgeFunctionalReflectionQuadraticEnergy W X =
@@ -90,7 +96,41 @@ theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeNormSqIntegral
           Complex.normSq
             (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
               (pascalSymmetricRectangleTopEdge u W.rectangle.T)) := by
-  sorry
+  unfold cfzpTopEdgeFunctionalReflectionQuadraticEnergy
+  rw [cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_eq_shiftedSource_integral]
+  congr 1
+  calc
+    (∫ τ in (-cfzpTopEdgeHalfWidth W)..cfzpTopEdgeHalfWidth W,
+        Complex.normSq
+          (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+            (cfzpHorizontalRealShift (cfzpTopEdgeCenter W) τ))) =
+        ∫ τ in (-cfzpTopEdgeHalfWidth W)..cfzpTopEdgeHalfWidth W,
+          Complex.normSq
+            (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+              (pascalSymmetricRectangleTopEdge
+                (1 / 2 + τ) W.rectangle.T)) := by
+      apply intervalIntegral.integral_congr
+      intro τ hτ
+      change Complex.normSq
+          (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+            (cfzpHorizontalRealShift (cfzpTopEdgeCenter W) τ)) =
+        Complex.normSq
+          (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+            (pascalSymmetricRectangleTopEdge (1 / 2 + τ) W.rectangle.T))
+      rw [cfzpHorizontalRealShift_cfzpTopEdgeCenter]
+    _ = ∫ u in W.rectangle.σ..(1 - W.rectangle.σ),
+          Complex.normSq
+            (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+              (pascalSymmetricRectangleTopEdge u W.rectangle.T)) := by
+      convert (intervalIntegral.integral_comp_add_left
+        (f := fun u : ℝ =>
+          Complex.normSq
+            (cfzpCanonicalFunctionalReflectionLinearSourceUpTo X
+              (pascalSymmetricRectangleTopEdge u W.rectangle.T)))
+        (a := -cfzpTopEdgeHalfWidth W)
+        (b := cfzpTopEdgeHalfWidth W) (d := (1 / 2 : ℝ))) using 1
+      simp [cfzpTopEdgeHalfWidth]
+      ring_nf
 
 theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeEulerRateNormSqIntegral
     (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
