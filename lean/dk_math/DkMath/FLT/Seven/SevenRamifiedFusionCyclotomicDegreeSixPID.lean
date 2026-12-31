@@ -56,7 +56,8 @@ plus its imaginary coordinate times `zeta`. -/
 theorem quadratic_coordinate_decomposition
     (x : Ring) :
     x = ofReal x.re + ofReal x.im * zeta := by
-  ext <;> simp [ofReal, zeta, QuadraticAlgebra.algebraMap_eq]
+  ext <;> simp [ofReal, zeta, QuadraticAlgebra.algebraMap_re,
+    QuadraticAlgebra.algebraMap_im]
 
 /-- The concrete degree-six carrier is generated as a `ℤ`-algebra by its
 oriented primitive seventh root `zeta`.

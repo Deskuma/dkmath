@@ -22,9 +22,9 @@ namespace Five
 
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose
 private theorem hζ : IsPrimitiveRoot ζ 5 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 private def two : (ZMod 5)ˣ := Units.mk0 2 (by decide)
 private def three : (ZMod 5)ˣ := Units.mk0 3 (by decide)
@@ -75,9 +75,9 @@ namespace Seven
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose
 private theorem hζ : IsPrimitiveRoot ζ 7 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 
 example : Nat.card {w : InfinitePlace (rootField ζ) // (characterEquiv hζ).symm (-1) • w = w} = 3 := by

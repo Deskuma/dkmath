@@ -27,7 +27,8 @@ private theorem coordinate_split (n : ℕ) (x : Carrier) :
       fromEisenstein (tau (-1) - (n : TraceOneInt (-1))) * fromCyclotomic x.im := by
   rw [map_sub, map_natCast, fromEisenstein_tau]
   apply QuadraticAlgebra.ext <;>
-    simp only [fromCyclotomic, QuadraticAlgebra.algebraMap_eq, QuadraticAlgebra.re_add,
+    simp only [fromCyclotomic, QuadraticAlgebra.algebraMap_re, QuadraticAlgebra.algebraMap_im,
+      QuadraticAlgebra.re_add,
       QuadraticAlgebra.im_add, QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul,
       QuadraticAlgebra.re_sub, QuadraticAlgebra.im_sub, QuadraticAlgebra.re_omega,
       QuadraticAlgebra.im_omega, QuadraticAlgebra.re_natCast, QuadraticAlgebra.im_natCast] <;> ring
@@ -59,7 +60,7 @@ theorem evPair_comp_eisenstein : (evPair t r ht hr0 hr7 hr1).comp fromEisenstein
 theorem evPair_comp_cyclotomic : (evPair t r ht hr0 hr7 hr1).comp fromCyclotomic =
     evalCyclotomicFromSeventhRoot r hr0 hr7 hr1 := by
   ext x
-  simp [evPair, fromCyclotomic, QuadraticAlgebra.algebraMap_eq]
+  simp [evPair, fromCyclotomic]
 
 /-- The prime address belongs to C, with its two sources kept separate. -/
 def pairedKernel : Ideal Carrier := RingHom.ker (evPair t r ht hr0 hr7 hr1)

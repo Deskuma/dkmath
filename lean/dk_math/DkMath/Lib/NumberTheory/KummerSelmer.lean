@@ -102,8 +102,8 @@ theorem count_span_mul_pow (p : ℕ) (v : HeightOneSpectrum R) (c x : Fˣ) :
     FractionalIdeal.count F v (FractionalIdeal.spanSingleton R⁰ ((c : F) ^ p * (x : F))) =
       p * FractionalIdeal.count F v (FractionalIdeal.spanSingleton R⁰ (c : F)) +
         FractionalIdeal.count F v (FractionalIdeal.spanSingleton R⁰ (x : F)) := by
-  rw [← FractionalIdeal.spanSingleton_mul_spanSingleton,
-    ← FractionalIdeal.spanSingleton_pow, FractionalIdeal.count_mul]
+  rw [map_mul (FractionalIdeal.spanSingleton R⁰),
+    map_pow (FractionalIdeal.spanSingleton R⁰), FractionalIdeal.count_mul]
   · rw [FractionalIdeal.count_pow]
   · exact pow_ne_zero p (FractionalIdeal.spanSingleton_ne_zero_iff.mpr c.ne_zero)
   · exact FractionalIdeal.spanSingleton_ne_zero_iff.mpr x.ne_zero

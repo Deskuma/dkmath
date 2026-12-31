@@ -27,9 +27,9 @@ theorem roots_eq_of_congruent {K : Type*} [Field K] (A : ValuationSubring K)
     {n : ℕ} (hn : n ≠ 0) (hunit : A.valuation (n : K) = 1)
     {z w : K} (hz : z ^ n = 1) (hw : w ^ n = 1) (hd : z - w ∈ A.nonunits) : z = w := by
   have hv (a : K) (ha : a ^ n = 1) : A.valuation a = 1 := by
-    apply pow_left_injective (M := A.ValueGroup) hn
-    change A.valuation a ^ n = 1 ^ n
-    rw [← map_pow, ha, map_one, one_pow]
+    exact pow_left_injective (M := A.ValueGroup) (n := n) hn (by
+      change A.valuation a ^ n = 1 ^ n
+      rw [← map_pow, ha, map_one, one_pow])
   have hw0 : w ≠ 0 := by intro h; rw [h, zero_pow hn] at hw; exact zero_ne_one hw
   by_contra hne
   have hr : (z / w) ^ n = 1 := by rw [div_pow, hz, hw, div_self one_ne_zero]
@@ -46,9 +46,9 @@ theorem apply_root_eq_pow {K L : Type*} [Field K] [Field L] [Algebra K L]
     (hn : n ≠ 0) (hunit : A.valuation (n : L) = 1) {z : L} (hz : z ^ n = 1) :
     σ z = z ^ q := by
   have hvz : A.valuation z = 1 := by
-    apply pow_left_injective (M := A.ValueGroup) hn
-    change A.valuation z ^ n = 1 ^ n
-    rw [← map_pow, hz, map_one, one_pow]
+    exact pow_left_injective (M := A.ValueGroup) (n := n) hn (by
+      change A.valuation z ^ n = 1 ^ n
+      rw [← map_pow, hz, map_one, one_pow])
   let zA : A := ⟨z, (A.valuation_le_one_iff _).mp hvz.le⟩
   have hres := hσ.smul_residue_eq (IsLocalRing.residue A zA)
   rw [← IsLocalRing.ResidueField.residue_smul, ← map_pow] at hres
@@ -70,7 +70,7 @@ theorem cyclotomicCharacter_eq_natCast {p q : ℕ} [Fact p.Prime]
         intro h
         exact hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp (by exact_mod_cast h)))
   let : NeZero p := ⟨hp.ne_zero⟩
-  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
+  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) p
   have hpow := apply_root_eq_pow A hσ hp.ne_zero hunit hz.pow_eq_one
   have hc := cyclotomicCharacter_spec (K := ℚ) p σ hz.toRootsOfUnity
   have he : z ^ (cyclotomicCharacter p σ : ZMod p).val = z ^ q := hc.symm.trans hpow

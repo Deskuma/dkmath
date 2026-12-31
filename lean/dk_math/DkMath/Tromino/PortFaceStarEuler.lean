@@ -5,7 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import DkMath.Tromino.PortFaceStarMap
-import Mathlib.Data.Sigma.Order
+import Mathlib.Order.Sigma
 
 /-!
 # Face-star counts, Euler characteristic, and genus preservation

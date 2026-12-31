@@ -64,8 +64,8 @@ theorem characteristic_two_actual_orbit :
         (37 : AlgebraicClosure (ZMod 2)) ^ 2 * (37 • rootPoint hu).xc := by
   have : NeZero (5 : ZMod 2) := ⟨by decide⟩
   have : NeZero (37 : ZMod 2) := ⟨by decide⟩
-  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 5
-  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 37
+  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 5
+  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 37
   exact ⟨u, v, hu, hv, actual_orbit hu hv (by decide)⟩
 
 /-- 標数3でも、7位数の実点を実37点核で平行移動できる。 -/
@@ -75,8 +75,8 @@ theorem characteristic_three_actual_orbit :
         (37 : AlgebraicClosure (ZMod 3)) ^ 2 * (37 • rootPoint hu).xc := by
   have : NeZero (7 : ZMod 3) := ⟨by decide⟩
   have : NeZero (37 : ZMod 3) := ⟨by decide⟩
-  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 3)) 7
-  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 3)) 37
+  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 3)) 7
+  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 3)) 37
   exact ⟨u, v, hu, hv, actual_orbit hu hv (by decide)⟩
 
 end

@@ -357,10 +357,10 @@ theorem exists_inertia_ne_of_valuation_pow_eq {q p m : ℕ}
     exact pow_ne_zero m hvq0 hdepth.symm
   obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq (t ^ p / (q : AlgebraicClosure ℚ) ^ m) hp.pos
   have hvw : A.valuation w = 1 := by
-    apply pow_left_injective (M := A.ValueGroup) hp.ne_zero
-    change A.valuation w ^ p = 1 ^ p
-    rw [← map_pow, hw, one_pow, map_div₀, map_pow, map_pow, hdepth,
-      div_self (pow_ne_zero m hvq0)]
+    exact pow_left_injective (M := A.ValueGroup) (n := p) hp.ne_zero (by
+      change A.valuation w ^ p = 1 ^ p
+      rw [← map_pow, hw, one_pow, map_div₀, map_pow, map_pow, hdepth,
+        div_self (pow_ne_zero m hvq0)])
   have hwp : (t / w) ^ p = (q : AlgebraicClosure ℚ) ^ m := by
     rw [div_pow, hw, div_div_eq_mul_div, mul_comm, mul_div_assoc,
       div_self (pow_ne_zero p ht0), mul_one]

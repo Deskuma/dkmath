@@ -79,7 +79,7 @@ theorem evalAt_XYIdeal {a b : K} (h : (W⁄K).Equation a b) :
   intro g hg
   rw [← RingHom.mem_ker]
   revert hg g
-  rw [← SetLike.le_def, CoordinateRing.XYIdeal, Ideal.span_le]
+  rw [← IsConcreteLE.le_iff, CoordinateRing.XYIdeal, Ideal.span_le]
   rintro g (rfl | rfl)
   · rw [SetLike.mem_coe, RingHom.mem_ker, CoordinateRing.XClass, evalAt_mk,
       evalEval_C, eval_sub, eval_X, eval_C, sub_self]

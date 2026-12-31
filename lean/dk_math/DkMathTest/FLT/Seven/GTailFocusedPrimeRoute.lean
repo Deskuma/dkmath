@@ -126,7 +126,7 @@ example : (J43).IsMaximal := nativeKernel_isMaximal _ _ _ _ _ _ _ _ _
 example : fromEisenstein α ≠ fromCyclotomic F0 := by
   intro h
   have hh : ((1857 : ℤ) : R) = 0 := by
-    simpa [fromEisenstein, fromCyclotomic, QuadraticAlgebra.algebraMap_eq, gtailSevenNormCoord_eq]
+    simpa [fromEisenstein, fromCyclotomic, gtailSevenNormCoord_eq]
       using congrArg (fun x : Carrier => x.im) h
   have he := congrArg (evalCyclotomicFromSeventhRoot (11 : ZMod 43)
     (by decide) (by decide) (by decide)) hh

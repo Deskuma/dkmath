@@ -42,7 +42,14 @@ theorem log_pow_eq_ramification_mul (p : ℕ) (α : M) (b : F)
       (v.asIdeal.ramificationIdx' w.asIdeal : ℤ) * log (v.valuation F b) := by
   have he := congrArg (fun x : M => log (w.valuation M x)) hpow
   rw [map_pow, log_pow, ← HeightOneSpectrum.valuation_liesOver M v w, log_pow] at he
-  simpa only [nsmul_eq_mul] using he
+  have heram : v.asIdeal.ramificationIdx' w.asIdeal = w.asIdeal.ramificationIdx R :=
+    Ideal.ramificationIdx'_eq_ramificationIdx v.asIdeal w.asIdeal v.ne_bot
+  calc
+    (p : ℤ) * log (w.valuation M α) = p • log (w.valuation M α) := by simp
+    _ = w.asIdeal.ramificationIdx R • log (v.valuation F b) := he
+    _ = (v.asIdeal.ramificationIdx' w.asIdeal : ℤ) * log (v.valuation F b) := by
+      rw [← heram]
+      simp
 
 /-- e=1 なら同じ非零定数の主分数イデアルの指数は p 可除。
 根や定数を整数化して取り替える必要はない。 -/

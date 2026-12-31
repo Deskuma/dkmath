@@ -29,7 +29,7 @@ namespace SevenCyclotomicDegreeSixInt
 /-- The real cubic suborder is pointwise fixed by quadratic conjugation. -/
 @[simp] theorem star_ofReal (x : SevenRealCubicInt) :
     star (ofReal x) = ofReal x := by
-  ext <;> simp [ofReal, QuadraticAlgebra.algebraMap_eq]
+  ext <;> simp [ofReal, QuadraticAlgebra.re_star, QuadraticAlgebra.im_star]
 
 end SevenCyclotomicDegreeSixInt
 

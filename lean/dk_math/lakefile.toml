@@ -4,6 +4,8 @@ keywords = ["math"]
 defaultTargets = ["DkMath"]
 testDriver = "DkMathTest"
 
+allowNonModules = true
+
 [leanOptions]
 pp.unicode.fun = true                 # pretty-prints `fun a ↦ b`
 relaxedAutoImplicit = false
@@ -15,7 +17,7 @@ weak.linter.style.longLine = false
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "v4.34.1"
+rev = "v4.35.0"
 
 [[lean_lib]]
 name = "DkMath"

@@ -47,9 +47,9 @@ variable {L : Type*} [Field L]
 /-- 非零指数の根の1は、同じ付値環に属する。 -/
 theorem root_mem (A : ValuationSubring L) {μ : L} {m : ℕ} (hm : m ≠ 0) (hμ : μ ^ m = 1) : μ ∈ A := by
   have hv : A.valuation μ = 1 := by
-    apply pow_left_injective (M := A.ValueGroup) hm
-    change A.valuation μ ^ m = 1 ^ m
-    rw [← map_pow, hμ, map_one, one_pow]
+    exact pow_left_injective (M := A.ValueGroup) (n := m) hm (by
+      change A.valuation μ ^ m = 1 ^ m
+      rw [← map_pow, hμ, map_one, one_pow])
   exact (A.valuation_le_one_iff μ).mp hv.le
 
 /-- 根の1を実際の付値剰余体へ写す。 -/
@@ -128,7 +128,7 @@ theorem primePower_root_lift {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p 
     (InertiaRadical.valuation_prime_eq_one hp hq hpq A hA)
   have hunitm : IsUnit ((p ^ i : ℕ) : A) := by simpa only [Nat.cast_pow] using hunitp.pow i
   let : NeZero ((p ^ i : ℕ) : AlgebraicClosure ℚ) := ⟨Nat.cast_ne_zero.mpr hm⟩
-  obtain ⟨ζ₀, hζ₀⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) (p ^ i)
+  obtain ⟨ζ₀, hζ₀⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) (p ^ i)
   obtain ⟨ζ, hζ, hres⟩ := exists_root_lift A hm hunitm ζ₀ hζ₀ y hy
   refine ⟨ζ, ?_, hζ, root_mem A hm hζ, hres⟩
   rw [fixedField, IntermediateField.mem_fixedField_iff]

@@ -236,7 +236,8 @@ theorem localEval_ofReal
     (a : p.QuotientPrimeMuSevenAddress q)
     (x : SevenRealCubicInt) :
     localEval a (ofReal x) = a.evalAlphaRoot x := by
-  simp [localEval, ofReal, QuadraticAlgebra.algebraMap_eq]
+  change a.evalAlphaRoot x + (a.ratio : ZMod q) * a.evalAlphaRoot 0 = _
+  simp
 
 theorem localEval_zeta
     {p : RamifiedSignedRootDepthPacket} {q : ℕ}

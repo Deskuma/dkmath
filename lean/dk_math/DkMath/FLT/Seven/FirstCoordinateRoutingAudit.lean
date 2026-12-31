@@ -87,7 +87,7 @@ private theorem left_constraint_y {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hcol.sub hrow using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem left_constraint_z {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) : (r.routing.c22 : ℤ) ∣
@@ -103,7 +103,7 @@ private theorem left_constraint_z {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hcol.sub hrow using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem left_constraint_sum {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) : (r.routing.c32 : ℤ) ∣
@@ -114,7 +114,7 @@ private theorem left_constraint_sum {x y z : ℕ}
       cyclotomicSevenFst (z : ℤ) (y : ℤ) + (y : ℤ) ^ 3 :=
     (Int.natCast_dvd_natCast.mpr r.routing.c32_dvd_row3).trans (by
       convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-      all_goals first | rfl | ring_nf
+      all_goals ring_nf
       norm_num
       ring)
   have hcol := (cell_dvd_leftCubic r r.routing.c32_dvd_col2).trans
@@ -122,7 +122,7 @@ private theorem left_constraint_sum {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hcol.sub hrow using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem right_constraint_y {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) : (r.routing.c13 : ℤ) ∣
@@ -138,7 +138,7 @@ private theorem right_constraint_y {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hcol.sub hrow using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem right_constraint_z {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) : (r.routing.c23 : ℤ) ∣
@@ -154,7 +154,7 @@ private theorem right_constraint_z {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hrow.sub hcol using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem right_constraint_sum {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) : (r.routing.c33 : ℤ) ∣
@@ -165,7 +165,7 @@ private theorem right_constraint_sum {x y z : ℕ}
       cyclotomicSevenFst (z : ℤ) (y : ℤ) + (y : ℤ) ^ 3 :=
     (Int.natCast_dvd_natCast.mpr r.routing.c33_dvd_row3).trans (by
       convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-      all_goals first | rfl | ring_nf
+      all_goals ring_nf
       norm_num
       ring)
   have hcol := (cell_dvd_rightCubic r r.routing.c33_dvd_col3).trans
@@ -173,7 +173,7 @@ private theorem right_constraint_sum {x y z : ℕ}
       r.cubic.rootTriple.normal.root.fst r.cubic.rootTriple.normal.root.snd)
   rw [← fst_eq_for_routing r] at hcol
   convert hrow.sub hcol using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem prime_dvd_rootSnd_of_dvd_col1 {x y z q : ℕ}
     (r : AwayCubicRoutingPacket x y z) (hq : Nat.Prime q) (hq7 : q ≠ 7)
@@ -202,7 +202,7 @@ private theorem col1_constraint_y {x y z q : ℕ}
       (leftEndpoint_dvd_fst_sub_right_cube (z : ℤ) (y : ℤ))
   rw [fst_eq_for_routing r] at hrow
   convert hrow.sub hroot using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem col1_constraint_z {x y z q : ℕ}
     (r : AwayCubicRoutingPacket x y z) (hq : Nat.Prime q) (hq7 : q ≠ 7)
@@ -216,7 +216,7 @@ private theorem col1_constraint_z {x y z q : ℕ}
       (rightEndpoint_dvd_fst_add_left_cube (z : ℤ) (y : ℤ))
   rw [fst_eq_for_routing r] at hrow
   convert hrow.sub hroot using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 private theorem col1_constraint_sum {x y z q : ℕ}
     (r : AwayCubicRoutingPacket x y z) (hq : Nat.Prime q) (hq7 : q ≠ 7)
@@ -229,12 +229,12 @@ private theorem col1_constraint_sum {x y z q : ℕ}
     (Int.natCast_dvd_natCast.mpr (hqc.trans r.routing.c31_dvd_row3)).trans
       (by
         convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-        all_goals first | rfl | ring_nf
+        all_goals ring_nf
         norm_num
         ring)
   rw [fst_eq_for_routing r] at hrow
   convert hrow.sub hroot using 1
-  all_goals first | rfl | ring
+  all_goals ring
 
 theorem nonempty_awayFirstCoordinateRoutingConstraints {x y z : ℕ}
     (r : AwayCubicRoutingPacket x y z) :

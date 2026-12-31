@@ -26,7 +26,7 @@ theorem torsionCyclotomicCharacter_eq_natCast (n : ℕ) (hn : n ≠ 0)
     {σ : Field.absoluteGaloisGroup ℚ} (hσ : IsFrobeniusAt A σ q) :
     (torsionCyclotomicCharacter n hn σ : ZMod n) = (q : ZMod n) := by
   let : NeZero n := ⟨hn⟩
-  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) n
+  obtain ⟨z, hz⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) n
   have hpow := apply_root_eq_pow A hσ hn hunit hz.pow_eq_one
   have hc := torsionCyclotomicCharacter_spec n hn σ hz.toRootsOfUnity
   have he : z ^ (torsionCyclotomicCharacter n hn σ : ZMod n).val = z ^ q := hc.symm.trans hpow

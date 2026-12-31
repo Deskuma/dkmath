@@ -99,8 +99,8 @@ theorem norm_image_ne_cyclotomic {q : ℕ} [Fact (Nat.Prime q)]
     fromEisenstein (gtailSevenNormCoord a b) ≠ fromCyclotomic u := by
   intro h
   have him : ((b : ℤ) : SevenCyclotomicDegreeSixInt.Ring) = 0 := by
-    simpa [fromEisenstein, fromCyclotomic, QuadraticAlgebra.algebraMap_eq,
-      gtailSevenNormCoord_eq] using congrArg (fun x : Carrier => x.im) h
+    simpa [fromEisenstein, fromCyclotomic, gtailSevenNormCoord_eq] using
+      congrArg (fun x : Carrier => x.im) h
   have he := congrArg (evalCyclotomicFromSeventhRoot r hr0 hr7 hr1) him
   have hb0 : (b : ZMod q) = 0 := by
     simpa only [map_intCast, map_natCast, map_zero, Int.cast_natCast] using he

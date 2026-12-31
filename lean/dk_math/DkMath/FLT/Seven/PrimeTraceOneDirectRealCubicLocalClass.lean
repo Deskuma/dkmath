@@ -175,7 +175,7 @@ theorem directOrbit_root_theta_nilpotent_coords_zero
   have hlin : thetaLinearModSeven p.rho = 0 := by
     change thetaLinearModSeven (rotateEquiv p.rho - p.rho) = 0 at hlin_gap
     simp only [thetaLinearModSeven, rotateEquiv, rotateHom, Int.reduceNeg, neg_mul,
-      RingHom.toMonoidHom_eq_coe, RingHom.coe_monoidHom_mk, OneHom.toFun_eq_coe, OneHom.coe_mk,
+      RingHom.toMonoidHom_eq_coe, RingHom.toMonoidHom_mk, OneHom.toFun_eq_coe, OneHom.coe_mk,
       RingHom.coe_mk, MonoidHom.coe_mk, RingEquiv.coe_mk, Equiv.coe_fn_mk, snd_sub, thd_sub,
       add_sub_cancel_right, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_mul,
       Int.cast_ofNat] at hlin_gap
@@ -189,7 +189,7 @@ theorem directOrbit_root_theta_nilpotent_coords_zero
   have hsq : thetaSquareModSeven p.rho = 0 := by
     change thetaSquareModSeven (rotateEquiv p.rho - p.rho) = 0 at hsq_gap
     simp only [thetaSquareModSeven, rotateEquiv, rotateHom, Int.reduceNeg, neg_mul,
-      RingHom.toMonoidHom_eq_coe, RingHom.coe_monoidHom_mk, OneHom.toFun_eq_coe, OneHom.coe_mk,
+      RingHom.toMonoidHom_eq_coe, RingHom.toMonoidHom_mk, OneHom.toFun_eq_coe, OneHom.coe_mk,
       RingHom.coe_mk, MonoidHom.coe_mk, RingEquiv.coe_mk, Equiv.coe_fn_mk, thd_sub,
       add_sub_cancel_right] at hsq_gap
     have hsnd : (p.rho.snd : ZMod 7) = 0 := by

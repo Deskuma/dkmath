@@ -26,7 +26,8 @@ theorem seven_isUnit_zmod_primePower {q e : ℕ} (hq : Nat.Prime q)
 theorem fortyNine_isUnit_zmod_primePower {q e : ℕ} (hq : Nat.Prime q)
     (hq7 : q ≠ 7) (he : 0 < e) : IsUnit (49 : ZMod (q ^ e)) := by
   convert (seven_isUnit_zmod_primePower hq hq7 he).mul
-    (seven_isUnit_zmod_primePower hq hq7 he) using 1 <;> norm_num
+    (seven_isUnit_zmod_primePower hq hq7 he) using 1
+  norm_num
 
 theorem leftCorrection_isUnit_of_leftCubic_eq_zero_primePower {q e : ℕ}
     (hq : Nat.Prime q) (hq7 : q ≠ 7) (he : 0 < e) (t : ZMod (q ^ e))

@@ -20,8 +20,8 @@ example
     (hqS : q ∣ Int.natAbs (norm t.quotientSquareRoot))
     (P : Ideal O) (hPprime : P.IsPrime)
     (hPover : P.LiesOver (Ideal.span {(q : ℤ)})) :
-    multiplicity P (Ideal.span {modelEquivRingOfIntegers
-      (t.powerSplit.gapSplit.a : SevenRealCubicInt)}) =
+    multiplicity P (Ideal.span (Set.singleton (modelEquivRingOfIntegers
+      (t.powerSplit.gapSplit.a : SevenRealCubicInt)))) =
         t.powerSplit.gapSplit.a.factorization q := by
   let base : Ideal ℤ := Ideal.span {(q : ℤ)}
   have hqZ : Prime (q : ℤ) :=
@@ -38,9 +38,12 @@ example
   let : P.LiesOver base := by simpa [base] using hPover
   have hmap : Ideal.map (algebraMap ℤ O)
       (Ideal.span {(t.powerSplit.gapSplit.a : ℤ)}) =
-      Ideal.span {modelEquivRingOfIntegers
-        (t.powerSplit.gapSplit.a : SevenRealCubicInt)} := by
-    simp [Ideal.map_span]
+      Ideal.span (Set.singleton (modelEquivRingOfIntegers
+        (t.powerSplit.gapSplit.a : SevenRealCubicInt))) := by
+    simp only [Ideal.map_span, Set.image_singleton]
+    apply congrArg Ideal.span
+    apply congrArg Set.singleton
+    simp only [map_natCast]
   have hscalar0 : Ideal.span {(t.powerSplit.gapSplit.a : ℤ)} ≠ ⊥ := by
     simpa using (Int.ofNat_ne_zero.mpr t.powerSplit.gapSplit.a_pos.ne')
   have hmult :

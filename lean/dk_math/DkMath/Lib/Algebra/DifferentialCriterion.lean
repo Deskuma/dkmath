@@ -79,7 +79,9 @@ theorem derivation_zero_of_isAlgebraic {s : Set L} (δ : Derivation K L L)
   let F := IntermediateField.adjoin K s
   have hF (a : F) : δ a.val = 0 := by
     refine IntermediateField.adjoin_induction (F := K) (s := s)
-      (p := fun y _ => δ y = 0) hs (fun r => δ.map_algebraMap r) ?_ ?_ ?_ a.property
+      (motive := fun y _ => δ y = 0) ?_ (fun r => δ.map_algebraMap r) ?_ ?_ ?_ a.property
+    · intro x hx
+      exact hs x hx
     · intro y w _ _ hy hw
       rw [map_add, hy, hw, add_zero]
     · intro y _ hy

@@ -45,8 +45,10 @@ theorem differential_mem_span_of_mem_adjoin {s : Set L} {z : L}
     (hz : z ∈ IntermediateField.adjoin K s) :
     D K L z ∈ span L (D K L '' s) := by
   refine IntermediateField.adjoin_induction (F := K) (s := s)
-    (p := fun y _ => D K L y ∈ span L (D K L '' s))
-    (fun a ha => subset_span ⟨a, ha, rfl⟩) ?_ ?_ ?_ ?_ hz
+    (motive := fun y _ => D K L y ∈ span L (D K L '' s))
+    ?_ ?_ ?_ ?_ ?_ hz
+  · intro a ha
+    exact subset_span ⟨a, ha, rfl⟩
   · intro r
     rw [Derivation.map_algebraMap]
     exact zero_mem _

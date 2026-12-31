@@ -37,7 +37,7 @@ theorem principal_of_class_eq_one (J : (FractionalIdeal R⁰ F)ˣ)
   have hc0 : c ≠ 0 := by
     intro hz
     apply J.ne_zero
-    rw [hc, hz, FractionalIdeal.spanSingleton_zero]
+    rw [hc, hz, map_zero]
   refine ⟨Units.mk0 c hc0, Units.ext ?_⟩
   rw [coe_toPrincipalIdeal]
   exact hc.symm

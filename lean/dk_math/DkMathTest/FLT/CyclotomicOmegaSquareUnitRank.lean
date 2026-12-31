@@ -27,9 +27,9 @@ namespace Five
 
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose
 private theorem hζ : IsPrimitiveRoot ζ 5 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 
 -- Exact dimension of the actual quotient, not only a cardinality or congruence.
@@ -55,9 +55,9 @@ namespace Seven
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose
 private theorem hζ : IsPrimitiveRoot ζ 7 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 
 example : Module.finrank (ZMod 7) (Additive (UnitClass (𝓞 (rootField ζ)) 7)) = 3 :=

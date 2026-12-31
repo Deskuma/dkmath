@@ -180,20 +180,20 @@ theorem directOrbitTrivialCommonFactor_ideal_product_of_c_eq_one
     simpa [hc] using h.unitPart_eq
   calc
     gapSquareIdeal h.squareRefinement * quotientSquareIdeal h.squareRefinement =
-        Ideal.span {modelEquivRingOfIntegers
-          (h.squareRefinement.powerSplit.gapSplit.a : SevenRealCubicInt)} :=
+        Ideal.span (Set.singleton (modelEquivRingOfIntegers
+          (h.squareRefinement.powerSplit.gapSplit.a : SevenRealCubicInt))) :=
       directOrbitSquareRefinement_principal_ideal_scalar_split h.squareRefinement
-    _ = Ideal.span {modelEquivRingOfIntegers
-          ((h.u * h.v : ℕ) : SevenRealCubicInt)} := by rw [ha]
-    _ = Ideal.span {modelEquivRingOfIntegers (h.u : SevenRealCubicInt) *
-          modelEquivRingOfIntegers (h.v : SevenRealCubicInt)} := by
+    _ = Ideal.span (Set.singleton (modelEquivRingOfIntegers
+          ((h.u * h.v : ℕ) : SevenRealCubicInt))) := by rw [ha]
+    _ = Ideal.span (Set.singleton (modelEquivRingOfIntegers (h.u : SevenRealCubicInt) *
+          modelEquivRingOfIntegers (h.v : SevenRealCubicInt))) := by
       simp only [Nat.cast_mul, map_mul]
     _ = directOrbitTrivialCommonFactor_scalarIdealU h *
         directOrbitTrivialCommonFactor_scalarIdealV h := by
-      change Ideal.span {modelEquivRingOfIntegers (h.u : SevenRealCubicInt) *
-          modelEquivRingOfIntegers (h.v : SevenRealCubicInt)} =
-        Ideal.span {modelEquivRingOfIntegers (h.u : SevenRealCubicInt)} *
-          Ideal.span {modelEquivRingOfIntegers (h.v : SevenRealCubicInt)}
+      change Ideal.span (Set.singleton (modelEquivRingOfIntegers (h.u : SevenRealCubicInt) *
+          modelEquivRingOfIntegers (h.v : SevenRealCubicInt))) =
+        Ideal.span (Set.singleton (modelEquivRingOfIntegers (h.u : SevenRealCubicInt))) *
+          Ideal.span (Set.singleton (modelEquivRingOfIntegers (h.v : SevenRealCubicInt)))
       exact (Ideal.span_singleton_mul_span_singleton _ _).symm
 
 theorem directOrbitTrivialCommonFactor_ideal_eq_scalar_of_c_eq_one

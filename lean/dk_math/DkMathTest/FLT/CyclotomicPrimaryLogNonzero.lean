@@ -22,9 +22,9 @@ namespace Five
 
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose
 private theorem hζ : IsPrimitiveRoot ζ 5 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 local instance : IsCyclotomicExtension {5} ℚ (rootField ζ) := rootField_isCyclotomic hζ
 
@@ -78,9 +78,9 @@ namespace Seven
 
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose
 private theorem hζ : IsPrimitiveRoot ζ 7 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 7).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 local instance : IsCyclotomicExtension {7} ℚ (rootField ζ) := rootField_isCyclotomic hζ
 

@@ -73,7 +73,7 @@ run_cmd do
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.residueRoot_injective #[``DkMath.Lib.NumberTheory.InertiaResidue.eq_of_pow_eq_one_of_sub_mem]
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.exists_root_lift #[``DkMath.Lib.NumberTheory.InertiaResidue.residueRoot_injective, ``Polynomial.card_nthRoots]
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.fixedField #[``DkMath.Lib.NumberTheory.ValuationInertia.inertiaSubgroupIn]
-  checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.primePower_root_lift #[``DkMath.Lib.NumberTheory.InertiaResidue.exists_root_lift, ``HasEnoughRootsOfUnity.exists_primitiveRoot, ``DkMath.Lib.NumberTheory.InertiaRadical.inertia_fixes_primePower_root]
+  checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.primePower_root_lift #[``DkMath.Lib.NumberTheory.InertiaResidue.exists_root_lift, ``HasEnoughRootsOfUnity.exists_isPrimitiveRoot, ``DkMath.Lib.NumberTheory.InertiaRadical.inertia_fixes_primePower_root]
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.approximate_unit_pRoot #[``DkMath.Lib.NumberTheory.AlgebraicResidue.power_surjective, ``DkMath.Lib.NumberTheory.AlgebraicResidue.nonzero_finite_order, ``DkMath.Lib.NumberTheory.InertiaResidue.primePower_root_lift]
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.approximate_unit_pRoot_isUnit #[``DkMath.Lib.NumberTheory.InertiaResidue.approximate_unit_pRoot]
   checkRoot ``DkMath.Lib.NumberTheory.InertiaResidue.radicals #[]

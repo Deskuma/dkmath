@@ -537,9 +537,19 @@ private theorem canonicalCommonFactor_scalar_ideal_map
     (t : DirectOrbitSquareRefinementPacket p) :
     Ideal.map (algebraMap ℤ O)
         (Ideal.span {(t.powerSplit.gapSplit.a : ℤ)}) =
-      Ideal.span {modelEquivRingOfIntegers
-        (t.powerSplit.gapSplit.a : SevenRealCubicInt)} := by
-  simp [Ideal.map_span]
+      Ideal.span (Set.singleton (modelEquivRingOfIntegers
+        (t.powerSplit.gapSplit.a : SevenRealCubicInt))) := by
+  simp only [Ideal.map_span, Set.image_singleton]
+  apply congrArg Ideal.span
+  have hcast : (algebraMap ℤ O) (t.powerSplit.gapSplit.a : ℤ) =
+      modelEquivRingOfIntegers (t.powerSplit.gapSplit.a : SevenRealCubicInt) := by
+    simp [modelEquivRingOfIntegers]
+  ext n
+  simp only [Set.mem_singleton_iff]
+  rw [← hcast]
+  change n = (algebraMap ℤ O) (t.powerSplit.gapSplit.a : ℤ) ↔
+    n = (algebraMap ℤ O) (t.powerSplit.gapSplit.a : ℤ)
+  rfl
 
 private theorem canonicalCommonFactor_span_model_ne_bot
     {s : SevenRealCubicInt} (hs : s ≠ 0) :
@@ -587,8 +597,8 @@ theorem directOrbitCanonicalCommonFactor_scalar_ideal_multiplicity
     (hqS : q ∣ Int.natAbs (norm t.quotientSquareRoot))
     (P : Ideal O) (hPprime : P.IsPrime)
     (hPover : P.LiesOver (Ideal.span {(q : ℤ)})) :
-    multiplicity P (Ideal.span {modelEquivRingOfIntegers
-      (t.powerSplit.gapSplit.a : SevenRealCubicInt)}) =
+    multiplicity P (Ideal.span (Set.singleton (modelEquivRingOfIntegers
+      (t.powerSplit.gapSplit.a : SevenRealCubicInt)))) =
         t.powerSplit.gapSplit.a.factorization q := by
   let base : Ideal ℤ := Ideal.span {(q : ℤ)}
   have hqZ : Prime (q : ℤ) :=
@@ -677,9 +687,8 @@ theorem directOrbitCanonicalCommonFactor_allocated_ideal_multiplicities
     apply hquotRoot0
     apply modelEquivRingOfIntegers.injective
     simpa using congrArg modelEquivRingOfIntegers hz
-  have hscalar0 : Ideal.span
-      ({modelEquivRingOfIntegers
-        (t.powerSplit.gapSplit.a : SevenRealCubicInt)} : Set O) ≠ ⊥ := by
+  have hscalar0 : Ideal.span (Set.singleton (modelEquivRingOfIntegers
+      (t.powerSplit.gapSplit.a : SevenRealCubicInt))) ≠ ⊥ := by
     apply canonicalCommonFactor_span_model_ne_bot
     intro hz
     have hzO := congrArg modelEquivRingOfIntegers hz
@@ -690,8 +699,8 @@ theorem directOrbitCanonicalCommonFactor_allocated_ideal_multiplicities
   have hscalar_mult := directOrbitCanonicalCommonFactor_scalar_ideal_multiplicity
     t hq hqR hqS P hPprime hPover
   have hscalar_emult : emultiplicity P
-      (Ideal.span ({modelEquivRingOfIntegers
-        (t.powerSplit.gapSplit.a : SevenRealCubicInt)} : Set O)) =
+      (Ideal.span (Set.singleton (modelEquivRingOfIntegers
+        (t.powerSplit.gapSplit.a : SevenRealCubicInt)))) =
         (t.powerSplit.gapSplit.a.factorization q : ℕ∞) := by
     rw [(FiniteMultiplicity.of_prime_left hPprime' hscalar0).emultiplicity_eq_multiplicity,
       hscalar_mult]
@@ -705,8 +714,8 @@ theorem directOrbitCanonicalCommonFactor_allocated_ideal_multiplicities
         (gapSquareIdeal t * quotientSquareIdeal t) =
         (t.powerSplit.gapSplit.a.factorization q : ℕ∞) := by
       change emultiplicity P
-        (Ideal.span ({modelEquivRingOfIntegers t.gapSquareRoot} : Set O) *
-          Ideal.span ({modelEquivRingOfIntegers t.quotientSquareRoot} : Set O)) = _
+        (Ideal.span (Set.singleton (modelEquivRingOfIntegers t.gapSquareRoot)) *
+          Ideal.span (Set.singleton (modelEquivRingOfIntegers t.quotientSquareRoot))) = _
       rw [directOrbitSquareRefinement_principal_ideal_scalar_split t]
       exact hscalar_emult
     have hgap_emult : emultiplicity (P : Ideal O) (gapSquareIdeal t) =
@@ -726,8 +735,8 @@ theorem directOrbitCanonicalCommonFactor_allocated_ideal_multiplicities
         (gapSquareIdeal t * quotientSquareIdeal t) =
         (t.powerSplit.gapSplit.a.factorization q : ℕ∞) := by
       change emultiplicity P
-        (Ideal.span ({modelEquivRingOfIntegers t.gapSquareRoot} : Set O) *
-          Ideal.span ({modelEquivRingOfIntegers t.quotientSquareRoot} : Set O)) = _
+        (Ideal.span (Set.singleton (modelEquivRingOfIntegers t.gapSquareRoot)) *
+          Ideal.span (Set.singleton (modelEquivRingOfIntegers t.quotientSquareRoot))) = _
       rw [directOrbitSquareRefinement_principal_ideal_scalar_split t]
       exact hscalar_emult
     have hquot_emult : emultiplicity (P : Ideal O) (quotientSquareIdeal t) =

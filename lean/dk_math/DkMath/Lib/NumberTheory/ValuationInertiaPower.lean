@@ -57,9 +57,9 @@ theorem valuation_sub_one_eq_one {A : ValuationSubring K} {p : ℕ}
     (hp : p ≠ 0) (hvp : A.valuation (p : K) = 1) {ζ : K} (hζ : ζ ^ p = 1) (hne : ζ ≠ 1) :
     A.valuation (ζ - 1) = 1 := by
   have hvζ : A.valuation ζ = 1 := by
-    refine pow_left_injective (M := A.ValueGroup) hp ?_
-    change A.valuation ζ ^ p = 1 ^ p
-    rw [← map_pow, hζ, map_one, one_pow]
+    exact (pow_left_injective (M := A.ValueGroup) (n := p) hp) (by
+      change A.valuation ζ ^ p = 1 ^ p
+      rw [← map_pow, hζ, map_one, one_pow])
   have hζA : ζ ∈ A := (A.valuation_le_one_iff ζ).mp hvζ.le
   have hYA : (∑ i ∈ Finset.range p, ∑ j ∈ Finset.range i, ζ ^ j) ∈ A :=
     sum_mem fun i _ => sum_mem fun j _ => pow_mem hζA j
@@ -107,9 +107,9 @@ theorem inertia_fixed_of_pow_eq_one (A : ValuationSubring K) (F : Type*) [Field 
     (σ : K ≃ₐ[F] K) (hσ : σ ∈ inertiaSubgroupIn A F)
     {ζ : K} (hζ : ζ ^ n = 1) : σ ζ = ζ := by
   have hvζ : A.valuation ζ = 1 := by
-    apply pow_left_injective (M := A.ValueGroup) hn
-    change A.valuation ζ ^ n = 1 ^ n
-    rw [← map_pow, hζ, map_one, one_pow]
+    exact pow_left_injective (M := A.ValueGroup) (n := n) hn (by
+      change A.valuation ζ ^ n = 1 ^ n
+      rw [← map_pow, hζ, map_one, one_pow])
   exact inertia_fixed_of_unit_pow A F hn hnv σ hσ hvζ (by rw [hζ, map_one])
 
 end DkMath.Lib.NumberTheory.ValuationInertiaPower

@@ -376,8 +376,6 @@ private theorem listRange_countP_decide_eq_card_filter
     ((List.nodup_range (n := K)).filter fun i => decide (p i))]
   rw [List.toFinset_filter, List.toFinset_range]
   congr 1
-  ext i
-  simp
 
 /-- Actual exact-recovery fiber in an ordinary initial orbit-time range. -/
 noncomputable def orbitDepthRecoveryRangeFiber

@@ -111,7 +111,7 @@ run_cmd do
       unless #[``propext, ``Classical.choice, ``Quot.sound].contains ax do
         throwError "Unexpected axiom in {root}: {ax}"
   logInfo m!"PASS: {production.size} production and {regression.size} regression declarations; standard logical axioms only."
-  checkRoot ``DkMath.Lib.NumberTheory.EllipticTangentDirections.exists_tangentDirections #[``IsAlgClosed.exists_eq_mul_self,
+  checkRoot ``DkMath.Lib.NumberTheory.EllipticTangentDirections.exists_tangentDirections #[``IsAlgClosed.isSquare,
     ``DkMath.Lib.NumberTheory.EllipticCriticalCentre.CriticalCentre.node_unit] true false
   checkRoot ``DkMath.Lib.NumberTheory.EllipticTangentDirections.TangentDirections.point_equation #[``DkMath.Lib.NumberTheory.EllipticTangentDirections.TangentDirections.translated_equation] true false
   checkRoot ``DkMath.Lib.NumberTheory.EllipticTangentDirections.TangentDirections.residue_ne #[``DkMath.Lib.NumberTheory.EllipticTangentDirections.TangentDirections.separated,

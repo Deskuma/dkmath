@@ -38,9 +38,9 @@ namespace Five
 
 local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 private def ζ : AlgebraicClosure ℚ :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose
 private theorem hζ : IsPrimitiveRoot ζ 5 :=
-  (HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
+  (HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) 5).choose_spec
 local instance : NumberField (rootField ζ) := rootField_numberField ζ
 
 private def two : (ZMod 5)ˣ := Units.mk0 2 (by decide)

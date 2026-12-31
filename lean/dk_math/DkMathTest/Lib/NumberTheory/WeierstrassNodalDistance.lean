@@ -49,8 +49,8 @@ theorem characteristic_two_37_avoids_candidate :
           (37 : AlgebraicClosure (ZMod 2)) * 0 - ∑ j ∈ Finset.range 37, (j • rootPoint hv).xc := by
   have : NeZero (5 : ZMod 2) := ⟨by decide⟩
   have : NeZero (37 : ZMod 2) := ⟨by decide⟩
-  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 5
-  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 37
+  obtain ⟨u, hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 5
+  obtain ⟨v, hv⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 37
   have hn : (37 : AlgebraicClosure (ZMod 2)) ≠ 0 := by
     have he : (37 : AlgebraicClosure (ZMod 2)) = 1 := by
       simpa only [map_ofNat, map_one] using congrArg (algebraMap (ZMod 2) (AlgebraicClosure (ZMod 2)))

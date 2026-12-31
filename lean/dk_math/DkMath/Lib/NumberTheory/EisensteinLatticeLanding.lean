@@ -255,13 +255,13 @@ theorem eisenstein_dvd_iff_norm_dvd_conjugate_coordinates_via_generic
     · have hfst := hg.1
       rw [traceOne_mul_conj_fst (-1) a (-b) c (-d)] at hfst
       convert hfst using 1
-      all_goals first | exact hN | exact hN.symm | ring
+      all_goals ring
     · have hsnd := hg.2
       rw [traceOne_mul_conj_snd (-1) a (-b) c (-d)] at hsnd
       have hneg : tqNorm (eisensteinCoord c d) ∣
           -(b * c - a * d) := by
         convert hsnd using 1
-        all_goals first | exact hN | exact hN.symm | ring
+        all_goals ring
       exact Int.dvd_neg.mp hneg
   · intro hdiv
     rw [hN] at hdiv
@@ -270,12 +270,13 @@ theorem eisenstein_dvd_iff_norm_dvd_conjugate_coordinates_via_generic
     · have hA := hdiv.1
       rw [traceOne_mul_conj_fst (-1) a (-b) c (-d)]
       convert hA using 1
-      all_goals first | exact hN | exact hN.symm | ring
+      all_goals ring
     · have hneg : tqNorm (eisensteinCoord c d) ∣
           -(b * c - a * d) := Int.dvd_neg.mpr hdiv.2
       rw [traceOne_mul_conj_snd (-1) a (-b) c (-d)]
       convert hneg using 1
-      all_goals first | exact hN | exact hN.symm | ring
+      · exact hN.symm
+      · ring
 
 /-- Polynomial form of the exact standard Eisenstein lattice criterion. -/
 theorem eisenstein_dvd_iff_polynomial_norm_dvd_conjugate_coordinates

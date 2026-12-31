@@ -135,8 +135,10 @@ theorem GNRamifierTwist_two_norm (hi : 2 ∈ (Finset.range 7).erase 0) :
   change relativeNorm (GNRamifierTwist hi : SevenCyclotomicDegreeSixInt.Ring) =
     (SevenRealCubicInt.alphaAddOneUnit : SevenRealCubicInt)
   rw [ht, SevenRealCubicInt.alphaAddOneUnit_val]
-  simp [relativeNorm, QuadraticAlgebra.norm_def, SevenCyclotomicDegreeSixInt.zeta,
-    show (1 : SevenCyclotomicDegreeSixInt.Ring) = ⟨1, 0⟩ from rfl]
+  rw [relativeNorm, QuadraticAlgebra.norm_def]
+  simp only [SevenCyclotomicDegreeSixInt.zeta, QuadraticAlgebra.re_sub,
+    QuadraticAlgebra.im_sub, QuadraticAlgebra.re_neg, QuadraticAlgebra.im_neg,
+    QuadraticAlgebra.re_one, QuadraticAlgebra.im_one]
   ring
 
 /-- 第2位相の補正は実際に七乗ではない。

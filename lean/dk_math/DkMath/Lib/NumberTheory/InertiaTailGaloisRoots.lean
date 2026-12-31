@@ -36,7 +36,7 @@ theorem tailField_primitiveRoot {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq :
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : LiesOverPrime A q) :
     ∃ ζ : tailField A p q, IsPrimitiveRoot ζ p := by
   let : NeZero (p : AlgebraicClosure ℚ) := ⟨Nat.cast_ne_zero.mpr hp.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure ℚ) p
   have hfix : ζ ∈ fixedField A := by
     rw [fixedField, IntermediateField.mem_fixedField_iff]
     intro σ hσ

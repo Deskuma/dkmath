@@ -87,13 +87,15 @@ theorem actual_target_norm_pole_order :
 
 /-- 正規化を変えた実際の付値。同じ点Rの付値を二乗する。 -/
 def doubledValuation : Valuation (curve.toAffine⁄(AlgebraicClosure ℚ)).FunctionField ℤᵐ⁰ :=
-  Valuation.map (powMonoidWithZeroHom (by decide : 2 ≠ 0))
-    (fun _ _ h => pow_le_pow_left₀ zero_le h 2) (pointValuation curve R)
+  Valuation.map
+    (OrderMonoidWithZeroHom.mk (powMonoidWithZeroHom (by decide : 2 ≠ 0))
+      (fun _ _ h => pow_le_pow_left₀ zero_le h 2))
+    (pointValuation curve R)
 
 /-- 二乗付値の整数位数は2倍になる。付値であることだけから倍率1を導かない。 -/
 theorem actual_doubled_order (f : (curve.toAffine⁄(AlgebraicClosure ℚ)).FunctionField) :
     -log (doubledValuation f) = 2 * (-log (pointValuation curve R f)) := by
-  change -log (pointValuation curve R f ^ 2) = _
+  change -log ((pointValuation curve R f) ^ 2) = _
   rw [log_pow]
   simp only [nsmul_eq_mul]
   ring
@@ -106,7 +108,7 @@ theorem actual_normalization_guard :
   have hf : pointValuation curve R f = exp (-1 : ℤ) := by
     simpa using hv 0
   refine ⟨f, hf, ?_⟩
-  change pointValuation curve R f ^ 2 = _
+  change (pointValuation curve R f) ^ 2 = _
   rw [hf, ← exp_nsmul]
   norm_num
 

@@ -75,7 +75,7 @@ example : fromEisenstein (gtailSevenNormCoord 1166 1857) ≠
     fromCyclotomic (gtailCyclotomicFactor 1858 1165 0) := by
   intro h
   have hh : ((1857 : ℤ) : SevenCyclotomicDegreeSixInt.Ring) = 0 := by
-    simpa [fromEisenstein, fromCyclotomic, QuadraticAlgebra.algebraMap_eq, gtailSevenNormCoord_eq]
+    simpa [fromEisenstein, fromCyclotomic, gtailSevenNormCoord_eq]
       using congrArg (fun x : Carrier => x.im) h
   have he := congrArg (evR43 0) hh
   exact (by decide : ((1857 : ℤ) : ZMod 43) ≠ 0)

@@ -73,7 +73,7 @@ def evGrid (e : Fin 2) (j : Fin 6) : Carrier →+* ZMod 43 where
 theorem evGrid_comp_cyclotomic (e : Fin 2) (j : Fin 6) :
     (evGrid e j).comp fromCyclotomic = evR43 j := by
   ext x
-  simp [evGrid, fromCyclotomic, QuadraticAlgebra.algebraMap_eq]
+  simp [evGrid, fromCyclotomic]
 
 /-- The quadratic restriction is the original row evaluation. -/
 theorem evGrid_comp_eisenstein (e : Fin 2) (j : Fin 6) :

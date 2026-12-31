@@ -114,7 +114,7 @@ theorem characteristic_two_example :
     ∃ (u : AlgebraicClosure (ZMod 2)) (hu : IsPrimitiveRoot u 3),
       Nat.card (sampleKernel hu) = 3 ∧ (quotient hu).Δ = 0 ∧ (quotient hu).c₄ = 1 := by
   have : NeZero (3 : ZMod 2) := ⟨by decide⟩
-  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 3
+  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 3
   have hi := quotient_invariants hu (by decide)
   refine ⟨u,hu,sampleKernel_card hu,hi.2.2,?_⟩
   have h3 : (3 : AlgebraicClosure (ZMod 2)) = 1 := by
@@ -127,7 +127,7 @@ theorem characteristic_three_example :
     ∃ (u : AlgebraicClosure (ZMod 3)) (hu : IsPrimitiveRoot u 5),
       Nat.card (sampleKernel hu) = 5 ∧ (quotient hu).Δ = 0 ∧ (quotient hu).c₄ = 1 := by
   have : NeZero (5 : ZMod 3) := ⟨by decide⟩
-  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 3)) 5
+  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 3)) 5
   have hi := quotient_invariants hu (by decide)
   refine ⟨u,hu,sampleKernel_card hu,hi.2.2,?_⟩
   have h5 : (5 : AlgebraicClosure (ZMod 3)) = -1 := by
@@ -142,7 +142,7 @@ theorem characteristic_two_thirtySeven_example :
     ∃ (u : AlgebraicClosure (ZMod 2)) (hu : IsPrimitiveRoot u 37),
       Nat.card (sampleKernel hu) = 37 ∧ (quotient hu).Δ = 0 ∧ (quotient hu).c₄ = 1 := by
   have : NeZero (37 : ZMod 2) := ⟨by decide⟩
-  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 2)) 37
+  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 2)) 37
   have hi := quotient_invariants hu (by decide)
   have hn : (37 : AlgebraicClosure (ZMod 2)) = 1 := by
     simpa only [map_ofNat,map_one] using congrArg (algebraMap (ZMod 2) (AlgebraicClosure (ZMod 2)))
@@ -154,7 +154,7 @@ theorem characteristic_three_thirtySeven_example :
     ∃ (u : AlgebraicClosure (ZMod 3)) (hu : IsPrimitiveRoot u 37),
       Nat.card (sampleKernel hu) = 37 ∧ (quotient hu).Δ = 0 ∧ (quotient hu).c₄ = 1 := by
   have : NeZero (37 : ZMod 3) := ⟨by decide⟩
-  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure (ZMod 3)) 37
+  obtain ⟨u,hu⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (AlgebraicClosure (ZMod 3)) 37
   have hi := quotient_invariants hu (by decide)
   have hn : (37 : AlgebraicClosure (ZMod 3)) = 1 := by
     simpa only [map_ofNat,map_one] using congrArg (algebraMap (ZMod 3) (AlgebraicClosure (ZMod 3)))

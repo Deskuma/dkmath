@@ -55,10 +55,10 @@ theorem directOrbitSquareRefinement_principal_ideal_scalar_split
     {r : PrimitiveCounterexampleRamifiedProvenance source}
     {p : DirectRealCubicRootPacket source r}
     (t : DirectOrbitSquareRefinementPacket p) :
-    Ideal.span ({modelEquivRingOfIntegers t.gapSquareRoot} : Set O) *
-        Ideal.span ({modelEquivRingOfIntegers t.quotientSquareRoot} : Set O) =
-      Ideal.span ({modelEquivRingOfIntegers
-        (t.powerSplit.gapSplit.a : SevenRealCubicInt)} : Set O) := by
+    Ideal.span (Set.singleton (modelEquivRingOfIntegers t.gapSquareRoot)) *
+        Ideal.span (Set.singleton (modelEquivRingOfIntegers t.quotientSquareRoot)) =
+      Ideal.span (Set.singleton (modelEquivRingOfIntegers
+        (t.powerSplit.gapSplit.a : SevenRealCubicInt))) := by
   obtain ⟨u, hu⟩ := directOrbitSquareRefinement_squareRoots_unit_split t
   let uO : Oˣ := Units.map modelEquivRingOfIntegers.toMonoidHom u
   have hmap :
@@ -128,12 +128,12 @@ theorem directOrbitSquareRefinement_prime_ideal_allocation_xor
       modelEquivRingOfIntegers t.gapSquareRoot *
           modelEquivRingOfIntegers t.quotientSquareRoot ∈ P := by
     have hspan :
-        Ideal.span {modelEquivRingOfIntegers
-          (t.powerSplit.gapSplit.a : SevenRealCubicInt)} ≤ P :=
+        Ideal.span (Set.singleton (modelEquivRingOfIntegers
+          (t.powerSplit.gapSplit.a : SevenRealCubicInt))) ≤ P :=
       (Ideal.span_singleton_le_iff_mem P).mpr hamem
     have hprodideal : gapSquareIdeal t * quotientSquareIdeal t ≤ P := by
-      change (Ideal.span ({modelEquivRingOfIntegers t.gapSquareRoot} : Set O) *
-          Ideal.span ({modelEquivRingOfIntegers t.quotientSquareRoot} : Set O)) ≤ P
+      change (Ideal.span (Set.singleton (modelEquivRingOfIntegers t.gapSquareRoot)) *
+          Ideal.span (Set.singleton (modelEquivRingOfIntegers t.quotientSquareRoot))) ≤ P
       rw [directOrbitSquareRefinement_principal_ideal_scalar_split t]
       exact hspan
     exact hprodideal (Ideal.mul_mem_mul

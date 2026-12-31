@@ -113,10 +113,10 @@ theorem defect_lt_one (v : Valuation F Γ) (x z X Z h T W A B b₂ b₄ b₆ : F
     repeat' first | assumption | apply V.add_mem | apply V.mul_mem
   have hs : s ∈ V := by
     dsimp only [s]
-    repeat' first | assumption | exact natCast_mem V _ | exact intCast_mem V _ | apply V.add_mem | apply V.mul_mem | apply V.neg_mem
+    repeat' first | assumption | exact natCast_mem V _ | apply V.add_mem | apply V.mul_mem | apply V.neg_mem
   have hP : P ∈ V := by
     dsimp only [P]
-    repeat' first | assumption | exact natCast_mem V _ | exact intCast_mem V _ |
+    repeat' first | assumption | exact natCast_mem V _ |
       apply V.add_mem | apply V.sub_mem | apply V.neg_mem | apply V.mul_mem | apply V.pow_mem
   rw [he, map_mul]
   exact (mul_le_of_le_one_right' hP).trans_lt hh

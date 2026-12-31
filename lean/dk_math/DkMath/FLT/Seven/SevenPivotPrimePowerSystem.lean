@@ -163,18 +163,18 @@ private theorem core_first_coordinate_dvd {x y z : ℕ}
       (rightEndpoint_dvd_fst_add_left_cube (z : ℤ) (y : ℤ))
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hres using 1
-    all_goals first | rfl | ring
+    all_goals ring
   · have hs : p.upperModulus ∣ y+z := by
       simpa [hr, endpointRoutingFactorNat] using hend
     have hrow := (Int.natCast_dvd_natCast.mpr hs).trans (by
       convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-      all_goals first | rfl | ring_nf
+      all_goals ring_nf
       norm_num
       ring
     )
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hres using 1
-    all_goals first | rfl | ring
+    all_goals ring
 
 def toPrimePowerSolution {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwaySevenPivotDepthPacket r) :
