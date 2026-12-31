@@ -43,13 +43,13 @@ theorem etaPairHalf_or_fullDensityBlockSchedule_rotationLimit_not_projectively_t
   have hhalfExp :
       etaPairHalfDensityBlockSchedule.scheduledBlockRotationLimit s =
         Complex.exp (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ))) := by
-    have hlog : Real.log (1 + 1 : ℝ) = Real.log 2 := by congr 1 <;> norm_num
+    have hlog : Real.log (1 + 1 : ℝ) = Real.log 2 := by congr 1; norm_num
     simp [etaPairHalfDensityBlockSchedule,
       EtaPairPositiveDensityBlockSchedule.scheduledBlockRotationLimit, hlog]
   have hfullExp :
       etaPairFullDensityBlockSchedule.scheduledBlockRotationLimit s =
         Complex.exp (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ))) := by
-    have hlog : Real.log (1 + 2 : ℝ) = Real.log 3 := by congr 1 <;> norm_num
+    have hlog : Real.log (1 + 2 : ℝ) = Real.log 3 := by congr 1; norm_num
     simp [etaPairFullDensityBlockSchedule,
       EtaPairPositiveDensityBlockSchedule.scheduledBlockRotationLimit, hlog]
   have hproj_sq : ∀ z : ℂ, EtaPairProjectiveUnitRotation z → z ^ 2 = 1 := by

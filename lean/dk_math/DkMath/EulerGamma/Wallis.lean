@@ -18,6 +18,7 @@ namespace DkMath.EulerGamma
 open Real Filter Topology intervalIntegral Pascal.WallisLimitBridge Pascal.WallisCosmicPetalBridge
 
 set_option maxHeartbeats 1000000 in
+-- no-comment#Provisional
 theorem layer_zero_integral {n : ℝ} (hn : 0 < n) :
     (∫ t in (0 : ℝ)..1, layer n 0 t) =
       4 * (log (2 * n + 1) - log (2 * n) - 1 / (2 * n + 1)) := by

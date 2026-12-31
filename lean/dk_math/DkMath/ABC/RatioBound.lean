@@ -7,8 +7,6 @@ Authors: D. and Wise Wolf.
 import DkMath.ABC.Basic
 import DkMath.ABC.Triple
 
-set_option maxHeartbeats 200000
-
 #print "file: DkMath.ABC.RatioBound"
 
 set_option linter.style.longLine false

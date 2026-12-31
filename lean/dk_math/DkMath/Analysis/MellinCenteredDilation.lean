@@ -8,8 +8,6 @@ import DkMath.Analysis.MellinCompactSupportHolomorphic
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Tactic
 
-set_option maxHeartbeats 1000000
-
 /-!
 # Centered Mellin dilation and symmetric second differences
 
@@ -268,6 +266,8 @@ theorem tendsto_centeredMellinSecondDifferenceWeight_zero
   · rw [centeredMellinSecondDifferenceWeight_eq_kernel_mul hτ]
     rw [complexExpSecondDifferenceKernel, ite_eq_right hτ]
 
+set_option maxHeartbeats 1000000 in
+-- no-comment#Provisional
 /-- Every patched centered Mellin second-difference weight is entire under the
 same positive compact-support contract as the undilated Mellin weight.  At
 `τ = 0` this is the polynomially weighted target; away from zero it follows
