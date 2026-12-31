@@ -168,7 +168,7 @@ private theorem pascalCenteredXiMellinQuadraticMultiplier_conj
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
     mellinQuadraticBoxMultiplier ε (starRingEnd ℂ z) =
       starRingEnd ℂ (mellinQuadraticBoxMultiplier ε z) := by
-  sorry
+  exact mellinQuadraticBoxMultiplier_conj hε z
 
 private theorem pascalCenteredXiMellinSecondDifferenceWeight_conj
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :

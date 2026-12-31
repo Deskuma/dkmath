@@ -102,13 +102,79 @@ theorem primeMirrorOffsetGapAt_eq_centeredSigma_sq_mul_cfzpMirrorGapBeam
 
 /-! ## Derivative and regularity at the center -/
 
+set_option maxHeartbeats 1000000 in
+-- The derivative slope and punctured-neighborhood gluing need extra reduction fuel.
 theorem tendsto_cfzpMirrorAmplitudeDifferenceBeam_zero
     (q : ℕ) :
     Tendsto
       (cfzpMirrorAmplitudeDifferenceBeam q)
       (nhds 0)
       (nhds (-2 * Real.log (q : ℝ))) := by
-  sorry
+  have hleftArg :
+      HasDerivAt (fun δ : ℝ => -δ * Real.log (q : ℝ))
+        (-Real.log (q : ℝ)) 0 := by
+    simpa using
+      ((hasDerivAt_id' (𝕜 := ℝ) 0).neg.mul_const
+        (Real.log (q : ℝ)))
+  have hrightArg :
+      HasDerivAt (fun δ : ℝ => δ * Real.log (q : ℝ))
+        (Real.log (q : ℝ)) 0 :=
+    hasDerivAt_mul_const (Real.log (q : ℝ))
+  have hleft :=
+    (Real.hasDerivAt_exp ((fun δ : ℝ => -δ * Real.log (q : ℝ)) 0)).comp
+      0 hleftArg
+  have hright :=
+    (Real.hasDerivAt_exp ((fun δ : ℝ => δ * Real.log (q : ℝ)) 0)).comp
+      0 hrightArg
+  have hleft' :
+      HasDerivAt (fun δ : ℝ => Real.exp (-δ * Real.log (q : ℝ)))
+        (-Real.log (q : ℝ)) 0 := by
+    simpa only [Function.comp_def, Real.exp_zero, zero_mul, neg_zero, one_mul]
+      using hleft
+  have hright' :
+      HasDerivAt (fun δ : ℝ => Real.exp (δ * Real.log (q : ℝ)))
+        (Real.log (q : ℝ)) 0 := by
+    simpa only [Function.comp_def, Real.exp_zero, zero_mul, one_mul] using hright
+  have hdiff := hleft'.sub hright'
+  have hslope := hdiff.tendsto_slope_zero
+  have hslope' :
+      Tendsto
+        (fun t : ℝ => t⁻¹ *
+          (Real.exp (-t * Real.log (q : ℝ)) -
+            Real.exp (t * Real.log (q : ℝ))))
+        (𝓝[≠] 0) (nhds (-2 * Real.log (q : ℝ))) := by
+    rw [show -2 * Real.log (q : ℝ) =
+      -Real.log (q : ℝ) - Real.log (q : ℝ) by ring]
+    simpa only [smul_eq_mul, add_zero, zero_add, sub_zero, Pi.sub_apply,
+      Real.exp_zero, zero_mul, neg_zero, one_mul, sub_self] using hslope
+  have hzero : cfzpMirrorAmplitudeDifference q 0 = 0 := by
+    simp [cfzpMirrorAmplitudeDifference, primeMirrorLeftAmplitude,
+      primeMirrorRightAmplitude]
+  have hzero' :
+      primeMirrorLeftAmplitude q 0 - primeMirrorRightAmplitude q 0 = 0 := by
+    simp [primeMirrorLeftAmplitude, primeMirrorRightAmplitude]
+  have hpunct :
+      Tendsto
+        (fun δ : ℝ => cfzpMirrorAmplitudeDifference q δ / δ)
+        (𝓝[≠] 0)
+        (nhds (-2 * Real.log (q : ℝ))) := by
+    simpa [primeMirrorLeftAmplitude, primeMirrorRightAmplitude,
+      div_eq_mul_inv, smul_eq_mul, hzero, hzero', mul_comm] using hslope'
+  have hbeam_punct :
+      Tendsto (cfzpMirrorAmplitudeDifferenceBeam q)
+        (𝓝[≠] 0) (nhds (-2 * Real.log (q : ℝ))) := by
+    apply hpunct.congr'
+    filter_upwards [self_mem_nhdsWithin] with δ hδ
+    have hδ' : δ ≠ 0 := by
+      simpa only [Set.mem_compl_iff, Set.mem_singleton_iff] using hδ
+    rw [cfzpMirrorAmplitudeDifferenceBeam, ite_eq_right hδ']
+  rw [← nhdsNE_sup_pure 0]
+  refine hbeam_punct.sup ?_
+  have hpure :
+      Tendsto (cfzpMirrorAmplitudeDifferenceBeam q) (pure 0)
+        (nhds (cfzpMirrorAmplitudeDifferenceBeam q 0)) :=
+    tendsto_pure_nhds _ _
+  simpa only [cfzpMirrorAmplitudeDifferenceBeam_zero] using hpure
 
 theorem continuousAt_cfzpMirrorAmplitudeDifferenceBeam_zero
     (q : ℕ) :

@@ -475,6 +475,11 @@ theorem continuous_pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel_right
   exact (hnode.pow 2).mul
     (Complex.continuous_exp.comp (Complex.continuous_ofReal.mul hnode))
 
+attribute [local irreducible]
+  pascalCenteredXiPrimeSideQuadraticizationTopAmplitude
+
+set_option maxHeartbeats 1000000 in
+-- Product-space integrability unfolds the compact-box kernel and amplitude.
 theorem pascalCenteredXiPrimeSideQuadraticization_topBoxFeature_integrableOn_rectangle
     (ε : ℝ) (W : PascalCenteredXiResidueTransportWindow) :
     IntegrableOn
@@ -483,7 +488,57 @@ theorem pascalCenteredXiPrimeSideQuadraticization_topBoxFeature_integrableOn_rec
       (Set.uIoc W.rectangle.σ (1 - W.rectangle.σ) ×ˢ
         Set.uIoc (-ε) ε)
       volume := by
-  sorry
+  let A : Set ℝ := Set.uIoc W.rectangle.σ (1 - W.rectangle.σ)
+  let B : Set ℝ := Set.uIoc (-ε) ε
+  let K : Set (ℝ × ℝ) :=
+    Set.uIcc W.rectangle.σ (1 - W.rectangle.σ) ×ˢ Set.uIcc (-ε) ε
+  have hamp : IntegrableOn
+      (pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W) A volume := by
+    exact intervalIntegrable_iff.mp
+      (pascalCenteredXiPrimeSideQuadraticizationTopAmplitude_intervalIntegrable W)
+  have hone : IntegrableOn (fun _ : ℝ => (1 : ℂ)) B volume := by
+    exact intervalIntegrable_iff.mp
+      (intervalIntegrable_const (μ := volume) (a := -ε) (b := ε))
+  have hampProd : IntegrableOn
+      (fun p : ℝ × ℝ =>
+        pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W p.1 * (1 : ℂ))
+      (A ×ˢ B) volume := by
+    change Integrable
+      (fun p : ℝ × ℝ =>
+        pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W p.1 * (1 : ℂ))
+      (volume.restrict (A ×ˢ B))
+    rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
+    exact hamp.mul_prod hone
+  have hampLift : IntegrableOn
+      (fun p : ℝ × ℝ =>
+        pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W p.1)
+      (A ×ˢ B) volume := by
+    simpa using hampProd
+  have hK : IsCompact K := by
+    exact isCompact_uIcc.prod isCompact_uIcc
+  have hAK : A ×ˢ B ⊆ K := by
+    exact Set.prod_mono Set.uIoc_subset_uIcc Set.uIoc_subset_uIcc
+  have hkernel : ContinuousOn
+      (Function.uncurry
+        (pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel W)) K :=
+    (continuous_pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel W).continuousOn
+  have hmul : IntegrableOn
+      (fun p : ℝ × ℝ =>
+        pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel W p.1 p.2 *
+          pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W p.1)
+      (A ×ˢ B) volume :=
+    IntegrableOn.continuousOn_mul_of_subset hkernel hampLift
+      hK (measurableSet_uIoc.prod measurableSet_uIoc) hAK
+  have heq :
+      Function.uncurry
+          (pascalCenteredXiPrimeSideQuadraticizationTopBoxFeature W) =
+        (fun p : ℝ × ℝ =>
+          pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel W p.1 p.2 *
+            pascalCenteredXiPrimeSideQuadraticizationTopAmplitude W p.1) := by
+    funext p
+    rfl
+  rw [heq]
+  simpa [A, B] using hmul
 
 theorem pascalCenteredXiPrimeSideQuadraticization_topBoxFeature_intervalIntegral_swap
     {ε : ℝ} (W : PascalCenteredXiResidueTransportWindow)
@@ -1457,19 +1512,52 @@ theorem pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_eq_normSq
   rw [Complex.normSq_eq_conj_mul_self]
   ring
 
+set_option maxHeartbeats 1000000 in
+-- The complex cast and interval-integral congruence need extra reduction fuel.
 theorem pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_integral_eq_gramEnergy
     {ε : ℝ} (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
     (pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy ε W X : ℂ) =
       ((2 * ε : ℝ)⁻¹ : ℂ) *
         ∫ u in (-ε)..ε,
           pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
-  sorry
+  have hInt :
+      (∫ u in (-ε)..ε,
+        (Complex.normSq
+          (pascalCenteredXiPrimeSideQuadraticizationAggregatedBoxFeature W X u) : ℂ)) =
+      ∫ u in (-ε)..ε,
+        pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [] with u hu
+    exact (pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_eq_normSq
+      W X u).symm
+  calc
+    (pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy ε W X : ℂ) =
+        ((2 * ε : ℝ)⁻¹ : ℂ) *
+          ∫ u in (-ε)..ε,
+            (Complex.normSq
+              (pascalCenteredXiPrimeSideQuadraticizationAggregatedBoxFeature W X u) : ℂ) := by
+      unfold pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy
+      push_cast
+      rw [← intervalIntegral.integral_ofReal]
+    _ = ((2 * ε : ℝ)⁻¹ : ℂ) *
+        ∫ u in (-ε)..ε,
+          pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
+      rw [hInt]
 
 theorem pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy_nonneg
     {ε : ℝ} (hε : 0 < ε)
     (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
     0 ≤ pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy ε W X := by
-  sorry
+  unfold pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy
+  have hscale : 0 ≤ (2 * ε)⁻¹ := by positivity
+  have hinterval : -ε ≤ ε := by linarith
+  have hmass :
+      0 ≤ ∫ u in (-ε)..ε,
+        Complex.normSq
+          (pascalCenteredXiPrimeSideQuadraticizationAggregatedBoxFeature W X u) := by
+    apply intervalIntegral.integral_nonneg_of_ae hinterval
+    exact Filter.Eventually.of_forall (fun u => Complex.normSq_nonneg _)
+  exact mul_nonneg hscale hmass
 
 /-- The normalized square energy obtained from the `+1` polarization shift. -/
 noncomputable def pascalCenteredXiPrimeSideQuadraticizationShiftedPlusEnergy
@@ -1636,6 +1724,8 @@ theorem pascalCenteredXiPrimeSideQuadraticization_weighted_source_eq_normalized_
 
 /-! ## Gate P2-A: finite rectangle certificate -/
 
+set_option maxHeartbeats 1000000 in
+-- Product measure reduction checks the finite vertical amplitude integrability.
 /-- The `t`-only source amplitude lifts to the finite product rectangle. -/
 theorem pascalCenteredXiPrimeSideQuadraticization_verticalAmplitude_product_integrable
     (ε : ℝ) (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
@@ -1645,7 +1735,24 @@ theorem pascalCenteredXiPrimeSideQuadraticization_verticalAmplitude_product_inte
           (1 : ℂ))
       (Set.uIoc (-W.rectangle.T) W.rectangle.T ×ˢ Set.uIoc (-ε) ε)
       volume := by
-  sorry
+  have ht : Integrable
+      (pascalCenteredXiPrimeSideQuadraticizationVerticalAmplitude W X)
+      (volume.restrict (Set.uIoc (-W.rectangle.T) W.rectangle.T)) :=
+    (intervalIntegrable_iff.mp
+      (pascalCenteredXiPrimeSideQuadraticizationVerticalAmplitude_intervalIntegrable W X))
+  have hu : Integrable (fun _ : ℝ => (1 : ℂ))
+      (volume.restrict (Set.uIoc (-ε) ε)) := by
+    exact intervalIntegrable_iff.mp
+      (intervalIntegrable_const (μ := volume) (a := -ε) (b := ε) :
+        IntervalIntegrable (fun _ : ℝ => (1 : ℂ)) volume (-ε) ε)
+  change Integrable
+    (fun p : ℝ × ℝ =>
+      pascalCenteredXiPrimeSideQuadraticizationVerticalAmplitude W X p.1 *
+        (1 : ℂ))
+    (volume.restrict
+      (Set.uIoc (-W.rectangle.T) W.rectangle.T ×ˢ Set.uIoc (-ε) ε))
+  rw [Measure.volume_eq_prod, ← Measure.prod_restrict]
+  exact ht.mul_prod hu
 
 /-- The complete box feature is integrable on every finite rectangle.  The
 kernel is continuous on a compact closed rectangle, while the source

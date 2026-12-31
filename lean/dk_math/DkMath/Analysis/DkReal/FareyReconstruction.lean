@@ -79,9 +79,16 @@ def decode : DkMath.Analysis.DkReal where
     exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds ht
       (fun n => (e.interval n).width_nonneg) e.width_le
 
+set_option maxHeartbeats 1000000 in
+-- The all-interval semantic-value characterization reduces the nested decoder.
 theorem decode_value {y : ℝ} (h : ∀ n, |(partialCenter e.term n : ℝ) - y| ≤ e.error n) :
     semanticValue e.decode = y :=
-  by sorry
+  by
+    have hmem : ∀ n, y ∈ Set.Icc (lowerReal e.decode n) (upperReal e.decode n) := by
+      intro n
+      change (e.lower n : ℝ) ≤ y ∧ y ≤ (e.upper n : ℝ)
+      exact e.contains h n
+    exact (eq_semanticValue_of_mem_all_intervals e.decode y hmem).symm
 
 end FareyExpansion
 
