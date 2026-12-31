@@ -174,13 +174,31 @@ noncomputable def pascalCenteredXiPrimeSideFiniteResidualTopMellinWeightDerivati
     (pascalOrdinaryToCentered
       (pascalSymmetricRectangleTopEdge u W.rectangle.T))
 
+set_option maxHeartbeats 1000000 in
+-- The chain rule unfolds the Mellin weight and affine centered path.
 theorem pascalCenteredXiPrimeSideFiniteResidualTopMellinWeight_hasDerivAt
     {ε : ℝ} (hε : 0 < ε)
     (W : PascalCenteredXiResidueTransportWindow) {u : ℝ} :
     HasDerivAt
       (pascalCenteredXiPrimeSideFiniteResidualTopMellinWeight ε W)
       (pascalCenteredXiPrimeSideFiniteResidualTopMellinWeightDerivative ε W u) u := by
-  sorry
+  have hpath : HasDerivAt
+      (fun v : ℝ => pascalOrdinaryToCentered
+        (pascalSymmetricRectangleTopEdge v W.rectangle.T)) (1 : ℂ) u := by
+    change HasDerivAt (fun v : ℝ =>
+      ((v : ℂ) + (W.rectangle.T : ℂ) * Complex.I) - criticalLineCenter) 1 u
+    simpa using (((hasDerivAt_id (u : ℂ)).comp_ofReal).add_const
+      ((W.rectangle.T : ℂ) * Complex.I)).sub_const criticalLineCenter
+  have hw := (pascalCenteredXiMellinSecondDifferenceWeight_differentiable
+    (ε := ε) (τ := 0) hε
+      (pascalOrdinaryToCentered
+        (pascalSymmetricRectangleTopEdge u W.rectangle.T))).hasDerivAt
+  have hcomp := hw.comp u hpath
+  change HasDerivAt
+    (fun v : ℝ => pascalCenteredXiPrimeSideFiniteResidualTopMellinWeight ε W v) _ u
+  simpa [Function.comp_def,
+    pascalCenteredXiPrimeSideFiniteResidualTopMellinWeight,
+    pascalCenteredXiPrimeSideFiniteResidualTopMellinWeightDerivative] using hcomp
 
 theorem pascalCenteredXiPrimeSideFiniteResidualTopMellinWeightReal_hasDerivAt
     {ε : ℝ} (hε : 0 < ε)

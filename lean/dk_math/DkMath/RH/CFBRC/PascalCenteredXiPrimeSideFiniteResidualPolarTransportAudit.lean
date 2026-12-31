@@ -61,6 +61,8 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_ne_zero
   exact pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual_ne_zero_on_safe_top
     hSafe hu
 
+set_option maxHeartbeats 1000000 in
+-- The chain rule proof reduces the residual path and its logarithmic derivative.
 theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_hasDerivAt
     {W : PascalCenteredXiResidueTransportWindow}
     (hSafe : IsPascalCenteredXiTopLogDerivDecompositionSafe W)
@@ -70,7 +72,45 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_hasDerivAt
       (pascalCenteredXiPrimeSideFiniteResidualTopPath X W)
       (-pascalCenteredXiPrimeSideFiniteResidualLogRate X W u *
         pascalCenteredXiPrimeSideFiniteResidualTopPath X W u) u := by
-  sorry
+  dsimp [pascalCenteredXiPrimeSideFiniteResidualTopPath,
+    pascalCenteredXiPrimeSideFiniteResidualLogRate]
+  dsimp [IsPascalCenteredXiTopLogDerivDecompositionSafe] at hSafe
+  have hs := hSafe u hu
+  have hR := pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual_hasDerivAt
+    X hs.2.1
+  have hpath : HasDerivAt (fun v : ℝ =>
+      pascalSymmetricRectangleTopEdge v W.rectangle.T) (1 : ℂ) u := by
+    change HasDerivAt (fun v : ℝ =>
+      (v : ℂ) + (W.rectangle.T : ℂ) * Complex.I) 1 u
+    simpa using (((hasDerivAt_id (u : ℂ)).comp_ofReal).add_const
+      ((W.rectangle.T : ℂ) * Complex.I))
+  have hcomp := hR.comp u hpath
+  have hrel :
+      deriv (fun z : ℂ =>
+        pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual X z)
+        (pascalSymmetricRectangleTopEdge u W.rectangle.T) =
+        -pascalCenteredXiPrimeSideFiniteResidualLogRate X W u *
+          pascalCenteredXiPrimeSideFiniteResidualTopPath X W u := by
+    simp only [pascalCenteredXiPrimeSideFiniteResidualLogRate,
+      pascalCenteredXiPrimeSideFiniteResidualTopPath]
+    rw [logDeriv_apply]
+    have hne := pascalCenteredXiPrimeSideFiniteResidualTopPath_ne_zero
+      (X := X) hSafe hu
+    have hneR : pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual X
+        (pascalSymmetricRectangleTopEdge u W.rectangle.T) ≠ 0 := by
+      simpa [pascalCenteredXiPrimeSideFiniteResidualTopPath] using hne
+    field_simp [hne]
+  rw [← hR.deriv] at hcomp
+  change HasDerivAt (fun v : ℝ =>
+    pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual X
+      (pascalSymmetricRectangleTopEdge v W.rectangle.T)) _ u
+  change HasDerivAt (fun v : ℝ =>
+    pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual X
+      (pascalSymmetricRectangleTopEdge v W.rectangle.T)) _ u at hcomp
+  convert hcomp using 1
+  · rw [hrel]
+    simp [pascalCenteredXiPrimeSideFiniteResidualLogRate,
+      pascalCenteredXiPrimeSideFiniteResidualTopPath]
 
 noncomputable def pascalCenteredXiPrimeSideFiniteResidualNormSq
     (X : ℕ) (W : PascalCenteredXiResidueTransportWindow) (u : ℝ) : ℝ :=

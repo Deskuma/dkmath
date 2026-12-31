@@ -74,18 +74,20 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopCentered_mirror
   rw [hhalf]
   ring
 
-set_option maxHeartbeats 10000000 in
 theorem pascalCenteredXiPrimeSideFiniteResidual_top_safe_mirror
     {W : PascalCenteredXiResidueTransportWindow}
     {u : ℝ} (hu : u ∈ Set.uIcc W.rectangle.σ (1 - W.rectangle.σ)) :
     1 - u ∈ Set.uIcc W.rectangle.σ (1 - W.rectangle.σ) := by
-  sorry
+  have hσ : 1 - W.rectangle.σ ≤ W.rectangle.σ := by
+    linarith [W.rectangle.hσ]
+  rw [Set.uIcc_of_ge hσ] at hu ⊢
+  exact ⟨by linarith [hu.2], by linarith [hu.1]⟩
 
 private theorem pascalCenteredXiMellinQuadraticMultiplier_conj_cs35
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
     mellinQuadraticBoxMultiplier ε (starRingEnd ℂ z) =
       starRingEnd ℂ (mellinQuadraticBoxMultiplier ε z) := by
-  sorry
+  exact mellinQuadraticBoxMultiplier_conj hε z
 
 private theorem pascalCenteredXiMellinSecondDifferenceWeight_conj_cs35
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :

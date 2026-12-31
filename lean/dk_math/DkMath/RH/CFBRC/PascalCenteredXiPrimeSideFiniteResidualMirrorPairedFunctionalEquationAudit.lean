@@ -76,7 +76,10 @@ theorem pascalCenteredXiPrimeSideFiniteEulerCompensator_conj
         (pascalCenteredXiPrimeSideFiniteEulerCompensator X
           (starRingEnd ℂ s)) =
       pascalCenteredXiPrimeSideFiniteEulerCompensator X s := by
-  sorry
+  unfold pascalCenteredXiPrimeSideFiniteEulerCompensator
+  rw [← Complex.exp_conj]
+  rw [map_neg, pascalCenteredXiPrimeSideFiniteEulerLogPotential_conj]
+  simp only [starRingEnd_apply, star_star]
 
 theorem pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual_conj
     (X : ℕ) (s : ℂ) :

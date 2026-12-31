@@ -87,7 +87,28 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_forwardPolarized
     pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar ε W X =
       (1 / Real.pi) *
         cfzpProjectedMirrorForwardPolarizedInteractionIntegral ε X W := by
-  sorry
+  have hbase :=
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_projectedPolarized_half_integral
+      hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
+  have hInt :
+      (∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+        (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+          cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4) =
+      cfzpProjectedMirrorForwardPolarizedInteractionIntegral ε X W := by
+    unfold cfzpProjectedMirrorForwardPolarizedInteractionIntegral
+    rw [intervalIntegral.integral_symm, ← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_congr
+    intro u hu
+    ring
+  calc
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar ε W X =
+        (1 / Real.pi) *
+          ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+            (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+              cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := hbase
+    _ = (1 / Real.pi) *
+          cfzpProjectedMirrorForwardPolarizedInteractionIntegral ε X W := by
+        rw [hInt]
 
 /-! ## B. Rectangle background and completion remainder -/
 
