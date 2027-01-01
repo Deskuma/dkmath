@@ -46,9 +46,9 @@ theorem exists_preimage_of_pow_card_eq (F K : Type*) [Field F] [Fintype F] [Fiel
       simp only [P, f, Option.elim_some, eval_sub, eval_pow, eval_X]
       rw [← map_pow, FiniteField.pow_card, sub_self]
   have hd : P.natDegree < Fintype.card (Option F) := by
-    rw [FiniteField.X_pow_card_sub_X_natDegree_eq K Fintype.one_lt_card, Fintype.card_option]
+    rw [Polynomial.natDegree_X_pow_sub_X (Fintype.one_lt_card (α := F)), Fintype.card_option]
     omega
-  exact (FiniteField.X_pow_card_sub_X_ne_zero K Fintype.one_lt_card)
+  exact (Polynomial.X_pow_sub_X_ne_zero (R := K) (Fintype.one_lt_card (α := F)))
     (Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero P hf hroot hd)
 
 end DkMath.Lib.NumberTheory.FiniteFieldFrobeniusFixed

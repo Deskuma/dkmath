@@ -22,8 +22,7 @@ def sevenAxisDepth (x : TraceOneInt (-2)) : ℕ :=
 
 /-- Zero is absence of a core and is assigned depth zero. -/
 @[simp] theorem sevenAxisDepth_zero : sevenAxisDepth 0 = 0 := by
-  simp [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm,
-    padicValNat_zero_right]
+  simp [sevenAxisDepth, DkMath.NumberTheory.TraceOneQuadratic.norm, Nat.padicValNat_def]
 
 /-- A nonzero discriminant `-7` core has strictly positive norm. -/
 theorem norm_pos_of_ne_zero {x : TraceOneInt (-2)} (hx : x ≠ 0) :
@@ -52,8 +51,10 @@ theorem sevenAxis_pow_dvd_iff_le_sevenAxisDepth
     sevenAxis ^ n ∣ x ↔ n ≤ sevenAxisDepth x := by
   rw [sevenAxis_pow_dvd_iff_pow_seven_dvd_norm,
     pow_seven_dvd_norm_iff_pow_seven_dvd_natAbs_norm]
-  exact @padicValNat_dvd_iff_le 7 (Fact.mk (by norm_num))
-    (Int.natAbs (tqNorm x)) n (natAbs_norm_ne_zero_of_ne_zero hx)
+  rw [sevenAxisDepth, Nat.padicValNat_def]
+  exact Nat.pow_dvd_iff_le_multiplicity (p := 7) (k := n)
+    (n := Int.natAbs (tqNorm x)) (by norm_num)
+    (natAbs_norm_ne_zero_of_ne_zero hx)
 
 /-- The maximal depth is attained. -/
 theorem sevenAxis_pow_depth_dvd {x : TraceOneInt (-2)} (hx : x ≠ 0) :
@@ -120,7 +121,8 @@ theorem exists_terminal_sevenAxis_core
 theorem sevenAxisDepth_sevenAxis_pow (n : ℕ) :
     sevenAxisDepth (sevenAxis ^ n) = n := by
   rw [sevenAxisDepth, norm_sevenAxis_pow]
-  norm_num [Int.natAbs_pow]
+  rw [Int.natAbs_pow, Nat.padicValNat_def]
+  norm_num
 
 /-- The cyclotomic coordinate depth is transparently the valuation of its
 homogeneous seventh cyclotomic norm. -/

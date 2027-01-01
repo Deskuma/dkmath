@@ -107,17 +107,9 @@ lemma exists_primeFactor_factorization_not_dvd_of_not_isPow
   exact ⟨q, hqPrime, hqDvd, hq⟩
 
 /-- `Nat.Prime q` のもとで `padicValNat q u` は `u.factorization q` と一致する。 -/
-lemma padicValNat_eq_factorization {q u : ℕ} (hq : Nat.Prime q) (hu0 : u ≠ 0) :
+lemma padicValNat_eq_factorization {q u : ℕ} (hq : Nat.Prime q) (_hu0 : u ≠ 0) :
     padicValNat q u = u.factorization q := by
-  classical
-  have : Fact q.Prime := ⟨hq⟩
-  apply Nat.le_antisymm
-  · have hdiv : q ^ padicValNat q u ∣ u := by
-      simpa using (pow_padicValNat_dvd (p := q) (n := u))
-    exact (hq.pow_dvd_iff_le_factorization hu0).1 hdiv
-  · have hdiv : q ^ u.factorization q ∣ u :=
-      (hq.pow_dvd_iff_le_factorization hu0).2 le_rfl
-    exact (@padicValNat_dvd_iff_le q (Fact.mk hq) u (u.factorization q) hu0).1 hdiv
+  rw [Nat.padicValNat_def, Nat.multiplicity_eq_factorization hq]
 
 /-- factorization 版の `¬ p ∣ ...` を `padicValNat` 版へ運ぶ薄い橋。 -/
 lemma not_dvd_padicValNat_of_not_dvd_factorization

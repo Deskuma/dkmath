@@ -439,7 +439,7 @@ padicValNat の乗法性より：
 padicValNat q (a^d - b^d) = padicValNat q (a - b) + padicValNat q N
 
 **証明の方針:**
-Mathlib の padicValNat.mul を使用する。
+Mathlib の Nat.multiplicity_mul を使用する。
 ただし、a - b と N が両方とも非零であることを示す必要がある。
 
 **応用:**
@@ -453,11 +453,11 @@ lemma padicValNat_factorization {a b d q N : ℕ} (_hd : 0 < d) (hab : b < a)
     padicValNat q (a ^ d - b ^ d) = padicValNat q (a - b) + padicValNat q N := by
   -- a - b ≠ 0 を示す
   have hab_ne : a - b ≠ 0 := Nat.sub_ne_zero_of_lt hab
-  -- hfactor を使って padicValNat.mul を適用
+  -- hfactor を使って Nat.multiplicity_mul を適用
   rw [hfactor]
   -- Fact q.Prime のインスタンスを作成
-  have : Fact q.Prime := ⟨hq_prime⟩
-  exact padicValNat.mul hab_ne hN
+  let : Fact q.Prime := ⟨hq_prime⟩
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul hab_ne hN)
 
 /-- 原始素因子と G の関係（padicValNat の帰着）— ✅ 完成！NEW!
 
@@ -506,7 +506,8 @@ lemma padicValNat_of_primitive_prime_factor_via_G {a b d q : ℕ}
   -- padicValNat の乗法性を適用して等式を得る
   have hpadic := padicValNat_factorization hd hab hq_prime hfactor hN_ne
   -- q ∤ a - b より padicValNat q (a - b) = 0
-  have hpadic_zero : padicValNat q (a - b) = 0 := padicValNat.eq_zero_of_not_dvd hq_ndiv
+  have hpadic_zero : padicValNat q (a - b) = 0 := by
+    simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hq_ndiv)
   rw [hpadic_zero, zero_add] at hpadic
   -- 結論：存在を提示
   exact ⟨N, hN_ne, hfactor, hpadic⟩  -- or use N
@@ -572,7 +573,8 @@ G 全体の padicValNat も小さい可能性がある。
 lemma kummer_theorem_for_binomial_coeff (p n k : ℕ) [hp : Fact p.Prime] (hkn : k ≤ n) :
     (p - 1) * padicValNat p (choose n k) =
     (p.digits k).sum + (p.digits (n - k)).sum - (p.digits n).sum := by
-  exact sub_one_mul_padicValNat_choose_eq_sub_sum_digits hkn
+  simpa only [Nat.padicValNat_def] using
+    (sub_one_mul_multiplicity_choose_eq_sub_sum_digits (p := p) hkn)
 
 -- ========================================
 -- § 3d. d = 3 での Lucas/Kummer 定理の適用（具体例）— ✅ 大きく進展！
@@ -669,9 +671,9 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        have : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
         -- padicValNat 3 3 = 1
-        exact padicValNat_self
+        simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
     · -- q ≠ 3 の場合
       -- q | 3 かつ q ≠ 3 かつ q は素数 ⇒ 矛盾
@@ -698,7 +700,8 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
           rw [q_eq_2] at h_dvd
           have : ¬ 2 ∣ 3 := by norm_num
           exact this h_dvd
-      have : padicValNat q 3 = 0 := padicValNat.eq_zero_of_not_dvd hdvd
+      have : padicValNat q 3 = 0 := by
+        simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hdvd)
       rw [this]
       omega
   · -- k = 2: C(3, 2) = 3
@@ -708,8 +711,8 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        have : Fact (Nat.Prime 3) := ⟨h3_prime⟩
-        exact padicValNat_self
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
     · -- q ≠ 3 の場合
       have hdvd : ¬ q ∣ 3 := by
@@ -732,14 +735,15 @@ lemma padicValNat_binomial_coeff_three (k q : ℕ) (hk : k ∈ ({1, 2, 3} : Fins
           rw [q_eq_2] at h_dvd
           have : ¬ 2 ∣ 3 := by norm_num
           exact this h_dvd
-      have : padicValNat q 3 = 0 := padicValNat.eq_zero_of_not_dvd hdvd
+      have : padicValNat q 3 = 0 := by
+        simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hdvd)
       rw [this]
       omega
   · -- k = 3: C(3, 3) = 1
     simp only [Nat.choose_self]
     have : padicValNat q 1 = 0 := by
       have : ¬ q ∣ 1 := Nat.Prime.not_dvd_one hq
-      exact padicValNat.eq_zero_of_not_dvd this
+      simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd this)
     rw [this]
     omega
 
@@ -760,7 +764,7 @@ q = 3 の場合でも、各係数の padicValNat 3 ≤ 1
 **証明:**
 padicValNat q 1 = 0 は明らか（q ∤ 1）
 padicValNat q 3 ≤ 1 は場合分け：
-- q = 3: padicValNat 3 3 = 1（padicValNat_self）
+- q = 3: padicValNat 3 3 = 1（Nat.Prime.multiplicity_self）
 - q ≠ 3: q が素数で q | 3 ⇒ q = 3 より矛盾、よって padicValNat q 3 = 0
 
 **次のステップ:**
@@ -777,14 +781,14 @@ lemma padicValNat_G_three_coeffs_le_one (q : ℕ) (hq : Nat.Prime q) :
     padicValNat q 1 = 0 ∧ padicValNat q 3 ≤ 1 := by
   constructor
   · have : ¬ q ∣ 1 := Nat.Prime.not_dvd_one hq
-    exact padicValNat.eq_zero_of_not_dvd this
+    simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd this)
   · by_cases hq3 : q = 3
     · -- q = 3 の場合
       rw [hq3]
       have : padicValNat 3 3 = 1 := by
         have h3_prime : Nat.Prime 3 := Nat.prime_three
-        have : Fact (Nat.Prime 3) := ⟨h3_prime⟩
-        exact padicValNat_self
+        let : Fact (Nat.Prime 3) := ⟨h3_prime⟩
+        simpa only [Nat.padicValNat_def] using (Nat.Prime.multiplicity_self (p := 3))
       rw [this]
     · -- q ≠ 3 の場合
       have hdvd : ¬ q ∣ 3 := by
@@ -807,7 +811,8 @@ lemma padicValNat_G_three_coeffs_le_one (q : ℕ) (hq : Nat.Prime q) :
           rw [q_eq_2] at h_dvd
           have : ¬ 2 ∣ 3 := by norm_num
           exact this h_dvd
-      have : padicValNat q 3 = 0 := padicValNat.eq_zero_of_not_dvd hdvd
+      have : padicValNat q 3 = 0 := by
+        simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hdvd)
       rw [this]
       omega
 
@@ -1055,7 +1060,8 @@ lemma padicValNat_le_one_of_prime_divisor_case_three {a b q : ℕ}
   have hpadic := padicValNat_factorization hd hab_lt hq_prime hfactor hN_ne
   -- q ∤ a - b より padicValNat q (a - b) = 0、したがって帰着先に等しい
   have hpadic_eq : padicValNat q (a ^ 3 - b ^ 3) = padicValNat q (GN 3 (a - b) b) := by
-    have : padicValNat q (a - b) = 0 := padicValNat.eq_zero_of_not_dvd hq_ndiv
+    have : padicValNat q (a - b) = 0 := by
+      simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hq_ndiv)
     rw [this, zero_add] at hpadic
     exact hpadic
   have hG_eq : GN 3 (a - b) b = a ^ 2 + a * b + b ^ 2 := by

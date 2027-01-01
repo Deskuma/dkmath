@@ -118,21 +118,25 @@ theorem AwayValuationTransferPacket.fortyNine_dvd_carrier_iff {x y z : ℕ}
   have hv0 : Int.natAbs p.normal.root.snd ≠ 0 := p.root_snd_abs_pos.ne'
   constructor
   · intro h49
-    have htwo : 2 ≤ padicValNat 7 p.carrier :=
-      (@padicValNat_dvd_iff_le 7 inferInstance p.carrier 2 hc0).mp (by simpa using h49)
+    have htwo : 2 ≤ padicValNat 7 p.carrier := by
+      simpa only [Nat.padicValNat_def] using
+        ((@multiplicity_dvd_iff_le 7 inferInstance p.carrier 2 hc0).mp (by simpa using h49))
     have hone : 1 ≤ padicValNat 7 (Int.natAbs p.normal.root.snd) := by
       rw [p.valuation_eq] at htwo
       omega
-    have h7abs : 7 ∣ Int.natAbs p.normal.root.snd :=
-      (@padicValNat_dvd_iff_le 7 inferInstance _ 1 hv0).mpr hone
+    have h7abs : 7 ∣ Int.natAbs p.normal.root.snd := by
+      apply (@multiplicity_dvd_iff_le 7 inferInstance _ 1 hv0).mpr
+      simpa only [Nat.padicValNat_def] using hone
     exact Int.natCast_dvd.mpr h7abs
   · intro h7
     have h7abs : 7 ∣ Int.natAbs p.normal.root.snd := Int.natCast_dvd.mp h7
-    have hone : 1 ≤ padicValNat 7 (Int.natAbs p.normal.root.snd) :=
-      (@padicValNat_dvd_iff_le 7 inferInstance _ 1 hv0).mp h7abs
-    apply (@padicValNat_dvd_iff_le 7 inferInstance p.carrier 2 hc0).mpr
-    rw [p.valuation_eq]
-    omega
+    have hone : 1 ≤ padicValNat 7 (Int.natAbs p.normal.root.snd) := by
+      simpa only [Nat.padicValNat_def] using
+        ((@multiplicity_dvd_iff_le 7 inferInstance _ 1 hv0).mp h7abs)
+    apply (@multiplicity_dvd_iff_le 7 inferInstance p.carrier 2 hc0).mpr
+    simpa only [Nat.padicValNat_def] using show 2 ≤ padicValNat 7 p.carrier by
+      rw [p.valuation_eq]
+      omega
 
 theorem AwayValuationTransferPacket.root_snd_depth_lt_carrier {x y z : ℕ}
     (p : AwayValuationTransferPacket x y z) :

@@ -33,8 +33,9 @@ theorem choose_height_balance (hp : p.Prime) (hk : 0 < k) (hkd : k ≤ d) :
   obtain _ | k := k
   · omega
   simp only [Nat.add_sub_cancel]
-  rw [← padicValNat.mul (Nat.choose_ne_zero hkd) hk.ne',
-    ← padicValNat.mul (Nat.succ_ne_zero d) (Nat.choose_ne_zero (by omega)),
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def]
+  rw [← Nat.multiplicity_mul (Nat.choose_ne_zero hkd) hk.ne',
+    ← Nat.multiplicity_mul (Nat.succ_ne_zero d) (Nat.choose_ne_zero (by omega)),
     Nat.add_one_mul_choose_eq]
 
 /-- p^e 番より前の正の列は全て p で消える。 -/
@@ -61,8 +62,10 @@ theorem not_dvd_choose_pred_initial (hp : p.Prime) (hd : 0 < d)
 theorem choose_height_initial (hp : p.Prime) (hd : 0 < d) (hk : 0 < k)
     (hkd : k ≤ p ^ padicValNat p d) :
     padicValNat p (d.choose k) + padicValNat p k = padicValNat p d := by
-  rw [choose_height_balance hp hk (hkd.trans (pow_padicValNat_le hp hd)),
-    padicValNat.eq_zero_of_not_dvd (not_dvd_choose_pred_initial hp hd (by omega)), add_zero]
+  have hzero : padicValNat p ((d - 1).choose (k - 1)) = 0 := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd (not_dvd_choose_pred_initial hp hd (by omega))
+  rw [choose_height_balance hp hk (hkd.trans (pow_padicValNat_le hp hd)), hzero, add_zero]
 
 /-- 法 p^s で係数が残る列は、この区間では一定間隔で並ぶ。 -/
 theorem choose_visible_iff (hp : p.Prime) (hd : 0 < d) (hk : 0 < k)

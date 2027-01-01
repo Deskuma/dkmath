@@ -46,7 +46,7 @@ theorem a₂_twoAdic_integral : Lower 0 S.rationalCurve.a₂ := by
   exact lower_int _
 
 /-- 有理torsionの付値軌道で使う深さ。正値性を定義に組み込まず、別に証明する。 -/
-def twoAdicGamma : ℤ := (p : ℤ) * (padicValInt 2 S.b : ℤ) - 4
+noncomputable def twoAdicGamma : ℤ := (p : ℤ) * (padicValInt 2 S.b : ℤ) - 4
 
 /-- bが偶数なら、原始性によりaは2で割れない。分母条件からは推論しない。 -/
 theorem not_two_dvd_a_of_b_even (hbe : Even S.b) : ¬ (2 : ℤ) ∣ S.a := by

@@ -911,7 +911,7 @@ theorem tendsto_nat_sq_secondLowerBarrier_sub_first :
     have hconst : Filter.Tendsto (fun _ : ℕ => (1 / 32 : ℝ))
         Filter.atTop (nhds (1 / 32 : ℝ)) := tendsto_const_nhds
     convert hconst.sub hterm using 1
-    all_goals norm_num
+    norm_num
   refine hlim.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with m hm
   unfold normalizedSquareSecondLowerBarrierR
@@ -980,7 +980,7 @@ theorem tendsto_nat_mul_centralRatio_normalized_sub_one_of_square_correction
     have hone : Filter.Tendsto (fun _ : ℕ => (1 : ℝ)) Filter.atTop
         (nhds 1) := tendsto_const_nhds
     convert hu.add hone using 1
-    all_goals norm_num
+    norm_num
   have hquot := hcorr.div hden (by norm_num : (2 : ℝ) ≠ 0)
   have hquot' : Filter.Tendsto
       (fun m : ℕ =>
@@ -1039,7 +1039,7 @@ theorem tendsto_nat_sq_centralRatio_normalized_sub_first_of_second_correction_co
       (fun m : ℕ => ((m : ℝ) * (u m - 1)) ^ 2)
       Filter.atTop (nhds (1 / 64 : ℝ)) := by
     convert hfirstSq using 1
-    all_goals norm_num
+    norm_num
   have hsecond := tendsto_nat_sq_normalizedCentralSquare_second_correction
   have hdiff := hsecond.sub hfirstSq'
   have hdiff' : Filter.Tendsto
@@ -1049,7 +1049,7 @@ theorem tendsto_nat_sq_centralRatio_normalized_sub_first_of_second_correction_co
           ((m : ℝ) * (u m - 1)) ^ 2) / 2)
       Filter.atTop (nhds (1 / 128 : ℝ)) := by
     convert hdiff.div_const (2 : ℝ) using 1
-    all_goals norm_num
+    norm_num
   refine hdiff'.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with m hm
   have hmR : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
@@ -1091,7 +1091,7 @@ theorem tendsto_nat_sq_centralRatio_normalized_sub_first_of_second_correction :
       (fun m : ℕ => ((m : ℝ) * (u m - 1)) ^ 2)
       Filter.atTop (nhds (1 / 64 : ℝ)) := by
     convert hfirstSq using 1
-    all_goals norm_num
+    norm_num
   have hsecond := tendsto_nat_sq_normalizedCentralSquare_second_correction
   have hdiff := hsecond.sub hfirstSq'
   have hdiff' : Filter.Tendsto
@@ -1101,7 +1101,7 @@ theorem tendsto_nat_sq_centralRatio_normalized_sub_first_of_second_correction :
           ((m : ℝ) * (u m - 1)) ^ 2) / 2)
       Filter.atTop (nhds (1 / 128 : ℝ)) := by
     convert hdiff.div_const (2 : ℝ) using 1
-    all_goals norm_num
+    norm_num
   refine hdiff'.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with m hm
   have hmR : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)
@@ -1515,7 +1515,7 @@ theorem tendsto_nat_sq_centralBinomial_fast_relative_sub_first_of_second_correct
       have hconst : Filter.Tendsto (fun _ : ℕ => (1 : ℝ))
           Filter.atTop (nhds 1) := tendsto_const_nhds
       convert hconst.sub ha using 1
-      all_goals norm_num
+      norm_num
     have h := hsub.div hu (by norm_num : (1 : ℝ) ≠ 0)
     convert h using 1
     · ext m
@@ -1527,7 +1527,7 @@ theorem tendsto_nat_sq_centralBinomial_fast_relative_sub_first_of_second_correct
       Filter.atTop (nhds (1 / 128 : ℝ)) := by
     have h := he.mul hfactor
     convert h using 1
-    all_goals norm_num
+    norm_num
   have hdiff : Filter.Tendsto
       (fun m : ℕ =>
         (((m : ℝ) ^ 2 * (1 / (8 * (m : ℝ))) ^ 2) / u m) -
@@ -1537,7 +1537,7 @@ theorem tendsto_nat_sq_centralBinomial_fast_relative_sub_first_of_second_correct
       Filter.atTop (nhds (1 / 128 : ℝ)) := by
     have h := ha2div.sub hprod
     convert h using 1
-    all_goals norm_num
+    norm_num
   refine hdiff.congr' ?_
   filter_upwards [eventually_gt_atTop 0] with m hm
   have hmR : (m : ℝ) ≠ 0 := by exact_mod_cast (Nat.ne_of_gt hm)

@@ -74,7 +74,8 @@ private lemma padicValNat_cubic_diff_eq_GN
       (N := DkMath.CosmicFormulaBinom.GN 3 (c - b) b)
       (by norm_num) hbc hq hfactor hGN_ne
   have hzero : padicValNat q (c - b) = 0 :=
-    padicValNat.eq_zero_of_not_dvd hqBoundary
+    by simpa only [Nat.padicValNat_def] using
+      (multiplicity_eq_zero_of_not_dvd hqBoundary)
   simpa [hzero] using hpadic
 
 /--

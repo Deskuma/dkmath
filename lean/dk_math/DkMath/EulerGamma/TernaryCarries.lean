@@ -73,7 +73,7 @@ theorem ternary_dvd_iff {s b : ℕ} (hs : 0 < s) (hb : 0 < b) :
     simp
   constructor
   · rintro ⟨m, h⟩ p hp hn
-    simpa only [h3 _ p hp hn, Nat.factorization_def _ hp] using h p hp
+    simpa only [h3 _ p hp hn, Nat.factorization_def _ hp, ← Nat.padicValNat_def] using h p hp
   · intro h
     refine ⟨s.factorization 3, fun p hp => ?_⟩
     by_cases hn : p = 3
@@ -81,7 +81,8 @@ theorem ternary_dvd_iff {s b : ℕ} (hs : 0 < s) (hb : 0 < b) :
       rw [Nat.factorization_mul hb.ne' (by positivity), Finsupp.add_apply,
         Nat.factorization_pow_self Nat.prime_three]
       omega
-    rw [h3 _ _ hp hn, Nat.factorization_def _ hp, Nat.factorization_def _ hp]
+    rw [h3 _ _ hp hn, Nat.factorization_def _ hp, Nat.factorization_def _ hp,
+      ← Nat.padicValNat_def, ← Nat.padicValNat_def]
     exact h p hp hn
 
 /-- 固定した実効倍率での三進位相の脱出と、3 以外の付値超過の共終性。 -/

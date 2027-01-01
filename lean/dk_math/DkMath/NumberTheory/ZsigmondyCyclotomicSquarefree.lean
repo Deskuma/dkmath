@@ -73,7 +73,8 @@ lemma padicValNat_primitive_prime_factor_le_one_of_squarefree_G {a b d q : ℕ}
     exact hdiff_ne htmp
   have hpadic_eq : padicValNat q (a ^ d - b ^ d) = padicValNat q N := by
     have hpadic := padicValNat_factorization hd_pos hab_lt hq_prime hfactor hN_ne
-    have hzero : padicValNat q (a - b) = 0 := padicValNat.eq_zero_of_not_dvd hq_ndiv
+    have hzero : padicValNat q (a - b) = 0 := by
+      simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hq_ndiv)
     rw [hzero, zero_add] at hpadic
     exact hpadic
   have hN_le : padicValNat q N ≤ 1 := by

@@ -17,6 +17,8 @@ noncomputable section
 namespace DkMath.EulerGamma
 open Real Filter Topology intervalIntegral Pascal.WallisLimitBridge Pascal.WallisCosmicPetalBridge
 
+set_option maxHeartbeats 1000000 in
+-- no-comment#Provisional
 theorem layer_zero_integral {n : ℝ} (hn : 0 < n) :
     (∫ t in (0 : ℝ)..1, layer n 0 t) =
       4 * (log (2 * n + 1) - log (2 * n) - 1 / (2 * n + 1)) := by
@@ -30,13 +32,19 @@ theorem layer_zero_integral {n : ℝ} (hn : 0 < n) :
     unfold F
     convert ((h.log hh).sub ((hasDerivAt_id' t).div h hh)).const_mul 4 using 1
     simp only [layer, mul_zero, zero_add, pow_zero, mul_one, one_mul]
-    field_simp; ring
+    field_simp
+    ring
   have hc : ContinuousOn (layer n 0) (Set.Icc 0 1) := by
     unfold layer
-    apply ContinuousOn.div (by fun_prop) (by fun_prop)
+    simp only [Nat.mul_zero, Nat.zero_add, pow_zero, mul_one]
+    apply ContinuousOn.div
+    · exact continuousOn_id
+    · exact ((continuousOn_const : ContinuousOn (fun _ : ℝ => n) (Set.Icc 0 1)).add
+        (continuousOn_id.div_const 2)).pow 2
     intro t ht
-    have := ht.1
-    positivity
+    change (n + t / 2) ^ 2 ≠ 0
+    have ht0 : 0 ≤ t := ht.1
+    exact pow_ne_zero 2 (ne_of_gt (by positivity))
   rw [integral_eq_sub_of_hasDerivAt hd (hc.intervalIntegrable_of_Icc zero_le_one)]
   simp only [F, add_zero, zero_div]
   ring

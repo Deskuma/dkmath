@@ -10,7 +10,7 @@ Upstream blob: 7b00f567f061b8924a0d23d55b057de611121a78
 Modified for DkMath: reusable normalized valuation descent, with all surjectivity and pullback guards explicit.
 -/
 
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 #print "file: DkMath.Lib.Algebra.PullbackPrincipalPrime"
 

@@ -18,7 +18,7 @@ private theorem intCast_zero_of_dvd {M : ℕ} {a : ℤ} (h : (M : ℤ) ∣ a) :
 
 private theorem intCast_isUnit_of_not_dvd_natAbs {q e : ℕ} (hq : Nat.Prime q)
     (_he : 0 < e) {a : ℤ} (ha : ¬ q ∣ a.natAbs) : IsUnit (a : ZMod (q ^ e)) := by
-  rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
   exact (hq.coprime_iff_not_dvd.mpr ha).pow_left e
 
 private theorem prime_not_dvd_second {q a b : ℕ} (hq : Nat.Prime q)
@@ -175,7 +175,7 @@ private theorem first_coordinate_dvd_actual {x y z : ℕ}
         (rightEndpoint_dvd_fst_add_left_cube (z : ℤ) (y : ℤ))
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hroot using 1
-    all_goals (simp only [routingFirstCoordinateValue]; ring)
+    (simp only [routingFirstCoordinateValue]; ring)
   · exact (Int.natCast_dvd_natCast.mpr p.modulus_dvd_cell).trans (by
       rw [hr, hc]
       change (↑r.routing.c22 : ℤ) ∣
@@ -202,12 +202,12 @@ private theorem first_coordinate_dvd_actual {x y z : ℕ}
         cyclotomicSevenFst (z : ℤ) (y : ℤ) + (y : ℤ) ^ 3 :=
       (Int.natCast_dvd_natCast.mpr hend).trans (by
         convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-        all_goals ring_nf
+        ring_nf
         norm_num
         ring)
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hroot using 1
-    all_goals (simp only [routingFirstCoordinateValue]; ring)
+    (simp only [routingFirstCoordinateValue]; ring)
   · exact (Int.natCast_dvd_natCast.mpr p.modulus_dvd_cell).trans (by
       rw [hr, hc]
       dsimp [routingCell, routingFirstCoordinateValue]

@@ -121,10 +121,11 @@ theorem GNExcessDepthProfileAt_mem_space
   intro q hq
   apply Finset.mem_range.mpr
   apply Nat.lt_succ_of_le
+  have hlog : padicValNat q (GN p a b) ≤ Nat.log q (GN p a b) := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_le_nat_log (GN p a b)
   exact (Nat.sub_le _ _).trans
-    ((padicValNat_le_nat_log (GN p a b)).trans
-      (Nat.log_mono_right
-        (GN_le_mul_interval_add_pow hb haX)))
+    (hlog.trans (Nat.log_mono_right (GN_le_mul_interval_add_pow hb haX)))
 
 /-- On an exact excess-profile fiber, pointwise excess mass is exactly its
 profile weight. -/
@@ -177,10 +178,9 @@ theorem GNExactExcessProfileEvent_subset_joint
       padicValNat q (GN p a b) =
         excess q hqQ + 1 := by
     omega
-  simpa [GNExcessProfileExtension,
-    GNExcessProfileValue, hqQ, hepos, ← hv] using
-      (pow_padicValNat_dvd :
-        q ^ padicValNat q (GN p a b) ∣ GN p a b)
+  have hdiv : q ^ multiplicity q (GN p a b) ∣ GN p a b :=
+    pow_multiplicity_dvd q (GN p a b)
+  simp [GNExcessProfileExtension, GNExcessProfileValue, hqQ, hepos, ← hv, Nat.padicValNat_def]
 
 /-- The exact excess-profile fiber pays CRT root-address cost only for its
 active primes. -/

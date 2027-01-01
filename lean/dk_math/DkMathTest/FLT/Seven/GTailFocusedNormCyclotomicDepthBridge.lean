@@ -18,8 +18,9 @@ local instance : Fact (Nat.Prime 43) := ⟨by decide⟩
 -- Abstract scalar allocation: Q=43 and T=43², not a native Fermat tuple.
 private theorem abstract_budget : padicValNat 43 4 + padicValNat 43 (43 ^ 2) =
     2 * padicValNat 43 43 := by
-  rw [padicValNat.eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4),
-    padicValNat.prime_pow, padicValNat_self]
+  simp only [Nat.padicValNat_def]
+  rw [multiplicity_eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4),
+    Nat.multiplicity_prime_pow, Nat.Prime.multiplicity_self]
 
 example : padicValNat 43 (43 ^ 2) = 2 * padicValNat 43 43 :=
   scalar_budget_tail_double _ _ _ _ (by decide) abstract_budget
@@ -32,13 +33,14 @@ example : ((43 : ℕ) ^ 2 ∣ 43 ^ 2 ↔ (43 : ℕ) ∣ 43) ∧
 -- Failed gap-unit control: genuine budget, but the Tail valuation is odd.
 example : padicValNat 43 43 + padicValNat 43 43 = 2 * padicValNat 43 43 := by omega
 example : (43 : ℕ) ∣ 43 ∧ padicValNat 43 43 = 1 := by
-  exact ⟨by decide, padicValNat_self⟩
+  exact ⟨by decide, by simpa only [Nat.padicValNat_def] using Nat.Prime.multiplicity_self⟩
 
 
 -- Odd exact depth three also satisfies the budget when the gap is not a unit.
 example : padicValNat 43 43 + padicValNat 43 (43 ^ 3) =
     2 * padicValNat 43 (43 ^ 2) := by
-  rw [padicValNat_self, padicValNat.prime_pow, padicValNat.prime_pow]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.Prime.multiplicity_self, Nat.multiplicity_prime_pow, Nat.multiplicity_prime_pow]
 example : (43 : ℕ) ^ 3 ∣ 43 ^ 3 ∧ ¬ (43 : ℕ) ^ 4 ∣ 43 ^ 3 := by decide
 
 private theorem root37 : (37 : ZMod 43) ^ 2 - 37 + 1 = 0 := by decide
@@ -107,11 +109,13 @@ example : Fermat7Equation 0 3 3 ∧ ¬ (0 < (0 : ℕ)) := by
 -- padicValNat q 0 is zero: nonzero premises cannot be erased from divisibility readouts.
 example : padicValNat 43 4 + padicValNat 43 0 = 2 * padicValNat 43 1 ∧
     ¬ ((43 : ℕ) ^ 2 ∣ 0 ↔ (43 : ℕ) ∣ 1) := by
-  rw [padicValNat.eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4)]
+  simp only [Nat.padicValNat_def]
+  rw [multiplicity_eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4)]
   simp
 example : padicValNat 43 4 + padicValNat 43 1 = 2 * padicValNat 43 0 ∧
     ¬ ((43 : ℕ) ^ 2 ∣ 1 ↔ (43 : ℕ) ∣ 0) := by
-  rw [padicValNat.eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4)]
+  simp only [Nat.padicValNat_def]
+  rw [multiplicity_eq_zero_of_not_dvd (by decide : ¬ (43 : ℕ) ∣ 4)]
   simp
 
 -- Universal contract tests retain every FLT-facing hypothesis; no numeric Fermat fiction.

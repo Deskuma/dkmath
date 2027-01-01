@@ -44,6 +44,8 @@ noncomputable def cfzpProjectedMirrorForwardPolarizedInteractionIntegral
     (cfzpProjectedMirrorPolarizedMinusMass ε X W u -
       cfzpProjectedMirrorPolarizedPlusMass ε X W u) / 4
 
+set_option maxHeartbeats 1000000 in
+-- The finite source norm expansion exceeds the default reduction budget.
 theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_forwardPolarizedInteraction_div_pi
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow} {X : ℕ}
@@ -88,14 +90,25 @@ theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_forwardPolarized
   have hbase :=
     pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_projectedPolarized_half_integral
       hε hSafe hZeta hPHZ hWeighted hρ hρm hPairLeft hPairRight
-  rw [hbase]
-  unfold cfzpProjectedMirrorForwardPolarizedInteractionIntegral
-  rw [intervalIntegral.integral_symm]
-  rw [← intervalIntegral.integral_neg]
-  congr 1
-  apply intervalIntegral.integral_congr
-  intro u hu
-  ring
+  have hInt :
+      (∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+        (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+          cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4) =
+      cfzpProjectedMirrorForwardPolarizedInteractionIntegral ε X W := by
+    unfold cfzpProjectedMirrorForwardPolarizedInteractionIntegral
+    rw [intervalIntegral.integral_symm, ← intervalIntegral.integral_neg]
+    apply intervalIntegral.integral_congr
+    intro u hu
+    ring
+  calc
+    pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar ε W X =
+        (1 / Real.pi) *
+          ∫ u in W.rectangle.σ..(1 / 2 : ℝ),
+            (cfzpProjectedMirrorPolarizedPlusMass ε X W u -
+              cfzpProjectedMirrorPolarizedMinusMass ε X W u) / 4 := hbase
+    _ = (1 / Real.pi) *
+          cfzpProjectedMirrorForwardPolarizedInteractionIntegral ε X W := by
+        rw [hInt]
 
 /-! ## B. Rectangle background and completion remainder -/
 

@@ -77,9 +77,11 @@ theorem nonempty_awaySevenBaseCarrierQuotient {x y z : ℕ}
   have endpoint_ne : endpoint ≠ 0 := endpoint_pos.ne'
   have endpoint_depth : padicValNat 7 endpoint = 1 := by
     simpa [endpoint, hbase] using p.endpoint_depth_eq_exponent
+  have endpoint_depth' : multiplicity 7 endpoint = 1 := by
+    simpa only [Nat.padicValNat_def] using endpoint_depth
   have seven_dvd_endpoint : 7 ∣ endpoint := by
-    apply (@padicValNat_dvd_iff_le 7 inferInstance endpoint 1 endpoint_ne).mpr
-    rw [endpoint_depth]
+    apply (@multiplicity_dvd_iff_le 7 inferInstance endpoint 1 endpoint_ne).mpr
+    rw [endpoint_depth']
   rcases seven_dvd_endpoint with ⟨carrierUnit, carrier_eq⟩
   have carrierUnit_pos : 0 < carrierUnit := by
     omega
@@ -91,8 +93,9 @@ theorem nonempty_awaySevenBaseCarrierQuotient {x y z : ℕ}
       rw [carrier_eq, hd]
       norm_num
       ring
-    have htwo : 2 ≤ padicValNat 7 endpoint :=
-      (@padicValNat_dvd_iff_le 7 inferInstance endpoint 2 endpoint_ne).mp h49
+    have htwo : 2 ≤ padicValNat 7 endpoint := by
+      simpa only [Nat.padicValNat_def] using
+        ((@multiplicity_dvd_iff_le 7 inferInstance endpoint 2 endpoint_ne).mp h49)
     rw [endpoint_depth] at htwo
     omega
   exact ⟨{

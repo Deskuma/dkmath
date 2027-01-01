@@ -56,6 +56,8 @@ theorem commonDenominator_eq_factor_mul_erasedProduct
 
 /-! ## Wronskian の有限分解 -/
 
+set_option maxHeartbeats 10000000 in
+-- Finite derivative sums and polynomial ring normalization create a large goal.
 /-- 共通分母表示の Wronskian は局所 Wronskian の二乗重み付き和へ分解する。
 
 `A = X D + Σᵢ Nᵢ Eᵢ`、`D = Dᵢ Eᵢ` とすると、

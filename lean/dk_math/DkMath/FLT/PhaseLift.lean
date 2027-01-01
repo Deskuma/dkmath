@@ -683,15 +683,17 @@ lemma padicValNat_lower_bound_of_dvd_d3 {c q : ℕ}
   have h_val_c_ge_1 : 1 ≤ padicValNat q c := by
     have h_ne_zero : padicValNat q c ≠ 0 := by
       intro h
+      have hm : multiplicity q c = 0 := by
+        simpa only [Nat.padicValNat_def] using h
       have : ¬ q ∣ c := by
-        rcases padicValNat.eq_zero_iff.mp h with hq1 | hc0 | hqndvd
+        rcases Nat.multiplicity_eq_zero_iff.mp hm with hq1 | hc0 | hqndvd
         · exact (hq.ne_one hq1).elim
         · exact (h_c_ne hc0).elim
         · exact hqndvd
       exact this hq_dvd_c
     omega
-  have h_val_pow : padicValNat q (c ^ 3) = 3 * padicValNat q c :=
-    padicValNat.pow c 3
+  have h_val_pow : padicValNat q (c ^ 3) = 3 * padicValNat q c := by
+    simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow c 3)
   rw [h_val_pow]
   omega
 
@@ -721,11 +723,15 @@ lemma padicValNat_upper_bound_d3 {a b q : ℕ}
     have hb2_pos : 0 < b ^ 2 := by positivity
     omega
   let : Fact (Nat.Prime q) := ⟨hq⟩
-  have h_val_diff_zero : padicValNat q (a - b) = 0 :=
-    padicValNat.eq_zero_of_not_dvd hq_ndiv_diff
+  have h_val_diff_zero : padicValNat q (a - b) = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      (multiplicity_eq_zero_of_not_dvd hq_ndiv_diff)
   have h_val_mult : padicValNat q (a ^ 3 - b ^ 3) =
       padicValNat q (a - b) + padicValNat q (S0_nat a b) :=
-    congrArg (padicValNat q) h_fact ▸ padicValNat.mul ha_minus_b_ne_zero hS0_ne_zero
+    by
+      simpa only [Nat.padicValNat_def] using
+        (congrArg (multiplicity q) h_fact ▸
+          Nat.multiplicity_mul ha_minus_b_ne_zero hS0_ne_zero)
   calc padicValNat q (a ^ 3 - b ^ 3)
       = padicValNat q (a - b) + padicValNat q (S0_nat a b) := h_val_mult
     _ = padicValNat q (S0_nat a b) := by simp [h_val_diff_zero]

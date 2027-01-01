@@ -47,7 +47,7 @@ theorem realTrigKernel_act_euclidean_eq_rotation
     simp [pairToEuclideanPlane, quarterTurnLinearIsometry,
       quarterTurnLinearEquiv, euclideanPlaneToPair,
       Vec.toProd, realTrigKernelFamily_act_eq]
-  all_goals ring
+  ring
 
 /-- The `j`th algebraic regular-orbit state in the standard Euclidean plane. -/
 def euclideanRegularVertex (k : ℕ) (j : Fin k) : EuclideanPlane :=

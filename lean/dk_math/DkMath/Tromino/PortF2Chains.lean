@@ -298,7 +298,7 @@ theorem portBoundary1_walk_of_valid {P : PortNetwork} {C : PortCrossing P}
       by_cases h : v = r <;> simp only [walkEdgeCoeff, h, zero_mul, Finset.sum_const_zero,
         endpointVertexChain, ↓reduceIte]
       all_goals norm_num
-      all_goals decide
+      decide
   | cons p xs ih =>
       simp only [PortRegionWalk.Valid] at hvalid
       change (∑ E : PortEdgeCell C, ((if p ∈ E.val then (1 : PortF2) else 0) +

@@ -133,6 +133,8 @@ noncomputable def cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
     (cfzpCanonicalSignedLogNodeFinFamily X)
     (cfzpCanonicalSignedLogCoefficientFinFamily X s)
 
+set_option maxHeartbeats 1000000 in
+-- Expanding the finite signed feature sum to its source norm needs more reduction fuel.
 theorem cfzpCanonicalFunctionalReflectionFullSignedGramEnergy_eq_shiftedSource_integral
     (ε : ℝ) (X : ℕ) (s : ℂ) :
     cfzpCanonicalFunctionalReflectionFullSignedGramEnergy ε X s =

@@ -34,14 +34,15 @@ theorem internalDepthFourCarrier_admissible
   have hpos : 0 < internalDepthFourCarrier p := by
     by_contra hzero
     have hz : internalDepthFourCarrier p = 0 := Nat.eq_zero_of_not_pos hzero
-    rw [hz, padicValNat_zero_right] at hdepth
-    omega
+    norm_num [hz, Nat.padicValNat_def] at hdepth
   have hone : 1 ≤ padicValNat 7 (internalDepthFourCarrier p) := by
     rw [hdepth]
     norm_num
   have hdvd : 7 ∣ internalDepthFourCarrier p := by
-    exact (@padicValNat_dvd_iff_le 7 inferInstance
-      (internalDepthFourCarrier p) 1 hpos.ne').mpr hone
+    have honeMult : 1 ≤ multiplicity 7 (internalDepthFourCarrier p) := by
+      simpa only [Nat.padicValNat_def] using hone
+    exact (@multiplicity_dvd_iff_le 7 inferInstance
+      (internalDepthFourCarrier p) 1 hpos.ne').mpr honeMult
   exact ⟨hpos, hone, hdvd⟩
 
 end RamifiedSignedRootRoutingPacket.QuotientPrimeSupport

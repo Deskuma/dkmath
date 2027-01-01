@@ -115,7 +115,7 @@ theorem padicValNat_natAbs_mul_eq_right_of_not_dvd_left
     (hp : Nat.Prime p)
     (hgap : ¬ p ∣ gap.natAbs) :
     padicValNat p (gap * beam).natAbs = padicValNat p beam.natAbs := by
-  have : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   by_cases hbeam : beam.natAbs = 0
   · have hprod : (gap * beam).natAbs = 0 := by
       have hbeam_int : beam = 0 := Int.natAbs_eq_zero.mp hbeam
@@ -124,14 +124,14 @@ theorem padicValNat_natAbs_mul_eq_right_of_not_dvd_left
   · have hgap_ne : gap.natAbs ≠ 0 := by
       intro hzero
       exact hgap (by simp [hzero])
-    have hgap_val : padicValNat p gap.natAbs = 0 :=
-      padicValNat.eq_zero_of_not_dvd (p := p) (n := gap.natAbs) hgap
+    have hgap_val : padicValNat p gap.natAbs = 0 := by
+      simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hgap)
     calc
       padicValNat p (gap * beam).natAbs
           = padicValNat p (gap.natAbs * beam.natAbs) := by
               rw [Int.natAbs_mul]
       _ = padicValNat p gap.natAbs + padicValNat p beam.natAbs := by
-              exact padicValNat.mul hgap_ne hbeam
+              simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul hgap_ne hbeam)
       _ = padicValNat p beam.natAbs := by
               simp [hgap_val]
 
@@ -192,14 +192,14 @@ theorem flt_padicValNat_beam_eq_d_mul_y_of_beam_prime
         padicValNat p (powerBeam d x z).natAbs :=
     flt_padicValNat_product_eq_beam_of_beam_prime
       (d := d) (p := p) (x := x) (y := y) (z := z) hd hcop hflt hp hpnd hbeam
-  have : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   calc
     padicValNat p (powerBeam d x z).natAbs
         = padicValNat p (powerGap x z * powerBeam d x z).natAbs := hval_prod.symm
     _ = padicValNat p (y ^ d).natAbs := by rw [← hprod]
     _ = padicValNat p (y.natAbs ^ d) := by rw [Int.natAbs_pow]
     _ = d * padicValNat p y.natAbs := by
-          exact padicValNat.pow y.natAbs d
+          simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow y.natAbs d)
 
 /-- Symmetric version of `flt_padicValNat_beam_eq_d_mul_y_of_beam_prime`. -/
 theorem flt_padicValNat_beam_eq_d_mul_x_of_beam_prime_symm
@@ -220,14 +220,14 @@ theorem flt_padicValNat_beam_eq_d_mul_x_of_beam_prime_symm
         padicValNat p (powerBeam d y z).natAbs :=
     flt_padicValNat_product_eq_beam_of_beam_prime_symm
       (d := d) (p := p) (x := x) (y := y) (z := z) hd hcop hflt hp hpnd hbeam
-  have : Fact p.Prime := ⟨hp⟩
+  let : Fact p.Prime := ⟨hp⟩
   calc
     padicValNat p (powerBeam d y z).natAbs
         = padicValNat p (powerGap y z * powerBeam d y z).natAbs := hval_prod.symm
     _ = padicValNat p (x ^ d).natAbs := by rw [← hprod]
     _ = padicValNat p (x.natAbs ^ d) := by rw [Int.natAbs_pow]
     _ = d * padicValNat p x.natAbs := by
-          exact padicValNat.pow x.natAbs d
+          simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow x.natAbs d)
 
 /-! ## Valuation Contradiction Bridge -/
 
@@ -264,7 +264,8 @@ theorem one_le_padicValNat_of_prime_dvd
   have : Fact p.Prime := ⟨hp⟩
   have hp_pow : p ^ 1 ∣ n := by
     simpa using hdvd
-  exact (@padicValNat_dvd_iff_le p (Fact.mk hp) n 1 hn).mp hp_pow
+  simpa only [Nat.padicValNat_def] using
+    ((@multiplicity_dvd_iff_le p (Fact.mk hp) n 1 hn).mp hp_pow)
 
 /-- A Beam prime with valuation at most one contradicts the FLT power valuation
     constraint when `2 ≤ d`. -/

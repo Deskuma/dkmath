@@ -139,7 +139,7 @@ theorem cfzp013WeightConjugationSkew_eq_two_mul_I_mul_im
   unfold cfzp013WeightConjugationSkew
   apply Complex.ext
   all_goals simp
-  all_goals ring
+  ring
 
 /-- The finite bare reversed-mode sum used by the correction term. -/
 noncomputable def cfzp013BareReversedModeSum

@@ -13,7 +13,7 @@ and state uniqueness as a unit of the coefficient field.
 
 import DkMath.Lib.NumberTheory.EllipticInfinityClassification
 import DkMath.Lib.NumberTheory.EllipticFunctionFieldPlaces
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion
 
 #print "file: DkMath.Lib.NumberTheory.EllipticFunctionFieldConstants"
 

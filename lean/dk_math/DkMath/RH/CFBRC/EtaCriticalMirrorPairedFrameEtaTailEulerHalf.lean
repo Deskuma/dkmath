@@ -116,7 +116,7 @@ theorem etaPairEulerSecondDifferenceTerm_eq_intervalIntegral
         (etaPairIntegralKernel z) (1 : ℝ) :
         (∫ x : ℝ in a..(a + 1), etaPairIntegralKernel z (x + 1)) =
         ∫ x : ℝ in (a + 1)..(a + 1 + 1), etaPairIntegralKernel z x) using 1;
-        all_goals ring_nf
+        ring_nf
   rw [etaPairEulerSecondDifferenceTerm]
   rw [etaAdjacentDifference_eq_intervalIntegral hz]
   rw [etaAdjacentDifference_eq_intervalIntegral hz]

@@ -31,7 +31,7 @@ private theorem common_polynomial (s : Finset ι) (x : ι → ℂ)
   | empty => exact ⟨1, by simp, by simp⟩
   | @insert i s hi ih =>
     obtain ⟨ha, hn⟩ := h i (mem_insert_self _ _)
-    obtain ⟨q, hq, he⟩ := ha.exists_nonzero_coeff_and_aeval_eq_zero
+    obtain ⟨q, hq, he⟩ := ha.exists_coeff_ne_zero_and_aeval_eq_zero
       (mem_nonZeroDivisors_iff_ne_zero.mpr hn)
     obtain ⟨f, hf, hr⟩ := ih fun j hj => h j (mem_insert_of_mem hj)
     refine ⟨q * f, ?_, ?_⟩

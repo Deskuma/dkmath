@@ -541,6 +541,8 @@ lemma pow_t_bound {X : ℕ} (hX : X ≥ 1) {t : ℝ} (_ht : 0 < t) (ht_half : t 
 
 /-! ### Main Telescoping Theorem -/
 
+set_option maxHeartbeats 10000000 in
+-- The finite valuation count and geometric-series estimates expand into large real inequalities.
 /-- Main theorem: Bound on `∑_{n=0}^X p^{t·v(n)}` using finite telescoping.
 
 Given:
@@ -703,15 +705,16 @@ theorem sum_pow_padicValNat_le_geom_half {p : ℕ} [hp : Fact p.Prime] (hp3 : p 
                 -- padicValNat ≥ k+1 implies p^(k+1) | a
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                  apply (padicValNat_dvd_iff_le h_odd).mpr
-                  exact hv
+                  apply (multiplicity_dvd_iff_le h_odd).mpr
+                  simpa only [padicValNat_def] using hv
                 exact ⟨hn_mem, this⟩
               · intro ⟨hn_mem, hdiv⟩
                 -- p^(k+1) | a implies padicValNat ≥ k+1
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                  apply (padicValNat_dvd_iff_le h_odd).mp
-                  exact hdiv
+                  have hmul : k + 1 ≤ multiplicity p (2 * n + 1) :=
+                    (multiplicity_dvd_iff_le h_odd).mp hdiv
+                  simpa only [padicValNat_def] using hmul
                 exact ⟨hn_mem, this⟩
             rw [h_equiv]
             -- ⊢ ↑(#({n ∈ Finset.Icc 0 X | p ^ (k + 1) ∣ 2 * n + 1})) ≤ (↑X + 1) / ↑p ^ (k + 1) + 1
@@ -987,14 +990,8 @@ theorem sum_pow_padicValNat_le_geom_half {p : ℕ} [hp : Fact p.Prime] (hp3 : p 
       -- end of calc "_ ≤ 3 * (X + 1)"
   -- end of proof
 
-
-
-
-
-
-
-
-
+set_option maxHeartbeats 10000000 in
+-- The sharpened tail estimate combines the finite geometric sum with a square-root bound.
 /-- For X ≥ 11, the telescoping bound can be refined to `2(X+1)`.
 
 This uses `sqrt_two_X_add_two_sub_one_le_third_X_add_one` to tighten the tail.
@@ -1218,14 +1215,15 @@ lemma sum_pow_padicValNat_le_geom_two_for_large_X {p : ℕ} [hp : Fact p.Prime]
             · intro ⟨hn_mem, hv⟩
               have h_odd : 2 * n + 1 ≠ 0 := by omega
               have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                apply (padicValNat_dvd_iff_le h_odd).mpr
-                exact hv
+                apply (multiplicity_dvd_iff_le h_odd).mpr
+                simpa only [padicValNat_def] using hv
               exact ⟨hn_mem, this⟩
             · intro ⟨hn_mem, hdiv⟩
               have h_odd : 2 * n + 1 ≠ 0 := by omega
               have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                apply (padicValNat_dvd_iff_le h_odd).mp
-                exact hdiv
+                have hmul : k + 1 ≤ multiplicity p (2 * n + 1) :=
+                  (multiplicity_dvd_iff_le h_odd).mp hdiv
+                simpa only [padicValNat_def] using hmul
               exact ⟨hn_mem, this⟩
           rw [h_equiv]
           have hk1 : k + 1 ≥ 1 := by omega
@@ -1297,27 +1295,21 @@ noncomputable def one_sub_r_pow_inv (r : ℝ) : ℝ := (1 - r : ℝ)⁻¹
 noncomputable def one_div_one_sub_r (r : ℝ) : ℝ := 1 / (1 - r : ℝ)
 
 lemma one_sub_r_pow_neg_eq_one_sub_r_pow_inv {r : ℝ} :
-  -- (1 - r : ℝ) ^ -1 ↔ (1 - r : ℝ)⁻¹
-  one_sub_r_pow_neg r = one_sub_r_pow_inv r := by
-  rw [one_sub_r_pow_neg, one_sub_r_pow_inv]
-  rw [Real.rpow_neg_one]
+    one_sub_r_pow_neg r = one_sub_r_pow_inv r := by
+  rw [one_sub_r_pow_neg, one_sub_r_pow_inv, Real.rpow_neg_one]
 
 lemma one_sub_r_pow_inv_eq_one_div_one_sub_r {r : ℝ} :
-  -- (1 - r : ℝ)⁻¹ ↔ 1 / (1 - r : ℝ)
-  one_sub_r_pow_inv r = one_div_one_sub_r r := by
-  rw [one_sub_r_pow_inv, one_div_one_sub_r]
-  rw [inv_eq_one_div]
+    one_sub_r_pow_inv r = one_div_one_sub_r r := by
+  rw [one_sub_r_pow_inv, one_div_one_sub_r, inv_eq_one_div]
 
 lemma one_sub_r_pow_neg_eq_one_div_one_sub_r {r : ℝ} :
-  -- (1 - r : ℝ) ^ -1 ↔ 1 / (1 - r : ℝ)
-  one_sub_r_pow_neg r = one_div_one_sub_r r := by
+    one_sub_r_pow_neg r = one_div_one_sub_r r := by
   rw [one_sub_r_pow_neg_eq_one_sub_r_pow_inv, one_sub_r_pow_inv_eq_one_div_one_sub_r]
 
 noncomputable abbrev one_r_neg (r : ℝ) := one_sub_r_pow_neg r
 noncomputable abbrev one_r_inv (r : ℝ) := one_sub_r_pow_inv r
 noncomputable abbrev one_div_r (r : ℝ) := one_div_one_sub_r r
 
--- エイリアス
 abbrev one_r_neg_inv_iff {r : ℝ} : one_r_neg r = one_r_inv r :=
   one_sub_r_pow_neg_eq_one_sub_r_pow_inv
 abbrev one_r_inv_div_iff {r : ℝ} : one_r_inv r = one_div_r r :=
@@ -1325,13 +1317,7 @@ abbrev one_r_inv_div_iff {r : ℝ} : one_r_inv r = one_div_r r :=
 abbrev one_r_neg_div_iff {r : ℝ} : one_r_neg r = one_div_r r :=
   one_sub_r_pow_neg_eq_one_div_one_sub_r
 
-
-/-! ### Phase 2: 補題の整備 - 3^(-1/2) と 7/12 の評価 -/
-
-noncomputable def sqrt_3 : ℝ := (3 : ℝ) ^ (1/2 : ℝ)
-noncomputable def inv_sqrt_3 : ℝ := (3 : ℝ) ^ (-(1/2 : ℝ))
-
-/- Helper lemmas for safe division/manipulation -/
+noncomputable def sqrt_3 : ℝ := (3 : ℝ) ^ (1 / 2 : ℝ)
 
 /-- r ≤ 2/3 ⇒ 0 < 1 - r -/
 lemma denom_pos_of_ratio_le_two_thirds {r : ℝ} (hr : r ≤ (2 : ℝ) / 3) :
@@ -1418,6 +1404,8 @@ lemma sub_over_p_le_rpow_sub_one {p : ℕ} {t : ℝ} (hp3 : 3 ≤ p) :
 - 旧版の主項評価（7/12 → 12/5 経由）
 - 新版では 2/3 → 3 に簡略化予定だが、念のため保持
 -/
+noncomputable def inv_sqrt_3 : ℝ := (3 : ℝ) ^ (-(1 / 2 : ℝ))
+
 lemma inv_sqrt3_lt_7_12 : inv_sqrt_3 < (7 : ℝ) / 12 := by
   -- (12/7)^2 = 144/49 < 3  ⇒ 12/7 < sqrt 3  ⇒ 1/sqrt 3 < 7/12
   have h_sq : ((12 : ℝ) / 7) ^ 2 < (3 : ℝ) := by
@@ -1760,6 +1748,8 @@ private lemma have_sum2
 数学的背景: padicValNat(p, n) は n の p進評価（pで割り切れる最大の指数）を表します。
 この版では、より正確な数値的境界を用い、定数 4 を達成します。
 -/
+set_option maxHeartbeats 10000000 in
+-- The valuation count and logarithmic exponent bound generate a large geometric estimate.
 /--
 `sum_pow_padicValNat_le_geom_log2_div_log3` 定理は、素数 `p` (ただし `p ≥ 3`) と実数 `t` (ただし `0 < t ≤ log(2)/log(3)`)、および自然数 `X` (ただし `X ≥ 3`) に対して、区間 `Icc 0 X` 上の和
   ∑_{n=0}^{X} p^{t * padicValNat(p, 2n+1)}
@@ -1871,15 +1861,16 @@ theorem sum_pow_padicValNat_le_geom_log2_div_log3
                 -- padicValNat ≥ k+1 implies p^(k+1) | a
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : (p : ℕ) ^ (k + 1) ∣ 2 * n + 1 := by
-                  apply (padicValNat_dvd_iff_le h_odd).mpr
-                  exact hv
+                  apply (multiplicity_dvd_iff_le h_odd).mpr
+                  simpa only [padicValNat_def] using hv
                 exact ⟨hn_mem, this⟩
               · intro ⟨hn_mem, hdiv⟩
                 -- p^(k+1) | a implies padicValNat ≥ k+1
                 have h_odd : 2 * n + 1 ≠ 0 := by omega
                 have : k + 1 ≤ padicValNat p (2 * n + 1) := by
-                  apply (padicValNat_dvd_iff_le h_odd).mp
-                  exact hdiv
+                  have hmul : k + 1 ≤ multiplicity p (2 * n + 1) :=
+                    (multiplicity_dvd_iff_le h_odd).mp hdiv
+                  simpa only [padicValNat_def] using hmul
                 exact ⟨hn_mem, this⟩
             rw [h_equiv]
             -- ⊢ ↑(#({n ∈ Finset.Icc 0 X | p ^ (k + 1) ∣ 2 * n + 1})) ≤ (↑X + 1) / ↑p ^ (k + 1) + 1
@@ -2086,7 +2077,6 @@ theorem sum_pow_padicValNat_le_geom_log2_div_log3
         -- end of calc "_ ≤ (X + 1) * (1 + 2) + (X + 1)"
 
 
--- ----------------------------------------------------------------------------------------------------
 
 
 

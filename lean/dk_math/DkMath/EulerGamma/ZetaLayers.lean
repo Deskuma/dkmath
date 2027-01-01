@@ -69,10 +69,10 @@ theorem layer_integral_transform (n : ℝ) (hn : 0 < n) (k : ℕ) :
     exact layerCoordinate_deriv n t hn ht.1
   have hc : ContinuousOn (fun t : ℝ => 2 * n / (2 * n + t) ^ 2) (uIcc 0 1) := by
     rw [uIcc_of_le zero_le_one]
-    apply continuousOn_const.div (by fun_prop)
+    apply continuousOn_const.div ((continuousOn_const.add continuousOn_id).pow 2)
     intro t ht
-    have := ht.1
-    positivity
+    have hden : 0 < 2 * n + t := by nlinarith [hn, ht.1]
+    exact pow_ne_zero _ hden.ne'
   have hg : ContinuousOn (transformedLayer k) (layerCoordinate n '' uIcc (0 : ℝ) 1) := by
     apply (transformedLayer_continuous n hn k).mono
     rintro _ ⟨t, ht, rfl⟩

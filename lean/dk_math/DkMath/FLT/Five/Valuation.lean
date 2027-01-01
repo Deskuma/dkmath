@@ -34,8 +34,10 @@ theorem padicValNat_lower_bound_d5
     5 ≤ padicValNat q (x ^ 5) := by
   let : Fact (Nat.Prime q) := ⟨hq⟩
   have hvalX : 1 ≤ padicValNat q x := by
-    exact (@padicValNat_dvd_iff_le q (Fact.mk hq) x 1 hx.ne').mp (by simpa using hqx)
-  have hpow : padicValNat q (x ^ 5) = 5 * padicValNat q x := by simp
+    simpa only [Nat.padicValNat_def] using
+      (@multiplicity_dvd_iff_le q (Fact.mk hq) x 1 hx.ne').mp (by simpa using hqx)
+  have hpow : padicValNat q (x ^ 5) = 5 * padicValNat q x := by
+    rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_pow]
   rw [hpow]
   omega
 
@@ -54,7 +56,8 @@ theorem padicValNat_clean_body_upper_bound
   have htwo : 2 ≤ padicValNat q (g * GN5 g y) := by
     omega
   have hsq : q ^ 2 ∣ g * GN5 g y :=
-    (@padicValNat_dvd_iff_le q (Fact.mk h.prime) (g * GN5 g y) 2 hBodyNe).mpr htwo
+    (@multiplicity_dvd_iff_le q (Fact.mk h.prime) (g * GN5 g y) 2 hBodyNe).mpr
+      (by simpa only [Nat.padicValNat_def] using htwo)
   exact h.not_sq_dvd_body hsq
 
 /--
@@ -72,8 +75,9 @@ theorem padicValNat_clean_body_eq_one
     rw [hzero]
     exact dvd_zero _
   apply Nat.le_antisymm (padicValNat_clean_body_upper_bound h)
-  exact (@padicValNat_dvd_iff_le q (Fact.mk h.prime)
-    (g * GN5 g y) 1 hBodyNe).mp (by simpa using h.dvd_body)
+  simpa only [Nat.padicValNat_def] using
+    (@multiplicity_dvd_iff_le q (Fact.mk h.prime)
+      (g * GN5 g y) 1 hBodyNe).mp (by simpa using h.dvd_body)
 
 /-- The clean-channel contradiction, proved independently through `padicValNat`. -/
 theorem counterexample_false_of_clean_GN5Channel_by_padicValNat

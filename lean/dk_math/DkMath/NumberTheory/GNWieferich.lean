@@ -58,22 +58,24 @@ theorem primePow_dvd_GN_iff_primePow_dvd_diff
     have hp0 : p ≠ 0 := by omega
     exact Nat.sub_ne_zero_of_lt
       (Nat.pow_lt_pow_left (by omega : b < a + b) hp0)
+  have hdiff' : multiplicity q ((a + b) ^ p - b ^ p) = multiplicity q (GN p a b) := by
+    simpa only [Nat.padicValNat_def] using hdiff
   constructor
   · intro h
     apply
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         ((a + b) ^ p - b ^ p) k hdiff0).2
-    rw [hdiff]
+    rw [hdiff']
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         (GN p a b) k hGN0).1 h
   · intro h
     apply
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         (GN p a b) k hGN0).2
-    rw [← hdiff]
+    rw [← hdiff']
     exact
-      (@padicValNat_dvd_iff_le q (Fact.mk hq)
+      (@multiplicity_dvd_iff_le q (Fact.mk hq)
         ((a + b) ^ p - b ^ p) k hdiff0).1 h
 
 /--

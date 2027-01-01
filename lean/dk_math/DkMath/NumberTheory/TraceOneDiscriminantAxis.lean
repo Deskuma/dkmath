@@ -327,7 +327,7 @@ theorem discrAxis_pow_dvd_iff_le_depth
     (hx : norm x ≠ 0) (n : ℕ) :
     discrAxis s ^ n ∣ x ↔ n ≤ discrAxisDepth p x := by
   rw [P.discrAxis_pow_dvd_iff_pow_prime_dvd_natAbs_norm]
-  simpa [discrAxisDepth] using (@padicValNat_dvd_iff_le p (Fact.mk P.prime)
+  simpa [discrAxisDepth, Nat.padicValNat_def] using (@multiplicity_dvd_iff_le p (Fact.mk P.prime)
     (Int.natAbs (norm x)) n (natAbs_norm_ne_zero_of_norm_ne_zero hx))
 
 theorem discrAxis_pow_depth_dvd
@@ -347,9 +347,8 @@ theorem discrAxisDepth_discrAxis_pow
     (P : PrimeDiscriminantPacket p s) (n : ℕ) :
     discrAxisDepth p (discrAxis s ^ n) = n := by
   rw [discrAxisDepth, P.natAbs_norm_discrAxis_pow]
-  have : Fact p.Prime := ⟨P.prime⟩
-  rw [padicValNat.pow]
-  simp
+  let : Fact p.Prime := ⟨P.prime⟩
+  simpa only [Nat.padicValNat_def] using (Nat.multiplicity_prime_pow n)
 
 theorem exists_terminal_discrAxis_core
     (P : PrimeDiscriminantPacket p s) {x : TraceOneInt s}

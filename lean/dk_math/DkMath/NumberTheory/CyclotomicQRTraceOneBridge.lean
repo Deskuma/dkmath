@@ -124,7 +124,7 @@ theorem exists_integral_gauss_form
         rw [Rpoly, Dpoly]
         have hC4 : MvPolynomial.C (4 : L) =
             (4 : MvPolynomial (Fin 2) L) :=
-          MvPolynomial.C_eq_coe_nat 4
+          MvPolynomial.C_eq_natCast 4
         rw [hC4]
         ring
       _ = MvPolynomial.map (algebraMap ℤ L)

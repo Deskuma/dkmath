@@ -118,7 +118,7 @@ def deviationHom : χ.ker →* Multiplicative (Module.End k V) where
     have hf := hfixed g.val _ (difference_mem ρ C χ hquot h v)
     rw [map_sub] at hf
     change ρ (g.val * h.val) v - v = (ρ g.val v - v) + (ρ h.val v - v)
-    rw [map_mul, Module.End.mul_apply]
+    rw [map_mul, mul_apply_eq_comp]
     calc
       ρ g.val (ρ h.val v) - v = (ρ g.val (ρ h.val v) - ρ g.val v) + (ρ g.val v - v) := by abel
       _ = (ρ g.val v - v) + (ρ h.val v - v) := by rw [hf]; abel
@@ -146,7 +146,7 @@ theorem deviation_conjugate (g : G) (u : χ.ker) :
   rw [map_sub, map_smul, ρ.self_inv_apply,
     hfixed g _ (difference_mem ρ C χ hquot u v)] at he
   change ρ (g * u.val * g⁻¹) v - v = (χ g⁻¹ : k) • (ρ u.val v - v)
-  simpa only [map_mul, Module.End.mul_apply] using he
+  simpa only [map_mul, mul_apply_eq_comp] using he
 
 /-- 指定した同じベクトルで評価した、固定部分加群値の有限加法指標。 -/
 def deviationAt (v : V) : χ.ker →* Multiplicative C where

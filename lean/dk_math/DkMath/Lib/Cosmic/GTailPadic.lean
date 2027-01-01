@@ -32,8 +32,9 @@ theorem padicValNat_GTail_eq_zero_of_head_unit_of_prime_dvd_x
     (hhead : ¬ p ∣ Nat.choose d r * u ^ (d - r))
     (hpx : p ∣ x) :
     padicValNat p (GTail d r x u) = 0 := by
-  exact padicValNat.eq_zero_of_not_dvd
-    (GTail_not_dvd_of_head_unit_of_prime_dvd_x hp hr hhead hpx)
+  simpa only [Nat.padicValNat_def] using
+    (multiplicity_eq_zero_of_not_dvd
+      (GTail_not_dvd_of_head_unit_of_prime_dvd_x hp hr hhead hpx))
 
 /--
 `r = 1` specialization of the normalized-tail valuation-zero theorem.
@@ -125,9 +126,13 @@ theorem padicValNat_tail_exact_of_head_unit
     rw [hfactor, hxpow0, zero_mul]
   let : Fact (Nat.Prime p) := ⟨hp⟩
   rw [hfactor]
-  rw [padicValNat.mul hxpow_ne hgtail_ne]
-  rw [DkMath.Lib.NumberTheory.padicValNat_pow' hp r hxpow_ne]
-  rw [padicValNat_GTail_eq_zero_of_head_unit_of_prime_dvd_x hp hr hhead hpx]
+  rw [Nat.padicValNat_def, Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul hxpow_ne hgtail_ne]
+  rw [Nat.multiplicity_pow]
+  have hgtail_val : multiplicity p (GTail d r x u) = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      padicValNat_GTail_eq_zero_of_head_unit_of_prime_dvd_x hp hr hhead hpx
+  rw [hgtail_val]
   simp
 
 /--

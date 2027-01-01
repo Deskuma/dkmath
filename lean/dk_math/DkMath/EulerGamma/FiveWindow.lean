@@ -48,8 +48,8 @@ theorem fiveAtomQ_val (m : ℕ) : padicValRat 5 (fiveAtomQ (5 * m)) = -(10 * (m 
     exact_mod_cast padicValRat.self (by decide : 1 < (5 : ℕ))
   rw [fiveAtomQ, padicValRat.div (by positivity) (by positivity),
     padicValRat.mul (by positivity) (by positivity), padicValRat.pow, h5,
-    padicValRat.of_nat, padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd h₁,
-    padicValNat.eq_zero_of_not_dvd h₂]
+    padicValRat.of_nat, padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd h₁,
+    multiplicity_eq_zero_of_not_dvd h₂]
   push_cast
   ring
 
@@ -78,7 +78,7 @@ private theorem ternaryMultiplier_val (m : ℕ) (x : ℚ) :
   by_cases h : x = 0
   · simp [h]
   have hz (n : ℕ) (hn : ¬ 5 ∣ n) : padicValRat 5 n = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hn, Int.natCast_zero]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd hn, Int.natCast_zero]
   have h3 : padicValRat 5 3 = 0 := by simpa using hz 3 (by decide)
   have h9 : padicValRat 5 9 = 0 := by simpa using hz 9 (by decide)
   rw [padicValRat.mul (by positivity) h, padicValRat.mul (by positivity) (by positivity),
@@ -90,10 +90,10 @@ theorem fiveWindow_scaled_val (m l : ℕ) :
   ternaryMultiplier_val m _
 
 /-- 二候補を有理演算だけで選ぶ。 -/
-def fiveLength (m : ℕ) : ℕ :=
+noncomputable def fiveLength (m : ℕ) : ℕ :=
   if padicValRat 5 (fiveWindow m (4 * m)) ≤ -(10 * (m : ℤ) + 3) then 4 * m else 4 * m + 1
 
-def fiveApprox (m : ℕ) := fiveWindow m (fiveLength m)
+noncomputable def fiveApprox (m : ℕ) := fiveWindow m (fiveLength m)
 
 theorem fiveApprox_val (m : ℕ) :
     padicValRat 5 ((3 * 9 ^ m : ℚ) * fiveApprox m) ≤ -(10 * (m : ℤ) + 3) := by
@@ -112,6 +112,7 @@ private theorem five_power_dvd_den {m : ℕ} {x : ℚ}
   apply (Lib.NumberTheory.padicValNat_le_iff_dvd (by decide : Nat.Prime 5)
     (Rat.den_ne_zero _) _).mp
   rw [padicValRat_def] at h
+  rw [Nat.padicValNat_def]
   omega
 
 theorem fiveApprox_den (m : ℕ) :
@@ -193,7 +194,7 @@ theorem reducedMultiplier_val_upper (k p : ℕ) (hp : p.Prime) :
     (pow_ne_zero 2 (Nat.lcmUpto_ne_zero (2 * k)))).mpr h p hp
   rw [Nat.factorization_pow, Finsupp.smul_apply, smul_eq_mul,
     Nat.factorization_lcmUpto _ hp, Nat.factorization_def _ hp] at hd
-  exact hd
+  simpa only [← Nat.padicValNat_def, reducedMultiplier] using hd
 
 /-- 実効倍率が基底 5 の分母に必要な冪を含むための条件。 -/
 theorem five_power_clearing_cost {m k : ℕ}
@@ -294,7 +295,9 @@ theorem fiveApprox_den_mul_error_lower (m : ℕ) :
   have hl : fiveLength m ≤ 4 * m + 1 := by unfold fiveLength; split <;> omega
   have hv := fiveApprox_val m
   rw [fiveApprox, fiveWindow_scaled_val] at hv
+  have hv' : padicValRat 5 (0 + fiveWindow m (fiveLength m)) ≤ -(10 * (m : ℤ) + 3) := by
+    simpa using hv
   simpa [fiveApprox] using fiveWindow_den_mul_error_lower hl 0
-    (by simpa using five_power_dvd_den hv)
+    (five_power_dvd_den hv')
 
 end DkMath.EulerGamma

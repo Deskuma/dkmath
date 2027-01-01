@@ -351,7 +351,8 @@ theorem GNExcessActivePrimeSet_target_eq_repeatedSupport
     have hfacGN :
         (GN p a b).factorization q =
           padicValNat q (GN p a b) :=
-      Nat.factorization_def (GN p a b) hqprime
+      by simpa only [← Nat.padicValNat_def] using
+        (Nat.factorization_def (GN p a b) hqprime)
     have hqGN :
         q ∈ (GN p a b).factorization.support := by
       rw [Finsupp.mem_support_iff, hfacGN]
@@ -385,7 +386,8 @@ theorem GNExcessActivePrimeSet_target_eq_repeatedSupport
     have hfacGN :
         (GN p a b).factorization q =
           padicValNat q (GN p a b) :=
-      Nat.factorization_def (GN p a b) hqprime
+      by simpa only [← Nat.padicValNat_def] using
+        (Nat.factorization_def (GN p a b) hqprime)
     have hv :
         2 ≤ padicValNat q (GN p a b) := by
       rw [GNNonExceptionalPart_factorization, ite_eq_left hqS,
@@ -439,7 +441,8 @@ theorem GNExcessJointDepthModulus_target_eq_repeatedPart
   have hfacGN :
       (GN p a b).factorization q =
         padicValNat q (GN p a b) :=
-    Nat.factorization_def (GN p a b) hqprime
+    by simpa only [← Nat.padicValNat_def] using
+      (Nat.factorization_def (GN p a b) hqprime)
   have hfacpart :
       (GNNonExceptionalPart p a b).factorization q =
         padicValNat q (GN p a b) := by
@@ -705,7 +708,8 @@ theorem GNExcessActiveProfileMass_target_eq_log_sqTail
             hqQ⟩)
     have hvzero :
         padicValNat q (GN p a b) = 0 :=
-      padicValNat.eq_zero_of_not_dvd hqnotGN
+      by simpa only [Nat.padicValNat_def] using
+        multiplicity_eq_zero_of_not_dvd hqnotGN
     unfold F
     rw [hvzero]
     norm_num
@@ -728,7 +732,7 @@ theorem GNExcessActiveProfileMass_target_eq_log_sqTail
         (mem_support_factorization_iff.mp
           (Finset.mem_filter.mp hq).1).2.1
       unfold F
-      rw [Nat.factorization_def (GN p a b) hqprime]
+      rw [Nat.factorization_def (GN p a b) hqprime, ← Nat.padicValNat_def]
     _ = Real.log
         (sqTail (GNNonExceptionalPart p a b) : ℝ) :=
       GNNonExceptionalValuationExcess_eq_log_sqTail p a b

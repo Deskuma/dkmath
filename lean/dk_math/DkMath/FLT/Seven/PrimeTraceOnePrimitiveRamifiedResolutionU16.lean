@@ -63,8 +63,10 @@ theorem internalDepthFourPrescribedCarrierRamifiedSummit_depths
       have hgap' := q.summit.distinguished_padicValNat
       rw [hdist] at hgap'
       omega
-    exact (@padicValNat_dvd_iff_le 7 inferInstance q.summit.gapRoot 1
-      q.summit.gapRoot_pos.ne').mpr (by rw [hgap]; norm_num)
+    have hgapMult : multiplicity 7 q.summit.gapRoot = 3 := by
+      simpa only [Nat.padicValNat_def] using hgap
+    exact (@multiplicity_dvd_iff_le 7 inferInstance q.summit.gapRoot 1
+      q.summit.gapRoot_pos.ne').mpr (by rw [hgapMult]; norm_num)
 
 end RamifiedSignedRootRoutingPacket.QuotientPrimeSupport
 

@@ -51,7 +51,7 @@ theorem Triple.padic_powerDiff_eq_boundary_add_GN
     GN_ne_zero_nat_of_two_le hn ha hb
   have : Fact q.Prime := ⟨hq⟩
   rw [T.powerDiff_eq_boundary_mul_GN n]
-  exact padicValNat.mul (Nat.ne_of_gt ha) hGN
+  simpa only [Nat.padicValNat_def] using Nat.multiplicity_mul (Nat.ne_of_gt ha) hGN
 
 /--
 The valuation of the left coordinate of `gnPowerLift` has the same
@@ -66,7 +66,7 @@ theorem Triple.padic_gnPowerLift_a_eq_boundary_add_GN
   have hGN : GN n T.a T.b ≠ 0 :=
     GN_ne_zero_nat_of_two_le hn ha hb
   have : Fact q.Prime := ⟨hq⟩
-  exact padicValNat.mul (Nat.ne_of_gt ha) hGN
+  simpa only [Nat.padicValNat_def] using Nat.multiplicity_mul (Nat.ne_of_gt ha) hGN
 
 /--
 If `q` does not divide the ABC boundary, all of the valuation of the power
@@ -79,6 +79,9 @@ theorem Triple.padic_powerDiff_eq_GN_of_not_dvd_boundary
     padicValNat q (T.c ^ n - T.b ^ n) =
       padicValNat q (GN n T.a T.b) := by
   rw [T.padic_powerDiff_eq_boundary_add_GN hn ha hb hq,
-    padicValNat.eq_zero_of_not_dvd hq_boundary, zero_add]
+    show padicValNat q T.a = 0 from by
+      rw [Nat.padicValNat_def]
+      exact multiplicity_eq_zero_of_not_dvd hq_boundary,
+    zero_add]
 
 end DkMath.ABC

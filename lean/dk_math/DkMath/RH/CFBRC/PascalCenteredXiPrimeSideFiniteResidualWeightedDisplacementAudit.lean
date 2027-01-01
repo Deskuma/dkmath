@@ -174,6 +174,8 @@ noncomputable def pascalCenteredXiPrimeSideFiniteResidualTopMellinWeightDerivati
     (pascalOrdinaryToCentered
       (pascalSymmetricRectangleTopEdge u W.rectangle.T))
 
+set_option maxHeartbeats 1000000 in
+-- The chain rule unfolds the Mellin weight and affine centered path.
 theorem pascalCenteredXiPrimeSideFiniteResidualTopMellinWeight_hasDerivAt
     {ε : ℝ} (hε : 0 < ε)
     (W : PascalCenteredXiResidueTransportWindow) {u : ℝ} :

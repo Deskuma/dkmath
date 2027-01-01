@@ -232,40 +232,21 @@ theorem Keystone_density_zero_fraction
 -/
 lemma eventually_badcount_le_eps' {η : ℝ} (hη : 0 < η) :
   ∀ᶠ X in atTop, (BadCount (0.435) X : ℝ) ≤ η * (X : ℝ) ^ 2 := by
-  -- From the proven tendsto of BadCount/X^2 to 0 we get an eventual smallness
-  have h := Keystone_density_zero_fraction η hη
-  -- Convert tendsto to an eventual statement by applying it to the ball around 0
-  let s := Metric.ball (0 : ℝ) η
-  have s_mem : s ∈ nhds (0 : ℝ) := by
-    apply Metric.mem_nhds_iff.2
-    use η
-  -- convert tendsto f atTop (nhds 0) to: ∀ᶠ n in atTop, f n ∈ s
-  have hsmall := h s_mem
-  -- also ensure X ≥ 1 eventually so denominators are nonzero
-  have ev1 := Filter.eventually_atTop.2 ⟨1, fun k hk => hk⟩
-  filter_upwards [hsmall, ev1] with n hn_small hn_ge1
-  -- dist(x, 0) = |x - 0| = |x| なので、絶対値に書き換えるのじゃ。
-  have hraw : (BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2 < η := by
-    simpa [dist_zero_right] using Metric.mem_ball.mp hn_small
-  -- numerator and denominator are nonnegative, so we can replace abs by value
-  have hnum_nonneg : 0 ≤ (BadCount (0.435) n : ℝ) := by exact_mod_cast Nat.zero_le (BadCount (0.435) n)
-  have hden_nonneg : 0 ≤ (n : ℝ) ^ 2 := by apply pow_nonneg; exact_mod_cast Nat.zero_le n
-  have hfrac_nonneg := div_nonneg hnum_nonneg hden_nonneg
-  have habs : |(BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2| < η := by
-    rw [abs_of_nonneg hfrac_nonneg]
-    exact hraw
-  -- now habs is (BadCount n)/n^2 < η; multiply both sides by n^2 (>0) to get the desired bound
-  have hpos : 0 < (n : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 1) hn_ge1)
-  have hden_pos : 0 < (n : ℝ) ^ 2 := pow_pos hpos 2
-  have hlt := mul_lt_mul_of_pos_right hraw hden_pos
-  have hden_ne : (n : ℝ) ^ 2 ≠ 0 := ne_of_gt hden_pos
-  have hleft : (BadCount (0.435) n : ℝ) = ((BadCount (0.435) n : ℝ) / (n : ℝ) ^ 2) * (n : ℝ) ^ 2 := by
-    field_simp [hden_ne]
-  have hfinal : (BadCount (0.435) n : ℝ) < η * (n : ℝ) ^ 2 := by
-    rw [hleft]
-    -- hlt : (BadCount n / n^2) * n^2 < η * n^2
-    -- n^2 > 0 より両辺を n^2 で割っても不等式は保たれる
-    exact hlt
+  have h0 := Keystone_density_zero_fraction (ε := η / 2) (by linarith)
+  have hlt := (tendsto_order.1 h0).2 _ hη
+  have ev1 : ∀ᶠ X in atTop, 1 ≤ X :=
+    Filter.eventually_atTop.2 ⟨1, fun _ hX => hX⟩
+  filter_upwards [hlt, ev1] with X hratio hX
+  have hXpos : 0 < (X : ℝ) := by
+    exact_mod_cast (lt_of_lt_of_le (by norm_num : (0 : ℕ) < 1) hX)
+  have hX2 : 0 < (X : ℝ) ^ 2 := pow_pos hXpos 2
+  have hmul := mul_lt_mul_of_pos_right hratio hX2
+  have hleft :
+      ((BadCount (0.435) X : ℝ) / (X : ℝ) ^ 2) * (X : ℝ) ^ 2 =
+        (BadCount (0.435) X : ℝ) := by
+    field_simp [ne_of_gt hX2]
+  have hfinal : (BadCount (0.435) X : ℝ) < η * (X : ℝ) ^ 2 := by
+    simpa [hleft] using hmul
   exact le_of_lt hfinal
 
 /-- Markov 型の粗い上界：

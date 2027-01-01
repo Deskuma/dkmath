@@ -242,13 +242,13 @@ lemma mgf_padic_excess_bound_pbase_layercake
         refine ⟨h_range, hn, ?_⟩
         -- k ≤ padicValNat p (2*n+1) → p^k ∣ (2*n+1)
         have h2n1_ne : 2*n+1 ≠ 0 := by omega
-        rw [padicValNat_dvd_iff_le h2n1_ne]
+        rw [multiplicity_dvd_iff_le h2n1_ne]
         exact hv
       · intro ⟨h_range, hn, hdiv⟩
         refine ⟨h_range, hn, ?_⟩
         -- p^k ∣ (2*n+1) → k ≤ padicValNat p (2*n+1)
         have h2n1_ne : 2*n+1 ≠ 0 := by omega
-        rw [← padicValNat_dvd_iff_le h2n1_ne]
+        rw [← multiplicity_dvd_iff_le h2n1_ne]
         exact hdiv
     -- Now apply count_powers_dividing_2n1
     have hk_ge_1 : k ≥ 1 := by
@@ -362,13 +362,13 @@ lemma mgf_padic_excess_bound_pbase_layercake
           refine ⟨h_range, hn, ?_⟩
           -- k ≤ V n → p^k ∣ (2*n+1)
           have h2n1_ne : 2*n+1 ≠ 0 := by omega
-          rw [padicValNat_dvd_iff_le h2n1_ne]
+          rw [multiplicity_dvd_iff_le h2n1_ne]
           exact hv
         · intro ⟨h_range, hn, hdiv⟩
           refine ⟨h_range, hn, ?_⟩
           -- p^k ∣ (2*n+1) → k ≤ V n
           have h2n1_ne : 2*n+1 ≠ 0 := by omega
-          rw [← padicValNat_dvd_iff_le h2n1_ne]
+          rw [← multiplicity_dvd_iff_le h2n1_ne]
           exact hdiv
       have hzero := count_zero_of_large_k k hk (lt_of_not_ge hk_small)
       have : ((Finset.filter (fun n => n ≤ X ∧ k ≤ V n) (Finset.Icc 0 X)).card : ℝ) = 0 := by

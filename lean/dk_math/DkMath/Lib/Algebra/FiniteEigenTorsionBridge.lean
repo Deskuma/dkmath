@@ -61,7 +61,7 @@ theorem torsion_kernel_eq_zero [Finite A] (p : ℕ) (f : A →+ A)
       apply hmod
       apply ih (f a)
       change (F ^ k) (F a) = 0
-      simpa only [pow_succ, Module.End.mul_apply] using ha
+      simpa only [pow_succ, mul_apply_eq_comp] using ha
   have hpKsurj : Function.Surjective (fun a : K => p • a) := by
     intro a
     obtain ⟨y, hy⟩ := hkdiv n a.val a.property
@@ -79,7 +79,7 @@ theorem torsion_kernel_eq_zero [Finite A] (p : ℕ) (f : A →+ A)
   have hpKinj := (Finite.injective_iff_surjective).mpr hpKsurj
   have hxK : x ∈ K := by
     change (F ^ n) x = 0
-    rw [show n = k + 1 from rfl, pow_succ, Module.End.mul_apply]
+    rw [show n = k + 1 from rfl, pow_succ, mul_apply_eq_comp]
     change (F ^ k) (f x) = 0
     rw [hfx, map_zero]
   have he : p • (⟨x, hxK⟩ : K) = p • (0 : K) := Subtype.ext (by simpa using hpx)

@@ -109,6 +109,8 @@ theorem gamma_eventually_follow16 :
   rw [he]
   exact h.mpr hn
 
+set_option maxHeartbeats 1000000 in
+-- The generic follow_sound induction expands the rational interval certificate.
 /-- 第 17 手の永久保留を、前後の無限和の一つの等式に還元する。 -/
 theorem gamma_pending17_iff :
     (∀ n, follow (gammaInterval n) initial 17 = none) ↔
@@ -131,7 +133,9 @@ theorem gamma_pending17_iff :
     cases hs : follow (gammaInterval n) initial 16 with
     | none => rfl
     | some v =>
-      have hv := (follow_sound (gammaQ_contains n |>.imp le_of_lt le_of_lt) hs).1
+      have hy : γ ∈ Set.Icc ((gammaInterval n).lo : ℝ) ((gammaInterval n).hi : ℝ) := by
+        exact ⟨(gammaQ_contains n).1.le, (gammaQ_contains n).2.le⟩
+      have hv := (follow_sound hy hs).1
       have hw := (follow_sound gamma_mem_observation512 observation512_path).1
       rw [hv.trans hw.symm]
       exact hp

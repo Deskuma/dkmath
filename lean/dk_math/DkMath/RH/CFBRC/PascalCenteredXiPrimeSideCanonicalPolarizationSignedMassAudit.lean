@@ -48,32 +48,7 @@ private theorem cs24Multiplier_conj
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :
     mellinQuadraticBoxMultiplier ε (starRingEnd ℂ z) =
       starRingEnd ℂ (mellinQuadraticBoxMultiplier ε z) := by
-  rw [mellinQuadraticBoxMultiplier_eq_logAverage hε,
-    mellinQuadraticBoxMultiplier_eq_logAverage hε]
-  have hscale : starRingEnd ℂ ((2 * ε : ℝ)⁻¹ : ℂ) =
-      ((2 * ε : ℝ)⁻¹ : ℂ) := by
-    have htwo : starRingEnd ℂ (2 : ℂ) = 2 := by
-      simp only [map_ofNat]
-    simp [map_inv₀, htwo, Complex.ofReal_mul]
-  calc
-    ((2 * ε : ℝ)⁻¹ : ℂ) *
-        (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * starRingEnd ℂ z)) =
-      ((2 * ε : ℝ)⁻¹ : ℂ) *
-        (∫ t in (-ε)..ε,
-          starRingEnd ℂ (Complex.exp ((t : ℂ) * z))) := by
-            congr 1
-            apply intervalIntegral.integral_congr_ae
-            filter_upwards [] with t ht
-            rw [← Complex.exp_conj]
-            congr 1
-            simp
-    _ = ((2 * ε : ℝ)⁻¹ : ℂ) *
-        starRingEnd ℂ (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * z)) := by
-          rw [intervalIntegral.intervalIntegral_conj]
-    _ = starRingEnd ℂ
-        (((2 * ε : ℝ)⁻¹ : ℂ) *
-          (∫ t in (-ε)..ε, Complex.exp ((t : ℂ) * z))) := by
-          rw [map_mul, hscale]
+  exact mellinQuadraticBoxMultiplier_conj hε z
 
 private theorem cs24Weight_conj
     {ε : ℝ} (hε : 0 < ε) (z : ℂ) :

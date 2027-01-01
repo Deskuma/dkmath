@@ -41,6 +41,8 @@ theorem equation_eval₂ (h : (W.toAffine⁄F).Equation x y) :
     map_add, map_mul, map_pow, aeval_C, aeval_X]
   linear_combination he
 
+set_option maxHeartbeats 1000000 in
+-- no-comment#Provisional
 /-- [DkMath.Lib] 任意の拡大体の方程式解への、実際の座標環代入。 -/
 noncomputable def coordinateEval (h : (W.toAffine⁄F).Equation x y) :
     W.toAffine.CoordinateRing →ₐ[k] F :=

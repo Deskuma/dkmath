@@ -26,6 +26,7 @@ open DkMath.Lib.NumberTheory
 theorem rationalJ_valuation {n q : ℕ} (hn : 0 < n) (hq : q.Prime)
     (hd : q ∣ centralSeat n) :
     padicValRat q (rationalJ n hn) = 3 * (padicValNat q (centralSeat n) : ℤ) := by
+  rw [Nat.padicValNat_def]
   let : Fact q.Prime := ⟨hq⟩
   have hq2 := divisor_ne_two hd
   obtain ⟨hqn, hqs⟩ := prime_not_dvd_coordinates hq hd
@@ -35,16 +36,23 @@ theorem rationalJ_valuation {n q : ℕ} (hn : 0 < n) (hq : q.Prime)
     have : 0 < centralSeat n := by unfold centralSeat; omega
     exact_mod_cast this.ne'
   have hvn : padicValRat q (n : ℚ) = 0 := by
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd hqn, Int.natCast_zero]
+    rw [padicValRat.of_nat,
+      multiplicity_eq_zero_of_not_dvd hqn, Int.natCast_zero]
   have hvs : padicValRat q ((n : ℚ) + 1) = 0 := by
-    have h : padicValRat q ((n + 1 : ℕ) : ℚ) = (padicValNat q (n + 1) : ℤ) :=
+    have h : padicValRat q ((n + 1 : ℕ) : ℚ) = (multiplicity q (n + 1) : ℤ) :=
       padicValRat.of_nat
-    rw [padicValNat.eq_zero_of_not_dvd hqs, Int.natCast_zero] at h
+    rw [multiplicity_eq_zero_of_not_dvd hqs, Int.natCast_zero] at h
     simpa only [Nat.cast_add, Nat.cast_one] using h
   have hv256 : padicValRat q (256 : ℚ) = 0 := by
-    rw [show (256 : ℚ) = 2 ^ 8 by norm_num, padicValRat.pow,
-      show padicValRat q (2 : ℚ) = (padicValNat q 2 : ℤ) from padicValRat.of_nat,
-      FreyPrimeValuation.valuation_two_eq_zero hq2]
+    have h2bridge : padicValRat q (2 : ℚ) = (padicValNat q 2 : ℤ) := by
+      calc
+        padicValRat q (2 : ℚ) = padicValRat q ((2 : ℕ) : ℚ) := by norm_num
+        _ = (multiplicity q 2 : ℤ) := padicValRat.of_nat
+        _ = (padicValNat q 2 : ℤ) := by rw [Nat.padicValNat_def]
+    have h2 : padicValRat q (2 : ℚ) = 0 := by
+      rw [h2bridge, FreyPrimeValuation.valuation_two_eq_zero hq2]
+      norm_num
+    rw [show (256 : ℚ) = 2 ^ 8 by norm_num, padicValRat.pow, h2]
     norm_num
   rw [rationalJ_eq, padicValRat.div (mul_ne_zero (by norm_num) (pow_ne_zero _ hQ))
       (mul_ne_zero (pow_ne_zero _ hnQ) (pow_ne_zero _ hsQ)),

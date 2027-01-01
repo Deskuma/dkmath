@@ -242,6 +242,8 @@ noncomputable def cfzpPrimePowerSignedTwoNodeGramEnergy
     (cfzpPrimePowerSignedLogNodeFamily q)
     (cfzpPrimePowerSignedLogCoefficientFamily q s)
 
+set_option maxHeartbeats 1000000 in
+-- The two-node feature sum and scaled mode require additional reduction fuel.
 theorem cfzpPrimePowerSignedTwoNodeGramEnergy_eq_shifted_scaledMode_integral
     {q : ℕ} (hq : 1 < q) (ε : ℝ) (s : ℂ) :
     cfzpPrimePowerSignedTwoNodeGramEnergy ε q s =

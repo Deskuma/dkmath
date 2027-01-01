@@ -37,7 +37,8 @@ lemma padicValNat_split (p n : ℕ) :
 
 /-- The 2-adic valuation of every odd number `2 * n + 1` is zero. -/
 lemma padic_val_two_of_odd : ∀ n : ℕ, padicValNat 2 (2 * n + 1) = 0 := fun n => by
-  apply padicValNat.eq_zero_of_not_dvd
+  rw [Nat.padicValNat_def]
+  apply multiplicity_eq_zero_of_not_dvd
   omega
 
 /-- The standard zero/nonzero split for the valuation of `2 * n`. -/
@@ -46,12 +47,13 @@ lemma padic_val_two_of_even (n : ℕ) :
     (n ≠ 0 → padicValNat 2 (2 * n) = 1 + padicValNat 2 n) := by
   constructor
   · intro h
-    rw [h, Nat.mul_zero, padicValNat_zero_right, Nat.add_zero]
-    exact ⟨rfl, rfl⟩
+    subst n
+    simp [Nat.padicValNat_def]
   · intro h
     have hn : 0 < n := Nat.pos_of_ne_zero h
     have h2n : 2 * n ≠ 0 := Nat.mul_ne_zero (by norm_num) h
-    rw [padicValNat.mul (by norm_num) h]
+    rw [Nat.padicValNat_def, Nat.padicValNat_def]
+    rw [Nat.multiplicity_mul (by norm_num) h]
     simp
 
 /-! ### Basic bounds on p-adic valuation -/
@@ -59,24 +61,27 @@ lemma padic_val_two_of_even (n : ℕ) :
 /-- For a prime `p`, `padicValNat p n = 0` exactly when `p` does not divide nonzero `n`. -/
 lemma padicValNat_eq_zero_iff {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
     padicValNat p n = 0 ↔ ¬ p ∣ n := by
-  rw [padicValNat.eq_zero_iff]
+  rw [Nat.padicValNat_def]
+  rw [Nat.multiplicity_eq_zero_iff]
   simp only [hp.ne_one, false_or]
   simp only [hn, false_or]
 
 /-- The p-adic valuation of `n` is at most `n`. -/
 lemma padicValNat_le_self (n : ℕ) : padicValNat p n ≤ n := by
   cases n with
-  | zero => simp [padicValNat_zero_right]
+  | zero => simp [Nat.padicValNat_def]
   | succ n =>
     have hn : n + 1 ≠ 0 := Nat.succ_ne_zero n
     calc padicValNat p (n + 1)
-      _ ≤ Nat.log p (n + 1) := padicValNat_le_nat_log (n + 1)
+      _ = multiplicity p (n + 1) := by rw [Nat.padicValNat_def]
+      _ ≤ Nat.log p (n + 1) := multiplicity_le_nat_log (p := p) (n + 1)
       _ ≤ n + 1 := Nat.log_le_self _ _
 
 /-- The standard logarithmic upper bound for `padicValNat`. -/
 lemma padicValNat_le_log (p n : ℕ) (_hn : n ≠ 0) :
     padicValNat p n ≤ Nat.log p n := by
-  exact padicValNat_le_nat_log n
+  rw [Nat.padicValNat_def]
+  exact multiplicity_le_nat_log n
 
 /-- For a prime `p` and nonzero `n`, one valuation layer is equivalent to `p ∣ n`. -/
 lemma Vp_ge_one_iff {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) :
@@ -105,22 +110,23 @@ lemma padicValNat_one_le_of_prime_dvd {p n : ℕ} (hp : p.Prime) (hnz : n ≠ 0)
 /-- Convert a valuation lower bound into divisibility by the corresponding power. -/
 lemma padicValNat_le_iff_dvd {p n : ℕ} (hp : p.Prime) (hn : n ≠ 0) (k : ℕ) :
     k ≤ padicValNat p n ↔ p ^ k ∣ n := by
-  exact Iff.symm (@padicValNat_dvd_iff_le p (Fact.mk hp) n k hn)
+  simpa only [← Nat.padicValNat_def] using
+    (Iff.symm (@Nat.pow_dvd_iff_le_multiplicity p k n hp.ne_one hn))
 
 /-! ### p-adic valuation of powers -/
 
 /-- The valuation of a nonzero power is the exponent times the valuation of its base. -/
 lemma padicValNat_pow {p a : ℕ} (hp : p.Prime) (d : ℕ) (_ha : a ≠ 0) :
     padicValNat p (a ^ d) = d * padicValNat p a := by
-  have : Fact p.Prime := ⟨hp⟩
-  exact padicValNat.pow a d
+  let : Fact p.Prime := ⟨hp⟩
+  simp only [Nat.padicValNat_def, Nat.multiplicity_pow]
 
 /-- A power valuation identity using nonzeroness of the power as the input hypothesis. -/
 lemma padicValNat_pow' {p a : ℕ} (hp : p.Prime) (d : ℕ) (hpow : a ^ d ≠ 0) :
     padicValNat p (a ^ d) = d * padicValNat p a := by
   by_cases hd : d = 0
   · subst hd
-    simp [padicValNat_one_right]
+    simp [Nat.padicValNat_def]
   · have ha : a ≠ 0 := by
       intro ha_eq
       rw [ha_eq, zero_pow hd] at hpow
@@ -155,7 +161,7 @@ theorem padicValNat_carrier_shape_of_mul_eq_prime
   have hmul : padicValNat p (carrier * residual) =
       padicValNat p carrier + padicValNat p residual := by
     let : Fact (Nat.Prime p) := ⟨hp⟩
-    simpa using (padicValNat.mul (p := p) hc0 hr0)
+    simpa [Nat.padicValNat_def] using (Nat.multiplicity_mul (p := p) hc0 hr0)
   have hvalEq : p * padicValNat p distinguished =
       padicValNat p carrier + 1 := by
     calc

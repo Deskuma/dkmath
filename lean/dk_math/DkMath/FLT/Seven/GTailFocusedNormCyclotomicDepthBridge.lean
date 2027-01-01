@@ -19,7 +19,10 @@ open DkMath.CosmicFormula DkMath.Lib.NumberTheory DkMath.NumberTheory.TraceOneQu
 theorem scalar_budget_tail_double (q g T Q : ℕ) (hgu : ¬ q ∣ g)
     (hbudget : padicValNat q g + padicValNat q T = 2 * padicValNat q Q) :
     padicValNat q T = 2 * padicValNat q Q := by
-  simpa only [padicValNat.eq_zero_of_not_dvd hgu, zero_add] using hbudget
+  have hg0 : padicValNat q g = 0 := by
+    rw [Nat.padicValNat_def, multiplicity_eq_zero_of_not_dvd hgu]
+  rw [hg0, zero_add] at hbudget
+  exact hbudget
 
 /-- Bounded readouts of the doubled scalar budget, with nonzero values explicit. -/
 theorem scalar_budget_depth_readouts (q g T Q : ℕ) (hq : Nat.Prime q)

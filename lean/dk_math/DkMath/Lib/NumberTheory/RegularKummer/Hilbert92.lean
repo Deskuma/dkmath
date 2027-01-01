@@ -289,17 +289,23 @@ lemma isTors' [IsGalois k K] : Module.IsTorsionBySet ℤ[X]
       AddMonoidHom.coe_toIntLinearMap, MulEquiv.monoidEnd_apply_apply, toMul_ofMul,
       relativeUnitsMap_mk]
   rw [← ofMul_prod, ← QuotientGroup.mk_prod, ofMul_eq_zero, QuotientGroup.eq_one_iff]
-  use Units.map (RingOfIntegers.norm k) x
+  use Units.map (NumberField.RingOfIntegers.norm k) x
   ext
-  simp only [Units.coe_map, MonoidHom.coe_ofClass, RingOfIntegers.coe_algebraMap_norm,
-    Units.coe_prod, Algebra.norm_eq_prod_automorphisms]
+  simp only [Units.coe_map, MonoidHom.coe_ofClass, Units.coe_prod]
+  change ((algebraMap (𝓞 k) (𝓞 K)
+      (NumberField.RingOfIntegers.norm k (x : 𝓞 K)) : 𝓞 K) : K) = _
+  rw [show ((algebraMap (𝓞 k) (𝓞 K)
+      (NumberField.RingOfIntegers.norm k (x : 𝓞 K)) : 𝓞 K) : K) =
+        algebraMap k K (Algebra.norm k (x : K)) from
+    NumberField.RingOfIntegers.coe_algebraMap_norm k (x : 𝓞 K),
+    Algebra.norm_eq_prod_automorphisms]
   rw [← hKL, ← IsGalois.card_aut_eq_finrank,
     ← orderOf_eq_card_of_forall_mem_zpowers hσ, ← Fin.prod_univ_eq_prod_range,
     ← (finEquivZPowers <| isOfFinOrder_of_finite _).symm.prod_comp]
-  simp only [RingOfIntegers.coe_eq_algebraMap, pow_finEquivZPowers_symm_apply, map_prod,
-    algebraMap_galRestrictHom_apply, AlgEquiv.coe_toAlgHom]
+  simp only [pow_finEquivZPowers_symm_apply, map_prod, algebraMap_galRestrictHom_apply,
+    AlgEquiv.coe_toAlgHom]
   rw [prod_subtype]
-  simp [mem_univ, hσ]
+  simp [hσ]
 
 /-- Relative units bundled with the generator data used in Hilbert 92. -/
 @[nolint unusedArguments]
@@ -659,7 +665,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
   · exact Hilbert92_aux0 p hKL σ h ν hν H
   simp only [ne_eq, not_forall, not_not] at H
   obtain ⟨E, hE⟩ := H
-  let NE := Units.map (RingOfIntegers.norm k) E
+  let NE := Units.map (NumberField.RingOfIntegers.norm k) E
   obtain ⟨S, hS⟩ := Hilbert91 p (K := K) (k := k) hp hKL σ hσ
   have NE_p_pow : (Units.map (algebraMap (𝓞 k) (𝓞 K)).toMonoidHom NE) = E ^ p := by
     ext
@@ -673,7 +679,7 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
       Nat.succ_sub_succ_eq_sub, tsub_zero, dvd_refl]
   let H := unitlifts p hp hKL σ hσ S
   let N : Fin (r + 1) → Additive (𝓞 k)ˣ :=
-    fun e ↦ Additive.ofMul (Units.map (RingOfIntegers.norm k) (Additive.toMul (H e)))
+    fun e ↦ Additive.ofMul (Units.map (NumberField.RingOfIntegers.norm k) (Additive.toMul (H e)))
   let η : Fin (r + 2) → Additive (𝓞 k)ˣ := Fin.snoc N (Additive.ofMul NE)
   obtain ⟨a, ι, i, ha, ha', ha''⟩ := lh_pow_free p hp ν (k := k) hν' η
   let H2 : Fin (r + 2) → Additive (𝓞 K)ˣ := Fin.snoc H (Additive.ofMul E)
@@ -686,10 +692,13 @@ lemma almostHilbert92 (hpodd : p ≠ 2) : ∃ η : (𝓞 K)ˣ, Algebra.norm k (�
     intro i
     induction i using Fin.lastCases with
     | last =>
-      simp only [Fin.snoc_last, toMul_ofMul, Units.coe_map, RingOfIntegers.coe_norm, NE, η, H2]
+      simp only [Fin.snoc_last, toMul_ofMul, Units.coe_map,
+        NE, η, H2]
+      exact NumberField.RingOfIntegers.coe_norm k (E : 𝓞 K)
     | cast i =>
-      simp only [Fin.snoc_castSucc, toMul_ofMul, Units.coe_map, RingOfIntegers.coe_norm, NE,
-        η, H2, N, H]
+      simp only [Fin.snoc_castSucc, toMul_ofMul, η, H2, N, H]
+      exact NumberField.RingOfIntegers.coe_norm k
+        ((Additive.toMul (H i) : (𝓞 K)ˣ) : 𝓞 K)
   · intro ε hε
     refine hS.corollary p hp _ _ (finrank_G p hp hKL σ hσ) _ (ι ∘ Fin.castSucc) ?_ (mkG ε) ?_
     · by_contra hε'

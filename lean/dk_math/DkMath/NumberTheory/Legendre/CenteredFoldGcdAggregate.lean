@@ -236,12 +236,14 @@ theorem centeredNormGapGcd_factorization (n p : ℕ) :
 theorem centeredFoldGcdProduct_padicVal {n p : ℕ} (hp : p.Prime) :
     padicValNat p (centeredFoldGcdProduct n) =
       ∑ j ∈ Finset.range n, min (padicValNat p (centeredFoldNorm n)) (padicValNat p (2 * j + 1)) := by
-  simpa only [Nat.factorization_def _ hp] using centeredFoldGcdProduct_factorization n p
+  simpa only [Nat.factorization_def _ hp, Nat.padicValNat_def] using
+    centeredFoldGcdProduct_factorization n p
 
 theorem centeredNormGapGcd_padicVal {n p : ℕ} (hp : p.Prime) :
     padicValNat p (centeredNormGapGcd n) =
       min (padicValNat p (centeredFoldNorm n)) (padicValNat p (centeredOddGapProduct n)) := by
-  simpa only [Nat.factorization_def _ hp] using centeredNormGapGcd_factorization n p
+  simpa only [Nat.factorization_def _ hp, Nat.padicValNat_def] using
+    centeredNormGapGcd_factorization n p
 
 theorem centeredOddGapProduct_factorization (n p : ℕ) :
     (centeredOddGapProduct n).factorization p = ∑ j ∈ Finset.range n, (2 * j + 1).factorization p := by
@@ -250,7 +252,8 @@ theorem centeredOddGapProduct_factorization (n p : ℕ) :
 
 theorem centeredOddGapProduct_padicVal {n p : ℕ} (hp : p.Prime) :
     padicValNat p (centeredOddGapProduct n) = ∑ j ∈ Finset.range n, padicValNat p (2 * j + 1) := by
-  simpa only [Nat.factorization_def _ hp] using centeredOddGapProduct_factorization n p
+  simpa only [Nat.factorization_def _ hp, Nat.padicValNat_def] using
+    centeredOddGapProduct_factorization n p
 
 /-- Existing factorial/double-factorial splitting, including the empty product. -/
 theorem factorial_twice_eq_even_mul_centeredOddGapProduct (n : ℕ) :
@@ -290,13 +293,14 @@ theorem centeredFoldGcdProduct_succ_coprime (n : ℕ) :
 theorem centeredOddGapProduct_padicVal_factorial {n p : ℕ} (hp : p.Prime) :
     padicValNat p (centeredOddGapProduct n) = padicValNat p (2 * n).factorial -
       (n * padicValNat p 2 + padicValNat p n.factorial) := by
-  simpa only [Nat.factorization_def _ hp] using centeredOddGapProduct_factorization_factorial n p
+  simpa only [Nat.factorization_def _ hp, Nat.padicValNat_def] using
+    centeredOddGapProduct_factorization_factorial n p
 
 theorem centeredOddGapProduct_padicVal_factorial_odd {n p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) :
     padicValNat p (centeredOddGapProduct n) =
       padicValNat p (2 * n).factorial - padicValNat p n.factorial := by
   have h2 : padicValNat p 2 = 0 := by
-    rw [← Nat.factorization_def _ hp, Nat.prime_two.factorization]
+    rw [Nat.padicValNat_def, ← Nat.factorization_def _ hp, Nat.prime_two.factorization]
     simp [hp2.symm]
   rw [centeredOddGapProduct_padicVal_factorial hp, h2, Nat.mul_zero, Nat.zero_add]
 

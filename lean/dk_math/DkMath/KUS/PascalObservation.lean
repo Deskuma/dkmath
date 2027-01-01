@@ -54,17 +54,27 @@ theorem euler_body_height (hp : p.Prime) (hd : 0 < d)
       padicValNat p d + t * padicValNat p (k + 1) := by
   let : Fact p.Prime := ⟨hp⟩
   have hkd := hk.trans (Lib.NumberTheory.pow_padicValNat_le hp hd)
+  simp only [Nat.padicValNat_def]
   rw [euler_body_coeff hkd, Int.natAbs_natCast, toCoeff_cosmicTerm,
-    padicValNat.mul (pow_ne_zero _ (Nat.succ_ne_zero k)) (Nat.choose_ne_zero hkd),
-    padicValNat.pow, Nat.add_mul, one_mul]
+    Nat.multiplicity_mul (pow_ne_zero _ (Nat.succ_ne_zero k)) (Nat.choose_ne_zero hkd),
+    Nat.multiplicity_pow, Nat.add_mul, one_mul]
   have he := Lib.NumberTheory.choose_height_initial hp hd (Nat.succ_pos k) hk
+  simp only [Nat.padicValNat_def] at he
   rw [← he]
   ring
 
 theorem euler_body_prime_pow (hp : p.Prime) (n : ℕ) (hk : k < p ^ n) :
     padicValNat p ((euler (powerCore (p ^ n) 1 (X : ℤ[X]))).coeff (k + 1)).natAbs = n := by
   let : Fact p.Prime := ⟨hp⟩
-  simpa only [padicValNat.prime_pow, zero_mul, add_zero, Nat.zero_add, Function.iterate_one] using
-    euler_body_height (k := k) hp (pow_pos hp.pos n) (by rwa [padicValNat.prime_pow]) 0
+  have hval : padicValNat p (p ^ n) = n := by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_base_pow hp.one_lt n
+  have h := euler_body_height (k := k) hp (pow_pos hp.pos n) (by rw [hval]; omega) 0
+  have h' : multiplicity p ((euler (powerCore (p ^ n) 1 (X : ℤ[X]))).coeff (k + 1)).natAbs =
+      multiplicity p (p ^ n) := by
+    simpa only [Nat.padicValNat_def, Nat.zero_mul, Nat.zero_add, Nat.add_zero,
+      Function.iterate_one] using h
+  rw [multiplicity_base_pow hp.one_lt n] at h'
+  simpa [Nat.padicValNat_def] using h'
 
 end DkMath.KUS.CosmicBridge

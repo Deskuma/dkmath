@@ -21,6 +21,9 @@ open DkMath.NumberTheory.CyclotomicQRTraceOneBridge
 
 noncomputable section
 
+local instance : Fact (Nat.Prime 7) :=
+  ⟨by decide⟩
+
 /-! ## Neutral recurrence to explicit seventh-power coordinates -/
 
 theorem traceOnePowCoords_negTwo_seven_fst (u v : ℤ) :
@@ -41,7 +44,7 @@ theorem traceOnePowCoords_negTwo_seven_snd (u v : ℤ) :
 
 theorem not_seven_dvd_natAbs_norm_of_primeTraceOne_residual_axis_terminal
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -56,7 +59,7 @@ theorem not_seven_dvd_natAbs_norm_of_primeTraceOne_residual_axis_terminal
 
 theorem not_seven_dvd_norm_of_primeTraceOne_residual_axis_terminal
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -71,7 +74,7 @@ theorem not_seven_dvd_norm_of_primeTraceOne_residual_axis_terminal
 
 theorem exists_seventhPowerCoords_of_primeTraceOneImaginaryStrippedIdealPacket_seven
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -92,7 +95,7 @@ theorem exists_seventhPowerCoords_of_primeTraceOneImaginaryStrippedIdealPacket_s
 
 theorem exists_seventhPowerRoot_not_seven_dvd_norm_of_primeTraceOnePacket
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -114,7 +117,7 @@ theorem exists_seventhPowerRoot_not_seven_dvd_norm_of_primeTraceOnePacket
 
 theorem exists_seventhPowerCoords_and_root_not_seven_dvd_norm_of_primeTraceOnePacket
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -151,7 +154,7 @@ theorem exists_seventhPowerCoords_and_root_not_seven_dvd_norm_of_primeTraceOnePa
 
 theorem exists_seventhPowerCoords_residual_snd_dvd_seven_of_primeTraceOnePacket
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -170,7 +173,7 @@ theorem exists_seventhPowerCoords_residual_snd_dvd_seven_of_primeTraceOnePacket
 
 theorem exists_seventhPowerCoords_residual_sndCore_not_dvd_seven_of_primeTraceOnePacket
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)
@@ -187,7 +190,7 @@ theorem exists_seventhPowerCoords_residual_sndCore_not_dvd_seven_of_primeTraceOn
 
 theorem exists_seventhPowerCoords_residual_snd_fortyNine_iff_dvd_seven_of_primeTraceOnePacket
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)

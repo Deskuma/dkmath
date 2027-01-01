@@ -68,8 +68,9 @@ example : padicValInt 3 sample.curve.Δ = 2 ∧ ¬ (3 : ℤ) ∣ sample.curve.c�
   have h := sample.local_arithmetic (by decide) (ℓ := 3) (by decide) (by norm_num [sample])
   constructor
   · have hv : padicValInt 3 (sample.a * sample.b * sample.c) = 1 := by
-      change padicValNat 3 912 = 1
-      rw [Nat.padicValNat_def]
+      have hnat : Int.natAbs (sample.a * sample.b * sample.c) = 912 := by
+        norm_num [sample]
+      rw [padicValInt, hnat]
       exact multiplicity_eq_of_dvd_of_not_dvd (by decide : 3 ^ 1 ∣ 912)
         (by decide : ¬ 3 ^ (1 + 1) ∣ 912)
     simpa only [hv, Nat.mul_one] using h.2.2.1
@@ -94,18 +95,22 @@ local instance : Fact (Nat.Prime 2) := ⟨by decide⟩
 example : padicValRat 2 (normalized (3 : ℚ) 16).Δ = 0 := by
   have h := valuation_of_solution (ℓ := 2) sample.equation sample.product_ne_zero
   have hv : padicValInt 2 (sample.a * sample.b * sample.c) = 4 := by
-    change padicValNat 2 912 = 4
-    rw [Nat.padicValNat_def]
+    have hnat : Int.natAbs (sample.a * sample.b * sample.c) = 912 := by
+      norm_num [sample]
+    rw [padicValInt, hnat]
     exact multiplicity_eq_of_dvd_of_not_dvd (by decide : 2 ^ 4 ∣ 912)
       (by decide : ¬ 2 ^ (4 + 1) ∣ 912)
-  rw [hv, show padicValNat 2 2 = 1 from padicValNat.self (by decide)] at h
+  have h2 : padicValNat 2 2 = 1 := by
+    rw [Nat.padicValNat_def]
+    exact Nat.multiplicity_self (by decide)
+  rw [hv, h2] at h
   norm_num [sample] at h
   exact h
 example : padicValRat 2 ((3 * 16 * 19 : ℤ) : ℚ) = 4 := by
   rw [padicValRat.of_int]
-  change (padicValNat 2 912 : ℤ) = 4
-  have hv : padicValNat 2 912 = 4 := by
-    rw [Nat.padicValNat_def]
+  have hv : padicValInt 2 (3 * 16 * 19 : ℤ) = 4 := by
+    have hnat : Int.natAbs (3 * 16 * 19 : ℤ) = 912 := by norm_num
+    rw [padicValInt, hnat]
     exact multiplicity_eq_of_dvd_of_not_dvd (by decide : 2 ^ 4 ∣ 912)
       (by decide : ¬ 2 ^ (4 + 1) ∣ 912)
   rw [hv]

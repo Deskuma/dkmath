@@ -160,7 +160,8 @@ lemma lower_one_sub_one_of_unit {q : ℚ} (hq : Exact 0 q) : Lower 1 (q - 1) := 
   obtain ⟨hq0, hv⟩ := hq
   have hnum : q.num ≠ 0 := Rat.num_ne_zero.mpr hq0
   have hden : q.den ≠ 0 := q.den_ne_zero
-  have hdef : v q = padicValInt 2 q.num - padicValNat 2 q.den := padicValRat_def 2 q
+  have hdef : v q = padicValInt 2 q.num - padicValNat 2 q.den := by
+    rw [padicValRat_def, Nat.padicValNat_def]
   have hcop : Nat.Coprime q.num.natAbs q.den := q.reduced
   have hn2 : ¬ (2 : ℤ) ∣ q.num := by
     intro h2
@@ -170,7 +171,9 @@ lemma lower_one_sub_one_of_unit {q : ℚ} (hq : Exact 0 q) : Lower 1 (q - 1) := 
         rcases h2 with ⟨k, hk⟩; exact ⟨k.natAbs, by rw [hk, Int.natAbs_mul]; rfl⟩
       have := Nat.eq_one_of_dvd_coprimes hcop h2' hd
       omega
-    have hvd : padicValNat 2 q.den = 0 := padicValNat.eq_zero_of_not_dvd hd2
+    have hvd : padicValNat 2 q.den = 0 := by
+      rw [Nat.padicValNat_def]
+      exact multiplicity_eq_zero_of_not_dvd hd2
     have hvn : 1 ≤ padicValInt 2 q.num := by
       have := (padicValInt_dvd_iff (p := 2) 1 q.num).mp
         (by simpa only [pow_one, Nat.cast_ofNat] using h2)
@@ -179,10 +182,19 @@ lemma lower_one_sub_one_of_unit {q : ℚ} (hq : Exact 0 q) : Lower 1 (q - 1) := 
       · exact h
     rw [hvd] at hdef; omega
   have hvn : padicValInt 2 q.num = 0 := padicValInt.eq_zero_of_not_dvd hn2
-  have hvd : padicValNat 2 q.den = 0 := by rw [hvn] at hdef; omega
+  have hvd : padicValNat 2 q.den = 0 := by
+    have hcast : (padicValNat 2 q.den : ℤ) = 0 := by
+      calc
+        (padicValNat 2 q.den : ℤ) = (padicValInt 2 q.num : ℤ) - v q := by rw [hdef]; ring
+        _ = 0 := by rw [hvn, hv]; norm_num
+    exact_mod_cast hcast
   have hd2 : ¬ 2 ∣ q.den := by
     intro hd
-    have := one_le_padicValNat_of_dvd hden hd
+    have hge : 1 ≤ padicValNat 2 q.den := by
+      rw [Nat.padicValNat_def]
+      exact one_le_multiplicity_of_dvd hden hd
+    have hvd' : multiplicity 2 q.den = 0 := by
+      simpa only [Nat.padicValNat_def] using hvd
     omega
   have hd0 : (q.den : ℚ) ≠ 0 := by exact_mod_cast hden
   have hq_eq : q - 1 = ((q.num - q.den : ℤ) : ℚ) / (q.den : ℚ) := by
@@ -195,10 +207,12 @@ lemma lower_one_sub_one_of_unit {q : ℚ} (hq : Exact 0 q) : Lower 1 (q - 1) := 
     have hn_odd : Odd q.num := Int.not_even_iff_odd.mp (fun h => hn2 (even_iff_two_dvd.mp h))
     have hd_odd : Odd (q.den : ℤ) := by
       have : Odd q.den := Nat.odd_iff.mpr (Nat.two_dvd_ne_zero.mp hd2)
-      exact (Int.odd_coe_nat _).mpr this
+      exact (Int.odd_natCast _).mpr this
     exact even_iff_two_dvd.mp (Odd.sub_odd hn_odd hd_odd)
   have hnd0 : ((q.num - q.den : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hnd
-  rw [hq_eq, padicValRat.div hnd0 hd0, padicValRat.of_int, padicValRat.of_nat, hvd]
+  rw [Nat.padicValNat_def] at hvd
+  rw [hq_eq, padicValRat.div hnd0 hd0, padicValRat.of_int, padicValRat.of_nat,
+    hvd]
   have h1 : 1 ≤ padicValInt 2 (q.num - q.den) := by
     rcases (padicValInt_dvd_iff (p := 2) 1 (q.num - q.den)).mp
         (by simpa only [pow_one, Nat.cast_ofNat] using heven) with h | h
@@ -262,7 +276,7 @@ lemma exact_valuation {q : ℚ} (hq : q ≠ 0) : Exact (v q) q := ⟨hq, rfl⟩
 lemma exact_three : Exact 0 (3 : ℚ) := by
   refine ⟨by norm_num, ?_⟩
   rw [show (3 : ℚ) = ((3 : ℕ) : ℚ) by norm_num, padicValRat.of_nat]
-  simp [padicValNat.eq_zero_of_not_dvd (show ¬ 2 ∣ 3 by omega)]
+  simp [multiplicity_eq_zero_of_not_dvd (show ¬ 2 ∣ 3 by omega)]
 
 /-- 2の正確な付値と非零性。 -/
 lemma exact_two : Exact 1 (2 : ℚ) := ⟨by norm_num, valuation_two⟩

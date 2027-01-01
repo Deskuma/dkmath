@@ -32,7 +32,10 @@ theorem logThreeHalvesPadeIntegral_eq (n : ℕ) :
 
 private theorem padeKernel_cont : ContinuousOn padeKernel (Set.Icc 2 3) := by
   unfold padeKernel
-  apply ContinuousOn.div (by fun_prop) continuousOn_id
+  apply ContinuousOn.div
+  · exact (continuousOn_id.sub continuousOn_const).mul
+      (continuousOn_const.sub continuousOn_id)
+  · exact continuousOn_id
   intro t ht
   change t ≠ 0
   linarith [ht.1]

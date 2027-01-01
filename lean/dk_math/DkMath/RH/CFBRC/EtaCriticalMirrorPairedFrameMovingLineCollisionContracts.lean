@@ -40,71 +40,50 @@ theorem etaPairHalf_or_fullDensityBlockSchedule_rotationLimit_not_projectively_t
         (etaPairFullDensityBlockSchedule.scheduledBlockRotationLimit s) := by
   by_contra hboth
   push Not at hboth
-  norm_num
-    [EtaPairPositiveDensityBlockSchedule.scheduledBlockRotationLimit,
-      etaPairHalfDensityBlockSchedule, etaPairFullDensityBlockSchedule]
-    at hboth
-  have hprojectiveSquare :
-      ∀ z : ℂ, EtaPairProjectiveUnitRotation z → z * z = 1 := by
+  have hhalfExp :
+      etaPairHalfDensityBlockSchedule.scheduledBlockRotationLimit s =
+        Complex.exp (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ))) := by
+    have hlog : Real.log (1 + 1 : ℝ) = Real.log 2 := by congr 1; norm_num
+    simp [etaPairHalfDensityBlockSchedule,
+      EtaPairPositiveDensityBlockSchedule.scheduledBlockRotationLimit, hlog]
+  have hfullExp :
+      etaPairFullDensityBlockSchedule.scheduledBlockRotationLimit s =
+        Complex.exp (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ))) := by
+    have hlog : Real.log (1 + 2 : ℝ) = Real.log 3 := by congr 1; norm_num
+    simp [etaPairFullDensityBlockSchedule,
+      EtaPairPositiveDensityBlockSchedule.scheduledBlockRotationLimit, hlog]
+  have hproj_sq : ∀ z : ℂ, EtaPairProjectiveUnitRotation z → z ^ 2 = 1 := by
     intro z hz
-    rcases hz with hz | hz
-    · rw [hz]
-      norm_num
-    · rw [hz]
-      norm_num
-  let s2 : ℂ := ⟨s.re, 2 * s.im⟩
-  have hs2im : s2.im ≠ 0 := by
-    dsimp [s2]
+    rcases hz with hz | hz <;> simp [hz]
+  have hhalfSq :
+      (Complex.exp (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ)))) ^ 2 = 1 := by
+    apply hproj_sq
+    simpa [hhalfExp] using hboth.1
+  have hfullSq :
+      (Complex.exp (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ)))) ^ 2 = 1 := by
+    apply hproj_sq
+    simpa [hfullExp] using hboth.2
+  have htwoIm : ((2 : ℂ) * s).im = 2 * s.im := by
+    simp [Complex.mul_im]
+  have htwo : ((2 : ℂ) * s).im ≠ 0 := by
+    rw [htwoIm]
     exact mul_ne_zero (by norm_num) him
-  have h2 :
-      Complex.exp
-          (Complex.I * (((s2.im * Real.log 2 : ℝ) : ℂ))) = 1 := by
-    calc
-      Complex.exp
-          (Complex.I * (((s2.im * Real.log 2 : ℝ) : ℂ))) =
-          Complex.exp
-            ((Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ))) +
-              (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ)))) := by
-                congr 1
-                dsimp [s2]
-                push_cast
-                ring
-      _ =
-          Complex.exp
-              (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ))) *
-            Complex.exp
-              (Complex.I * (((s.im * Real.log 2 : ℝ) : ℂ))) := by
-                rw [Complex.exp_add]
-      _ = 1 := by
-        simpa [Complex.ofReal_log] using
-          hprojectiveSquare
-            (Complex.exp (Complex.I * (↑s.im * Complex.log 2))) hboth.1
-  have h3 :
-      Complex.exp
-          (Complex.I * (((s2.im * Real.log 3 : ℝ) : ℂ))) = 1 := by
-    calc
-      Complex.exp
-          (Complex.I * (((s2.im * Real.log 3 : ℝ) : ℂ))) =
-          Complex.exp
-            ((Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ))) +
-              (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ)))) := by
-                congr 1
-                dsimp [s2]
-                push_cast
-                ring
-      _ =
-          Complex.exp
-              (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ))) *
-            Complex.exp
-              (Complex.I * (((s.im * Real.log 3 : ℝ) : ℂ))) := by
-                rw [Complex.exp_add]
-      _ = 1 := by
-        simpa [Complex.ofReal_log] using
-          hprojectiveSquare
-            (Complex.exp (Complex.I * (↑s.im * Complex.log 3))) hboth.2
-  rcases etaPairTwoScaleRotation_nonresonant (s := s2) hs2im with h2ne | h3ne
-  · exact h2ne h2
-  · exact h3ne h3
+  have hnonres := etaPairTwoScaleRotation_nonresonant (s := (2 : ℂ) * s) htwo
+  have hhalfDouble :
+      Complex.exp (Complex.I * ((((2 : ℂ) * s).im * Real.log 2 : ℝ) : ℂ)) = 1 := by
+    rw [htwoIm]
+    have hphase : 2 * s.im * Real.log 2 = s.im * Real.log 2 + s.im * Real.log 2 := by ring
+    rw [hphase, Complex.ofReal_add, mul_add, Complex.exp_add, ← pow_two]
+    exact hhalfSq
+  have hfullDouble :
+      Complex.exp (Complex.I * ((((2 : ℂ) * s).im * Real.log 3 : ℝ) : ℂ)) = 1 := by
+    rw [htwoIm]
+    have hphase : 2 * s.im * Real.log 3 = s.im * Real.log 3 + s.im * Real.log 3 := by ring
+    rw [hphase, Complex.ofReal_add, mul_add, Complex.exp_add, ← pow_two]
+    exact hfullSq
+  rcases hnonres with h | h
+  · exact h hhalfDouble
+  · exact h hfullDouble
 
 /-- Certificate for the projective two-scale nonresonance stage. -/
 structure EtaPairProjectiveTwoScaleNonresonanceCertificate

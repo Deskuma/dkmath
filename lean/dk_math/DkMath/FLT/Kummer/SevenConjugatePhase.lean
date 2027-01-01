@@ -28,6 +28,10 @@ noncomputable section
 local instance : Fact (Nat.Prime 7) := ⟨by decide⟩
 local instance : IsCyclotomicExtension {7} ℚ (CyclotomicField 7 ℚ) :=
   CyclotomicField.isCyclotomicExtension 7 ℚ
+local instance : IsCMField (CyclotomicField 7 ℚ) :=
+  IsCyclotomicExtension.Rat.isCMField
+    (CyclotomicField 7 ℚ) (S := {7})
+    ⟨7, by simp, by decide⟩
 
 /-- 抽象円分体で選ばれた原始七乗根。同型の向きと同じ根を使う。 -/
 def septicRoot : CyclotomicField 7 ℚ :=
@@ -158,7 +162,7 @@ theorem integralConj_root : integralConj septicRoot_spec.toInteger = septicRoot_
 
 /-- 具体的二次共役は、円分整数環上の CM 共役に等しい。
 両写像が原始根を逆根へ送ることを確認し、整数冪基底で拡張する。 -/
-theorem integralConj_eq_CM [IsCMField (CyclotomicField 7 ℚ)] :
+theorem integralConj_eq_CM :
     integralConj.toRingHom = (IsCMField.ringOfIntegersComplexConj (CyclotomicField 7 ℚ)).toRingHom := by
   have hz : (IsCMField.ringOfIntegersComplexConj (CyclotomicField 7 ℚ))
       septicRoot_spec.toInteger = septicRoot_spec.toInteger ^ 6 := by
@@ -228,8 +232,6 @@ theorem unit_square_eq_norm_mul_ratio (u : (𝓞 (CyclotomicField 7 ℚ))ˣ) :
 /-- CM 単元定理の消費。共役比は根付き単位、すなわち有限位数である。 -/
 theorem conjugateRatio_finite (u : (𝓞 (CyclotomicField 7 ℚ))ˣ) :
     IsOfFinOrder (conjugateRatio u) := by
-  let : IsCMField (CyclotomicField 7 ℚ) :=
-    IsCyclotomicExtension.Rat.isCMField (CyclotomicField 7 ℚ) (S := {7}) ⟨7, by simp, by decide⟩
   have hs : Units.map integralConj.toMonoidHom u =
       IsCMField.unitsComplexConj (CyclotomicField 7 ℚ) u := by
     apply Units.ext

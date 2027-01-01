@@ -37,11 +37,13 @@ theorem padicValNat_focused_gap_balance {a b c g : ℕ}
   have hQsq : (a ^ 2 + a * b + b ^ 2) ^ 2 ≠ 0 := by positivity
   have hval := congrArg (padicValNat 7)
     (gtail_seven_eq_of_fermat7Equation hEq hsum)
-  rw [padicValNat_gap_mul_gtail_seven hg hgap hend,
-    padicValNat.mul hprefix hQsq, padicValNat.mul h7ab hsum0,
-    padicValNat.mul (by positivity : 7 * a ≠ 0) (Nat.ne_of_gt hb),
-    padicValNat.mul (by norm_num : 7 ≠ 0) (Nat.ne_of_gt ha),
-    padicValNat.pow, padicValNat_self] at hval
+  rw [padicValNat_gap_mul_gtail_seven hg hgap hend] at hval
+  simp only [Nat.padicValNat_def] at hval
+  rw [Nat.multiplicity_mul hprefix hQsq, Nat.multiplicity_mul h7ab hsum0,
+    Nat.multiplicity_mul (by positivity : 7 * a ≠ 0) (Nat.ne_of_gt hb),
+    Nat.multiplicity_mul (by norm_num : 7 ≠ 0) (Nat.ne_of_gt ha),
+    Nat.multiplicity_pow, Nat.Prime.multiplicity_self] at hval
+  simp only [← Nat.padicValNat_def] at hval
   omega
 
 end DkMath.FLT.Seven

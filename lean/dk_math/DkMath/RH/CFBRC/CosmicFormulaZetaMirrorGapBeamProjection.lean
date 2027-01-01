@@ -102,6 +102,8 @@ theorem primeMirrorOffsetGapAt_eq_centeredSigma_sq_mul_cfzpMirrorGapBeam
 
 /-! ## Derivative and regularity at the center -/
 
+set_option maxHeartbeats 1000000 in
+-- The derivative slope and punctured-neighborhood gluing need extra reduction fuel.
 theorem tendsto_cfzpMirrorAmplitudeDifferenceBeam_zero
     (q : ℕ) :
     Tendsto
@@ -134,10 +136,9 @@ theorem tendsto_cfzpMirrorAmplitudeDifferenceBeam_zero
         (Real.log (q : ℝ)) 0 := by
     simpa only [Function.comp_def, Real.exp_zero, zero_mul, one_mul] using hright
   have hdiff := hleft'.sub hright'
-  have hslope :=
-    hdiff.tendsto_slope_zero
+  have hslope := hdiff.tendsto_slope_zero
   have hslope' :
-    Tendsto
+      Tendsto
         (fun t : ℝ => t⁻¹ *
           (Real.exp (-t * Real.log (q : ℝ)) -
             Real.exp (t * Real.log (q : ℝ))))

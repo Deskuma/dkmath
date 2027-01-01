@@ -385,7 +385,7 @@ theorem innerSndRoot_not_seven_dvd
       simpa using (Int.natAbs_eq_zero.mp hn)
     have hdepth := p.quadratic.innerRootSnd_depth_eq_four
     rw [hsnd] at hdepth
-    norm_num at hdepth
+    norm_num [Nat.padicValNat_def] at hdepth
   have h5int :
       (7 ^ 5 : ℤ) ∣ p.quadratic.innerRoot.snd := by
     rcases hm with ⟨k, hk⟩
@@ -396,10 +396,12 @@ theorem innerSndRoot_not_seven_dvd
       7 ^ 5 ∣ Int.natAbs p.quadratic.innerRoot.snd := by
     simpa using (Int.natAbs_dvd_natAbs.mpr h5int)
   have hle :=
-    (@padicValNat_dvd_iff_le 7
+    (@multiplicity_dvd_iff_le 7
       ⟨by norm_num⟩
       (Int.natAbs p.quadratic.innerRoot.snd) 5 hn0).mp h5nat
-  rw [p.quadratic.innerRootSnd_depth_eq_four] at hle
+  have hle' : 5 ≤ padicValNat 7 (Int.natAbs p.quadratic.innerRoot.snd) := by
+    simpa only [Nat.padicValNat_def] using hle
+  rw [p.quadratic.innerRootSnd_depth_eq_four] at hle'
   omega
 
 end RamifiedRealCubicNormPacket

@@ -151,9 +151,10 @@ theorem phase_root_correction_norm_valuation_odd (F : CurrentPhaseSeventhFamily 
       (cyclotomicNormHom (F.root i ^ 7 + ofReal p.rho)))) := by
   let : Fact (Nat.Prime 7) := ⟨by decide⟩
   obtain ⟨M, hM, hn⟩ := phase_root_correction_norm_seven_square_pos F
-  rw [hn i, padicValNat.mul (by decide) (pow_ne_zero _ (Nat.ne_of_gt hM)),
-    padicValNat_self, padicValNat.pow]
-  exact ⟨padicValNat 7 M, by omega⟩
+  rw [Nat.padicValNat_def, hn i,
+    Nat.multiplicity_mul (by decide) (pow_ne_zero _ (Nat.ne_of_gt hM)),
+    Nat.Prime.multiplicity_self, Nat.multiplicity_pow]
+  exact ⟨multiplicity 7 M, by omega⟩
 
 end
 end DkMath.FLT.Kummer.SevenRealGN

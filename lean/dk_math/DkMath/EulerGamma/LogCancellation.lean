@@ -47,6 +47,7 @@ theorem log_sum_zero_iff (ha : ∀ i ∈ s, a i ≠ 0) (c : ι → ℤ) :
     unfold A B
     rw [val_product s a ha u, val_product s a ha v, Nat.cast_sum, Nat.cast_sum,
       ← Finset.sum_sub_distrib]
+    simp only [Nat.padicValNat_def]
     exact Finset.sum_congr rfl fun i _ => by
       rw [Nat.factorization_def _ hp, Nat.cast_mul, Nat.cast_mul, ← sub_mul, hc]
   rw [hl, sub_eq_zero]
@@ -78,6 +79,8 @@ theorem log_sum_zero_iff_bounded (ha : ∀ i ∈ s, a i ≠ 0) (c : ι → ℤ) 
   intro i hi
   have hd : ¬ p ∣ a i := fun hdiv =>
     he ((Nat.le_of_dvd (Nat.pos_of_ne_zero (ha i hi)) hdiv).trans (Finset.le_sup hi))
-  rw [padicValNat.eq_zero_of_not_dvd hd, Nat.cast_zero, mul_zero]
+  rw [show padicValNat p (a i) = 0 by
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hd, Nat.cast_zero, mul_zero]
 
 end DkMath.EulerGamma

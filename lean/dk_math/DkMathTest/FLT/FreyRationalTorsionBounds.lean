@@ -28,7 +28,7 @@ theorem fiveCurve_a₄_exact : Exact 5 fiveCurve.a₄ := by
   have h5 : Exact 0 (5 : ℚ) := by
     refine ⟨by norm_num, ?_⟩
     change padicValRat 2 ((5 : ℕ) : ℚ) = 0
-    rw [padicValRat.of_nat, padicValNat.eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
+    rw [padicValRat.of_nat, multiplicity_eq_zero_of_not_dvd (by decide : ¬ 2 ∣ 5)]
     rfl
   have hh := h5.mul (exact_two.pow 5)
   norm_num only [fiveCurve] at hh ⊢

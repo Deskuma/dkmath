@@ -258,8 +258,9 @@ theorem awaySevenBaseTerminalCellCombinedModulus_eq_routingCell
           q.1 := by
       apply Fintype.prod_congr
       intro q
-      rw [Nat.factorization_def _
-        (Nat.prime_of_mem_primeFactors q.2)]
+      congr 1
+      rw [Nat.factorization_def _ (Nat.prime_of_mem_primeFactors q.2),
+        Nat.padicValNat_def]
     _ = awaySevenBaseTerminalRoutingCell packet coordinate :=
       (Nat.prod_primeFactors_coe_pow_factorization
         (packet.routingCell_ne_zero coordinate)).symm

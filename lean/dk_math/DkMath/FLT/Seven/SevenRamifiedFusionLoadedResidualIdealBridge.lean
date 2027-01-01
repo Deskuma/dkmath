@@ -245,12 +245,13 @@ theorem padicValNat_quotientRoot_eq_loads_add_seven_mul_residual
   have hval :=
     congrArg (padicValNat q)
       p.quotientRoot_natAbs_eq_row2Loads_mul_residualNormRoot_pow
+  simp only [Nat.padicValNat_def] at hval ⊢
   rw [
-    padicValNat.mul
+    Nat.multiplicity_mul
       (mul_ne_zero p.row2Cell21_ne_zero p.row2Cell22_ne_zero)
       (pow_ne_zero 7 p.row2ResidualNormRoot_ne_zero),
-    padicValNat.mul p.row2Cell21_ne_zero p.row2Cell22_ne_zero,
-    padicValNat.pow (p := q) (a := p.row2ResidualNormRoot) 7] at hval
+    Nat.multiplicity_mul p.row2Cell21_ne_zero p.row2Cell22_ne_zero,
+    Nat.multiplicity_pow (p := q) (a := p.row2ResidualNormRoot) 7] at hval
   omega
 
 namespace RealPairLoadedPowerSplit

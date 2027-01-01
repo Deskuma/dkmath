@@ -39,7 +39,7 @@ theorem golden_mul_phi_coords (x : GoldenInt) :
 theorem golden_mul_phiInv_coords (x : GoldenInt) :
     goldenMul x goldenPhiInv = ⟨x.snd - x.fst, x.fst⟩ := by
   ext <;> simp [goldenMul, goldenPhiInv]
-  all_goals ring
+  ring
 
 /-- Coordinate size used for the elementary unit descent. -/
 def goldenUnitMeasure (x : GoldenInt) : ℕ :=
@@ -313,7 +313,7 @@ theorem goldenUnitFifthClass_of_unit (x : GoldenInt) (hx : GoldenUnit x) :
     GoldenUnitFifthClass x := by
   generalize hm : goldenUnitMeasure x = n
   induction n using Nat.strong_induction_on generalizing x with
-  | h n ih =>
+  | ind n ih =>
       have hpos : 0 < n := by rw [← hm]; exact goldenUnitMeasure_pos hx
       rcases eq_or_lt_of_le (show 1 ≤ n by omega) with hn | hn
       · have hm1 : goldenUnitMeasure x = 1 := by omega

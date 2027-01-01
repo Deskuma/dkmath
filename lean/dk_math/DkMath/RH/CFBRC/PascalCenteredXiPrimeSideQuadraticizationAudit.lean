@@ -475,6 +475,11 @@ theorem continuous_pascalCenteredXiPrimeSideQuadraticizationTopBoxKernel_right
   exact (hnode.pow 2).mul
     (Complex.continuous_exp.comp (Complex.continuous_ofReal.mul hnode))
 
+attribute [local irreducible]
+  pascalCenteredXiPrimeSideQuadraticizationTopAmplitude
+
+set_option maxHeartbeats 1000000 in
+-- Product-space integrability unfolds the compact-box kernel and amplitude.
 theorem pascalCenteredXiPrimeSideQuadraticization_topBoxFeature_integrableOn_rectangle
     (ε : ℝ) (W : PascalCenteredXiResidueTransportWindow) :
     IntegrableOn
@@ -648,7 +653,7 @@ theorem pascalCenteredXiPrimeSideQuadraticizationTopNode_one_sub_eq_neg_conj
     simp [pascalCenteredXiPrimeSideQuadraticizationTopNode,
       pascalSymmetricRectangleTopEdge, pascalOrdinaryToCentered,
       criticalLineCenter]
-  all_goals ring
+  ring
 
 theorem continuous_pascalCenteredXiPrimeSideQuadraticizationBoxKernel_left
     (W : PascalCenteredXiResidueTransportWindow) (u : ℝ) :
@@ -1006,12 +1011,17 @@ theorem pascalRiemannXiKernel_conj (s : ℂ) :
         pascalRiemannXiKernel z := by
     rw [pascalRiemannXiKernel_conj_of_one_lt_re hz]
     simp
+  have hgzOn : Set.EqOn
+      (fun z => starRingEnd ℂ (pascalRiemannXiKernel (starRingEnd ℂ z)))
+      pascalRiemannXiKernel {z : ℂ | 1 < z.re} := by
+    intro z hz
+    exact hgz z hz
   have heq := hg_an.eqOn_of_preconnected_of_eventuallyEq
     hf_an isPreconnected_univ (Set.mem_univ (2 : ℂ))
     (Filter.eventuallyEq_of_mem
       ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds
         (show (1 : ℝ) < (2 : ℂ).re by norm_num))
-      hgz)
+      hgzOn)
   have h := heq (Set.mem_univ s)
   have hc := congrArg (starRingEnd ℂ) h
   simpa using hc
@@ -1098,7 +1108,7 @@ theorem pascalCenteredXiPrimeSideQuadraticizationTopAggregatedBoxFeature_neg_eq_
               pascalCenteredXiPrimeSideQuadraticizationTopBoxFeature W x (-v))
             (d := 1)]
           congr 1
-          all_goals ring
+          ring
     _ = ∫ x in W.rectangle.σ..(1 - W.rectangle.σ),
         -starRingEnd ℂ
           (pascalCenteredXiPrimeSideQuadraticizationTopBoxFeature W x v) := by
@@ -1502,12 +1512,24 @@ theorem pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_eq_normSq
   rw [Complex.normSq_eq_conj_mul_self]
   ring
 
+set_option maxHeartbeats 1000000 in
+-- The complex cast and interval-integral congruence need extra reduction fuel.
 theorem pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_integral_eq_gramEnergy
     {ε : ℝ} (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
     (pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy ε W X : ℂ) =
       ((2 * ε : ℝ)⁻¹ : ℂ) *
         ∫ u in (-ε)..ε,
           pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
+  have hInt :
+      (∫ u in (-ε)..ε,
+        (Complex.normSq
+          (pascalCenteredXiPrimeSideQuadraticizationAggregatedBoxFeature W X u) : ℂ)) =
+      ∫ u in (-ε)..ε,
+        pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
+    apply intervalIntegral.integral_congr_ae
+    filter_upwards [] with u hu
+    exact (pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_eq_normSq
+      W X u).symm
   calc
     (pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy ε W X : ℂ) =
         ((2 * ε : ℝ)⁻¹ : ℂ) *
@@ -1520,11 +1542,7 @@ theorem pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_integral_
     _ = ((2 * ε : ℝ)⁻¹ : ℂ) *
         ∫ u in (-ε)..ε,
           pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation W X u := by
-      congr 1
-      apply intervalIntegral.integral_congr_ae
-      filter_upwards [] with u hu
-      exact (pascalCenteredXiPrimeSideQuadraticizationSourceAutocorrelation_eq_normSq
-        W X u).symm
+      rw [hInt]
 
 theorem pascalCenteredXiPrimeSideQuadraticizationContinuousGramEnergy_nonneg
     {ε : ℝ} (hε : 0 < ε)
@@ -1706,6 +1724,8 @@ theorem pascalCenteredXiPrimeSideQuadraticization_weighted_source_eq_normalized_
 
 /-! ## Gate P2-A: finite rectangle certificate -/
 
+set_option maxHeartbeats 1000000 in
+-- Product measure reduction checks the finite vertical amplitude integrability.
 /-- The `t`-only source amplitude lifts to the finite product rectangle. -/
 theorem pascalCenteredXiPrimeSideQuadraticization_verticalAmplitude_product_integrable
     (ε : ℝ) (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :

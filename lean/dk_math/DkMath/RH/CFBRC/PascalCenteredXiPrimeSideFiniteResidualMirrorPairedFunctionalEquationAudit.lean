@@ -78,9 +78,8 @@ theorem pascalCenteredXiPrimeSideFiniteEulerCompensator_conj
       pascalCenteredXiPrimeSideFiniteEulerCompensator X s := by
   unfold pascalCenteredXiPrimeSideFiniteEulerCompensator
   rw [← Complex.exp_conj]
-  congr 1
   rw [map_neg, pascalCenteredXiPrimeSideFiniteEulerLogPotential_conj]
-  simp
+  simp only [starRingEnd_apply, star_star]
 
 theorem pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual_conj
     (X : ℕ) (s : ℂ) :

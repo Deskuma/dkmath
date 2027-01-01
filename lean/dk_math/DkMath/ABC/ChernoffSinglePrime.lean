@@ -66,7 +66,9 @@ lemma mgf_padic_excess_bound_explicit -- (uniform proof)
   -- V n ≤ X+1 の上界：p-進評価の性質から
   have hV_bd : ∀ n ≤ X, V n ≤ X + 1 := fun n hn => by
     -- V(n) = v_p(2n+1) ≤ log_p(2n+1) ≤ log_p(2X+1) ≤ X+1
-    have h1 : V n ≤ Nat.log p (2*n+1) := padicValNat_le_nat_log (2*n+1)
+    have h1 : V n ≤ Nat.log p (2*n+1) := by
+      simpa [V, Vp, Nat.padicValNat_def] using
+        (multiplicity_le_nat_log (p := p) (2*n+1))
     have h2 : 2*n+1 ≤ 2*X+1 := by omega
     have h3 : Nat.log p (2*n+1) ≤ Nat.log p (2*X+1) := by
       exact Nat.log_mono_right h2

@@ -5,7 +5,7 @@ Authors: D. and Wise Wolf.
 -/
 
 import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.NumberTheory.RamificationInertia.Valuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 import Mathlib.RingTheory.RamificationInertia.Inertia
 import Mathlib.Topology.Algebra.UniformRing
 import Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition

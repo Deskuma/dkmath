@@ -163,7 +163,8 @@ theorem farey_not_dvd_iff_carry_deficit (n k : ℕ) :
   intro p
   apply and_congr_right
   intro h
-  rw [Nat.factorization_def _ h, Nat.factorization_def _ h, reducedMultiplier_valuation k p h]
+  rw [Nat.factorization_def _ h, Nat.factorization_def _ h,
+    ← Nat.padicValNat_def, ← Nat.padicValNat_def, reducedMultiplier_valuation k p h]
 
 /-- 固定添字では、十分深い各観測で位相の不一致と付値の不足が一致する。 -/
 theorem eventual_mismatch_iff_carry_deficit {k : ℕ} (hk : 256 ≤ k) :

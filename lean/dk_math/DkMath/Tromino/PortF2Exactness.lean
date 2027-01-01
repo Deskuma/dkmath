@@ -69,7 +69,7 @@ theorem faceEdgeIncidence_edgeCellOfPort {P : PortNetwork}
     Finset.card_pair hne
   by_cases hp : p ∈ F.val <;> by_cases hq : C.cross p ∈ F.val
   all_goals simp [hp, hq, hcard]
-  all_goals norm_num
+  norm_num
 
 /-- Summing face indicators reconstructs an arbitrary face chain.
 

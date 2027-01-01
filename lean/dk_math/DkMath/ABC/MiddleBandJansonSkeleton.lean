@@ -221,7 +221,7 @@ theorem mgf_bound_unit01 {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [Is
   set r_pow_28 := ((↑norm_one / 2 : ℝ) ^ 2) * r ^ 2 / 2 with hrpow28
   -- compute the numeric norm ‖1 - 0‖₊ = 1
   have norm1 : (norm_one : ℝ) = 1 := by
-    simp only [hnr1, sub_zero, nnnorm_one, NNReal.coe_one]
+    simp only [hnr1, sub_zero, nnNorm_one, NNReal.coe_one]
   -- compute the numeric exponent equality on the coerced NNReal expression
   have rhs_eq : r_pow_28 = r ^ 2 / 8 := by
     -- replace ↑norm_one by 1 and finish by ring

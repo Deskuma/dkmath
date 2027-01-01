@@ -42,9 +42,9 @@ lemma counterexample_padicValNat_diff_le_one :
     -- 5^3 - 3^3 = 98 = 2 * 7^2
     decide
   have h2_le : 2 ≤ padicValNat 7 (5 ^ 3 - 3 ^ 3) := by
-    exact
-      (@padicValNat_dvd_iff_le 7 (Fact.mk (by decide : Nat.Prime 7))
-          (5 ^ 3 - 3 ^ 3) 2 hdiff_ne0).1 hq2_dvd
+    simpa only [Nat.padicValNat_def] using
+      ((@multiplicity_dvd_iff_le 7 (Fact.mk (by decide : Nat.Prime 7))
+          (5 ^ 3 - 3 ^ 3) 2 hdiff_ne0).1 hq2_dvd)
   intro hle
   have : (2 : ℕ) ≤ 1 := le_trans h2_le hle
   exact (by decide : ¬ ((2 : ℕ) ≤ 1)) this
@@ -141,7 +141,10 @@ theorem primitive_prime_valuation_bound_counterexample :
   refine ⟨by decide, by decide, by decide, by decide, by decide, by decide,
     by decide, by decide, ?_⟩
   have hp : 7 ≠ 1 := by decide
-  exact (padicValNat_dvd_iff_le_of_ne_one hp (by decide : 18 ^ 3 - 1 ≠ 0)).mp
-    (by decide : 7 ^ 2 ∣ 18 ^ 3 - 1)
+  have h2le : 2 ≤ padicValNat 7 (18 ^ 3 - 1) := by
+    simpa only [Nat.padicValNat_def] using
+      ((Nat.pow_dvd_iff_le_multiplicity hp (by decide : 18 ^ 3 - 1 ≠ 0)).mp
+        (by decide : 7 ^ 2 ∣ 18 ^ 3 - 1))
+  omega
 
 end DkMath.NumberTheory.GcdNext

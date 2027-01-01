@@ -18,7 +18,7 @@ def exampleAction : (ZMod 25)ˣ →* Matrix (Fin 2) (Fin 2) (ZMod 25) where
   map_mul' u v := by
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    all_goals ring
+    ring
 
 theorem exampleAction_lower (u : (ZMod 25)ˣ) : exampleAction u 1 0 = 0 := rfl
 

@@ -75,23 +75,24 @@ lemma dvd_padicVal_of_eq_pow {t n d : ℕ} (_ht : 0 < t) :
     t = n^d → ∀ p : ℕ, Nat.Prime p → d ∣ padicValNat p t := by
   intro heq p hp
   subst heq
-  -- padicValNat.pow は Fact (Nat.Prime p) のインスタンスが必要
-  have : Fact p.Prime := ⟨hp⟩
-  -- padicValNat.pow : padicValNat p (a ^ n) = n * padicValNat p a (a ≠ 0 条件付き)
+  -- Nat.multiplicity_pow は Fact (Nat.Prime p) のインスタンスが必要
+  let : Fact p.Prime := ⟨hp⟩
+  -- Nat.multiplicity_pow : padicValNat p (a ^ n) = n * padicValNat p a (a ≠ 0 条件付き)
   by_cases hn : n = 0
   · -- n = 0 の場合
     subst hn
     by_cases hd : d = 0
     · -- d = 0 の場合、 0^0 = 1 なので padicValNat p 1 = 0
       subst hd
-      simp
+      simp [Nat.padicValNat_def]
     · -- d > 0 の場合、 0^d = 0 なので矛盾 (前提 0 < t)
       exfalso
       simp [zero_pow hd] at _ht
   · -- n ≠ 0 の場合
-    -- padicValNat.pow (n : ℕ) (ha : a ≠ 0) : padicValNat p (a ^ n) = n * padicValNat p a
+    -- Nat.multiplicity_pow (n : ℕ) (ha : a ≠ 0) : padicValNat p (a ^ n) = n * padicValNat p a
     -- ここで a = n, 冪の指数 = d なので
-    have key : padicValNat p (n ^ d) = d * padicValNat p n := padicValNat.pow n d
+    have key : padicValNat p (n ^ d) = d * padicValNat p n := by
+      simpa only [Nat.padicValNat_def] using (Nat.multiplicity_pow n d)
     rw [key]
     -- d * padicValNat p n で d ∣ ...
     exact dvd_mul_right d _
@@ -100,8 +101,8 @@ lemma dvd_padicVal_of_eq_pow {t n d : ℕ} (_ht : 0 < t) :
 lemma padicVal_mul_eq_add_of_coprime {A B : ℕ} (hcop : Nat.Coprime A B) {p : ℕ} (hp : Nat.Prime p) :
     padicValNat p (A * B) = padicValNat p A + padicValNat p B := by
   -- Fact インスタンスを用意
-  have : Fact p.Prime := ⟨hp⟩
-  -- padicValNat.mul : a ≠ 0 → b ≠ 0 → padicValNat p (a * b) = padicValNat p a + padicValNat p b
+  let : Fact p.Prime := ⟨hp⟩
+  -- Nat.multiplicity_mul : a ≠ 0 → b ≠ 0 → padicValNat p (a * b) = padicValNat p a + padicValNat p b
   by_cases hA : A = 0
   · subst hA
     -- 0.Coprime B → B = 1
@@ -110,7 +111,7 @@ lemma padicVal_mul_eq_add_of_coprime {A B : ℕ} (hcop : Nat.Coprime A B) {p : �
       simp only [Nat.Coprime, Nat.gcd_zero_right] at this
       exact this
     subst this
-    simp
+    simp [Nat.padicValNat_def]
   · by_cases hB : B = 0
     · subst hB
       -- A.Coprime 0 → A = 1
@@ -118,8 +119,8 @@ lemma padicVal_mul_eq_add_of_coprime {A B : ℕ} (hcop : Nat.Coprime A B) {p : �
         simp only [Nat.Coprime, Nat.gcd_zero_right] at hcop
         exact hcop
       subst this
-      simp
-    · exact padicValNat.mul hA hB
+      simp [Nat.padicValNat_def]
+    · simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul hA hB)
 
 /-! ### 3. Bridge: from gcd ∣ d to "no new prime can divide both" -/
 

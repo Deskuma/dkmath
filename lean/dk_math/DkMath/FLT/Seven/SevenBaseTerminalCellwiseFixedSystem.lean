@@ -16,7 +16,7 @@ private theorem intCast_zero_of_dvd' {M : ℕ} {a : ℤ}
 
 private theorem intCast_isUnit_of_natAbs_coprime {M : ℕ} {a : ℤ}
     (h : Nat.Coprime a.natAbs M) : IsUnit (a : ZMod M) := by
-  rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
   simpa using h.symm
 
 private theorem natCast_isUnit_of_coprime {M a : ℕ}

@@ -61,6 +61,8 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_ne_zero
   exact pascalCenteredXiPrimeSideFiniteEulerRenormalizedZetaResidual_ne_zero_on_safe_top
     hSafe hu
 
+set_option maxHeartbeats 1000000 in
+-- The chain rule proof reduces the residual path and its logarithmic derivative.
 theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_hasDerivAt
     {W : PascalCenteredXiResidueTransportWindow}
     (hSafe : IsPascalCenteredXiTopLogDerivDecompositionSafe W)
@@ -109,8 +111,6 @@ theorem pascalCenteredXiPrimeSideFiniteResidualTopPath_hasDerivAt
   · rw [hrel]
     simp [pascalCenteredXiPrimeSideFiniteResidualLogRate,
       pascalCenteredXiPrimeSideFiniteResidualTopPath]
-
-/-! ## CS32-B/C: norm-square amplitude carrier -/
 
 noncomputable def pascalCenteredXiPrimeSideFiniteResidualNormSq
     (X : ℕ) (W : PascalCenteredXiResidueTransportWindow) (u : ℝ) : ℝ :=

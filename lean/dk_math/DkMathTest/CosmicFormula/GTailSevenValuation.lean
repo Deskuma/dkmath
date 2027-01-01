@@ -15,21 +15,31 @@ namespace DkMathTest.CosmicFormula.GTailSevenValuation
 open DkMath.CosmicFormula
 
 example : padicValNat 7 (GTail 7 1 7 (2 : ℕ)) = 1 :=
-  padicValNat_gtail_seven_eq_one (by norm_num) (by norm_num)
+  by simpa only [Nat.padicValNat_def] using
+    padicValNat_gtail_seven_eq_one (by norm_num) (by norm_num)
 
 example : padicValNat 7 (GTail 7 1 14 (2 : ℕ)) = 1 :=
-  padicValNat_gtail_seven_eq_one (by norm_num) (by norm_num)
+  by simpa only [Nat.padicValNat_def] using
+    padicValNat_gtail_seven_eq_one (by norm_num) (by norm_num)
 
 example : padicValNat 7 (7 * GTail 7 1 7 (2 : ℕ)) = 2 := by
-  rw [padicValNat_gap_mul_gtail_seven (by norm_num) (by norm_num) (by norm_num)]
-  norm_num
+  calc
+    padicValNat 7 (7 * GTail 7 1 7 (2 : ℕ)) = padicValNat 7 7 + 1 :=
+      padicValNat_gap_mul_gtail_seven (g := 7) (c := 2)
+        (by norm_num) (by norm_num) (by norm_num)
+    _ = 2 := by norm_num [Nat.padicValNat_def]
 
 example : padicValNat 7 (14 * GTail 7 1 14 (2 : ℕ)) = 2 := by
-  rw [padicValNat_gap_mul_gtail_seven (by norm_num) (by norm_num) (by norm_num)]
-  have : Fact (Nat.Prime 7) := ⟨by decide⟩
-  have h14 : (14 : ℕ) = 7 * 2 := by norm_num
-  rw [h14, padicValNat.mul (by norm_num) (by norm_num)]
-  norm_num [padicValNat.eq_zero_of_not_dvd (by norm_num : ¬ 7 ∣ (2 : ℕ))]
+  calc
+    padicValNat 7 (14 * GTail 7 1 14 (2 : ℕ)) = padicValNat 7 14 + 1 :=
+      padicValNat_gap_mul_gtail_seven (g := 14) (c := 2)
+        (by norm_num) (by norm_num) (by norm_num)
+    _ = 2 := by
+      let : Fact (Nat.Prime 7) := ⟨by decide⟩
+      simp only [Nat.padicValNat_def]
+      rw [show (14 : ℕ) = 7 * 2 by norm_num,
+        Nat.multiplicity_mul (by norm_num) (by norm_num)]
+      norm_num [multiplicity_eq_zero_of_not_dvd (by norm_num : ¬ 7 ∣ (2 : ℕ))]
 
 -- The residual theorem does not need a nonzero gap.
 example : padicValNat 7 (GTail 7 1 0 (2 : ℕ)) = 1 :=

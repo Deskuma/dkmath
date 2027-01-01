@@ -6,7 +6,7 @@ Authors: D. and Wise Wolf.
 
 import DkMath.Lib.NumberTheory.KummerSelmer
 import DkMath.Lib.NumberTheory.CyclicKummer
-import Mathlib.NumberTheory.RamificationInertia.Valuation
+import Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification
 import Mathlib.NumberTheory.RamificationInertia.Galois
 import Mathlib.NumberTheory.NumberField.Basic
 

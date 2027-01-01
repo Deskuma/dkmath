@@ -54,16 +54,24 @@ def etaLowerRightHalfPlane : Set ℂ :=
 /-- The upper-right continuation domain is open. -/
 theorem isOpen_etaUpperRightHalfPlane :
     IsOpen etaUpperRightHalfPlane := by
-  exact
-    (isOpen_lt continuous_const Complex.continuous_re).inter
-      (isOpen_lt continuous_const Complex.continuous_im)
+  have hre : IsOpen {s : ℂ | (0 : ℝ) < s.re} :=
+    isOpen_lt (show Continuous fun _ : ℂ => (0 : ℝ) from continuous_const)
+      Complex.continuous_re
+  have him : IsOpen {s : ℂ | (0 : ℝ) < s.im} :=
+    isOpen_lt (show Continuous fun _ : ℂ => (0 : ℝ) from continuous_const)
+      Complex.continuous_im
+  simpa [etaUpperRightHalfPlane, Set.ofPred_and] using hre.inter him
 
 /-- The lower-right continuation domain is open. -/
 theorem isOpen_etaLowerRightHalfPlane :
     IsOpen etaLowerRightHalfPlane := by
-  exact
-    (isOpen_lt continuous_const Complex.continuous_re).inter
-      (isOpen_lt Complex.continuous_im continuous_const)
+  have hre : IsOpen {s : ℂ | (0 : ℝ) < s.re} :=
+    isOpen_lt (show Continuous fun _ : ℂ => (0 : ℝ) from continuous_const)
+      Complex.continuous_re
+  have him : IsOpen {s : ℂ | s.im < (0 : ℝ)} :=
+    isOpen_lt Complex.continuous_im
+      (show Continuous fun _ : ℂ => (0 : ℝ) from continuous_const)
+  simpa [etaLowerRightHalfPlane, Set.ofPred_and] using hre.inter him
 
 /-- The upper-right continuation domain is convex. -/
 theorem convex_etaUpperRightHalfPlane :

@@ -40,9 +40,8 @@ example : (3 : ℤ) ∣ centralPolynomial.derivative.eval 1 := by
 example : ¬ 2 ∣ centralSeat 18 := by decide
 example : padicValRat 2 (rationalJ 1 (by decide)) = 6 := by
   have hj : rationalJ 1 (by decide) = 1728 := by rw [rationalJ_eq]; norm_num [centralSeat]
-  have hv : padicValNat 2 1728 = 6 := by
-    rw [Nat.padicValNat_def]
-    exact multiplicity_eq_of_dvd_of_not_dvd (by decide) (by decide)
+  have hv : multiplicity 2 1728 = 6 :=
+    multiplicity_eq_of_dvd_of_not_dvd (by decide) (by decide)
   rw [hj, show (1728 : ℚ) = ((1728 : ℕ) : ℚ) from rfl, padicValRat.of_nat, hv]
   rfl
 

@@ -56,7 +56,10 @@ theorem seven_dvd_carrier {carrier : ℕ}
     7 ∣ carrier := by
   have hdepth : 0 < padicValNat 7 carrier := by
     exact Nat.lt_of_lt_of_le (by norm_num) (h.one_le_carrier_depth)
-  exact (dvd_pow_self 7 hdepth.ne').trans pow_padicValNat_dvd
+  have hval : 1 ≤ multiplicity 7 carrier := by
+    have hval' : 1 ≤ padicValNat 7 carrier := by omega
+    simpa only [Nat.padicValNat_def] using hval'
+  exact (@multiplicity_dvd_iff_le 7 inferInstance carrier 1 h.carrier_pos.ne').mpr hval
 
 end AwayCarrierReconstruction
 
@@ -92,7 +95,8 @@ theorem AwayValuationTransferPacket.seven_dvd_root_snd_of_two_le_carrier_depth
   have hroot_depth : 1 ≤ padicValNat 7 (Int.natAbs p.normal.root.snd) := by
     rw [p.root_snd_depth_eq_carrier_depth_sub_one]
     omega
-  exact (@padicValNat_dvd_iff_le 7 inferInstance
-    (Int.natAbs p.normal.root.snd) 1 p.root_snd_abs_pos.ne').mpr hroot_depth
+  exact (@multiplicity_dvd_iff_le 7 inferInstance
+    (Int.natAbs p.normal.root.snd) 1 p.root_snd_abs_pos.ne').mpr
+      (by simpa only [Nat.padicValNat_def] using hroot_depth)
 
 end DkMath.FLT.Seven

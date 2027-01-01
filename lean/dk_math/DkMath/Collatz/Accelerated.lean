@@ -43,10 +43,19 @@ noncomputable def T (n : OddNat) : OddNat := by
     omega
   have hk_dvd : pow2 k ∣ a := by
     -- padicValNat 2 a is the highest power of 2 dividing a
-    simpa [v2, pow2] using (pow_padicValNat_dvd (p := 2) (n := a))
+    have hpow : (2 : ℕ) ^ multiplicity 2 a ∣ a := pow_multiplicity_dvd 2 a
+    change (2 : ℕ) ^ k ∣ a
+    have hk : k = multiplicity 2 a := by simp [k, Nat.padicValNat_def]
+    rw [hk]
+    exact hpow
   have hk1_not_dvd : ¬ pow2 (k+1) ∣ a := by
     -- 2^(v2 a + 1) does not divide a
-    simpa [v2, pow2] using (pow_succ_padicValNat_not_dvd ha_pos.ne')
+    have hpow : ¬(2 : ℕ) ^ (multiplicity 2 a + 1) ∣ a :=
+      pow_succ_multiplicity_not_dvd (p := 2) ha_pos.ne'
+    change ¬(2 : ℕ) ^ (k + 1) ∣ a
+    have hk : k = multiplicity 2 a := by simp [k, Nat.padicValNat_def]
+    rw [hk]
+    exact hpow
   have ha_eq : a = pow2 k * t := by
     simpa [t] using (Nat.mul_div_cancel' hk_dvd).symm
   have ht_odd : t % 2 = 1 := by
@@ -101,7 +110,7 @@ Completed: *Accelerated.lean を作成し、T と s を実装する* (2/3)
    * これにより、このファイルは `v2` に依存せず、他のファイルから安全に import できる基礎となった。
 2. **Accelerated.lean** (新規作成)：
    * `v2` を用いて、`T(n) = (3n+1) / 2^(v2(3n+1))` を厳密に実装。
-   * 「$T(n)$ は常に奇数である」という性質を、`pow_padicValNat_dvd`（最大性）を用いて証明し、`OddNat` 型の整合性を保った。
+   * 「$T(n)$ は常に奇数である」という性質を、`pow_multiplicity_dvd`（最大性）を用いて証明し、`OddNat` 型の整合性を保った。
 3. **[Collatz2K26.lean](lean/dk_math/DkMath/Collatz/Collatz2K26.lean)**：
    * `Accelerated.lean` を import に加え、プロジェクト全体の統合を再構築した。
 

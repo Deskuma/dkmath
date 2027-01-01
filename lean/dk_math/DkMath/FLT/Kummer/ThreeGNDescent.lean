@@ -112,7 +112,7 @@ theorem primitiveCubicPack_false_via_GN (hζ : IsPrimitiveRoot ζ 3)
       PrimitiveCubicPack a b c → a * b * c = n → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
       intro a b c p hp
       obtain ⟨x, y, z, next, hlt⟩ := exists_smaller_primitiveCubicPack_via_GN hζ p
       exact ih (x * y * z) (by simpa [hp] using hlt) next rfl

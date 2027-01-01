@@ -110,7 +110,7 @@ lemma exists_dvd_int (n : CyclotomicIntegers p) (hn : n ≠ 0) :
   refine ⟨Algebra.norm ℤ ((equiv p) n), by simpa, ?_⟩
   rw [← map_dvd_iff (equiv p), map_intCast]
   have : IsGalois ℚ (CyclotomicField p ℚ) := IsCyclotomicExtension.isGalois {p} _ _
-  convert RingOfIntegers.dvd_norm ℚ (equiv p n) using 1
+  convert NumberField.RingOfIntegers.dvd_norm ℚ (equiv p n) using 1
   ext1
   exact DFunLike.congr_arg (algebraMap ℚ _) (Algebra.coe_norm_int (equiv p n))
 

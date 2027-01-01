@@ -155,7 +155,7 @@ theorem exists_classGroup_torsion (p : ℕ) (x : Fˣ)
   rw [← map_pow]
   apply ClassGroup.mk_eq_one_iff.mpr
   change (↑(J ^ p : FractionalIdeal R⁰ F) : Submodule R F).IsPrincipal
-  rw [he, FractionalIdeal.coe_spanSingleton]
+  rw [he, FractionalIdeal.coeToSubmodule_spanSingleton]
   exact ⟨⟨(x : F), rfl⟩⟩
 
 end

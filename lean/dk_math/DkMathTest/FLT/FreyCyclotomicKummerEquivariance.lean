@@ -18,7 +18,7 @@ noncomputable section
 private def quadPoly : ℚ[X] := X ^ 2 - C (-1)
 
 private instance : Fact (Irreducible quadPoly) := ⟨by
-  apply (X_pow_sub_C_irreducible_iff_of_prime (by decide : Nat.Prime 2)).mpr
+  apply (irreducible_X_pow_sub_C_iff_of_prime (by decide : Nat.Prime 2)).mpr
   intro z
   nlinarith [sq_nonneg z]⟩
 
@@ -75,7 +75,8 @@ example : (integerAut conjugation).idealMap
   congr 1
   change conjugation (2 + AdjoinRoot.root quadPoly) = _
   rw [map_add, map_ofNat]
-  exact congrArg (fun x : F => 2 + x) conjugation_root
+  simpa only [sub_eq_add_neg] using
+    congrArg (fun x : F => 2 + x) conjugation_root
 
 private def c : Fˣ := Units.mk0 (2 + AdjoinRoot.root quadPoly) (by
   intro h

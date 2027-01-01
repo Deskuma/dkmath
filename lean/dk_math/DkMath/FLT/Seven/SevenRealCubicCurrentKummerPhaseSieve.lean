@@ -505,8 +505,8 @@ theorem prime_mod_seven_one_lt_379_mem
       q = 197 ∨ q = 211 ∨ q = 239 ∨ q = 281 ∨ q = 337 := by
   have hqle : q ≤ 378 := Nat.le_pred_of_lt hlt
   interval_cases q
-  all_goals try norm_num at hq
-  all_goals try norm_num at hmod
+  all_goals norm_num at hq
+  all_goals norm_num at hmod
   all_goals norm_num
 
 theorem sevenKummerCompatiblePrime_ge_379

@@ -193,7 +193,8 @@ theorem globalOrientedFullSupportLoadHalfIdeal_eq_globalCyclicOrientedHalfIdeal
       s.orientedKernel ^
           padicValNat s.1 (family.cell p) =
         1
-    rw [padicValNat.eq_zero_of_not_dvd hnotdvd, pow_zero]
+    rw [Nat.padicValNat_def,
+      multiplicity_eq_zero_of_not_dvd hnotdvd, pow_zero]
   · intro s
     change
       s.cyclotomicAddress.cyclicKernel 0 ^
@@ -242,7 +243,8 @@ theorem globalConjugateFullSupportLoadHalfIdeal_eq_globalCyclicConjugateHalfIdea
       s.conjugateKernel ^
           padicValNat s.1 (family.cell p) =
         1
-    rw [padicValNat.eq_zero_of_not_dvd hnotdvd, pow_zero]
+    rw [Nat.padicValNat_def,
+      multiplicity_eq_zero_of_not_dvd hnotdvd, pow_zero]
   · intro s
     change
       s.cyclotomicAddress.cyclicConjugateKernel 0 ^

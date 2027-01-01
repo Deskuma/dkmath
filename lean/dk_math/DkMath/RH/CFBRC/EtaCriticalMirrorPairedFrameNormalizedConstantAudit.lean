@@ -264,7 +264,7 @@ theorem leftNormalizedBlockMarginPowerLowerBound_eq_factor
           (etaPairFrameLeftEndpoint K ^ (-s.re - 1))⁻¹ := by
     rw [show s.re = -1 - (-s.re - 1) by ring]
     convert etaPairFrameLeftEndpoint_rpow_neg_one_sub K (-s.re - 1) using 1
-    all_goals ring_nf
+    ring_nf
   unfold etaCriticalMirrorLeftBlockMarginPowerLowerBound
   unfold leftNormalizedBlockMarginPowerFactor endpointRatio
   rw [hnormalization, Real.div_rpow hright.le hleft.le]

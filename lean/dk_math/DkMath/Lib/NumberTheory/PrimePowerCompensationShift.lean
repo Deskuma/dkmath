@@ -59,22 +59,30 @@ theorem cofactor_valuation {p M y : ℕ} (hp : p.Prime) (ho : Odd p) (hM : 0 < M
   let : Fact p.Prime := ⟨hp⟩
   have hg : p ∣ base p M y - y := by simpa [base] using prime_dvd_gap (M := M) hp
   rw [padicValNat_powerDifferenceCofactor_of_odd_prime hp ho (lt_base hp hM y) hp.ne_zero hg
-    (not_dvd_base_of_dvd_gap hc hp (prime_dvd_gap hp)), padicValNat_self]
+    (not_dvd_base_of_dvd_gap hc hp (prime_dvd_gap hp)), Nat.padicValNat_def,
+    Nat.Prime.multiplicity_self]
 
 /-- [DkMath.Lib] pでの除算は可除性に裏付けられた正確な除去。 -/
 theorem prime_mul_residual {p M y : ℕ} (hp : p.Prime) (ho : Odd p) (hM : 0 < M)
     (hc : (gap p M).Coprime y) :
     p * residual p M y = powerDifferenceCofactor p (base p M y) y := by
   have hv := cofactor_valuation hp ho hM hc
-  exact Nat.mul_div_cancel' (dvd_of_one_le_padicValNat (by omega))
+  have hvm : multiplicity p (powerDifferenceCofactor p (base p M y) y) = 1 := by
+    simpa [Nat.padicValNat_def] using hv
+  exact Nat.mul_div_cancel' (dvd_of_one_le_multiplicity (by rw [hvm]))
 
 /-- [DkMath.Lib] 除去後のp付値は0。有限付値の零規約を使って情報を消さない。 -/
 theorem residual_valuation {p M y : ℕ} (hp : p.Prime) (ho : Odd p) (hM : 0 < M)
     (hc : (gap p M).Coprime y) : padicValNat p (residual p M y) = 0 := by
   let : Fact p.Prime := ⟨hp⟩
   unfold residual
-  rw [padicValNat.div_of_dvd (dvd_of_one_le_padicValNat (by rw [cofactor_valuation hp ho hM hc])),
-    cofactor_valuation hp ho hM hc, padicValNat_self]
+  have hv : multiplicity p (powerDifferenceCofactor p (base p M y) y) = 1 := by
+    simpa [Nat.padicValNat_def] using cofactor_valuation hp ho hM hc
+  have hd : p ∣ powerDifferenceCofactor p (base p M y) y :=
+    dvd_of_one_le_multiplicity (by rw [hv])
+  rw [Nat.padicValNat_def]
+  change multiplicity p (powerDifferenceCofactor p (base p M y) y / p) = 0
+  rw [Nat.multiplicity_div_of_dvd hd, hv, Nat.Prime.multiplicity_self]
 
 /-- [DkMath.Lib] 移動後の冪差も(pM)^pと残余の積へ正確に再構成できる。
 自然数差はy≤xを先に確保する。 -/
@@ -129,10 +137,11 @@ theorem local_valuation {p M y q : ℕ} (hp : p.Prime) (ho : Odd p) (hM : 0 < M)
     (hc : (gap p M).Coprime y) (hq : q.Prime) (hg : q ∣ gap p M) :
     padicValNat q (base p M y ^ p - y ^ p) = p * padicValNat q (p * M) := by
   let : Fact q.Prime := ⟨hq⟩
-  rw [reconstruction hp ho hM hc, padicValNat.mul
+  simp only [Nat.padicValNat_def]
+  rw [reconstruction hp ho hM hc, Nat.multiplicity_mul
     (pow_ne_zero _ (Nat.mul_ne_zero hp.ne_zero (Nat.ne_of_gt hM)))
-    (Nat.ne_of_gt (residual_pos hp ho hM hc)), padicValNat.pow,
-    padicValNat.eq_zero_of_not_dvd (not_dvd_residual_of_dvd_gap hp ho hM hc hq hg), add_zero]
+    (Nat.ne_of_gt (residual_pos hp ho hM hc)), Nat.multiplicity_pow,
+    multiplicity_eq_zero_of_not_dvd (not_dvd_residual_of_dvd_gap hp ho hM hc hq hg), add_zero]
 
 /-- [DkMath.Lib] 下側座標yを割る素数は原始冪差を割らない。サイズ条件は使わない。 -/
 theorem not_dvd_difference_of_dvd_lower {p M y q : ℕ} (hp : p.Prime) (hM : 0 < M)
@@ -263,12 +272,12 @@ theorem small_prime_product_valuation {p B y q : ℕ} (hp : p.Prime)
     (hq : q.Prime) (hB : q ≤ B) (hqy : ¬ q ∣ y) :
     padicValNat q (p * primeProduct p B y) = 1 := by
   let : Fact q.Prime := ⟨hq⟩
-  rw [padicValNat.mul hp.ne_zero (Nat.ne_of_gt (primeProduct_pos p B y))]
+  rw [Nat.padicValNat_def, Nat.multiplicity_mul hp.ne_zero (Nat.ne_of_gt (primeProduct_pos p B y))]
   by_cases hqp : q = p
   · subst q
-    rw [padicValNat_self, padicValNat.eq_zero_of_not_dvd (prime_not_dvd_primeProduct hp), add_zero]
+    rw [Nat.Prime.multiplicity_self, multiplicity_eq_zero_of_not_dvd (prime_not_dvd_primeProduct hp), add_zero]
   · have hnotp : ¬ q ∣ p := fun h => hqp ((Nat.prime_dvd_prime_iff_eq hq hp).mp h)
-    rw [padicValNat.eq_zero_of_not_dvd hnotp, zero_add]
+    rw [multiplicity_eq_zero_of_not_dvd hnotp, zero_add]
     let S := (Finset.range (B + 1)).filter (fun r => r.Prime ∧ r ≠ p ∧ ¬ r ∣ y)
     have hmem : q ∈ S := Finset.mem_filter.mpr
       ⟨Finset.mem_range.mpr (by omega), hq, hqp, hqy⟩
@@ -282,10 +291,10 @@ theorem small_prime_product_valuation {p B y q : ℕ} (hp : p.Prime)
       apply Finset.prod_ne_zero_iff.mpr
       intro r hr
       exact ((Finset.mem_filter.mp (Finset.mem_erase.mp hr).2).2.1).ne_zero
-    change padicValNat q (∏ r ∈ S, r) = 1
+    unfold primeProduct
     rw [← Finset.mul_prod_erase S (fun r : ℕ => r) hmem,
-      padicValNat.mul hq.ne_zero hnrest, padicValNat_self,
-      padicValNat.eq_zero_of_not_dvd hrest, add_zero]
+      Nat.multiplicity_mul hq.ne_zero hnrest, Nat.Prime.multiplicity_self,
+      multiplicity_eq_zero_of_not_dvd hrest, add_zero]
 
 /-- [DkMath.Lib] 上限内でyを割らない素数は、pを含めgap支持へ入る。 -/
 theorem small_prime_dvd_gap {p B y q : ℕ} (hp : p.Prime) (hq : q.Prime)
@@ -303,7 +312,8 @@ theorem small_prime_valuation_exact {p B y q : ℕ} (hp : p.Prime) (ho : Odd p)
     padicValNat q (base p (primeProduct p B y) y ^ p - y ^ p) = if q ∣ y then 0 else p := by
   have hc := standard_gap_coprime (B := B) hp hpy
   split_ifs with hqy
-  · exact padicValNat.eq_zero_of_not_dvd
+  · rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd
       (not_dvd_difference_of_dvd_lower hp (primeProduct_pos p B y) hc hq hqy)
   · rw [local_valuation hp ho (primeProduct_pos p B y) hc hq (small_prime_dvd_gap hp hq hB hqy),
       small_prime_product_valuation hp hq hB hqy, mul_one]
@@ -397,8 +407,9 @@ example : padicValNat 3 (base 3 (primeProduct 3 3 2) 2 ^ 3 - 2 ^ 3) = 3 := by
 
 example : padicValNat 7 (residual 3 1 2) = 2 := by
   have : Fact (Nat.Prime 7) := ⟨by decide⟩
-  change padicValNat 7 (7 ^ 2) = 2
-  exact padicValNat.prime_pow 2
+  rw [Nat.padicValNat_def]
+  change multiplicity 7 (7 ^ 2) = 2
+  exact multiplicity_base_pow (by norm_num) 2
 
 example : primeOrder 7 (base 3 1 2) 2 = 3 ∧ 3 ∣ 7 - 1 :=
   residual_prime_address (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)

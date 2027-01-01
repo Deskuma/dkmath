@@ -25,7 +25,7 @@ example (p : RamifiedSignedRootRoutingPacket) {ℓ : ℕ} (hp : Nat.Prime ℓ)
       K.quadratic.compensationRoot.factorization ℓ := by
   rcases internalDepthFour_source_prime_valuation_balance p hp hd with
     ⟨_, _, _, _, _, hv⟩
-  simpa only [Nat.factorization_def _ hp] using hv
+  simpa only [Nat.factorization_def _ hp, ← Nat.padicValNat_def] using hv
 
 example (p : RamifiedSignedRootRoutingPacket) {ℓ : ℕ} (hp : Nat.Prime ℓ)
     (hd : ℓ ∣ internalDepthFourSeventhCore p) :
@@ -67,9 +67,9 @@ theorem productOnly_nonexclusive_countermodel :
 
 -- Zero valuation convention does not permit unconditional product additivity.
 example : padicValNat 2 (2 * 0) = 0 ∧ padicValNat 2 2 = 1 := by
-  norm_num
+  norm_num [Nat.padicValNat_def]
 
-#check padicValNat.mul
+#check Nat.multiplicity_mul
 #check Nat.factorization_mul
 #check internalDepthFourAllocation_prime_support
 #check RamifiedSecondCoordinateCanonicalSplit.vertical_coprime_compensation_residual

@@ -71,13 +71,18 @@ theorem valuation_scaled_power (p : ℕ) (z : ℤ) (hz : z ≠ 0) :
   have hzQ : (z : ℚ) ≠ 0 := by exact_mod_cast hz
   rw [show (256 : ℚ) = 2 ^ 8 by norm_num,
     padicValRat.div (pow_ne_zero _ hzQ) (by norm_num), padicValRat.pow, padicValRat.pow]
-  rw [padicValRat.of_int,
-    show padicValRat ℓ (2 : ℚ) = (padicValNat ℓ 2 : ℤ) from padicValRat.of_nat]
+  have hval2 : padicValRat ℓ (2 : ℚ) = (padicValNat ℓ 2 : ℤ) := by
+    calc
+      padicValRat ℓ (2 : ℚ) = padicValRat ℓ (↑(2 : ℕ)) := by norm_num
+      _ = (multiplicity ℓ 2 : ℤ) := padicValRat.of_nat
+      _ = (padicValNat ℓ 2 : ℤ) := by rw [Nat.padicValNat_def]
+  rw [padicValRat.of_int, hval2]
   norm_num
 
 /-- 奇素数では2の付値は0。分母の寄与を消すための条件を明示する。 -/
 theorem valuation_two_eq_zero (hℓ2 : ℓ ≠ 2) : padicValNat ℓ 2 = 0 := by
-  apply padicValNat.eq_zero_of_not_dvd
+  rw [Nat.padicValNat_def]
+  apply multiplicity_eq_zero_of_not_dvd
   intro hd
   rcases (Nat.dvd_prime Nat.prime_two).mp hd with h1 | h2
   · exact (Fact.out : ℓ.Prime).ne_one h1
@@ -168,8 +173,12 @@ theorem valuation_gn {p : ℕ} (hp : Odd p) (hℓ2 : ℓ ≠ 2) (a b : ℚ)
     padicValRat.pow, padicValRat.pow, padicValRat.mul ha hb, padicValRat.mul hg.1 hg.2]
   have h256 : padicValRat ℓ (256 : ℚ) = 0 := by
     rw [show (256 : ℚ) = 2 ^ 8 by norm_num, padicValRat.pow]
-    rw [show padicValRat ℓ (2 : ℚ) = (padicValNat ℓ 2 : ℤ) from padicValRat.of_nat,
-      valuation_two_eq_zero hℓ2]
+    have hval2 : padicValRat ℓ (2 : ℚ) = (padicValNat ℓ 2 : ℤ) := by
+      calc
+        padicValRat ℓ (2 : ℚ) = padicValRat ℓ (↑(2 : ℕ)) := by norm_num
+        _ = (multiplicity ℓ 2 : ℤ) := padicValRat.of_nat
+        _ = (padicValNat ℓ 2 : ℤ) := by rw [Nat.padicValNat_def]
+    rw [hval2, valuation_two_eq_zero hℓ2]
     norm_num
   rw [h256, sub_zero]
   norm_num

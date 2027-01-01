@@ -160,6 +160,7 @@ example : padicValNat 7 (homogeneousCyclotomicEval 3 (18 : ℤ) 1).natAbs = 3 :=
   rw [homogeneousCyclotomicEval_one_right]
   norm_num [cyclotomicEval, Polynomial.cyclotomic_three]
   change padicValNat 7 (7 ^ 3) = 3
-  exact padicValNat_base_pow (by decide) 3
+  rw [Nat.padicValNat_def]
+  exact multiplicity_base_pow (by norm_num) 3
 
 end DkMath.Lib.NumberTheory

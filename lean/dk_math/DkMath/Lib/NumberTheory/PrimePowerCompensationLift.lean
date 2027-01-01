@@ -132,7 +132,10 @@ theorem small_prime_not_dvd_factor {p B y q : ℕ} (hp : p.Prime) (hq : q.Prime)
     by_cases hqy : q ∣ y
     · exact dvd_mul_of_dvd_right hqy _
     · have hv := Shift.small_prime_product_valuation (y := y) hp hq hB hqy
-      have hqM : q ∣ p * Shift.primeProduct p B y := dvd_of_one_le_padicValNat (by omega)
+      have hv' : multiplicity q (p * Shift.primeProduct p B y) = 1 := by
+        simpa only [Nat.padicValNat_def] using hv
+      have hqM : q ∣ p * Shift.primeProduct p B y :=
+        dvd_of_one_le_multiplicity (by rw [hv'])
       exact dvd_mul_of_dvd_left hqM y
   have hc := Nat.Coprime.coprime_dvd_right hd (factor_coprime p B y)
   exact hq.coprime_iff_not_dvd.mp hc.symm
@@ -149,11 +152,12 @@ theorem small_prime_product_valuation {p B y q : ℕ} (hp : p.Prime) (hq : q.Pri
     (hB : q ≤ B) (hqy : ¬ q ∣ y) : padicValNat q (p * product p B y) = 1 := by
   let : Fact q.Prime := ⟨hq⟩
   unfold product
-  rw [← mul_assoc, padicValNat.mul
+  rw [← mul_assoc, Nat.padicValNat_def, Nat.multiplicity_mul
     (Nat.mul_ne_zero hp.ne_zero (Nat.ne_of_gt (Shift.primeProduct_pos p B y)))
     (Nat.ne_of_gt (factor_pos p B y)),
-    padicValNat.eq_zero_of_not_dvd (small_prime_not_dvd_factor hp hq hB), add_zero]
-  exact Shift.small_prime_product_valuation hp hq hB hqy
+    multiplicity_eq_zero_of_not_dvd (small_prime_not_dvd_factor hp hq hB), add_zero]
+  simpa only [Nat.padicValNat_def] using
+    (Shift.small_prime_product_valuation hp hq hB hqy)
 
 /-- [DkMath.Lib] サイズ条件を実現した後も小素数の正確な0/p付値を維持する。 -/
 theorem small_prime_valuation_exact {p B y q : ℕ} (hp : p.Prime) (ho : Odd p)
@@ -161,8 +165,8 @@ theorem small_prime_valuation_exact {p B y q : ℕ} (hp : p.Prime) (ho : Odd p)
     padicValNat q (Shift.base p (product p B y) y ^ p - y ^ p) = if q ∣ y then 0 else p := by
   have hc := gap_coprime (B := B) hp hpy
   split_ifs with hqy
-  · exact padicValNat.eq_zero_of_not_dvd
-      (Shift.not_dvd_difference_of_dvd_lower hp (product_pos p B y) hc hq hqy)
+  · simpa only [Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd
+      (Shift.not_dvd_difference_of_dvd_lower hp (product_pos p B y) hc hq hqy))
   · rw [Shift.local_valuation hp ho (product_pos p B y) hc hq (small_prime_dvd_gap hp hq hB hqy),
       small_prime_product_valuation hp hq hB hqy, mul_one]
 
@@ -235,10 +239,10 @@ theorem difference_valuation_of_residual_prime {p M y q : ℕ} (hp : p.Prime) (h
   let : Fact q.Prime := ⟨hq⟩
   have hnot : ¬ q ∣ p * M := fun hd =>
     Shift.not_dvd_residual_of_dvd_gap hp ho hM hc hq (parameter_prime_dvd_gap hp hq hd) hqr
-  rw [Shift.reconstruction hp ho hM hc, padicValNat.mul
+  rw [Shift.reconstruction hp ho hM hc, Nat.padicValNat_def, Nat.multiplicity_mul
     (pow_ne_zero _ (Nat.mul_ne_zero hp.ne_zero (Nat.ne_of_gt hM)))
-    (Nat.ne_of_gt (Shift.residual_pos hp ho hM hc)), padicValNat.pow,
-    padicValNat.eq_zero_of_not_dvd hnot, mul_zero, zero_add]
+    (Nat.ne_of_gt (Shift.residual_pos hp ho hM hc)), Nat.multiplicity_pow,
+    multiplicity_eq_zero_of_not_dvd hnot, mul_zero, zero_add, Nat.padicValNat_def]
 
 /-- [DkMath.Lib] 元の冪差にも上限外の未完成付値が残る。残余の主張から正確に戻す。
 付値1ではなくpの倍数でないことを結論する。 -/

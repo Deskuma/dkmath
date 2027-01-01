@@ -269,6 +269,7 @@ private theorem evalKernel_pow_padicValNat_dvd_span_addressedCell
       Ideal.span
         ({(a.family.cell p : SevenRealCubicInt)} :
           Set SevenRealCubicInt) := by
+  let : Fact q.Prime := ⟨a.prime⟩
   let v := padicValNat q (a.family.cell p)
   have hPq :
       a.evalKernel ∣
@@ -293,7 +294,8 @@ private theorem evalKernel_pow_padicValNat_dvd_span_addressedCell
     simpa only [Ideal.span_singleton_pow] using hPpow
   have hnat :
       q ^ v ∣ a.family.cell p := by
-    exact pow_padicValNat_dvd
+    simpa only [v, Nat.padicValNat_def] using
+      (pow_multiplicity_dvd q (a.family.cell p))
   have hcast :
       (q : SevenRealCubicInt) ^ v ∣
         (a.family.cell p : SevenRealCubicInt) := by

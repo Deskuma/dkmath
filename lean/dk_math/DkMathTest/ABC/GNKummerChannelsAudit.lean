@@ -58,8 +58,9 @@ example : GN 3 1 1 = 7 ∧ padicValNat 7 (GN 3 1 1) = 1 := by
 example : padicValNat 7 (gnBinomialTerm 3 1 1 0) = 0 ∧
     padicValNat 7 (gnBinomialTerm 3 1 1 1) = 0 ∧
     padicValNat 7 (gnBinomialTerm 3 1 1 2) = 0 :=
-  ⟨padicValNat.eq_zero_of_not_dvd (by decide), padicValNat.eq_zero_of_not_dvd (by decide),
-    padicValNat.eq_zero_of_not_dvd (by decide)⟩
+  ⟨by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide),
+    by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide),
+    by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide)⟩
 
 example : padicValNat 7 (Nat.choose 3 1) = 0 ∧
     ((Finset.Ico 1 1).filter (fun j => 7 ^ j ≤ 1 % 7 ^ j + 2 % 7 ^ j)).card = 0 :=
@@ -95,13 +96,18 @@ example (r : ℕ) (hr : 1 ≤ r) :
     have hc := (EvaluationDepthFamily.point_coprime_value hr).coprime_dvd_left h
     exact (Nat.prime_three.coprime_iff_not_dvd.mp hc) (dvd_pow_self 3 (by omega))
   refine ⟨ha, hna, ?_, ?_, ?_, ?_, by decide, by decide, ?_⟩
-  · exact padicValNat.eq_zero_of_not_dvd (by simp [gnBinomialTerm, Nat.choose])
-  · simpa [gnBinomialTerm] using padicValNat.eq_zero_of_not_dvd hna
-  · exact padicValNat.eq_zero_of_not_dvd (by decide)
-  · exact padicValNat.eq_zero_of_not_dvd (by decide)
+  · simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd (by simp [gnBinomialTerm, Nat.choose])
+  · have hnot : ¬ 3 ∣ gnBinomialTerm 2 a 1 1 := by
+      simpa [gnBinomialTerm, Nat.choose] using hna
+    simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd hnot
+  · simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide)
+  · simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide)
   · let : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    rw [show GN 2 a 1 = 3 ^ r from EvaluationDepthFamily.GTail_point r hr,
-      padicValNat.pow, padicValNat_self]
+    rw [Nat.padicValNat_def,
+      show GN 2 a 1 = 3 ^ r from EvaluationDepthFamily.GTail_point r hr,
+      Nat.multiplicity_pow, Nat.Prime.multiplicity_self]
     simp
 
 private def uniqueMinTerms (i : Fin 3) : ℕ := ![9, 3, 18] i
@@ -122,18 +128,19 @@ example : padicValNat 3 30 = 1 := by
     · apply (DkMath.ABC.padicValNat_le_iff_dvd Nat.prime_three _ 2).mpr <;> decide
 
 example : padicValNat 3 1 = 0 ∧ padicValNat 3 2 = 0 :=
-  ⟨padicValNat.eq_zero_of_not_dvd (by decide), padicValNat.eq_zero_of_not_dvd (by decide)⟩
+  ⟨by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide),
+    by simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide)⟩
 
 example : padicValNat 3 (∑ _ : Fin 2, (1 : ℕ)) = 0 := by
   rw [show (∑ _ : Fin 2, (1 : ℕ)) = 2 by decide]
-  exact padicValNat.eq_zero_of_not_dvd (by decide)
+  simpa only [Nat.padicValNat_def] using multiplicity_eq_zero_of_not_dvd (by decide)
 
 example : padicValNat 3 (∑ i : Fin 2, (![1, 2] : Fin 2 → ℕ) i) = 1 := by
   rw [show (∑ i : Fin 2, (![1, 2] : Fin 2 → ℕ) i) = 3 by decide]
   exact valuation_one_of_dvd_not_sq (by decide) (by decide) (by decide) (by decide)
 
 example (a b q : ℕ) : GN 1 a b = 1 ∧ padicValNat q (GN 1 a b) = 0 := by
-  simp
+  simp [GN, Nat.padicValNat_def]
 
 example : GNExceptionalValuationExcess 3 3 1 = 0 := by
   let T : Triple := ⟨3, 1, 4, by decide, by decide⟩

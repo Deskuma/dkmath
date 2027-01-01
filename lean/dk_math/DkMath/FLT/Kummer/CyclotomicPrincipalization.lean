@@ -251,7 +251,7 @@ theorem dedekindInfPrimePowEqProd
     {ι : Type*}
     (s : Finset ι) (P : ι → Ideal R) (e : ι → ℕ)
     (hPrime : ∀ i ∈ s, Prime (P i))
-    (hPairwise : ∀ᵉ (i ∈ s) (j ∈ s), i ≠ j → P i ≠ P j) :
+    (hPairwise : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ≠ P j) :
     (s.inf fun i => P i ^ e i) = ∏ i ∈ s, P i ^ e i := by
   classical
   exact IsDedekindDomain.inf_pow_eq_prod_of_prime s P e hPrime hPairwise
@@ -266,7 +266,7 @@ noncomputable def dedekindQuotientEquivPiOfFinsetProdEq
     {ι : Type*} {s : Finset ι}
     (I : Ideal R) (P : ι → Ideal R) (e : ι → ℕ)
     (hPrime : ∀ i ∈ s, Prime (P i))
-    (hPairwise : ∀ᵉ (i ∈ s) (j ∈ s), i ≠ j → P i ≠ P j)
+    (hPairwise : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ≠ P j)
     (hProd : ∏ i ∈ s, P i ^ e i = I) :
     R ⧸ I ≃+* ∀ i : s, R ⧸ P i ^ e i :=
   IsDedekindDomain.quotientEquivPiOfFinsetProdEq I P e hPrime hPairwise hProd
@@ -281,7 +281,7 @@ theorem dedekindExistsRepresentativeModFinset
     {ι : Type*} {s : Finset ι}
     (P : ι → Ideal R) (e : ι → ℕ)
     (hPrime : ∀ i ∈ s, Prime (P i))
-    (hPairwise : ∀ᵉ (i ∈ s) (j ∈ s), i ≠ j → P i ≠ P j)
+    (hPairwise : ∀ i ∈ s, ∀ j ∈ s, i ≠ j → P i ≠ P j)
     (x : s → R) :
     ∃ y, ∀ (i) (hi : i ∈ s), y - x ⟨i, hi⟩ ∈ P i ^ e i :=
   IsDedekindDomain.exists_forall_sub_mem_ideal P e hPrime hPairwise x

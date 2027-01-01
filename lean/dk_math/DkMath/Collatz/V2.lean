@@ -48,14 +48,13 @@ def v2' (a : ℕ) : ℕ :=
 
 /-- v₂(0) = 0 (by definition). -/
 lemma v2_zero : v2 0 = 0 := by
-  unfold v2
-  simp
+  simp [v2, Nat.padicValNat_def]
 
 /-- For odd a, v₂(a) = 0. -/
 lemma v2_odd (a : ℕ) (ha : a % 2 = 1) : v2 a = 0 := by
   unfold v2
   by_cases h_zero : a = 0
-  · simp [h_zero]
+  · simp [h_zero, Nat.padicValNat_def]
   · -- a ≠ 0 かつ a % 2 = 1（奇数）の場合、padicValNat 2 a = 0
     unfold padicValNat
     -- 奇数なので2で割り切れない
@@ -124,7 +123,7 @@ lemma v2_step_of_even (a : ℕ) (ha : a % 2 = 0) (hpos : 0 < a) :
   -- v2 (2 * b) = padicValNat 2 (2 * b) なので書き換え
   unfold v2
   -- padicValNat の乗法性を適用して結論を得る
-  rw [padicValNat.mul h2_ne hb_ne]
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_mul h2_ne hb_ne]
   simp
 
 /-- v₂ as defined recursively equals v₂ as defined via padicValNat.
@@ -143,7 +142,7 @@ lemma v2_eq_v2' (a : ℕ) : v2 a = v2' a := by
   by_cases h_zero : a = 0
   · -- a = 0 case
     rw [h_zero]
-    simp
+    exact v2_zero
   · -- a ≠ 0 case
     have h_pos : 0 < a := Nat.pos_of_ne_zero h_zero
     by_cases h_odd : a % 2 = 1
@@ -230,7 +229,7 @@ lemma v2_pow2 (k : ℕ) : v2 (pow2 k) = k := by
   | zero =>
     -- Base case: v2(2^0) = v2(1) = 0
     unfold v2 pow2
-    simp
+    simp [Nat.padicValNat_def]
   | succ k' ih =>
     -- Inductive step: v2(2^(k'+1)) = k' + 1
     unfold pow2
@@ -244,7 +243,7 @@ lemma v2_pow2 (k : ℕ) : v2 (pow2 k) = k := by
     have h_v2_step : padicValNat 2 (2 * 2 ^ k') = 1 + padicValNat 2 (2 ^ k') := by
       have h2_ne : (2 : ℕ) ≠ 0 := by norm_num
       have hk_ne : 2 ^ k' ≠ 0 := by norm_num
-      rw [padicValNat.mul h2_ne hk_ne]
+      rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.multiplicity_mul h2_ne hk_ne]
       norm_num
     simp only [h_v2_step]
     -- Apply IH

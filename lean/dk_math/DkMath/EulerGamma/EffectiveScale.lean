@@ -51,7 +51,7 @@ theorem primeExponent_zero {n p : ℕ} (hp : 2 * n < p) :
     omega
   have h : (n + k).factorization p = 0 := by
     by_cases hprime : p.Prime
-    · rw [factorization_def _ hprime, padicValNat.eq_zero_of_not_dvd hnd]
+    · rw [factorization_def _ hprime, multiplicity_eq_zero_of_not_dvd hnd]
     · exact factorization_eq_zero_of_not_prime _ hprime
   simp [h]
 
@@ -187,18 +187,22 @@ theorem reducedScale_valuation (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reducedScale n) =
       max (padicValNat p (harmonicForm n).den)
         ((Finset.range (2 * n + 1)).sup fun q => padicValNat p (primeCoefficient n q).den) := by
+  rw [Nat.padicValNat_def]
   rw [← factorization_def _ hp, reducedScale, factorization_lcm (harmonicForm n).den_ne_zero
     (Finset.lcm_ne_zero_iff.mpr fun q _ => (primeCoefficient n q).den_ne_zero), Finsupp.sup_apply,
     Finset.factorization_lcm (fun q _ => (primeCoefficient n q).den_ne_zero)]
   simp only [factorization_def _ hp]
+  simp only [Nat.padicValNat_def]
 
 theorem reducedMultiplier_valuation (n p : ℕ) (hp : p.Prime) :
     padicValNat p (reducedMultiplier n) =
       padicValNat p (reducedScale n) + Lib.Cosmic.Gap.pascalCarries p (2 * n) n := by
   let : Fact p.Prime := ⟨hp⟩
-  rw [reducedMultiplier, padicValNat.mul (reducedScale_pos n).ne' (centralBinom_pos n).ne',
+  rw [Nat.padicValNat_def, reducedMultiplier,
+    Nat.multiplicity_mul (reducedScale_pos n).ne' (centralBinom_pos n).ne',
     Lib.Cosmic.Gap.pascalCarries_eq hp (by omega)]
-  rfl
+  rw [Nat.centralBinom_eq_two_mul_choose]
+  simp only [Nat.padicValNat_def]
 
 theorem reduced_fract_iff_carries {n : ℕ} (h : SondowIdentity n) (hn : 256 ≤ n)
     {r : ℚ} (hr : (r : ℝ) = eulerMascheroniConstant) :
@@ -212,6 +216,10 @@ theorem reduced_fract_iff_carries {n : ℕ} (h : SondowIdentity n) (hn : 256 ≤
   intro p
   apply forall_congr'
   intro hp
-  rw [factorization_def _ hp, factorization_def _ hp, reducedMultiplier_valuation n p hp]
+  rw [factorization_def _ hp, factorization_def _ hp]
+  have hval := reducedMultiplier_valuation n p hp
+  rw [Nat.padicValNat_def] at hval
+  rw [hval]
+  simp only [Nat.padicValNat_def]
 
 end DkMath.EulerGamma

@@ -38,7 +38,7 @@ theorem seven_not_dvd_int_of_modSeven_ne_zero {a : ℤ}
 
 theorem intCast_isUnit_zmod_sevenPower {k : ℕ} {a : ℤ}
     (ha : ¬ (7 : ℤ) ∣ a) : IsUnit (a : ZMod (7 ^ k)) := by
-  rw [ZMod.coe_int_isUnit_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
+  rw [ZMod.isUnit_intCast_iff_isCoprime, Int.isCoprime_iff_nat_coprime]
   have haNat : ¬ 7 ∣ a.natAbs := by
     intro h
     exact ha (Int.natCast_dvd.mpr h)
@@ -163,18 +163,18 @@ private theorem core_first_coordinate_dvd {x y z : ℕ}
       (rightEndpoint_dvd_fst_add_left_cube (z : ℤ) (y : ℤ))
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hres using 1
-    all_goals ring
+    ring
   · have hs : p.upperModulus ∣ y+z := by
       simpa [hr, endpointRoutingFactorNat] using hend
     have hrow := (Int.natCast_dvd_natCast.mpr hs).trans (by
       convert endpointSum_dvd_fst_add_left_cube (z : ℤ) (y : ℤ) using 1
-      all_goals ring_nf
+      ring_nf
       norm_num
       ring
     )
     rw [r.cubic.rootTriple.normal.fst_eq] at hrow
     convert hrow.sub hres using 1
-    all_goals ring
+    ring
 
 def toPrimePowerSolution {x y z : ℕ} {r : AwayCubicRoutingPacket x y z}
     (p : AwaySevenPivotDepthPacket r) :

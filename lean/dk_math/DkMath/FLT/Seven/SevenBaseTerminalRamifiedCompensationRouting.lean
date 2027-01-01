@@ -42,16 +42,20 @@ generic RAMIFIED-001 depth formula. -/
 theorem rootSnd_depth_eq_five
     (p : TerminalPrimitiveRamifiedSummitPacket) :
     padicValNat 7 (Int.natAbs p.summit.root.snd) = 5 := by
-  rw [p.summit.rootSnd_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+  have hgap : padicValNat 7 p.summit.gapRoot = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd
+  rw [p.summit.rootSnd_padicValNat, hgap]
 
 theorem endpointGap_depth_eq_six
     (p : TerminalPrimitiveRamifiedSummitPacket) :
     padicValNat 7
       (Int.natAbs
         (p.summit.endpointLeft - p.summit.endpointRight)) = 6 := by
-  rw [p.summit.endpointGap_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+  have hgap : padicValNat 7 p.summit.gapRoot = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd
+  rw [p.summit.endpointGap_padicValNat, hgap]
 
 theorem cubicGap_depth_eq_six
     (p : TerminalPrimitiveRamifiedSummitPacket) :
@@ -59,8 +63,10 @@ theorem cubicGap_depth_eq_six
       (Int.natAbs
         (ramifiedRightCubic p.summit.root.fst p.summit.root.snd -
           ramifiedLeftCubic p.summit.root.fst p.summit.root.snd)) = 6 := by
-  rw [p.summit.cubicGap_padicValNat,
-    padicValNat.eq_zero_of_not_dvd p.gapRoot_not_seven_dvd]
+  have hgap : padicValNat 7 p.summit.gapRoot = 0 := by
+    simpa only [Nat.padicValNat_def] using
+      multiplicity_eq_zero_of_not_dvd p.gapRoot_not_seven_dvd
+  rw [p.summit.cubicGap_padicValNat, hgap]
 
 /-- Cancel the visible factor seven in the RAMIFIED-001 second-coordinate
 equation. -/

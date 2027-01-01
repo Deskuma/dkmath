@@ -82,6 +82,12 @@ noncomputable def cfzpTopEdgeFunctionalReflectionQuadraticEnergy
   cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
     (cfzpTopEdgeHalfWidth W) X (cfzpTopEdgeCenter W)
 
+attribute [local irreducible]
+  cfzpCanonicalFunctionalReflectionFullSignedGramEnergy
+  cfzpCanonicalFunctionalReflectionLinearSourceUpTo
+
+set_option maxHeartbeats 5000000 in
+-- The top-edge substitution unfolds the finite source and Gram integral together.
 theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeNormSqIntegral
     (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :
     cfzpTopEdgeFunctionalReflectionQuadraticEnergy W X =
@@ -123,8 +129,8 @@ theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeNormSqIntegral
               (pascalSymmetricRectangleTopEdge u W.rectangle.T)))
         (a := -cfzpTopEdgeHalfWidth W)
         (b := cfzpTopEdgeHalfWidth W) (d := (1 / 2 : ℝ))) using 1
-      all_goals simp [cfzpTopEdgeHalfWidth]
-      all_goals ring_nf
+      simp [cfzpTopEdgeHalfWidth]
+      ring_nf
 
 theorem cfzpTopEdgeFunctionalReflectionQuadraticEnergy_eq_topEdgeEulerRateNormSqIntegral
     (W : PascalCenteredXiResidueTransportWindow) (X : ℕ) :

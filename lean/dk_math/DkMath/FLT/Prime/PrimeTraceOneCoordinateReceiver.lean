@@ -22,6 +22,9 @@ noncomputable section
 
 local notation "traceNorm" => DkMath.NumberTheory.TraceOneQuadratic.norm
 
+local instance factPrimeSevenCoordinateReceiver : Fact (Nat.Prime 7) :=
+  ⟨by decide⟩
+
 /-! ## Generic imaginary residual coordinate receiver -/
 
 /-- The generic imaginary exact-power endpoint in recurrence coordinates. -/
@@ -86,7 +89,7 @@ theorem exists_powCoords_of_primeTraceOneImaginaryStrippedIdealPacket
 /-- The p=7 structural endpoint in recurrence coordinates. -/
 theorem exists_powCoords_of_primeTraceOneImaginaryStrippedIdealPacket_seven
     {L : Type*} [Field L] [Algebra ℚ L]
-    {g u x : ℕ} [Fact (Nat.Prime 7)]
+    {g u x : ℕ}
     [IsCyclotomicExtension {7} ℚ L]
     {ζ : L} {hζ : IsPrimitiveRoot ζ 7}
     (P0 : PrimeAdicFactorPacket 7 g u x)

@@ -699,7 +699,7 @@ lemma false_of_state_of_stepExists (hex : StepExists)
   have hmain : ∀ n : ℕ, ∀ s : NumberTheoryDescentState, measure s = n → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro s hs
         rcases hex s with ⟨t, ht⟩
         have ht' : measure t < n := by
@@ -811,7 +811,7 @@ lemma false_of_state_of_stepExists {c b : ℕ}
   have hmain : ∀ n : ℕ, ∀ s : State c b, measure s = n → False := by
     intro n
     induction n using Nat.strong_induction_on with
-    | h n ih =>
+    | ind n ih =>
         intro s hs
         rcases hex s with ⟨t, ht⟩
         have ht' : measure t < n := by

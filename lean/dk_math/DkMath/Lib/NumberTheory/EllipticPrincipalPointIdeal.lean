@@ -140,7 +140,7 @@ theorem isPrincipal_prod_pointIdeal_iff {ι : Type*} (s : Finset ι) (P : ι →
     change _ = FractionalIdeal.coeIdealHom W.CoordinateRing⁰ W.FunctionField _
     rw [map_prod]
     exact Finset.prod_congr rfl fun i _ => coe_pointIdealUnit (P i)
-  rw [hcoe, FractionalIdeal.coe_coeIdeal] at h
+  rw [hcoe, FractionalIdeal.coeToSubmodule_coeIdeal] at h
   exact ((IsLocalization.coeSubmodule_isPrincipal _ le_rfl).symm).trans h
 
 end DkMath.Lib.NumberTheory.EllipticPrincipalPointIdeal

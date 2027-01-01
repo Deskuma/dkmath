@@ -245,7 +245,7 @@ theorem quinticGoldenNorm_phase (hζ : IsPrimitiveRoot ζ 5) (a b : ℤ) :
   change (⟨a, 0⟩ : TraceOneInt 1) * ⟨a, 0⟩ + (tau 1 - 1) * ⟨a, 0⟩ * ⟨b, 0⟩ -
     (-1) * ⟨b, 0⟩ * ⟨b, 0⟩ = _
   ext <;> simp [conj, tau]
-  all_goals ring
+  ring
 
 /-- 分岐因子も同じ規約で輸送される。値5だけでなく元の等式である。 -/
 theorem quinticGoldenNorm_ramifier (hζ : IsPrimitiveRoot ζ 5) :

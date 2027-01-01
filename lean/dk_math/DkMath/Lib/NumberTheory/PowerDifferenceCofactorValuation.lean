@@ -44,9 +44,11 @@ theorem padicValNat_pow_sub_pow_of_four_dvd
     have hc0 : ((a - b : ℕ) : ℤ) = (a : ℤ) - (b : ℤ) := Nat.cast_sub hab.le
     rw [← hc, ← hc0] at hi
     exact_mod_cast hi
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def]
   simp only [← Nat.cast_inj (R := ℕ∞), Nat.cast_add]
-  rw [padicValNat_eq_emultiplicity (Nat.sub_ne_zero_of_lt (Nat.pow_lt_pow_left hab hn)),
-    padicValNat_eq_emultiplicity (Nat.sub_ne_zero_of_lt hab), padicValNat_eq_emultiplicity hn]
+  rw [multiplicity_eq_emultiplicity (Nat.sub_ne_zero_of_lt (Nat.pow_lt_pow_left hab hn)),
+    multiplicity_eq_emultiplicity (Nat.sub_ne_zero_of_lt hab),
+    multiplicity_eq_emultiplicity hn]
   exact he
 
 /-- [DkMath.Lib] Valuation reconstruction for the gap times the cofactor.
@@ -63,9 +65,9 @@ theorem padicValNat_powerDifferenceCofactor_add_gap
     intro hz
     rw [hz, zero_mul] at he
     exact hd he.symm
-  have hv := congrArg (padicValNat q) he
-  rw [padicValNat.mul hr (Nat.sub_ne_zero_of_lt hab)] at hv
-  exact hv
+  have hv := congrArg (multiplicity q) he
+  rw [Nat.multiplicity_mul hr (Nat.sub_ne_zero_of_lt hab)] at hv
+  simpa only [Nat.padicValNat_def] using hv
 
 /-- [DkMath.Lib] Ordinary odd-prime LTE for the cofactor itself.
 The gap valuation is cancelled from the exact product, leaving v_q(n). -/
@@ -75,7 +77,9 @@ theorem padicValNat_powerDifferenceCofactor_of_odd_prime
     padicValNat q (powerDifferenceCofactor n a b) = padicValNat q n := by
   let : Fact q.Prime := ⟨hq⟩
   have hr := padicValNat_powerDifferenceCofactor_add_gap (q := q) hab hn
-  have hl := padicValNat.pow_sub_pow hodd hab hgap ha hn
+  have hl := Nat.multiplicity_pow_sub_pow hodd hab hgap ha hn
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def] at hr
+  rw [Nat.padicValNat_def, Nat.padicValNat_def] at ⊢
   omega
 
 /-- [DkMath.Lib] The four-divisible two-adic branch for a cofactor.
@@ -137,28 +141,42 @@ theorem padicValNat_even_cofactor_of_dvd_sum
     have hx : 0 < x := by omega
     have hh := powerDifferenceCofactor_pos (m - 1) (x ^ 2) (y ^ 2) (pow_pos hx 2)
     simpa only [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hm)] using hh.ne'
-  rw [powerDifferenceCofactor_even, padicValNat.mul hs hr,
-    padicValNat_squared_cofactor_of_dvd_sum hq hm hyx hxy hqs]
+  rw [powerDifferenceCofactor_even]
+  rw [Nat.padicValNat_def, Nat.padicValNat_def, Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul hs hr]
+  have hsq : multiplicity q (powerDifferenceCofactor m (x ^ 2) (y ^ 2)) =
+      multiplicity q m := by
+    simpa only [Nat.padicValNat_def] using
+      padicValNat_squared_cofactor_of_dvd_sum hq hm hyx hxy hqs
+  rw [hsq]
 
 example : padicValNat 2 (powerDifferenceCofactor 4 (5 : ℕ) 3) = 4 := by
   have h := padicValNat_even_cofactor_of_dvd_sum Nat.prime_two (m := 2) (x := 5) (y := 3)
     (by decide) (by decide) (by decide) (by decide)
-  rw [h]
-  change padicValNat 2 (2 ^ 3) + padicValNat 2 2 = 4
-  rw [padicValNat_base_pow (by decide), padicValNat_base (by decide)]
+  rw [h, Nat.padicValNat_def, Nat.padicValNat_def]
+  have hv8 : multiplicity 2 8 = 3 := by
+    rw [show (8 : ℕ) = 2 ^ 3 by norm_num, multiplicity_base_pow (by decide : 1 < 2) 3]
+  have hv2 : multiplicity 2 2 = 1 := by
+    simpa only [pow_one] using (multiplicity_base_pow (by decide : 1 < 2) 1)
+  rw [show 5 + 3 = (8 : ℕ) by norm_num, hv8, hv2]
 
 /-- The unsquared two-adic cofactor can carry an extra sum layer. -/
 example : padicValNat 2 (powerDifferenceCofactor 2 (3 : ℕ) 1) = 2 ∧ padicValNat 2 2 = 1 := by
   constructor
   · rw [powerDifferenceCofactor_two]
-    change padicValNat 2 (2 ^ 2) = 2
-    exact padicValNat_base_pow (by decide) 2
-  · exact padicValNat_base (by decide)
+    rw [Nat.padicValNat_def]
+    have hv4 : multiplicity 2 4 = 2 := by
+      rw [show (4 : ℕ) = 2 ^ 2 by norm_num, multiplicity_base_pow (by decide : 1 < 2) 2]
+    rw [show 3 + 1 = (4 : ℕ) by norm_num, hv4]
+  · rw [Nat.padicValNat_def]
+    have hv2 : multiplicity 2 2 = 1 := by
+      simpa only [pow_one] using (multiplicity_base_pow (by decide : 1 < 2) 1)
+    exact hv2
 
 example : padicValNat 3 (powerDifferenceCofactor 6 (2 : ℕ) 1) = 2 := by
   have h := padicValNat_even_cofactor_of_dvd_sum (by decide : Nat.Prime 3)
     (m := 3) (x := 2) (y := 1) (by decide) (by decide) (by decide) (by decide)
   rw [h]
-  simp only [padicValNat_base (by decide : 1 < 3)]
+  norm_num [Nat.padicValNat_def, multiplicity_base_pow (by decide : 1 < 3)]
 
 end DkMath.Lib.NumberTheory

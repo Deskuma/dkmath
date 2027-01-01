@@ -465,6 +465,8 @@ private theorem cfzp042ExponentialCarrierAntiderivative_hasDerivAt
   field_simp [hε, hD'']
   ring
 
+set_option maxHeartbeats 1000000 in
+-- The FTC endpoint rewrite expands the carrier period and trigonometric coefficients.
 theorem cfzp042ExponentialCarrierMoment_eq_transform
     {ε : ℝ} (hε : ε ≠ 0)
     (W : PascalCenteredXiResidueTransportWindow) (c : ℝ) :
@@ -495,13 +497,14 @@ theorem cfzp042ExponentialCarrierMoment_eq_transform
         exact cfzp036PrimeAxisLeadingPeriodicCarrier_eq_sin_cos_pair
           (ε := ε) (u := c + t) hε W]
       fun_prop
-    fun_prop
+    have hexp : Continuous (fun t : ℝ => Real.exp (β * t)) := by
+      fun_prop
+    exact (hexp.mul hcarrier).continuousOn
   have hInt : IntervalIntegrable
       (fun t => Real.exp (β * t) *
         cfzp036PrimeAxisLeadingPeriodicCarrier ε W (c + t)) volume 0 P := by
     exact hcont.intervalIntegrable
-  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt
-    hderiv hInt
+  have hFTC := intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv hInt
   have hphase : W.rectangle.T * (c + P) = W.rectangle.T * c + 2 * Real.pi := by
     unfold P cfzp036PrimeAxisCarrierPeriod
     field_simp [W.rectangle.hT.ne']

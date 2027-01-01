@@ -54,7 +54,8 @@ theorem padicValNat_mul_pow
   calc
     padicValNat p (n * a ^ d)
         = padicValNat p n + padicValNat p (a ^ d) := by
-            exact padicValNat.mul hn (pow_ne_zero d ha)
+            simpa only [Nat.padicValNat_def] using
+              (Nat.multiplicity_mul hn (pow_ne_zero d ha))
     _ = padicValNat p n + d * padicValNat p a := by
           rw [DkMath.ABC.padicValNat_pow hp d ha]
 

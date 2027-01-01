@@ -521,8 +521,10 @@ theorem body_not_perfect_pow_of_squarefree_GN
     exact Nat.add_sub_cancel_left _ _
   let : Fact (Nat.Prime q) := ⟨hq_prime⟩
   have hval_body : padicValNat q ((x + u) ^ d - u ^ d) = 1 := by
-    rw [hbody_factor, padicValNat.mul hx_ne hN_ne0]
-    rw [padicValNat.eq_zero_of_not_dvd hq_not_dvd_x, hval_N_eq]
+    have hxval : multiplicity q x = 0 := multiplicity_eq_zero_of_not_dvd hq_not_dvd_x
+    have hNval : multiplicity q N = 1 := by
+      simpa only [Nat.padicValNat_def] using hval_N_eq
+    rw [hbody_factor, Nat.padicValNat_def, Nat.multiplicity_mul hx_ne hN_ne0, hxval, hNval]
   intro hpow
   rcases hpow with ⟨t, ht_pos, ht_eq⟩
   have ht_ne : t ≠ 0 := Nat.ne_of_gt ht_pos

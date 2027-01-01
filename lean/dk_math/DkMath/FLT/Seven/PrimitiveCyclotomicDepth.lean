@@ -48,7 +48,7 @@ theorem not_fortyNine_dvd_cyclotomicSeven
   have hy6mul : (49 : ℤ) ∣ 7 * y ^ 6 := by
     have hsub := dvd_sub h49 hres
     convert hsub using 1
-    all_goals ring
+    ring
   rcases hy6mul with ⟨k, hk⟩
   have hy6 : y ^ 6 = 7 * k := by
     apply mul_left_cancel₀ (by norm_num : (7 : ℤ) ≠ 0)
@@ -180,7 +180,8 @@ theorem padicValNat_GN_seven_sub_eq_if
       rw [seven_dvd_GN_seven_sub_iff a b hab]
       exact hgap
     rw [ite_eq_right hgap]
-    exact padicValNat.eq_zero_of_not_dvd hnot
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hnot
 
 /-- Primitive `GN 7` valuation is always at most one. -/
 theorem padicValNat_GN_seven_sub_le_one

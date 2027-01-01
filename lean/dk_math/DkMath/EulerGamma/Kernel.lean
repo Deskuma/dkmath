@@ -31,13 +31,16 @@ variable {n : ℝ}
 
 theorem continuous_kernel (hn : 0 < n) : ContinuousOn (kernel n) (Icc 0 1) := by
   unfold kernel
-  exact continuousOn_id.div (by fun_prop) fun t ht =>
+  have hden : ContinuousOn (fun t : ℝ => n * (n + t)) (Icc 0 1) :=
+    continuousOn_const.mul (continuousOn_const.add continuousOn_id)
+  exact continuousOn_id.div hden fun t ht =>
     (mul_pos hn (add_pos_of_pos_of_nonneg hn ht.1)).ne'
 
 theorem localGap_integral (hn : 0 < n) :
     localGap n = ∫ t in (0 : ℝ)..1, kernel n t := by
   have hc : ContinuousOn (fun t : ℝ => 1 / (n + t)) (Icc 0 1) :=
-    continuousOn_const.div (by fun_prop) fun t ht => (add_pos_of_pos_of_nonneg hn ht.1).ne'
+    continuousOn_const.div (continuousOn_const.add continuousOn_id) fun t ht =>
+      (add_pos_of_pos_of_nonneg hn ht.1).ne'
   calc
     _ = ∫ t in (0 : ℝ)..1, (1 / n - 1 / (n + t)) := by
       rw [integral_sub intervalIntegrable_const (hc.intervalIntegrable_of_Icc zero_le_one),

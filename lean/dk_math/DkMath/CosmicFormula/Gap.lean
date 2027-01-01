@@ -21,12 +21,13 @@ lemma padicValNat_mul_eq_left
     (ha : a ≠ 0) (hb : b ≠ 0) (hpb : ¬ p ∣ b) :
     padicValNat p (a * b) = padicValNat p a := by
   have hb0 : padicValNat p b = 0 := by
-    exact padicValNat.eq_zero_of_not_dvd (p := p) (n := b) hpb
-  -- padicValNat.mul : v_p(a*b) = v_p(a) + v_p(b)
+    rw [Nat.padicValNat_def]
+    exact multiplicity_eq_zero_of_not_dvd hpb
+  -- Nat.multiplicity_mul : v_p(a*b) = v_p(a) + v_p(b)
   calc
     padicValNat p (a * b)
         = padicValNat p a + padicValNat p b := by
-            simpa using (padicValNat.mul (p := p) (a := a) (b := b) ha hb)
+            simpa only [Nat.padicValNat_def] using (Nat.multiplicity_mul ha hb)
     _ = padicValNat p a := by simp [hb0]
 
 /-- 指数整合の破綻（最小版）：
@@ -45,7 +46,8 @@ lemma exponent_alignment_failure_of_val_eq_one
   -- `padicValNat.*` の補題は `[Fact (Nat.Prime p)]` を要求する
   let : Fact (Nat.Prime p) := ⟨hp⟩
   -- 左：v_p(x^d) = d * v_p(x)
-  have hpow : padicValNat p (x ^ d) = d * padicValNat p x := by simp
+  have hpow : padicValNat p (x ^ d) = d * padicValNat p x := by
+    simp only [Nat.padicValNat_def, Nat.multiplicity_pow]
   -- よって d | v_p(x^d)
   have hdvd_left : d ∣ padicValNat p (x ^ d) := by
     -- d | d * (v_p x)

@@ -13,6 +13,7 @@ namespace DkMathTest.NumberTheory.GnomonRepeatedCarryPhaseCalibration
 open DkMath.NumberTheory.Legendre
 open scoped BigOperators
 
+
 /-- A retained higher power need not carry: the envelope discards phase information. -/
 theorem proper_overcover69_checked :
     512 ∈ gnomonRepeatedPhaseEnvelope 69 ∧ gnomonLowDivisorCarryBit 69 512 = 0 := by
@@ -26,6 +27,25 @@ theorem excluded625_checked :
   simp only [gnomonRepeatedPhaseEnvelope, Finset.mem_filter, Finset.mem_Icc]
   decide +kernel
 
+/-- Excluding a positive-weight label gives a strict budget saving. -/
+theorem gnomonRepeatedPhaseBudget_lt_band_of_excluded
+    {n d : ℕ}
+    (hd : d ∈ (Finset.Icc (2 * n + 1) (n ^ 2)).filter
+      (fun d => ¬ d.Prime))
+    (hz : d ∉ gnomonRepeatedPhaseEnvelope n)
+    (hp : 0 < ArithmeticFunction.vonMangoldt d) :
+    gnomonRepeatedPhaseBudget n <
+      gnomonRepeatedCarryBandBudget n := by
+  exact lt_of_lt_of_le
+    (lt_add_of_pos_right _ hp)
+    (gnomonRepeatedPhaseBudget_add_excluded_le_band hd hz)
+
+-- attribute 宣言
+attribute [local irreducible]
+  gnomonRepeatedPhaseBudget
+  gnomonRepeatedCarryBandBudget
+
+-- v4.36.0: attribute 宣言を行う必要がある。
 theorem strict_saving69 : gnomonRepeatedPhaseBudget 69 < gnomonRepeatedCarryBandBudget 69 := by
   have h := gnomonRepeatedPhaseBudget_add_excluded_le_band
     excluded625_checked.1 excluded625_checked.2.1

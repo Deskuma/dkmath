@@ -350,6 +350,8 @@ lemma hasDerivAt_vertical_mul_log_p
     simpa [vertical] using hmul.const_add (σ : ℂ)
   simpa [mul_assoc] using hvertical.mul_const (Real.log (p : ℝ) : ℂ)
 
+set_option maxHeartbeats 1000000 in
+-- The exponential chain rule and complex derivative normalization exceed the default budget.
 /--
 `w_p(t) = exp((σ+it)log p) - 1` の `t` 微分。
 
@@ -422,6 +424,8 @@ lemma driftFreeAt_eulerZeta_exp_s_log_p_sub_one_iff_phaseVel_eq_zero
 -- 12. HOPC-RH: 単一素数因子 `w_p` の 2 次情報（RH-C1）
 -- ============================================================================
 
+set_option maxHeartbeats 1000000 in
+-- The second derivative proof normalizes the first-derivative identity pointwise.
 /--
 `w_p` の 2 階導関数（`t` 方向）。
 
@@ -702,6 +706,8 @@ lemma eulerZetaFactorVerticalExpFinite_ne_zero_of_ne
     exact eulerZetaFactorVerticalExp_ne_zero
       (p := p.1) (σ := σ) (t := t) (hS_ne p hp))
 
+set_option maxHeartbeats 1000000 in
+-- Complex division and phase-velocity normalization require extra elaboration fuel.
 /-- `exp((σ+it)log p)` の位相速度は `log p`。 -/
 lemma phaseVel_exp_vertical_mul_log_p_eq_log
     (p : ℕ) (σ t : ℝ) :
@@ -734,6 +740,8 @@ lemma phaseVel_exp_vertical_mul_log_p_eq_log
   rw [hcancel]
   simpa using (Complex.log_ofReal_re (p : ℝ))
 
+set_option maxHeartbeats 1000000 in
+-- The quotient differentiability proof combines two chain-rule derivations.
 /-- 分母非零の下で exp 形 Euler 因子は微分可能。 -/
 lemma differentiableAt_eulerZetaFactorVerticalExp_of_ne
     (p : ℕ) (σ t : ℝ)
@@ -751,6 +759,8 @@ lemma differentiableAt_eulerZetaFactorVerticalExp_of_ne
     (hasDerivAt_eulerZeta_exp_s_log_p_sub_one (p := p) (σ := σ) (t := t)).differentiableAt
   exact hnum.div hden hw_ne
 
+set_option maxHeartbeats 1000000 in
+-- The quotient phase-velocity identity expands several complex derivative layers.
 /--
 exp 形 Euler 因子の局所位相速度は
 `log p - phaseVel(w_p)`。

@@ -388,22 +388,28 @@ theorem CanonicalSaturatedBorderBlock.pow_length_sub_one_dvd_terminalCarrier
     {n : OddNat} {k : ℕ} (h : CanonicalSaturatedBorderBlock n k) :
     2 ^ (canonicalBlockLength n k - 1) ∣ canonicalBlockTerminalCarrier n k := by
   rw [← h.terminalValuation_eq_length_sub_one]
-  simpa [canonicalBlockTerminalValuation, v2] using
-    (pow_padicValNat_dvd (p := 2) (n := canonicalBlockTerminalCarrier n k))
+  rw [canonicalBlockTerminalValuation]
+  change 2 ^ padicValNat 2 (canonicalBlockTerminalCarrier n k) ∣ _
+  rw [Nat.padicValNat_def]
+  exact pow_multiplicity_dvd 2 (canonicalBlockTerminalCarrier n k)
 
 /-- Saturation is exact: the next power of two does not divide the carrier. -/
 theorem CanonicalSaturatedBorderBlock.not_pow_length_dvd_terminalCarrier
     {n : OddNat} {k : ℕ} (h : CanonicalSaturatedBorderBlock n k) :
     ¬ 2 ^ canonicalBlockLength n k ∣ canonicalBlockTerminalCarrier n k := by
   have hL := one_le_canonicalBlockLength n k
-  have hnot := pow_succ_padicValNat_not_dvd
+  have hnot := pow_succ_multiplicity_not_dvd
     (p := 2) (n := canonicalBlockTerminalCarrier n k)
   have hnot' := hnot (canonicalBlockTerminalCarrier_pos n k).ne'
   have hval : padicValNat 2 (canonicalBlockTerminalCarrier n k) =
       canonicalBlockLength n k - 1 := by
     simpa [canonicalBlockTerminalValuation, v2] using
       h.terminalValuation_eq_length_sub_one
-  rw [hval] at hnot'
+  have hval' : multiplicity 2 (canonicalBlockTerminalCarrier n k) =
+      canonicalBlockLength n k - 1 := by
+    simpa [canonicalBlockTerminalValuation, v2, Nat.padicValNat_def] using
+      h.terminalValuation_eq_length_sub_one
+  rw [hval'] at hnot'
   simpa [show canonicalBlockLength n k - 1 + 1 = canonicalBlockLength n k by omega]
     using hnot'
 

@@ -61,10 +61,12 @@ theorem aggregate_difference_eight :
 theorem eight_valuation_difference : padicValNat 5 (centeredNormGapGcd 8) = 1 ∧
     padicValNat 5 (centeredFoldGcdProduct 8) = 2 := by
   rw [aggregate_difference_eight.1, aggregate_difference_eight.2.1]
+  let : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
   constructor
-  · rw [← Nat.factorization_def _ Nat.prime_five, Nat.prime_five.factorization, Finsupp.single_eq_same]
-  · change padicValNat 5 ((5 : ℕ) ^ 2) = 2
-    rw [← Nat.factorization_def _ Nat.prime_five, Nat.prime_five.factorization_pow, Finsupp.single_eq_same]
+  · simpa only [Nat.padicValNat_def] using
+      (Nat.Prime.multiplicity_self (p := 5))
+  · simpa only [show 25 = 5 ^ 2 by norm_num, Nat.padicValNat_def] using
+      (Nat.multiplicity_prime_pow (p := 5) 2)
 
 theorem prime_support_small : (centeredOddGapProduct 0).primeFactors = ∅ ∧
     (centeredOddGapProduct 1).primeFactors = ∅ ∧

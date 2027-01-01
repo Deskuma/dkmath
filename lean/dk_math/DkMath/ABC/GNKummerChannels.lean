@@ -90,7 +90,9 @@ theorem padic_sum_eq_common_add_quotients {ι : Type*} (s : Finset ι) (f : ι �
     intro hz
     apply hsum
     rw [heq, hz, Nat.mul_zero]
-  rw [heq, padicValNat.mul hqpow hquot, padicValNat.pow, padicValNat_self]
+  rw [heq]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul hqpow hquot, Nat.multiplicity_pow, Nat.Prime.multiplicity_self]
   simp
 
 /-- A positive binomial term has the sum of coefficient and boundary valuations. -/
@@ -103,8 +105,9 @@ theorem padic_binomial_GN_term {q d i a b : ℕ} (hq : q.Prime)
   have hc : Nat.choose d i ≠ 0 := Nat.ne_of_gt (Nat.choose_pos hi)
   have hA : a ^ (i - 1) ≠ 0 := pow_ne_zero _ (Nat.ne_of_gt ha)
   have hB : b ^ (d - i) ≠ 0 := pow_ne_zero _ (Nat.ne_of_gt hb)
-  rw [padicValNat.mul (mul_ne_zero hc hA) hB, padicValNat.mul hc hA,
-    padicValNat.pow, padicValNat.pow]
+  simp only [Nat.padicValNat_def]
+  rw [Nat.multiplicity_mul (mul_ne_zero hc hA) hB, Nat.multiplicity_mul hc hA,
+    Nat.multiplicity_pow, Nat.multiplicity_pow]
 
 /-- Kummer's carry count directly describes the coefficient's q-adic valuation. -/
 theorem GN_choose_padic_carry_count {q d i bound : ℕ} (hq : q.Prime)
@@ -112,7 +115,7 @@ theorem GN_choose_padic_carry_count {q d i bound : ℕ} (hq : q.Prime)
     padicValNat q (Nat.choose d i) =
       ((Finset.Ico 1 bound).filter (fun j => q ^ j ≤ i % q ^ j + (d - i) % q ^ j)).card := by
   let : Fact q.Prime := ⟨hq⟩
-  exact padicValNat_choose hi hbound
+  simpa only [Nat.padicValNat_def] using (multiplicity_choose hi hbound)
 
 /-- An individual term combines its carry contribution with both input valuations. -/
 theorem padic_binomial_GN_term_carries {q d i bound a b : ℕ} (hq : q.Prime)
@@ -169,6 +172,7 @@ theorem padic_sum_eq_of_unique_min {ι : Type*} (s : Finset ι) (f : ι → ℕ)
     (hlt : ∀ j ∈ s, j ≠ i → padicValNat q (f i) < padicValNat q (f j)) :
     padicValNat q (∑ j ∈ s, f j) = padicValNat q (f i) := by
   classical
+  let : Fact q.Prime := ⟨hq⟩
   let m := padicValNat q (f i)
   let u := fun j => f j / q ^ m
   have hm : ∀ j ∈ s, m ≤ padicValNat q (f j) := by
@@ -194,7 +198,8 @@ theorem padic_sum_eq_of_unique_min {ι : Type*} (s : Finset ι) (f : ι → ℕ)
     exact Nat.not_succ_le_self m ((hu i hi).mp (by simpa only [Nat.add_sub_cancel_left] using hh))
   change padicValNat q (∑ j ∈ s, f j) = m
   rw [padic_sum_eq_of_lower_bound s f hq ⟨i, hi⟩ hn hm]
-  exact Nat.add_eq_left.mpr (padicValNat.eq_zero_of_not_dvd hnot)
+  exact Nat.add_eq_left.mpr (by
+    simpa [u, Nat.padicValNat_def] using (multiplicity_eq_zero_of_not_dvd hnot))
 
 /-- The k-th term of the existing range-indexed GN expansion. -/
 def gnBinomialTerm (d a b k : ℕ) : ℕ :=

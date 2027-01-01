@@ -148,6 +148,12 @@ theorem pascalCenteredXiPrimeSideFiniteResidualMirrorScalarDensity_eq_cfzpProjec
 
 /-! ## Oriented half-interval source recovery -/
 
+attribute [local irreducible]
+  pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar
+  cfzpProjectedMirrorScalarDensity
+
+set_option maxHeartbeats 1000000 in
+-- Rewriting the weighted source integral requires reducing its finite channel definitions.
 theorem pascalCenteredXiPrimeSideFiniteTopZetaMismatchScalar_eq_cfzpProjected_half_integral
     {ε : ℝ} (hε : 0 < ε)
     {W : PascalCenteredXiResidueTransportWindow} {X : ℕ}

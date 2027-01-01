@@ -43,7 +43,7 @@ theorem projector_eigen (hT : aeval T (Lagrange.nodal Finset.univ v) = 0)
   have h := congrArg (aeval T) (linear_factor_mul_basis v i)
   rw [map_mul, map_sub, aeval_X, aeval_C, map_mul, hT, mul_zero] at h
   have hx := LinearMap.congr_fun h x
-  simpa only [Module.End.mul_apply, LinearMap.sub_apply, Module.algebraMap_end_apply,
+  simpa only [mul_apply_eq_comp, LinearMap.sub_apply, Module.algebraMap_end_apply,
     LinearMap.zero_apply, sub_eq_zero, projector] using hx
 
 /-- 各固有空間上で、対応する射影は恒等写像、他の射影は0となる。 -/
@@ -64,7 +64,7 @@ theorem sum_projector [Nonempty ι] (hv : Function.Injective v) : ∑ i, project
 theorem sum_projector_apply [Nonempty ι] (hv : Function.Injective v) (x : V) :
     ∑ i, projector v T i x = x := by
   have h := LinearMap.congr_fun (sum_projector v T hv) x
-  simpa only [LinearMap.sum_apply, Module.End.one_apply] using h
+  simpa only [LinearMap.sum_apply, one_apply_eq_self] using h
 
 /-- 射影は冪等。値の算術的な消滅とは異なる、線形作用素の恒等式である。 -/
 theorem projector_idempotent (hv : Function.Injective v)

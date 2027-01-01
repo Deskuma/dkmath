@@ -37,14 +37,16 @@ theorem padicValRat_neg_of_dvd_den (r : ℚ) {q : ℕ} (hq : q.Prime) (hd : q �
   let : Fact q.Prime := ⟨hq⟩
   have hn : padicValInt q r.num = 0 := padicValInt.eq_zero_of_not_dvd (not_dvd_num_of_dvd_den r hq hd)
   have hv : 0 < padicValNat q r.den := by
-    apply Nat.pos_of_ne_zero
-    intro hz
-    have hh := (padicValNat.eq_zero_iff).mp hz
-    rcases hh with h | h | h
-    · exact hq.ne_one h
-    · exact r.den_ne_zero h
-    · exact h hd
+    exact Nat.pos_of_ne_zero (by
+      intro hz
+      have hge := one_le_multiplicity_of_dvd r.den_ne_zero hd
+      have hz' : multiplicity q r.den = 0 := by simpa only [Nat.padicValNat_def] using hz
+      omega)
   rw [padicValRat_def, hn]
+  have hv' : 0 < multiplicity q r.den := by
+    simpa only [Nat.padicValNat_def] using hv
+  have hvNat : 0 < padicValNat q r.den := by
+    simpa only [Nat.padicValNat_def] using hv'
   omega
 
 /-- [DkMath.Lib] 有理局所整性と同じ既約分母の素数非可除性の正確な同値。 -/
@@ -52,7 +54,7 @@ theorem padicValRat_nonneg_iff (r : ℚ) {q : ℕ} (hq : q.Prime) :
     0 ≤ padicValRat q r ↔ ¬ q ∣ r.den := by
   refine ⟨fun h hd => (not_le.mpr (padicValRat_neg_of_dvd_den r hq hd)) h, ?_⟩
   intro hd
-  rw [padicValRat_def, padicValNat.eq_zero_of_not_dvd hd, Nat.cast_zero, sub_zero]
+  rw [padicValRat_def, multiplicity_eq_zero_of_not_dvd hd, Nat.cast_zero, sub_zero]
   exact Nat.cast_nonneg _
 
 /-- [DkMath.Lib] 有限例外集合の外で局所整なら、分母の全素因数は例外集合に入る。 -/

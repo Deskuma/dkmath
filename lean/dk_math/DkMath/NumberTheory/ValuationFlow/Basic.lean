@@ -56,6 +56,8 @@ def beamMass (q a b d : ℕ) : ℕ :=
 theorem boundaryMass_eq_zero_of_not_dvd
     {q a b : ℕ} (hq : ¬ q ∣ a - b) :
     boundaryMass q a b = 0 := by
-  exact padicValNat.eq_zero_of_not_dvd hq
+  change padicValNat q (a - b) = 0
+  rw [Nat.padicValNat_def]
+  exact multiplicity_eq_zero_of_not_dvd hq
 
 end DkMath.NumberTheory.ValuationFlow
